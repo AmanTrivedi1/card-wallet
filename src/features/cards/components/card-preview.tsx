@@ -1,48 +1,42 @@
-import { Text, View } from "react-native";
-import type { CardNetwork } from "@/features/cards/cards.types";
+import { CARD_SCREEN_MESSAGES, getCardSubtitle } from "@/features/cards/cards.messages";
+import type { CardColor, CardNetwork, CardType } from "@/features/cards/cards.types";
 import { formatCardNumberPreview } from "@/features/cards/cards.utils";
-import { NetworkMark } from "@/features/cards/components/network-mark";
-import { cn } from "@/lib/utils";
+import { CardFace } from "@/features/cards/components/card-face";
 
 export type CardPreviewProps = {
   number: string;
   nameOnCard: string;
   expiry: string;
   network: CardNetwork;
+  issuerName: string;
+  cardName: string;
+  cardType: CardType;
+  color: CardColor;
   className?: string;
 };
 
-/** Live card artwork for the Add card screen. Presentational only; nothing is stored. */
-export function CardPreview({ number, nameOnCard, expiry, network, className }: CardPreviewProps) {
-  const displayName = nameOnCard.trim() ? nameOnCard.toUpperCase() : "YOUR NAME";
-
+/** Live card artwork for the Add card screen, with placeholders while fields are empty. */
+export function CardPreview({
+  number,
+  nameOnCard,
+  expiry,
+  network,
+  issuerName,
+  cardName,
+  cardType,
+  color,
+  className,
+}: CardPreviewProps) {
   return (
-    <View
-      className={cn(
-        "h-44 justify-between rounded-xl border border-border-strong bg-card-graphite p-5 shadow-card",
-        className,
-      )}
-    >
-      <View className="flex-row items-center justify-between">
-        <View className="h-6.5 w-9 rounded-sm bg-accent" />
-        <NetworkMark network={network} />
-      </View>
-      <Text
-        adjustsFontSizeToFit
-        className="font-body-medium text-base tracking-card-number text-foreground"
-        numberOfLines={1}
-      >
-        {formatCardNumberPreview(number)}
-      </Text>
-      <View className="flex-row items-center justify-between">
-        <Text
-          className="mr-3 min-w-0 flex-1 font-body text-caption text-muted-foreground"
-          numberOfLines={1}
-        >
-          {displayName}
-        </Text>
-        <Text className="font-body text-caption text-muted-foreground">{expiry || "MM/YY"}</Text>
-      </View>
-    </View>
+    <CardFace
+      className={className}
+      issuerName={issuerName.trim() || CARD_SCREEN_MESSAGES.issuerPlaceholder}
+      subtitle={getCardSubtitle(cardName, cardType)}
+      numberText={formatCardNumberPreview(number)}
+      nameOnCard={nameOnCard.trim() || "Your name"}
+      expiry={expiry || "MM/YY"}
+      network={network}
+      color={color}
+    />
   );
 }

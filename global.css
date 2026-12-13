@@ -44,10 +44,19 @@
   --color-track: var(--track);
   --color-track-strong: var(--track-strong);
 
-  /* Decorative card colors (welcome illustration, future card art) */
+  /* Card art colors (saved cards, welcome illustration) */
   --color-card-gold: var(--card-gold);
   --color-card-jade: var(--card-jade);
   --color-card-graphite: var(--card-graphite);
+  --color-card-navy: var(--card-navy);
+  --color-card-plum: var(--card-plum);
+
+  /* Tinted card edges, so each card color is recognizable at a glance */
+  --color-card-graphite-edge: var(--card-graphite-edge);
+  --color-card-gold-edge: var(--card-gold-edge);
+  --color-card-jade-edge: var(--card-jade-edge);
+  --color-card-navy-edge: var(--card-navy-edge);
+  --color-card-plum-edge: var(--card-plum-edge);
 }
 
 @theme {
@@ -130,4 +139,11 @@
   --card-gold: #211f1b;
   --card-jade: #17201d;
   --card-graphite: #1c1c1f;
+  --card-navy: #151b29;
+  --card-plum: #21172a;
+  --card-graphite-edge: rgba(255, 255, 255, 0.12);
+  --card-gold-edge: rgba(212, 180, 131, 0.35);
+  --card-jade-edge: rgba(127, 209, 174, 0.3);
+  --card-navy-edge: rgba(120, 150, 255, 0.3);
+  --card-plum-edge: rgba(200, 140, 230, 0.3);
 }

@@ -4,7 +4,7 @@ import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { CARD_ERROR_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
-import { CardStack } from "@/features/cards/components/card-stack";
+import { CardListItem } from "@/features/cards/components/card-list-item";
 import { EmptyVault } from "@/features/cards/components/empty-vault";
 import { UpcomingBillBanner } from "@/features/cards/components/upcoming-bill-banner";
 import { WalletHeader } from "@/features/cards/components/wallet-header";
@@ -20,8 +20,9 @@ export default function HomeScreen() {
     isLoading,
     isError,
     retry,
-    frontCardId,
-    selectCard,
+    copyDetail,
+    getCopiedField,
+    copyError,
     upcomingBill,
     nextBillLabel,
     openAddCard,
@@ -51,24 +52,28 @@ export default function HomeScreen() {
           <Notice message={CARD_ERROR_MESSAGES.loadFailed} />
           <Button variant="secondary" title="Try again" onPress={retry} />
         </View>
-      ) : !hasCards || !frontCardId ? (
+      ) : !hasCards ? (
         <EmptyVault onAddPress={openAddCard} />
       ) : (
         <>
           <WalletStats className="mt-6" cardsCount={cards.length} nextBillLabel={nextBillLabel} />
 
-          <View className="mt-7 mb-3 flex-row items-center justify-between">
-            <FieldLabel label={CARD_HOME_MESSAGES.yourCards} />
-            {cards.length > 1 ? (
-              <Text className="font-body text-caption text-muted-foreground">
-                {CARD_HOME_MESSAGES.tapToBringForward}
-              </Text>
-            ) : null}
+          {upcomingBill ? <UpcomingBillBanner className="mt-4" bill={upcomingBill} /> : null}
+
+          <FieldLabel className="mt-7 mb-3" label={CARD_HOME_MESSAGES.yourCards} />
+
+          {copyError ? <Notice className="mb-4" message={copyError} /> : null}
+
+          <View className="gap-4 pb-6">
+            {cards.map((card) => (
+              <CardListItem
+                key={card.id}
+                card={card}
+                copiedField={getCopiedField(card.id)}
+                onCopy={copyDetail}
+              />
+            ))}
           </View>
-
-          <CardStack cards={cards} frontCardId={frontCardId} onSelectCard={selectCard} />
-
-          {upcomingBill ? <UpcomingBillBanner className="mt-5" bill={upcomingBill} /> : null}
         </>
       )}
     </Screen>

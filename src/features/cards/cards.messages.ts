@@ -1,4 +1,22 @@
 import { MAX_ISSUER_NAME_LENGTH, MAX_NAME_ON_CARD_LENGTH } from "./cards.constants";
+import type { CardColor, CardType } from "./cards.types";
+
+export const CARD_TYPE_LABELS: Record<CardType, string> = { credit: "Credit", debit: "Debit" };
+
+/** Spoken names for the card colors (screen readers). */
+export const CARD_COLOR_LABELS: Record<CardColor, string> = {
+  graphite: "Graphite",
+  gold: "Gold",
+  jade: "Jade",
+  navy: "Navy",
+  plum: "Plum",
+};
+
+/** The line under the bank name, e.g. "Neo Platinum · Credit". */
+export function getCardSubtitle(cardName: string | null, cardType: CardType): string {
+  const name = cardName?.trim();
+  return name ? `${name} · ${CARD_TYPE_LABELS[cardType]}` : CARD_TYPE_LABELS[cardType];
+}
 
 export const CARD_VALIDATION_MESSAGES = {
   numberRequired: "Enter the card number.",
@@ -30,6 +48,8 @@ export const CARD_SCREEN_MESSAGES = {
   cardNotFound: "We couldn't find this card in your vault.",
   backToCards: "Back to my cards",
   lookingUpBank: "Looking up your bank…",
+  cardColor: "Card color",
+  issuerPlaceholder: "Your bank",
   encryptedBeforeSave: "Encrypted before it's saved",
   savedSummary: (cardTitle: string, lastFour: string) =>
     `${cardTitle} •• ${lastFour} is now in your vault.`,
@@ -44,7 +64,6 @@ export const CARD_HOME_MESSAGES = {
   nextBill: "Next bill",
   noBills: "None set",
   yourCards: "Your cards",
-  tapToBringForward: "tap to bring forward",
   emptyTitleStart: "your vault is ",
   emptyTitleAccent: "empty",
   emptyBody:
@@ -60,4 +79,14 @@ export const CARD_HOME_MESSAGES = {
   signOut: "Sign out",
   cancel: "Cancel",
   loading: "Loading your cards…",
+} as const;
+
+/** Quick-copy buttons on each card. */
+export const CARD_COPY_MESSAGES = {
+  number: "Number",
+  cvv: "CVV",
+  expiry: "Expiry",
+  copied: (fieldLabel: string) => `${fieldLabel} copied · clears in 30 s`,
+  copyAction: (fieldLabel: string, lastFour: string) =>
+    `Copy ${fieldLabel} of card ending ${lastFour}`,
 } as const;

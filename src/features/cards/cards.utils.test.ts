@@ -3,7 +3,10 @@ import {
   daysUntil,
   detectNetwork,
   formatCardNumber,
+  cleanIssuerName,
   formatCardNumberPreview,
+  getCardDetailValue,
+  pickNextCardColor,
   formatDayMonth,
   formatDaysUntil,
   getUpcomingBill,
@@ -280,5 +283,39 @@ describe("home helpers", () => {
     expect(
       getUpcomingBill([card({ dueDay: null }), card({ cardType: "debit" })], today),
     ).toBeNull();
+  });
+});
+
+describe("display helpers", () => {
+  it.each([
+    ["SBI CARDS AND PAYMENT SERVICES LIMITED", "SBI Card"],
+    ["Sbi Cards And Payment Services Limited", "SBI Card"],
+    ["AXIS BANK LIMITED", "Axis Bank"],
+    ["HDFC BANK LTD.", "HDFC Bank"],
+    ["THE FEDERAL BANK LTD", "Federal Bank"],
+    ["icici bank", "ICICI Bank"],
+    ["Example Bank", "Example Bank"],
+  ])("cleans %p to %p", (name, expected) => {
+    expect(cleanIssuerName(name)).toBe(expected);
+  });
+
+  it("picks the first unused color, then cycles", () => {
+    expect(pickNextCardColor([])).toBe("graphite");
+    expect(pickNextCardColor(["graphite", "gold"])).toBe("jade");
+    expect(pickNextCardColor(["graphite", "graphite"])).toBe("gold");
+    expect(pickNextCardColor(["graphite", "gold", "jade", "navy", "plum"])).toBe("graphite");
+  });
+
+  it("returns the value each copy button copies", () => {
+    const secrets = {
+      number: "4111 1111 1111 1111",
+      cvv: "123",
+      expiryMonth: 8,
+      expiryYear: 2029,
+      nameOnCard: "AMAN",
+    };
+    expect(getCardDetailValue(secrets, "number")).toBe("4111111111111111");
+    expect(getCardDetailValue(secrets, "cvv")).toBe("123");
+    expect(getCardDetailValue(secrets, "expiry")).toBe("08/29");
   });
 });

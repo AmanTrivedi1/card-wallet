@@ -11,13 +11,12 @@ import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { BILL_DAY_PRESETS, CARD_TYPES } from "@/features/cards/cards.constants";
-import { CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
+import { CARD_SCREEN_MESSAGES, CARD_TYPE_LABELS } from "@/features/cards/cards.messages";
 import { formatCardNumber, formatExpiryInput, keepDigits } from "@/features/cards/cards.utils";
+import { CardColorPicker } from "@/features/cards/components/card-color-picker";
 import { CardPreview } from "@/features/cards/components/card-preview";
 import { useAddCardForm } from "@/features/cards/hooks/use-add-card-form";
 import { COLORS } from "@/lib/theme";
-
-const CARD_TYPE_LABELS = { credit: "Credit", debit: "Debit" } as const;
 
 export default function AddCardScreen() {
   const {
@@ -181,6 +180,17 @@ export default function AddCardScreen() {
             />
           )}
         </FormField>
+
+        <View className="gap-2">
+          <FieldLabel label={CARD_SCREEN_MESSAGES.cardColor} />
+          <Controller
+            control={control}
+            name="color"
+            render={({ field }) => (
+              <CardColorPicker value={field.value} onChange={field.onChange} />
+            )}
+          />
+        </View>
 
         {isCredit ? (
           <View className="gap-2">

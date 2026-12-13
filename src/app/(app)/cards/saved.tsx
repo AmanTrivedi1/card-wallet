@@ -6,8 +6,10 @@ import { ScreenActions } from "@/components/ui/screen-actions";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { CARD_ERROR_MESSAGES, CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
 import { formatOrdinal } from "@/features/cards/cards.utils";
+import { CARD_COLOR_CLASSES } from "@/features/cards/components/card-face";
 import { SuccessMark } from "@/features/cards/components/success-mark";
 import { useCard } from "@/features/cards/hooks/use-cards";
+import { cn } from "@/lib/utils";
 
 const BACK_TO_CARDS = { label: CARD_SCREEN_MESSAGES.backToCards, href: "/home" } as const;
 
@@ -59,7 +61,7 @@ export default function CardSavedScreen() {
         </Text>
 
         <View className="mt-7 w-full flex-row items-center gap-3 rounded-xl border border-border bg-card p-4">
-          <View className="h-12 w-16 rounded-md border border-border-strong bg-card-graphite" />
+          <View className={cn("h-12 w-16 rounded-md border", CARD_COLOR_CLASSES[card.color])} />
           <View className="min-w-0 flex-1 gap-1">
             <Text className="font-body-semibold text-sm text-foreground" numberOfLines={1}>
               {cardTitle}

@@ -448,8 +448,8 @@ src/
 │       ├── auth.types.ts             # Shared auth types
 │       └── auth.utils.ts             # Pure helpers: password strength, link parsing
 │   ├── cards/                        # Encrypted card data and card screens
-│   │   ├── components/               # card-preview, network-mark, success-mark, card-stack, empty-vault, wallet-header, wallet-stats, upcoming-bill-banner
-│   │   ├── hooks/                    # use-cards, use-card-mutations, use-card-secrets, use-bin-lookup, use-add-card-form, use-wallet-home
+│   │   ├── components/               # card-face (the one card drawing), card-preview, card-list-item, card-color-picker, network-mark, success-mark, empty-vault, wallet-header, wallet-stats, upcoming-bill-banner
+│   │   ├── hooks/                    # use-cards, use-card-mutations, use-card-secrets, use-bin-lookup, use-add-card-form, use-wallet-home, use-copy-card-detail
 │   │   ├── cards.constants.ts        # Networks, types, colors, limits
 │   │   ├── cards.bin.ts              # Best-effort BIN lookup via the Edge Function
 │   │   ├── cards.messages.ts         # User-facing card copy
@@ -570,7 +570,7 @@ src/
 │   │   ├── vault.schemas.ts           # Passphrase rules (zod)
 │   │   └── vault.types.ts
 │   └── cards/
-│       ├── components/                # card-preview, card-stack, network-mark, success-mark, ...
+│       ├── components/                # card-face, card-list-item, card-preview, network-mark, ...
 │       ├── hooks/                     # use-cards, use-card, use-add-card-form, use-bin-lookup, ...
 │       ├── cards.constants.ts         # Networks, colors, reminder defaults
 │       ├── cards.messages.ts
@@ -1068,7 +1068,7 @@ before the next begins. Do not start work from a later stage early.
 | **3. Cards data layer** (no UI) ✅  | `payment_cards` table; types, schemas (Luhn, expiry, CVV), utils (network, formatting, masking, next due date); service with encryption; query hooks | `features/cards/cards.*.ts`, `hooks/use-cards.ts`, migration                                                         | Unit tests cover validation, utils and the encrypt-on-save path                      |
 | **4. BIN lookup** ✅                | Edge Function, `bin_cache`, `use-bin-lookup` hook                                                                                                    | `supabase/functions/bin-lookup/`, migration, `features/cards/cards.bin.ts`, `features/cards/hooks/use-bin-lookup.ts` | BIN metadata lookup is cached; failures fall back to manual entry                    |
 | **5. Add card** ✅                  | Add-card screen (design 08) with live card preview, formatting, network mark, pre-fill; "Card saved" (09)                                            | `app/(app)/cards/add.tsx`, `saved.tsx`, `features/cards/components/card-preview.tsx`, `hooks/use-add-card-form.ts`   | A card is saved encrypted and shows on the saved screen                              |
-| **6. Home** ✅                      | Empty state (06) and card stack (07)                                                                                                                 | `app/(app)/home.tsx`, `features/cards/components/card-stack.tsx`                                                     | Saved cards list masked; empty state for new users                                   |
+| **6. Home** ✅                      | Empty state (06) and scrolling card list with quick copy                                                                                             | `app/(app)/home.tsx`, `features/cards/components/card-list-item.tsx`                                                 | Saved cards list masked; empty state for new users                                   |
 | **7. Card details**                 | Reveal, copy with 30 s clipboard clear, screenshot blocking, edit, remove with confirmation (10)                                                     | `app/(app)/cards/[cardId]/*`                                                                                         | Copy works and clears; edit and remove update the list                               |
 | **8. Bills**                        | Upcoming due dates for credit cards (11)                                                                                                             | `app/(app)/bills.tsx`, `features/cards/components/bill-*`                                                            | Cards sorted by next due date                                                        |
 
@@ -1184,13 +1184,20 @@ Still open:
 # 18. Immediate Next Step
 
 **Stage 6 — Home** is done: greeting with the user's first name and initials,
-"Cards saved" and "Next bill" tiles, the overlapping card stack (tap a card to
-bring it forward; the front card shows name and expiry decrypted in memory),
-the upcoming-bill banner, and the empty state with "Add a card". Tapping the
+"Cards saved" and "Next bill" tiles, the upcoming-bill banner, a vertical
+list of full cards (name and expiry decrypted in memory for display; number
+masked) with quick-copy buttons for Number · CVV · Expiry (only the tapped
+value is decrypted, at tap time; the clipboard clears after 30 s), and the empty state with "Add a card". Tapping the
 avatar offers Lock vault / Sign out until the Profile screen exists.
+
+All card art goes through one `CardFace` component (Home, Add card preview,
+later card details). Cards have five colors (graphite, gold, jade, navy,
+plum); Add card suggests an unused one. BIN-lookup bank names are tidied
+("SBI CARDS AND PAYMENT SERVICES LIMITED" → "SBI Card") and stay editable.
+The extra colors need migration `20261213120000_extend_card_colors.sql`.
 
 Deferred on purpose: the bottom tab bar (Cards · Bills · Profile) arrives with
 the Bills and Profile screens; "tap to open" card details arrive in Stage 7.
 
-Next: **Stage 7 — Card details** (reveal, copy with 30 s clipboard clear,
-screenshot blocking, edit, remove).
+Next: **Stage 7 — Card details** (tap a card: reveal, copy, screenshot
+blocking, edit including color and bank name, remove).

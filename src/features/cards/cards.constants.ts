@@ -15,7 +15,7 @@ export const CARD_NETWORKS = [
 export const CARD_TYPES = ["credit", "debit"] as const;
 
 /** Card art themes, mapped to the card-* color tokens in global.css. */
-export const CARD_COLORS = ["graphite", "gold", "jade"] as const;
+export const CARD_COLORS = ["graphite", "gold", "jade", "navy", "plum"] as const;
 
 export const DEFAULT_CARD_COLOR = "graphite";
 export const DEFAULT_REMINDER_DAYS_BEFORE = 2;

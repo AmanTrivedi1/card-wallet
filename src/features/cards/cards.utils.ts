@@ -1,5 +1,13 @@
 import cardValidator from "card-validator";
-import type { BinInfo, CardNetwork, CardType, PaymentCard } from "./cards.types";
+import { CARD_COLORS } from "./cards.constants";
+import type {
+  BinInfo,
+  CardColor,
+  CardNetwork,
+  CardSecrets,
+  CardType,
+  PaymentCard,
+} from "./cards.types";
 
 cardValidator.creditCardType.addCard({
   niceType: "RuPay",
@@ -149,7 +157,7 @@ export function getBinPrefill(
   const prefill: Partial<BinPrefillValues> = {};
 
   if (!dirtyFields.issuerName && !currentValues.issuerName && binInfo.issuerName) {
-    prefill.issuerName = binInfo.issuerName;
+    prefill.issuerName = cleanIssuerName(binInfo.issuerName);
   }
   if (!dirtyFields.cardName && !currentValues.cardName && binInfo.cardLevel) {
     prefill.cardName = binInfo.cardLevel;
@@ -280,4 +288,65 @@ export function getUpcomingBill(cards: PaymentCard[], today = new Date()): Upcom
   }
 
   return upcoming;
+}
+
+// ─── Display helpers ─────────────────────────────────────────────────────────
+
+/** Bank abbreviations kept in capitals when tidying names. */
+const BANK_ACRONYMS = new Set([
+  "SBI",
+  "HDFC",
+  "ICICI",
+  "IDFC",
+  "IDBI",
+  "AU",
+  "RBL",
+  "HSBC",
+  "DBS",
+  "UCO",
+  "PNB",
+  "BOB",
+]);
+
+/**
+ * Turns a legal issuer name from the BIN lookup into a short display name:
+ * "SBI CARDS AND PAYMENT SERVICES LIMITED" → "SBI Card", "AXIS BANK LTD." → "Axis Bank".
+ */
+export function cleanIssuerName(name: string): string {
+  const cleaned = name
+    .replace(/\bcards?\s+and\s+payment\s+services\b/gi, "Card")
+    .replace(/\b(limited|ltd\.?|pvt\.?|private)(?=\s|$)/gi, "")
+    .replace(/^the\s+/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return cleaned
+    .split(" ")
+    .map((word) => {
+      const upper = word.toUpperCase();
+      return BANK_ACRONYMS.has(upper) ? upper : upper.charAt(0) + word.slice(1).toLowerCase();
+    })
+    .join(" ");
+}
+
+/** A color for a new card: the first one not used yet, so cards look different. */
+export function pickNextCardColor(usedColors: CardColor[]): CardColor {
+  return (
+    CARD_COLORS.find((color) => !usedColors.includes(color)) ??
+    CARD_COLORS[usedColors.length % CARD_COLORS.length]!
+  );
+}
+
+export type CardDetailField = "number" | "cvv" | "expiry";
+
+/** The text copied for each quick-copy button: digits only, the CVV, or MM/YY. */
+export function getCardDetailValue(secrets: CardSecrets, field: CardDetailField): string {
+  switch (field) {
+    case "number":
+      return normalizeCardNumber(secrets.number);
+    case "cvv":
+      return secrets.cvv;
+    case "expiry":
+      return formatExpiry(secrets.expiryMonth, secrets.expiryYear);
+  }
 }

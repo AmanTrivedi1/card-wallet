@@ -15,9 +15,11 @@ import {
   getBinPrefill,
   getCvvLength,
   getFormattedCardNumberMaxLength,
+  pickNextCardColor,
 } from "@/features/cards/cards.utils";
 import { useBinLookup } from "@/features/cards/hooks/use-bin-lookup";
 import { useCreateCard } from "@/features/cards/hooks/use-card-mutations";
+import { useCards } from "@/features/cards/hooks/use-cards";
 
 const DEFAULT_VALUES: CardFormValues = {
   cardType: "credit",
@@ -52,9 +54,22 @@ export function useAddCardForm() {
   const expiry = useWatch({ control, name: "expiry" });
   const cardType = useWatch({ control, name: "cardType" });
   const dueDay = useWatch({ control, name: "dueDay" });
+  const issuerName = useWatch({ control, name: "issuerName" });
+  const cardName = useWatch({ control, name: "cardName" });
+  const color = useWatch({ control, name: "color" });
+  const { data: savedCards } = useCards();
   const { binInfo, isLookingUp } = useBinLookup(number);
   const createCard = useCreateCard();
   const { dirtyFields } = form.formState;
+
+  // Suggest a color the user hasn't used yet, so cards look different on Home.
+  useEffect(() => {
+    if (savedCards && !dirtyFields.color) {
+      setValue("color", pickNextCardColor(savedCards.map((card) => card.color)), {
+        shouldDirty: false,
+      });
+    }
+  }, [savedCards, dirtyFields.color, setValue]);
 
   // Pre-fill bank details from the BIN lookup, without overwriting user edits.
   useEffect(() => {
@@ -117,7 +132,16 @@ export function useAddCardForm() {
   return {
     control,
     setFocus: form.setFocus,
-    preview: { number, nameOnCard, expiry, network: detectNetwork(number) },
+    preview: {
+      number,
+      nameOnCard,
+      expiry,
+      network: detectNetwork(number),
+      issuerName,
+      cardName,
+      cardType,
+      color,
+    },
     numberInputMaxLength: getFormattedCardNumberMaxLength(number),
     cvvLength: getCvvLength(number),
     isCredit: cardType === "credit",
