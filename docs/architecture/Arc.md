@@ -411,7 +411,7 @@ src/
 │   │   ├── vault/setup.tsx           # Create passphrase + recovery key
 │   │   ├── vault/unlock.tsx          # Passphrase / fingerprint unlock
 │   │   ├── vault/recover.tsx         # Forgot passphrase: recovery key → new passphrase
-│   │   ├── home.tsx                  # Reachable only when the vault is unlocked
+│   │   ├── home.tsx                  # Wallet home: greeting, stats, card stack or empty state
 │   │   └── cards/
 │   │       ├── add.tsx               # Add a card and live preview
 │   │       └── saved.tsx             # Saved-card confirmation
@@ -423,7 +423,7 @@ src/
 ├── components/
 │   └── ui/                           # Generic UI, no feature logic
 │       ├── back-button.tsx
-│       ├── button.tsx                # variants: primary, secondary, link
+│       ├── button.tsx                # variants: primary, secondary, link; optional icon
 │       ├── chip.tsx                  # Generic selectable pill
 │       ├── field-label.tsx           # Uppercase label (with optional hint) for fields and option groups
 │       ├── form-field.tsx            # label + input + error, wired to react-hook-form
@@ -448,8 +448,8 @@ src/
 │       ├── auth.types.ts             # Shared auth types
 │       └── auth.utils.ts             # Pure helpers: password strength, link parsing
 │   ├── cards/                        # Encrypted card data and card screens
-│   │   ├── components/               # card-preview, network-mark, success-mark
-│   │   ├── hooks/                    # use-cards, use-card-mutations, use-card-secrets, use-bin-lookup, use-add-card-form
+│   │   ├── components/               # card-preview, network-mark, success-mark, card-stack, empty-vault, wallet-header, wallet-stats, upcoming-bill-banner
+│   │   ├── hooks/                    # use-cards, use-card-mutations, use-card-secrets, use-bin-lookup, use-add-card-form, use-wallet-home
 │   │   ├── cards.constants.ts        # Networks, types, colors, limits
 │   │   ├── cards.bin.ts              # Best-effort BIN lookup via the Edge Function
 │   │   ├── cards.messages.ts         # User-facing card copy
@@ -473,6 +473,7 @@ src/
 │   ├── auth-storage.ts               # Chunked SecureStore adapter for the session
 │   ├── clipboard.ts                  # Copy secrets; clears the clipboard after 30 s
 │   ├── env.ts                        # Validated EXPO_PUBLIC_* environment variables
+│   ├── format.ts                     # Greeting, first name, initials
 │   ├── pkce-crypto.ts                # Web Crypto polyfill for Hermes
 │   ├── query-client.ts               # TanStack Query client (server data cache)
 │   ├── supabase.ts                   # Supabase client
@@ -1067,7 +1068,7 @@ before the next begins. Do not start work from a later stage early.
 | **3. Cards data layer** (no UI) ✅  | `payment_cards` table; types, schemas (Luhn, expiry, CVV), utils (network, formatting, masking, next due date); service with encryption; query hooks | `features/cards/cards.*.ts`, `hooks/use-cards.ts`, migration                                                         | Unit tests cover validation, utils and the encrypt-on-save path                      |
 | **4. BIN lookup** ✅                | Edge Function, `bin_cache`, `use-bin-lookup` hook                                                                                                    | `supabase/functions/bin-lookup/`, migration, `features/cards/cards.bin.ts`, `features/cards/hooks/use-bin-lookup.ts` | BIN metadata lookup is cached; failures fall back to manual entry                    |
 | **5. Add card** ✅                  | Add-card screen (design 08) with live card preview, formatting, network mark, pre-fill; "Card saved" (09)                                            | `app/(app)/cards/add.tsx`, `saved.tsx`, `features/cards/components/card-preview.tsx`, `hooks/use-add-card-form.ts`   | A card is saved encrypted and shows on the saved screen                              |
-| **6. Home**                         | Empty state (06) and card stack (07)                                                                                                                 | `app/(app)/home.tsx`, `features/cards/components/card-stack.tsx`                                                     | Saved cards list masked; empty state for new users                                   |
+| **6. Home** ✅                      | Empty state (06) and card stack (07)                                                                                                                 | `app/(app)/home.tsx`, `features/cards/components/card-stack.tsx`                                                     | Saved cards list masked; empty state for new users                                   |
 | **7. Card details**                 | Reveal, copy with 30 s clipboard clear, screenshot blocking, edit, remove with confirmation (10)                                                     | `app/(app)/cards/[cardId]/*`                                                                                         | Copy works and clears; edit and remove update the list                               |
 | **8. Bills**                        | Upcoming due dates for credit cards (11)                                                                                                             | `app/(app)/bills.tsx`, `features/cards/components/bill-*`                                                            | Cards sorted by next due date                                                        |
 
@@ -1182,9 +1183,14 @@ Still open:
 
 # 18. Immediate Next Step
 
-**Stage 5 — Add card** is implemented: the add-card form uses the Stage 4
-best-effort BIN lookup, previews the card without persisting secrets, saves the
-encrypted card payload, and shows confirmation using only saved metadata.
+**Stage 6 — Home** is done: greeting with the user's first name and initials,
+"Cards saved" and "Next bill" tiles, the overlapping card stack (tap a card to
+bring it forward; the front card shows name and expiry decrypted in memory),
+the upcoming-bill banner, and the empty state with "Add a card". Tapping the
+avatar offers Lock vault / Sign out until the Profile screen exists.
 
-Next: **Stage 6 — Home** (empty state and card stack, replacing the placeholder
-home screen and its temporary “Add a card” button).
+Deferred on purpose: the bottom tab bar (Cards · Bills · Profile) arrives with
+the Bills and Profile screens; "tap to open" card details arrive in Stage 7.
+
+Next: **Stage 7 — Card details** (reveal, copy with 30 s clipboard clear,
+screenshot blocking, edit, remove).

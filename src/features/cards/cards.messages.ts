@@ -37,3 +37,27 @@ export const CARD_SCREEN_MESSAGES = {
     ` We'll remind you ${daysBefore} ${daysBefore === 1 ? "day" : "days"} before the ${dueDayOrdinal} every month.`,
   billDateSummary: (dueDayOrdinal: string) => `Bill date · ${dueDayOrdinal}`,
 } as const;
+
+/** Copy for the Home screen (designs 06 and 07). */
+export const CARD_HOME_MESSAGES = {
+  cardsSaved: "Cards saved",
+  nextBill: "Next bill",
+  noBills: "None set",
+  yourCards: "Your cards",
+  tapToBringForward: "tap to bring forward",
+  emptyTitleStart: "your vault is ",
+  emptyTitleAccent: "empty",
+  emptyBody:
+    "Add your first credit card to keep its details safe and never miss a bill date again.",
+  addCard: "Add a card",
+  billPill: (dayMonth: string) => `bill on ${dayMonth}`,
+  billTitle: (cardTitle: string) => `${cardTitle} bill`,
+  reminderSet: (daysBefore: number) =>
+    `Reminder set · ${daysBefore} ${daysBefore === 1 ? "day" : "days"} before`,
+  noReminder: "No reminder set",
+  accountMenuTitle: "Your account",
+  lockVault: "Lock vault",
+  signOut: "Sign out",
+  cancel: "Cancel",
+  loading: "Loading your cards…",
+} as const;

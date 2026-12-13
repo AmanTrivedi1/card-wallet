@@ -1,5 +1,5 @@
 import cardValidator from "card-validator";
-import type { BinInfo, CardNetwork, CardType } from "./cards.types";
+import type { BinInfo, CardNetwork, CardType, PaymentCard } from "./cards.types";
 
 cardValidator.creditCardType.addCard({
   niceType: "RuPay",
@@ -110,6 +110,11 @@ export function formatCardNumberPreview(number: string): string {
     : Math.min(...lengths);
   const characters = digits.padEnd(Math.max(digits.length, usualLength), "•");
   return groupDigits(characters, info?.gaps ?? DEFAULT_GAPS);
+}
+
+/** "•••• •••• •••• 1111" for the full masked number on a card face. */
+export function maskCardNumberLong(lastFour: string): string {
+  return `•••• •••• •••• ${lastFour}`;
 }
 
 /** "•••• 1111" for lists and masked views. */
@@ -231,4 +236,48 @@ export function formatOrdinal(day: number): string {
     default:
       return `${day}th`;
   }
+}
+
+/** "today", "tomorrow" or "in 4 days". */
+export function formatDaysUntil(days: number): string {
+  if (days <= 0) {
+    return "today";
+  }
+  return days === 1 ? "tomorrow" : `in ${days} days`;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** 17 Dec 2026 → "17 Dec". */
+export function formatDayMonth(date: Date): string {
+  return `${date.getDate()} ${MONTHS[date.getMonth()]}`;
+}
+
+/** Month abbreviation for a date: "Dec". */
+export function formatShortMonth(date: Date): string {
+  return MONTHS[date.getMonth()]!;
+}
+
+export type UpcomingBill = {
+  card: PaymentCard;
+  dueDate: Date;
+  daysUntil: number;
+};
+
+/** The credit card whose next due date comes soonest, or null if none has a due day. */
+export function getUpcomingBill(cards: PaymentCard[], today = new Date()): UpcomingBill | null {
+  let upcoming: UpcomingBill | null = null;
+
+  for (const card of cards) {
+    if (card.cardType !== "credit" || card.dueDay === null) {
+      continue;
+    }
+    const dueDate = getNextDueDate(card.dueDay, today);
+    const days = daysUntil(dueDate, today);
+    if (!upcoming || days < upcoming.daysUntil) {
+      upcoming = { card, dueDate, daysUntil: days };
+    }
+  }
+
+  return upcoming;
 }

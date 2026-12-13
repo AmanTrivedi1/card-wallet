@@ -1,8 +1,10 @@
 import { cva, type VariantProps } from "class-variance-authority";
+import type { LucideIcon } from "lucide-react-native";
 import { ActivityIndicator, Pressable, Text, type PressableProps } from "react-native";
+import { COLORS } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-const buttonVariants = cva("flex-row items-center justify-center", {
+const buttonVariants = cva("flex-row items-center justify-center gap-2", {
   variants: {
     variant: {
       primary: "h-14 rounded-lg bg-primary px-6",
@@ -29,9 +31,18 @@ const labelVariants = cva("font-body-semibold", {
   },
 });
 
+/** Icon colors per variant (icons take a color prop, not a class). Match labelVariants. */
+const ICON_COLORS = {
+  primary: COLORS.background,
+  secondary: COLORS.foreground,
+  link: COLORS.accent,
+} as const;
+
 export type ButtonProps = Omit<PressableProps, "children" | "style"> &
   VariantProps<typeof buttonVariants> & {
     title: string;
+    /** Optional lucide icon shown before the title. */
+    icon?: LucideIcon;
     loading?: boolean;
     className?: string;
   };
@@ -39,6 +50,7 @@ export type ButtonProps = Omit<PressableProps, "children" | "style"> &
 export function Button({
   title,
   variant,
+  icon: Icon,
   loading = false,
   disabled = false,
   className,
@@ -61,7 +73,12 @@ export function Button({
       {loading ? (
         <ActivityIndicator className={labelVariants({ variant })} />
       ) : (
-        <Text className={labelVariants({ variant })}>{title}</Text>
+        <>
+          {Icon ? (
+            <Icon color={ICON_COLORS[variant ?? "primary"]} size={20} strokeWidth={2} />
+          ) : null}
+          <Text className={labelVariants({ variant })}>{title}</Text>
+        </>
       )}
     </Pressable>
   );
