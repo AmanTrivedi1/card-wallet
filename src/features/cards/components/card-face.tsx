@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import type { CardColor, CardNetwork } from "@/features/cards/cards.types";
 import { NetworkMark } from "@/features/cards/components/network-mark";
 import { cn } from "@/lib/utils";
@@ -26,6 +26,9 @@ export type CardFaceProps = {
   color: CardColor;
   /** Small highlighted pill, e.g. "bill on 7 Jan". */
   badge?: string;
+  /** Makes the card face tappable (e.g. open card details). */
+  onPress?: () => void;
+  accessibilityLabel?: string;
   /** Extra content inside the card, under the face (e.g. quick-copy buttons). */
   children?: ReactNode;
   className?: string;
@@ -41,6 +44,8 @@ export function CardFace({
   network,
   color,
   badge,
+  onPress,
+  accessibilityLabel,
   children,
   className,
 }: CardFaceProps) {
@@ -52,7 +57,13 @@ export function CardFace({
         className,
       )}
     >
-      <View className="h-52 justify-between p-5">
+      <Pressable
+        accessibilityLabel={accessibilityLabel}
+        accessibilityRole={onPress ? "button" : undefined}
+        disabled={!onPress}
+        onPress={onPress}
+        className="h-52 justify-between p-5 active:opacity-80"
+      >
         <View className="flex-row items-start justify-between gap-3">
           <View className="min-w-0 flex-1">
             <Text className="font-body-semibold text-base text-foreground" numberOfLines={1}>
@@ -96,7 +107,7 @@ export function CardFace({
             </View>
           ) : null}
         </View>
-      </View>
+      </Pressable>
       {children}
     </View>
   );

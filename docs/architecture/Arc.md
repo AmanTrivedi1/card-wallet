@@ -414,7 +414,9 @@ src/
 │   │   ├── home.tsx                  # Wallet home: greeting, stats, card stack or empty state
 │   │   └── cards/
 │   │       ├── add.tsx               # Add a card and live preview
-│   │       └── saved.tsx             # Saved-card confirmation
+│   │       ├── saved.tsx             # Saved-card confirmation
+│   │       ├── [cardId].tsx          # Card details: reveal, copy, edit, remove
+│   │       └── edit/[cardId].tsx     # Edit card (same form as Add card)
 │   ├── (auth)/                       # Signed-out screens (guarded)
 │   ├── _layout.tsx                   # Fonts, splash, providers, route guards
 │   ├── callback.tsx                  # Email link landing (unguarded)
@@ -448,10 +450,11 @@ src/
 │       ├── auth.types.ts             # Shared auth types
 │       └── auth.utils.ts             # Pure helpers: password strength, link parsing
 │   ├── cards/                        # Encrypted card data and card screens
-│   │   ├── components/               # card-face (the one card drawing), card-preview, card-list-item, card-color-picker, network-mark, success-mark, empty-vault, wallet-header, wallet-stats, upcoming-bill-banner
-│   │   ├── hooks/                    # use-cards, use-card-mutations, use-card-secrets, use-bin-lookup, use-add-card-form, use-wallet-home, use-copy-card-detail
+│   │   ├── components/               # card-face (the one card drawing), card-preview, card-list-item, card-color-picker, card-form, card-details-view, card-detail-row, card-status-screen, edit-card-form, network-mark, success-mark, empty-vault, wallet-header, wallet-stats, upcoming-bill-banner
+│   │   ├── hooks/                    # use-cards, use-card-mutations, use-card-secrets, use-bin-lookup, use-card-form (add + edit), use-card-details, use-card-face-details, use-bill-reminder-sync, use-wallet-home, use-copy-card-detail
 │   │   ├── cards.constants.ts        # Networks, types, colors, limits
 │   │   ├── cards.bin.ts              # Best-effort BIN lookup via the Edge Function
+│   │   ├── cards.reminders.ts        # Plans bill reminder dates (pure, tested)
 │   │   ├── cards.messages.ts         # User-facing card copy
 │   │   ├── cards.schemas.ts          # Add/edit form rules (Luhn, expiry, CVV, due day)
 │   │   ├── cards.service.ts          # CRUD on payment_cards; encrypts secrets
@@ -474,6 +477,7 @@ src/
 │   ├── clipboard.ts                  # Copy secrets; clears the clipboard after 30 s
 │   ├── env.ts                        # Validated EXPO_PUBLIC_* environment variables
 │   ├── format.ts                     # Greeting, first name, initials
+│   ├── notifications.ts              # Local notifications: permission, schedule, cancel
 │   ├── pkce-crypto.ts                # Web Crypto polyfill for Hermes
 │   ├── query-client.ts               # TanStack Query client (server data cache)
 │   ├── supabase.ts                   # Supabase client
@@ -571,7 +575,7 @@ src/
 │   │   └── vault.types.ts
 │   └── cards/
 │       ├── components/                # card-face, card-list-item, card-preview, network-mark, ...
-│       ├── hooks/                     # use-cards, use-card, use-add-card-form, use-bin-lookup, ...
+│       ├── hooks/                     # use-cards, use-card, use-card-form, use-card-details, use-bin-lookup, ...
 │       ├── cards.constants.ts         # Networks, colors, reminder defaults
 │       ├── cards.messages.ts
 │       ├── cards.schemas.ts           # Form rules: Luhn, expiry, CVV length (zod)
@@ -880,7 +884,7 @@ Add each dependency only when its feature is implemented.
 | `(app)/cards/add`                                      | 08     | Add card                                             |
 | `(app)/cards/saved`                                    | 09     | Card saved confirmation                              |
 | `(app)/cards/[cardId]`                                 | 10     | Card details: reveal, copy, remove                   |
-| `(app)/cards/[cardId]/edit`                            | 10     | Edit card                                            |
+| `(app)/cards/edit/[cardId]`                            | 10     | Edit card                                            |
 | `(app)/bills`                                          | 11     | Upcoming due dates                                   |
 | `(app)/profile`                                        | 12, 13 | Profile, settings, log out                           |
 
@@ -1069,10 +1073,10 @@ before the next begins. Do not start work from a later stage early.
 | **4. BIN lookup** ✅                | Edge Function, `bin_cache`, `use-bin-lookup` hook                                                                                                    | `supabase/functions/bin-lookup/`, migration, `features/cards/cards.bin.ts`, `features/cards/hooks/use-bin-lookup.ts` | BIN metadata lookup is cached; failures fall back to manual entry                    |
 | **5. Add card** ✅                  | Add-card screen (design 08) with live card preview, formatting, network mark, pre-fill; "Card saved" (09)                                            | `app/(app)/cards/add.tsx`, `saved.tsx`, `features/cards/components/card-preview.tsx`, `hooks/use-add-card-form.ts`   | A card is saved encrypted and shows on the saved screen                              |
 | **6. Home** ✅                      | Empty state (06) and scrolling card list with quick copy                                                                                             | `app/(app)/home.tsx`, `features/cards/components/card-list-item.tsx`                                                 | Saved cards list masked; empty state for new users                                   |
-| **7. Card details**                 | Reveal, copy with 30 s clipboard clear, screenshot blocking, edit, remove with confirmation (10)                                                     | `app/(app)/cards/[cardId]/*`                                                                                         | Copy works and clears; edit and remove update the list                               |
+| **7. Card details** ✅              | Reveal, copy with 30 s clipboard clear, screenshot blocking, edit, remove with confirmation (10)                                                     | `app/(app)/cards/[cardId]/*`                                                                                         | Copy works and clears; edit and remove update the list                               |
 | **8. Bills**                        | Upcoming due dates for credit cards (11)                                                                                                             | `app/(app)/bills.tsx`, `features/cards/components/bill-*`                                                            | Cards sorted by next due date                                                        |
 
-Reminder notifications, camera/OCR and biometric polish follow in Phase 5.
+Bill reminder notifications are done (see §18). Camera/OCR and biometric polish follow in Phase 5.
 
 ### Rules for every stage
 
@@ -1197,7 +1201,32 @@ plum); Add card suggests an unused one. BIN-lookup bank names are tidied
 The extra colors need migration `20261213120000_extend_card_colors.sql`.
 
 Deferred on purpose: the bottom tab bar (Cards · Bills · Profile) arrives with
-the Bills and Profile screens; "tap to open" card details arrive in Stage 7.
+the Bills and Profile screens.
 
-Next: **Stage 7 — Card details** (tap a card: reveal, copy, screenshot
-blocking, edit including color and bank name, remove).
+**Stage 7 — Card details** is done: tapping a card opens its details. Number
+and CVV are revealed on demand and hide again after 30 s or when the app
+leaves the foreground; number, CVV and expiry have copy buttons (30 s
+clipboard clear). Edit reuses the Add card form (`use-card-form` +
+`CardForm`), filled from the decrypted card, and adds reminder choices
+(Off / 1 / 2 / 3 / 5 days before). Remove asks for confirmation. Screenshots
+are blocked (`expo-screen-capture`) on card details and the add/edit form.
+`expo-screen-capture` and `expo-notifications` were installed together, so a
+single new EAS dev build covers this stage and reminders.
+
+**Bill reminders** are done (local notifications, `expo-notifications`):
+
+- `planBillReminders` (`cards.reminders.ts`) plans the next 3 reminders per
+  credit card with a bill day and the reminder on, at 10:00, N days before the
+  due date (handles bills on the 1st and day 31 in short months).
+- `useBillReminderSync` (mounted in `(app)/_layout.tsx`) replaces the phone's
+  scheduled reminders whenever the card list loads or changes (app open, add,
+  edit, remove). `lib/notifications.ts` runs schedule changes one at a time and
+  skips unchanged lists.
+- Notification permission is asked when the first reminder needs scheduling;
+  after a final "Don't allow" it is never asked again.
+- All reminders are cancelled on sign-out.
+- Text shows only bank, card name and last four, never number, CVV or expiry.
+
+Next: **Stage 8 — Bills** (upcoming due dates screen, design 11), then the
+Profile screen with the bottom tab bar, then a preview APK + EAS Update for
+sharing.

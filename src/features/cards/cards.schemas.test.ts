@@ -1,5 +1,11 @@
 import { CARD_VALIDATION_MESSAGES } from "./cards.messages";
-import { cardFormSchema, toPaymentCardInput, type CardFormValues } from "./cards.schemas";
+import {
+  cardFormSchema,
+  toCardFormValues,
+  toPaymentCardInput,
+  type CardFormValues,
+} from "./cards.schemas";
+import type { PaymentCard } from "./cards.types";
 
 const validCredit: CardFormValues = {
   cardType: "credit",
@@ -97,5 +103,65 @@ describe("toPaymentCardInput", () => {
     expect(
       toPaymentCardInput(cardFormSchema.parse({ ...validCredit, cardName: " " })).cardName,
     ).toBeNull();
+  });
+});
+
+describe("toCardFormValues", () => {
+  const card: PaymentCard = {
+    id: "card-1",
+    cardType: "credit",
+    issuerName: "Axis Bank",
+    cardName: null,
+    network: "visa",
+    lastFour: "1111",
+    color: "jade",
+    dueDay: 7,
+    reminderEnabled: false,
+    reminderDaysBefore: 3,
+    encryptedSecrets: {
+      ciphertext: "",
+      iv: "",
+      tag: "",
+    } as unknown as PaymentCard["encryptedSecrets"],
+    keyVersion: 1,
+    schemaVersion: 1,
+    createdAt: "",
+    updatedAt: "",
+  };
+  const secrets = {
+    number: "4111111111111111",
+    cvv: "123",
+    expiryMonth: 8,
+    expiryYear: 2099,
+    nameOnCard: "AMAN",
+  };
+
+  it("fills the form from a saved card", () => {
+    expect(toCardFormValues(card, secrets)).toEqual({
+      cardType: "credit",
+      number: "4111111111111111",
+      nameOnCard: "AMAN",
+      expiry: "08/99",
+      cvv: "123",
+      issuerName: "Axis Bank",
+      cardName: "",
+      color: "jade",
+      dueDay: "7",
+      reminderEnabled: false,
+      reminderDaysBefore: 3,
+    });
+  });
+
+  it("round-trips through the schema back to the same card input", () => {
+    const parsed = cardFormSchema.parse(toCardFormValues(card, secrets));
+    expect(toPaymentCardInput(parsed)).toMatchObject({
+      issuerName: "Axis Bank",
+      cardName: null,
+      color: "jade",
+      dueDay: 7,
+      reminderEnabled: false,
+      reminderDaysBefore: 3,
+      secrets,
+    });
   });
 });

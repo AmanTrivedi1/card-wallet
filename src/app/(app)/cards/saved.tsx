@@ -3,42 +3,20 @@ import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
 import { ScreenActions } from "@/components/ui/screen-actions";
-import { StatusScreen } from "@/components/ui/status-screen";
-import { CARD_ERROR_MESSAGES, CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
+import { CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
 import { formatOrdinal } from "@/features/cards/cards.utils";
 import { CARD_COLOR_CLASSES } from "@/features/cards/components/card-face";
+import { CardStatusScreen } from "@/features/cards/components/card-status-screen";
 import { SuccessMark } from "@/features/cards/components/success-mark";
 import { useCard } from "@/features/cards/hooks/use-cards";
 import { cn } from "@/lib/utils";
-
-const BACK_TO_CARDS = { label: CARD_SCREEN_MESSAGES.backToCards, href: "/home" } as const;
 
 export default function CardSavedScreen() {
   const { cardId } = useLocalSearchParams<{ cardId?: string }>();
   const { data: card, isLoading, isFetching, isError } = useCard(cardId ?? "");
 
-  if (isLoading || (isFetching && !card)) {
-    return <StatusScreen loading message={CARD_SCREEN_MESSAGES.openingSavedCard} />;
-  }
-
-  if (isError) {
-    return (
-      <StatusScreen
-        title={CARD_SCREEN_MESSAGES.cardUnavailableTitle}
-        message={CARD_ERROR_MESSAGES.loadFailed}
-        action={BACK_TO_CARDS}
-      />
-    );
-  }
-
   if (!card) {
-    return (
-      <StatusScreen
-        title={CARD_SCREEN_MESSAGES.cardNotFoundTitle}
-        message={CARD_SCREEN_MESSAGES.cardNotFound}
-        action={BACK_TO_CARDS}
-      />
-    );
+    return <CardStatusScreen isLoading={isLoading || isFetching} isError={isError} />;
   }
 
   const cardTitle = [card.issuerName, card.cardName].filter(Boolean).join(" ");

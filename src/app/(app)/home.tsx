@@ -26,6 +26,7 @@ export default function HomeScreen() {
     upcomingBill,
     nextBillLabel,
     openAddCard,
+    openCard,
     openAccountMenu,
   } = useWalletHome();
   const hasCards = cards.length > 0;
@@ -60,7 +61,12 @@ export default function HomeScreen() {
 
           {upcomingBill ? <UpcomingBillBanner className="mt-4" bill={upcomingBill} /> : null}
 
-          <FieldLabel className="mt-7 mb-3" label={CARD_HOME_MESSAGES.yourCards} />
+          <View className="mt-7 mb-3 flex-row items-center justify-between">
+            <FieldLabel label={CARD_HOME_MESSAGES.yourCards} />
+            <Text className="font-body text-caption text-muted-foreground">
+              {CARD_HOME_MESSAGES.tapToOpen}
+            </Text>
+          </View>
 
           {copyError ? <Notice className="mb-4" message={copyError} /> : null}
 
@@ -71,6 +77,7 @@ export default function HomeScreen() {
                 card={card}
                 copiedField={getCopiedField(card.id)}
                 onCopy={copyDetail}
+                onPress={() => openCard(card.id)}
               />
             ))}
           </View>

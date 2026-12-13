@@ -11,6 +11,8 @@ const buttonVariants = cva("flex-row items-center justify-center gap-2", {
       secondary: "h-14 rounded-lg border border-border bg-card px-6",
       // Text-only action, e.g. "Sign out" or "Back" under a main button.
       link: "self-center py-2",
+      // Outlined red action, e.g. "Remove card".
+      destructive: "h-14 rounded-lg border border-destructive/40 px-6",
     },
   },
   defaultVariants: {
@@ -24,6 +26,7 @@ const labelVariants = cva("font-body-semibold", {
       primary: "text-base text-primary-foreground",
       secondary: "text-base text-foreground",
       link: "text-sm text-accent",
+      destructive: "text-base text-destructive",
     },
   },
   defaultVariants: {
@@ -36,6 +39,7 @@ const ICON_COLORS = {
   primary: COLORS.background,
   secondary: COLORS.foreground,
   link: COLORS.accent,
+  destructive: COLORS.destructive,
 } as const;
 
 export type ButtonProps = Omit<PressableProps, "children" | "style"> &

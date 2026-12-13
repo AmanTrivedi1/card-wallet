@@ -8,13 +8,12 @@ import {
 import type { PaymentCard } from "@/features/cards/cards.types";
 import {
   formatDayMonth,
-  formatExpiry,
   getNextDueDate,
   maskCardNumberLong,
   type CardDetailField,
 } from "@/features/cards/cards.utils";
 import { CardFace } from "@/features/cards/components/card-face";
-import { useCardSecrets } from "@/features/cards/hooks/use-card-secrets";
+import { useCardFaceDetails } from "@/features/cards/hooks/use-card-face-details";
 import { COLORS } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -25,11 +24,13 @@ export type CardListItemProps = {
   /** The field of this card that was just copied, if any. */
   copiedField: CardDetailField | null;
   onCopy: (card: PaymentCard, field: CardDetailField) => void;
+  /** Opens card details. */
+  onPress: () => void;
   className?: string;
 };
 
 /** One full card on Home with quick-copy buttons for its number, CVV and expiry. */
-export function CardListItem({ card, copiedField, onCopy, className }: CardListItemProps) {
+export function CardListItem({ card, copiedField, onCopy, onPress, className }: CardListItemProps) {
   const { nameOnCard, expiry } = useCardFaceDetails(card);
   const billDate = card.dueDay !== null ? formatDayMonth(getNextDueDate(card.dueDay)) : undefined;
 
@@ -44,6 +45,8 @@ export function CardListItem({ card, copiedField, onCopy, className }: CardListI
       network={card.network}
       color={card.color}
       badge={billDate ? CARD_HOME_MESSAGES.billPill(billDate) : undefined}
+      onPress={onPress}
+      accessibilityLabel={CARD_HOME_MESSAGES.openCard(card.issuerName, card.lastFour)}
     >
       <View className="flex-row border-t border-border">
         {COPY_FIELDS.map((field, index) => (
@@ -104,22 +107,4 @@ function CopyButton({ label, accessibilityLabel, isCopied, hasDivider, onPress }
       </Text>
     </Pressable>
   );
-}
-
-/**
- * The name and expiry printed on the card face, decrypted in memory for display.
- * The number and CVV are discarded straight away.
- */
-function useCardFaceDetails(card: PaymentCard) {
-  const { revealSecrets } = useCardSecrets();
-  try {
-    const secrets = revealSecrets(card);
-    return {
-      nameOnCard: secrets.nameOnCard,
-      expiry: formatExpiry(secrets.expiryMonth, secrets.expiryYear),
-    };
-  } catch {
-    // Can't decrypt (e.g. the vault just locked): show the card without these details.
-    return { nameOnCard: undefined, expiry: undefined };
-  }
 }

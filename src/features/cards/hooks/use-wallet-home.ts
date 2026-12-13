@@ -42,6 +42,7 @@ export function useWalletHome() {
     upcomingBill,
     nextBillLabel: upcomingBill ? formatDaysUntil(upcomingBill.daysUntil) : null,
     openAddCard: () => router.push("/cards/add"),
+    openCard: (cardId: string) => router.push({ pathname: "/cards/[cardId]", params: { cardId } }),
     openAccountMenu,
   };
 }

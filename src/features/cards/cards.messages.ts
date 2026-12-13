@@ -64,6 +64,8 @@ export const CARD_HOME_MESSAGES = {
   nextBill: "Next bill",
   noBills: "None set",
   yourCards: "Your cards",
+  tapToOpen: "tap a card to open",
+  openCard: (issuerName: string, lastFour: string) => `Open ${issuerName} card ending ${lastFour}`,
   emptyTitleStart: "your vault is ",
   emptyTitleAccent: "empty",
   emptyBody:
@@ -89,4 +91,51 @@ export const CARD_COPY_MESSAGES = {
   copied: (fieldLabel: string) => `${fieldLabel} copied · clears in 30 s`,
   copyAction: (fieldLabel: string, lastFour: string) =>
     `Copy ${fieldLabel} of card ending ${lastFour}`,
+} as const;
+
+/** Labels shared by the add and edit card forms. */
+export const CARD_FORM_MESSAGES = {
+  addTitleStart: "add a ",
+  editTitleStart: "edit ",
+  titleAccent: "card",
+  saveCard: "Save card",
+  saveChanges: "Save changes",
+  reminder: "Reminder",
+  reminderHint: "before the bill date",
+  reminderOff: "Off",
+  reminderDays: (days: number) => `${days} ${days === 1 ? "day" : "days"}`,
+} as const;
+
+/** Copy for the card details screen (design 10). */
+export const CARD_DETAILS_MESSAGES = {
+  titleStart: "card ",
+  titleAccent: "details",
+  reveal: "Show number & CVV",
+  hide: "Hide details",
+  revealHint: "Hides again after 30 seconds",
+  cardNumber: "Card number",
+  cvv: "CVV",
+  expiry: "Expiry",
+  nameOnCard: "Name on card",
+  cardType: "Type",
+  billDate: "Bill date",
+  reminder: "Reminder",
+  notSet: "Not set",
+  reminderOff: "Off",
+  reminderOn: (days: number) => `${days} ${days === 1 ? "day" : "days"} before`,
+  dueDay: (ordinal: string) => `${ordinal} of every month`,
+  editCard: "Edit card",
+  removeCard: "Remove card",
+  removeTitle: "Remove this card?",
+  removeBody: (cardTitle: string, lastFour: string) =>
+    `${cardTitle} •• ${lastFour} will be deleted from your vault. This can't be undone.`,
+  removeConfirm: "Remove",
+  cancel: "Cancel",
+  hidden: "••••",
+} as const;
+
+/** Bill reminder notifications. Never include the card number, CVV or expiry. */
+export const CARD_REMINDER_MESSAGES = {
+  title: (cardTitle: string, lastFour: string) => `${cardTitle} •• ${lastFour}`,
+  body: (when: string, dayMonth: string) => `Bill due ${when} · ${dayMonth}`,
 } as const;

@@ -1,6 +1,7 @@
 import { Stack } from "expo-router";
 import { Button } from "@/components/ui/button";
 import { StatusScreen } from "@/components/ui/status-screen";
+import { useBillReminderSync } from "@/features/cards/hooks/use-bill-reminder-sync";
 import { useVault } from "@/features/vault/providers/vault-provider";
 
 /**
@@ -9,6 +10,7 @@ import { useVault } from "@/features/vault/providers/vault-provider";
  */
 export default function AppLayout() {
   const { status, retry } = useVault();
+  useBillReminderSync();
 
   if (status === "loading") {
     return <StatusScreen loading message="Opening your vault…" />;
@@ -42,6 +44,8 @@ export default function AppLayout() {
         <Stack.Screen name="home" />
         <Stack.Screen name="cards/add" />
         <Stack.Screen name="cards/saved" />
+        <Stack.Screen name="cards/[cardId]" />
+        <Stack.Screen name="cards/edit/[cardId]" />
       </Stack.Protected>
     </Stack>
   );

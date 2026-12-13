@@ -29,3 +29,13 @@ export const CARD_PAYLOAD_VERSION = 1;
 
 /** Quick-pick bill days on the Add card screen (design 08); "Other" allows any day. */
 export const BILL_DAY_PRESETS = [3, 5, 17, 22] as const;
+
+/** "Remind me N days before" choices on the card form. */
+export const REMINDER_DAY_PRESETS = [1, 2, 3, 5] as const;
+
+/** How long a revealed card number and CVV stay visible on card details. */
+export const REVEAL_TIMEOUT_MS = 30_000;
+
+/** Bill reminders: how many upcoming reminders to schedule per card, and at what hour. */
+export const REMINDERS_PER_CARD = 3;
+export const REMINDER_HOUR = 10;

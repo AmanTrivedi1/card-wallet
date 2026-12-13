@@ -11,10 +11,12 @@ import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { Text, View } from "react-native";
 import { useAuth } from "@/features/auth/providers/auth-provider";
+import { configureNotifications } from "@/lib/notifications";
 import { FONT_FAMILY } from "@/lib/theme";
 import { AppProviders } from "@/providers/app-providers";
 
 void SplashScreen.preventAutoHideAsync();
+configureNotifications();
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({

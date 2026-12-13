@@ -8,8 +8,9 @@ import {
   MAX_REMINDER_DAYS_BEFORE,
 } from "./cards.constants";
 import { CARD_VALIDATION_MESSAGES } from "./cards.messages";
-import type { PaymentCardInput } from "./cards.types";
+import type { CardSecrets, PaymentCard, PaymentCardInput } from "./cards.types";
 import {
+  formatExpiry,
   getCvvLength,
   isExpired,
   isValidCardNumber,
@@ -108,5 +109,23 @@ export function toPaymentCardInput(values: ParsedCardForm): PaymentCardInput {
       expiryYear: expiry.year,
       nameOnCard: values.nameOnCard,
     },
+  };
+}
+
+/** Fills the card form from a saved card and its decrypted secrets (edit mode). */
+export function toCardFormValues(card: PaymentCard, secrets: CardSecrets): CardFormValues {
+  return {
+    cardType: card.cardType,
+    number: secrets.number,
+    nameOnCard: secrets.nameOnCard,
+    expiry: formatExpiry(secrets.expiryMonth, secrets.expiryYear),
+    cvv: secrets.cvv,
+    issuerName: card.issuerName,
+    cardName: card.cardName ?? "",
+    color: card.color,
+    dueDay: card.dueDay === null ? "" : String(card.dueDay),
+    // Reminders are on by default once a bill day is picked (see toPaymentCardInput).
+    reminderEnabled: card.dueDay === null ? true : card.reminderEnabled,
+    reminderDaysBefore: card.reminderDaysBefore,
   };
 }

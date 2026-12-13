@@ -206,7 +206,8 @@ function startOfDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
-function dueDateIn(year: number, monthIndex: number, dueDay: number): Date {
+/** The date a monthly due day falls on in a given month (month index may overflow into later years). */
+export function dueDateIn(year: number, monthIndex: number, dueDay: number): Date {
   // Short months: a due day of 31 falls on the month's last day.
   const lastDay = new Date(year, monthIndex + 1, 0).getDate();
   return new Date(year, monthIndex, Math.min(dueDay, lastDay));

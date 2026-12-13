@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useState, type PropsWithChildren 
 import * as authService from "@/features/auth/auth.service";
 import type { AuthResult, AuthSessionData, SignUpInput } from "@/features/auth/auth.types";
 import { useSupabaseAutoRefresh } from "@/features/auth/hooks/use-supabase-auto-refresh";
+import { cancelScheduledNotifications } from "@/lib/notifications";
 import { supabase } from "@/lib/supabase";
 
 export type AuthContextValue = {
@@ -59,8 +60,12 @@ export function AuthProvider({ children }: PropsWithChildren) {
           setIsRecoveryPending(true);
           break;
         case "USER_UPDATED":
+          setIsRecoveryPending(false);
+          break;
         case "SIGNED_OUT":
           setIsRecoveryPending(false);
+          // Bill reminders belong to this user: none may fire after sign-out.
+          void cancelScheduledNotifications().catch(() => undefined);
           break;
       }
     });

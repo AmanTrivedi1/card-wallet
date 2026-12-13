@@ -1,15 +1,22 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { router } from "expo-router";
+import { usePreventScreenCapture } from "expo-screen-capture";
 import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { DEFAULT_CARD_COLOR, DEFAULT_REMINDER_DAYS_BEFORE } from "@/features/cards/cards.constants";
+import {
+  BILL_DAY_PRESETS,
+  DEFAULT_CARD_COLOR,
+  DEFAULT_REMINDER_DAYS_BEFORE,
+} from "@/features/cards/cards.constants";
 import { CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
 import {
   cardFormSchema,
+  toCardFormValues,
   toPaymentCardInput,
   type CardFormValues,
   type ParsedCardForm,
 } from "@/features/cards/cards.schemas";
+import type { PaymentCard } from "@/features/cards/cards.types";
 import {
   detectNetwork,
   getBinPrefill,
@@ -18,10 +25,11 @@ import {
   pickNextCardColor,
 } from "@/features/cards/cards.utils";
 import { useBinLookup } from "@/features/cards/hooks/use-bin-lookup";
-import { useCreateCard } from "@/features/cards/hooks/use-card-mutations";
+import { useCreateCard, useUpdateCard } from "@/features/cards/hooks/use-card-mutations";
+import { useCardSecrets } from "@/features/cards/hooks/use-card-secrets";
 import { useCards } from "@/features/cards/hooks/use-cards";
 
-const DEFAULT_VALUES: CardFormValues = {
+const EMPTY_VALUES: CardFormValues = {
   cardType: "credit",
   number: "",
   nameOnCard: "",
@@ -37,16 +45,43 @@ const DEFAULT_VALUES: CardFormValues = {
   reminderDaysBefore: DEFAULT_REMINDER_DAYS_BEFORE,
 };
 
+const BILL_DAY_PRESET_SET = new Set<number>(BILL_DAY_PRESETS);
+
+/** Form values to start from: empty for a new card, the saved card's values when editing. */
+function useInitialValues(card: PaymentCard | undefined) {
+  const { revealSecrets } = useCardSecrets();
+  // Decrypt once, when the edit screen opens. The values live only in the form.
+  const [initial] = useState<{ values: CardFormValues; hasError: boolean }>(() => {
+    if (!card) {
+      return { values: EMPTY_VALUES, hasError: false };
+    }
+    try {
+      return { values: toCardFormValues(card, revealSecrets(card)), hasError: false };
+    } catch {
+      return { values: EMPTY_VALUES, hasError: true };
+    }
+  });
+  return initial;
+}
+
 /**
- * Add card form: validation, live preview values, BIN pre-fill, bill-day
- * selection and saving. The screen only lays out what this returns.
+ * Add / edit card form: validation, live preview values, BIN pre-fill,
+ * bill-day and reminder selection, and saving. Pass `card` to edit it.
+ * The screens only lay out what this returns.
  */
-export function useAddCardForm() {
+export function useCardForm(card?: PaymentCard) {
+  // The form shows the full card number: keep it out of screenshots.
+  usePreventScreenCapture();
+  const isEditing = Boolean(card);
+  const initial = useInitialValues(card);
   const [submitError, setSubmitError] = useState<string>();
-  const [isOtherDaySelected, setIsOtherDaySelected] = useState(false);
+  const [isOtherDaySelected, setIsOtherDaySelected] = useState(() => {
+    const day = Number(initial.values.dueDay);
+    return Boolean(initial.values.dueDay) && !BILL_DAY_PRESET_SET.has(day);
+  });
   const form = useForm<CardFormValues, unknown, ParsedCardForm>({
     resolver: zodResolver(cardFormSchema),
-    defaultValues: DEFAULT_VALUES,
+    defaultValues: initial.values,
   });
   const { control, getValues, setValue } = form;
   const number = useWatch({ control, name: "number" });
@@ -57,21 +92,24 @@ export function useAddCardForm() {
   const issuerName = useWatch({ control, name: "issuerName" });
   const cardName = useWatch({ control, name: "cardName" });
   const color = useWatch({ control, name: "color" });
+  const reminderEnabled = useWatch({ control, name: "reminderEnabled" });
+  const reminderDaysBefore = useWatch({ control, name: "reminderDaysBefore" });
   const { data: savedCards } = useCards();
   const { binInfo, isLookingUp } = useBinLookup(number);
   const createCard = useCreateCard();
+  const updateCard = useUpdateCard();
   const { dirtyFields } = form.formState;
 
-  // Suggest a color the user hasn't used yet, so cards look different on Home.
+  // New cards: suggest a color the user hasn't used yet, so cards look different on Home.
   useEffect(() => {
-    if (savedCards && !dirtyFields.color) {
-      setValue("color", pickNextCardColor(savedCards.map((card) => card.color)), {
+    if (!isEditing && savedCards && !dirtyFields.color) {
+      setValue("color", pickNextCardColor(savedCards.map((saved) => saved.color)), {
         shouldDirty: false,
       });
     }
-  }, [savedCards, dirtyFields.color, setValue]);
+  }, [isEditing, savedCards, dirtyFields.color, setValue]);
 
-  // Pre-fill bank details from the BIN lookup, without overwriting user edits.
+  // Pre-fill bank details from the BIN lookup, without overwriting what's there.
   useEffect(() => {
     if (!binInfo) {
       return;
@@ -119,17 +157,33 @@ export function useAddCardForm() {
     setDueDay("");
   };
 
+  /** Turns the reminder off (null) or on, N days before the bill date. */
+  const selectReminder = (daysBefore: number | null) => {
+    setValue("reminderEnabled", daysBefore !== null, { shouldDirty: true });
+    if (daysBefore !== null) {
+      setValue("reminderDaysBefore", daysBefore, { shouldDirty: true });
+    }
+  };
+
   const submit = form.handleSubmit(async (values) => {
     setSubmitError(undefined);
+    const input = toPaymentCardInput(values);
     try {
-      const card = await createCard.mutateAsync(toPaymentCardInput(values));
-      router.replace({ pathname: "/cards/saved", params: { cardId: card.id } });
+      if (card) {
+        await updateCard.mutateAsync({ cardId: card.id, input });
+        router.back();
+      } else {
+        const created = await createCard.mutateAsync(input);
+        router.replace({ pathname: "/cards/saved", params: { cardId: created.id } });
+      }
     } catch {
       setSubmitError(CARD_ERROR_MESSAGES.saveFailed);
     }
   });
 
   return {
+    isEditing,
+    loadError: initial.hasError ? CARD_ERROR_MESSAGES.decryptFailed : undefined,
     control,
     setFocus: form.setFocus,
     preview: {
@@ -145,13 +199,19 @@ export function useAddCardForm() {
     numberInputMaxLength: getFormattedCardNumberMaxLength(number),
     cvvLength: getCvvLength(number),
     isCredit: cardType === "credit",
+    hasBillDay: Boolean(dueDay),
     isBillDaySelected: (day: number) => !isOtherDaySelected && dueDay === String(day),
     isOtherDaySelected,
     selectBillDay,
     toggleOtherDay,
+    isReminderSelected: (daysBefore: number | null) =>
+      daysBefore === null ? !reminderEnabled : reminderEnabled && reminderDaysBefore === daysBefore,
+    selectReminder,
     isLookingUp,
     submit,
     submitError,
     isSubmitting: form.formState.isSubmitting,
   };
 }
+
+export type CardFormState = ReturnType<typeof useCardForm>;
