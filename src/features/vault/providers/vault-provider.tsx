@@ -32,6 +32,7 @@ import {
 import { VAULT_ERROR_MESSAGES } from "@/features/vault/vault.messages";
 import { fetchVault, insertVault, updateVaultPassphrase } from "@/features/vault/vault.service";
 import type { VaultRecord, VaultStatus } from "@/features/vault/vault.types";
+import { queryClient } from "@/lib/query-client";
 
 export type VaultResult = { ok: true } | { ok: false; error: string };
 
@@ -116,6 +117,7 @@ export function VaultProvider({ children }: PropsWithChildren) {
     // Signed out (or switched user): forget the previous user's biometric key.
     const previousUserId = previousUserIdRef.current;
     if (previousUserId && previousUserId !== userId) {
+      queryClient.clear();
       void deleteBiometricVaultKey(previousUserId);
       void setBiometricVaultKeyFlag(previousUserId, false);
     }
@@ -163,6 +165,7 @@ export function VaultProvider({ children }: PropsWithChildren) {
         backgroundedAt = null;
         if (elapsed > AUTO_LOCK_AFTER_MS && vaultKeyRef.current) {
           vaultKeyRef.current = null;
+          queryClient.clear();
           setUnlockedUserId(null);
         }
       }
@@ -308,6 +311,8 @@ export function VaultProvider({ children }: PropsWithChildren) {
 
   const lock = () => {
     vaultKeyRef.current = null;
+    // Drop cached server data (e.g. the card list) while locked.
+    queryClient.clear();
     setUnlockedUserId(null);
   };
 

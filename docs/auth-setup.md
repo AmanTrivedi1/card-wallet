@@ -79,6 +79,9 @@ order:
    sign-up, and a backfill for existing users.
 2. `20261213090000_create_vaults.sql`: the `vaults` table (one per user, only
    encrypted key material, protected by Row Level Security).
+3. `20261213100000_create_payment_cards.sql`: the `payment_cards` table (card
+   metadata plus the encrypted number, CVV, expiry and name on card; Row Level
+   Security).
 
 Apply a migration in one of two ways:
 

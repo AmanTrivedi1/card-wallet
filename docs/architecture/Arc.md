@@ -441,6 +441,14 @@ src/
 │       ├── auth.service.ts           # Supabase Auth calls only
 │       ├── auth.types.ts             # Shared auth types
 │       └── auth.utils.ts             # Pure helpers: password strength, link parsing
+│   ├── cards/                        # Stage 3: data layer (screens come in Stages 5–8)
+│   │   ├── hooks/                    # use-cards, use-card-mutations, use-card-secrets
+│   │   ├── cards.constants.ts        # Networks, types, colors, limits
+│   │   ├── cards.messages.ts         # User-facing card copy
+│   │   ├── cards.schemas.ts          # Add/edit form rules (Luhn, expiry, CVV, due day)
+│   │   ├── cards.service.ts          # CRUD on payment_cards; encrypts secrets
+│   │   ├── cards.types.ts            # PaymentCard, CardSecrets, PaymentCardInput
+│   │   └── cards.utils.ts            # Network detection (incl. RuPay), formatting, due dates
 │   └── vault/
 │       ├── components/               # recovery-key-card
 │       ├── hooks/                    # use-vault-setup-form, use-vault-unlock-form, use-vault-recovery-form
@@ -554,6 +562,7 @@ src/
 │       ├── components/                # card-preview, card-stack, network-logo, ...
 │       ├── hooks/                     # use-cards, use-card, use-add-card-form, use-bin-lookup, ...
 │       ├── cards.constants.ts         # Networks, colors, reminder defaults
+│       ├── cards.messages.ts
 │       ├── cards.schemas.ts           # Form rules: Luhn, expiry, CVV length (zod)
 │       ├── cards.service.ts           # CRUD on `payment_cards` (encrypts/decrypts via vault)
 │       ├── cards.types.ts             # PaymentCard, CardSecrets, ...
@@ -1045,7 +1054,7 @@ before the next begins. Do not start work from a later stage early.
 | **0. Foundation** ✅                | Commit pending work; add `profiles` (migration + RLS); set `android.package`; switch to a development build; add the TanStack Query provider         | `supabase/migrations/`, `app.json`, `lib/query-client.ts`, `providers/app-providers.tsx`                           | App runs as a dev build on the emulator; a profile row exists per user               |
 | **1. Vault crypto core** (no UI) ✅ | Add the crypto library; implement and test encrypt/decrypt and key wrapping; `vaults` table                                                          | `features/vault/vault.crypto.ts`, `vault.types.ts`, `vault.service.ts`, migration                                  | Unit tests prove round-trips, wrong-key failure and tamper detection                 |
 | **2. Vault setup and unlock** ✅    | Passphrase setup, recovery key, biometric + passphrase unlock, auto-lock; signed-in users without an unlocked vault are sent to setup/unlock         | `features/vault/providers`, `hooks`, `components`, `app/(app)/vault/*`                                             | Set up, lock, unlock with fingerprint, unlock on a fresh install with the passphrase |
-| **3. Cards data layer** (no UI)     | `payment_cards` table; types, schemas (Luhn, expiry, CVV), utils (network, formatting, masking, next due date); service with encryption; query hooks | `features/cards/cards.*.ts`, `hooks/use-cards.ts`, migration                                                       | Unit tests cover validation, utils and the encrypt-on-save path                      |
+| **3. Cards data layer** (no UI) ✅  | `payment_cards` table; types, schemas (Luhn, expiry, CVV), utils (network, formatting, masking, next due date); service with encryption; query hooks | `features/cards/cards.*.ts`, `hooks/use-cards.ts`, migration                                                       | Unit tests cover validation, utils and the encrypt-on-save path                      |
 | **4. BIN lookup**                   | Edge Function, `bin_cache`, `use-bin-lookup` hook                                                                                                    | `supabase/functions/bin-lookup/`, migration, `features/cards/hooks/use-bin-lookup.ts`                              | Typing a test BIN pre-fills the bank; failures fall back to manual entry             |
 | **5. Add card**                     | Add-card screen (design 08) with live card preview, formatting, network logo, pre-fill; "Card saved" (09)                                            | `app/(app)/cards/add.tsx`, `saved.tsx`, `features/cards/components/card-preview.tsx`, `hooks/use-add-card-form.ts` | A card is saved encrypted and shows on the saved screen                              |
 | **6. Home**                         | Empty state (06) and card stack (07)                                                                                                                 | `app/(app)/home.tsx`, `features/cards/components/card-stack.tsx`                                                   | Saved cards list masked; empty state for new users                                   |
@@ -1163,9 +1172,13 @@ Still open:
 
 # 18. Immediate Next Step
 
-Stages 0–2 are done and verified on the Android emulator (EAS development build).
-The "Forgot passphrase? Use recovery key" flow is built and unit-tested; verify it
-on a device (unlock screen → Forgot passphrase? → recovery key → new passphrase).
+**Stage 3 — Cards data layer** is done (branch `feat/cards-stage-3-data-layer`):
+`payment_cards` migration with RLS, card types, form rules (Luhn, expiry, CVV,
+due day), network detection including RuPay, formatting, due-date helpers, the
+encrypting card service and TanStack Query hooks, with 35 unit tests. The card
+list cache is cleared when the vault locks or the user signs out.
 
-Next: **Stage 3 — Cards data layer** (§15.1): `payment_cards` table, types,
-schemas, utils, encrypted service, query hooks.
+Apply `supabase/migrations/20261213100000_create_payment_cards.sql` in Supabase.
+
+Next: **Stage 4 — BIN lookup** (Edge Function `bin-lookup`, `bin_cache`,
+`use-bin-lookup`).

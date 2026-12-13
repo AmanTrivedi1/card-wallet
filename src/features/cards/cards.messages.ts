@@ -1,0 +1,23 @@
+import { MAX_ISSUER_NAME_LENGTH, MAX_NAME_ON_CARD_LENGTH } from "./cards.constants";
+
+export const CARD_VALIDATION_MESSAGES = {
+  numberRequired: "Enter the card number.",
+  numberInvalid: "This card number isn't valid. Check it for typos.",
+  expiryRequired: "Enter the expiry date.",
+  expiryInvalid: "Use the format MM/YY.",
+  expiryPast: "This card has expired.",
+  cvvRequired: "Enter the CVV.",
+  cvvInvalid: (length: number) => `The CVV has ${length} digits.`,
+  issuerRequired: "Enter the bank name.",
+  issuerTooLong: `Use at most ${MAX_ISSUER_NAME_LENGTH} characters.`,
+  nameOnCardTooLong: `Use at most ${MAX_NAME_ON_CARD_LENGTH} characters.`,
+  dueDayInvalid: "Pick a day between 1 and 31.",
+} as const;
+
+export const CARD_ERROR_MESSAGES = {
+  loadFailed: "We couldn't load your cards. Check your connection and try again.",
+  saveFailed: "We couldn't save this card. Check your connection and try again.",
+  deleteFailed: "We couldn't remove this card. Check your connection and try again.",
+  decryptFailed:
+    "We couldn't open this card's details. Lock and unlock your vault, then try again.",
+} as const;

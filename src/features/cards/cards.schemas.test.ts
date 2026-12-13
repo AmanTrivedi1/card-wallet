@@ -1,0 +1,101 @@
+import { CARD_VALIDATION_MESSAGES } from "./cards.messages";
+import { cardFormSchema, toPaymentCardInput, type CardFormValues } from "./cards.schemas";
+
+const validCredit: CardFormValues = {
+  cardType: "credit",
+  number: "4111 1111 1111 1111",
+  nameOnCard: "  aman sharma ",
+  expiry: "12/40",
+  cvv: "123",
+  issuerName: " Aurum Bank ",
+  cardName: "Platinum",
+  color: "gold",
+  dueDay: "17",
+  reminderEnabled: true,
+  reminderDaysBefore: 2,
+};
+
+function fieldErrors(values: CardFormValues) {
+  const result = cardFormSchema.safeParse(values);
+  const errors: Record<string, string> = {};
+  for (const issue of result.error?.issues ?? []) {
+    errors[String(issue.path[0])] ??= issue.message;
+  }
+  return errors;
+}
+
+describe("cardFormSchema", () => {
+  it("accepts a valid credit card and cleans the values", () => {
+    const parsed = cardFormSchema.parse(validCredit);
+
+    expect(parsed.number).toBe("4111111111111111");
+    expect(parsed.nameOnCard).toBe("AMAN SHARMA");
+    expect(parsed.issuerName).toBe("Aurum Bank");
+  });
+
+  it("rejects an invalid card number", () => {
+    expect(fieldErrors({ ...validCredit, number: "4111 1111 1111 1112" })).toEqual({
+      number: CARD_VALIDATION_MESSAGES.numberInvalid,
+    });
+  });
+
+  it("rejects a bad or past expiry", () => {
+    expect(fieldErrors({ ...validCredit, expiry: "13/40" }).expiry).toBe(
+      CARD_VALIDATION_MESSAGES.expiryInvalid,
+    );
+    expect(fieldErrors({ ...validCredit, expiry: "01/20" }).expiry).toBe(
+      CARD_VALIDATION_MESSAGES.expiryPast,
+    );
+  });
+
+  it("requires a 4-digit CVV for Amex and 3 digits otherwise", () => {
+    const amex = { ...validCredit, number: "3782 822463 10005" };
+
+    expect(fieldErrors({ ...amex, cvv: "123" }).cvv).toBe(CARD_VALIDATION_MESSAGES.cvvInvalid(4));
+    expect(cardFormSchema.safeParse({ ...amex, cvv: "1234" }).success).toBe(true);
+    expect(fieldErrors({ ...validCredit, cvv: "1234" }).cvv).toBe(
+      CARD_VALIDATION_MESSAGES.cvvInvalid(3),
+    );
+  });
+
+  it("rejects a due day outside 1–31 for credit cards", () => {
+    expect(fieldErrors({ ...validCredit, dueDay: "32" }).dueDay).toBe(
+      CARD_VALIDATION_MESSAGES.dueDayInvalid,
+    );
+  });
+
+  it("requires the bank name", () => {
+    expect(fieldErrors({ ...validCredit, issuerName: "  " }).issuerName).toBe(
+      CARD_VALIDATION_MESSAGES.issuerRequired,
+    );
+  });
+});
+
+describe("toPaymentCardInput", () => {
+  it("splits the expiry and keeps the due day for credit cards", () => {
+    const input = toPaymentCardInput(cardFormSchema.parse(validCredit));
+
+    expect(input.secrets).toEqual({
+      number: "4111111111111111",
+      cvv: "123",
+      expiryMonth: 12,
+      expiryYear: 2040,
+      nameOnCard: "AMAN SHARMA",
+    });
+    expect(input.dueDay).toBe(17);
+    expect(input.reminderEnabled).toBe(true);
+  });
+
+  it("drops the due day and reminder for debit cards", () => {
+    const input = toPaymentCardInput(cardFormSchema.parse({ ...validCredit, cardType: "debit" }));
+
+    expect(input.dueDay).toBeNull();
+    expect(input.reminderEnabled).toBe(false);
+  });
+
+  it("stores an empty card name as null", () => {
+    expect(
+      toPaymentCardInput(cardFormSchema.parse({ ...validCredit, cardName: " " })).cardName,
+    ).toBeNull();
+  });
+});
