@@ -1,4 +1,4 @@
-import { MIN_PASSWORD_LENGTH, PHONE_NUMBER_LENGTH } from "./auth.constants";
+import { MIN_PASSWORD_LENGTH } from "./auth.constants";
 
 /** Shown next to form fields before anything is sent to Supabase. */
 export const VALIDATION_MESSAGES = {
@@ -8,8 +8,6 @@ export const VALIDATION_MESSAGES = {
   passwordTooShort: `Use at least ${MIN_PASSWORD_LENGTH} characters.`,
   passwordMismatch: "The passwords don't match.",
   fullNameRequired: "Enter your full name.",
-  phoneNumberInvalid: `Enter a ${PHONE_NUMBER_LENGTH}-digit mobile number.`,
-  termsRequired: "Please agree to the Terms and Privacy Policy to continue.",
 } as const;
 
 /** Friendly versions of errors Supabase returns. */

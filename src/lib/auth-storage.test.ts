@@ -1,3 +1,5 @@
+import { authStorage } from "./auth-storage";
+
 const mockStore = new Map<string, string>();
 let mockUuid = 0;
 
@@ -14,8 +16,6 @@ jest.mock("expo-secure-store", () => ({
 jest.mock("expo-crypto", () => ({
   randomUUID: () => `uuid-${++mockUuid}`,
 }));
-
-import { authStorage } from "./auth-storage";
 
 const KEY = "sb-test-auth-token";
 

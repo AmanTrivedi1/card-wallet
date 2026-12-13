@@ -1,6 +1,5 @@
 import { DarkTheme } from "expo-router/react-navigation";
 
-
 export const COLORS = {
   background: "#0A0A0B",
   foreground: "#F2F0EB",

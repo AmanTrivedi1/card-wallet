@@ -5,7 +5,7 @@ import { AUTH_CALLBACK_PATH } from "./auth.constants";
 import { toFriendlyAuthError } from "./auth.errors";
 import { AUTH_ERROR_MESSAGES, AUTH_FALLBACK_MESSAGES } from "./auth.messages";
 import type { AuthResult, AuthSessionData, SignUpInput } from "./auth.types";
-import { parseAuthLink, toInternationalPhoneNumber } from "./auth.utils";
+import { parseAuthLink } from "./auth.utils";
 
 /*
  * Thin wrappers around Supabase Auth. They never throw: every call resolves to
@@ -45,18 +45,13 @@ function toSessionData({ data }: { data: AuthSessionData }): AuthSessionData {
 }
 
 export function signUp(input: SignUpInput): Promise<AuthResult<AuthSessionData>> {
-  const phoneNumber = toInternationalPhoneNumber(input.phoneNumber);
-
   return runAuthRequest(
     () =>
       supabase.auth.signUp({
         email: input.email.trim(),
         password: input.password,
         options: {
-          data: {
-            full_name: input.fullName.trim(),
-            ...(phoneNumber && { phone_number: phoneNumber }),
-          },
+          data: { full_name: input.fullName.trim() },
           emailRedirectTo: getAuthCallbackUrl(),
         },
       }),

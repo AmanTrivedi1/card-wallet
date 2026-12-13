@@ -1,18 +1,11 @@
 import { router } from "expo-router";
-import { Controller } from "react-hook-form";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
-import {
-  MIN_PASSWORD_LENGTH,
-  PHONE_COUNTRY_CODE,
-  PHONE_NUMBER_LENGTH,
-} from "@/features/auth/auth.constants";
-import { sanitizePhoneInput } from "@/features/auth/auth.utils";
+import { MIN_PASSWORD_LENGTH } from "@/features/auth/auth.constants";
 import { AuthActions } from "@/features/auth/components/auth-actions";
 import { AuthFooter } from "@/features/auth/components/auth-footer";
 import { AuthHeading } from "@/features/auth/components/auth-heading";
@@ -77,36 +70,10 @@ export default function SignUpScreen() {
             <Input
               type="email"
               {...input}
-              onSubmitEditing={() => setFocus("phoneNumber")}
+              onSubmitEditing={() => setFocus("password")}
               returnKeyType="next"
               submitBehavior="submit"
             />
-          )}
-        </FormField>
-
-        <FormField control={control} name="phoneNumber" label="Mobile number">
-          {(input) => (
-            <View className="flex-row gap-2">
-              <View className="h-13 w-18 items-center justify-center rounded-md border border-border bg-card">
-                <Text className="font-body-semibold text-md text-foreground">
-                  {PHONE_COUNTRY_CODE}
-                </Text>
-              </View>
-              <Input
-                {...input}
-                accessibilityLabel="Mobile number"
-                autoComplete="tel"
-                className="flex-1"
-                keyboardType="phone-pad"
-                maxLength={PHONE_NUMBER_LENGTH}
-                onChangeText={(value) => input.onChangeText(sanitizePhoneInput(value))}
-                onSubmitEditing={() => setFocus("password")}
-                placeholder="98765 43210"
-                returnKeyType="next"
-                submitBehavior="submit"
-                textContentType="telephoneNumber"
-              />
-            </View>
           )}
         </FormField>
 
@@ -125,26 +92,6 @@ export default function SignUpScreen() {
           )}
         </FormField>
       </View>
-
-      <Controller
-        control={control}
-        name="acceptedTerms"
-        render={({ field, fieldState }) => (
-          <>
-            <Checkbox
-              className="mt-5.5"
-              checked={field.value}
-              onPress={() => field.onChange(!field.value)}
-            >
-              I agree to the <Text className="text-accent underline">Terms</Text> and{" "}
-              <Text className="text-accent underline">Privacy Policy</Text>
-            </Checkbox>
-            {fieldState.error?.message ? (
-              <Notice className="mt-4" message={fieldState.error.message} />
-            ) : null}
-          </>
-        )}
-      />
 
       {submitError ? <Notice className="mt-4" message={submitError} /> : null}
 

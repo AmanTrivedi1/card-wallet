@@ -13,15 +13,13 @@ export function useSignUpForm() {
     defaultValues: {
       fullName: "",
       email: "",
-      phoneNumber: "",
       password: "",
-      acceptedTerms: false,
     },
   });
 
-  const submit = form.handleSubmit(async ({ fullName, email, phoneNumber, password }) => {
+  const submit = form.handleSubmit(async ({ fullName, email, password }) => {
     setSubmitError(undefined);
-    const result = await signUp({ fullName, email, phoneNumber, password });
+    const result = await signUp({ fullName, email, password });
 
     if (!result.ok) {
       setSubmitError(result.error);

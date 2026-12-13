@@ -403,7 +403,6 @@ src/
 │   └── ui/                           # Generic UI, no feature logic
 │       ├── back-button.tsx
 │       ├── button.tsx                # variants: primary, secondary
-│       ├── checkbox.tsx
 │       ├── form-field.tsx            # label + input + error, wired to react-hook-form
 │       ├── input.tsx                 # type: text, email, password (with show/hide)
 │       └── notice.tsx
@@ -413,13 +412,13 @@ src/
 │       ├── hooks/                    # use-login-form, use-sign-up-form, ...
 │       ├── providers/
 │       │   └── auth-provider.tsx     # AuthProvider + useAuth: the one auth state source
-│       ├── auth.constants.ts         # Password and phone rules, callback path
+│       ├── auth.constants.ts         # Password rules, callback path
 │       ├── auth.errors.ts            # Supabase error → friendly message
 │       ├── auth.messages.ts          # All user-facing auth copy
 │       ├── auth.schemas.ts           # Zod form schemas (validation)
 │       ├── auth.service.ts           # Supabase Auth calls only
 │       ├── auth.types.ts             # Shared auth types
-│       └── auth.utils.ts             # Pure helpers: phone, password strength, link parsing
+│       └── auth.utils.ts             # Pure helpers: password strength, link parsing
 ├── lib/                              # App-wide infrastructure
 │   ├── auth-storage.ts               # Chunked SecureStore adapter for the session
 │   ├── pkce-crypto.ts                # Web Crypto polyfill for Hermes

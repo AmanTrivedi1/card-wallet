@@ -1,29 +1,4 @@
-import {
-  getPasswordStrength,
-  parseAuthLink,
-  sanitizePhoneInput,
-  toInternationalPhoneNumber,
-} from "./auth.utils";
-
-describe("sanitizePhoneInput", () => {
-  it("keeps only digits", () => {
-    expect(sanitizePhoneInput("98a7-6 5")).toBe("98765");
-  });
-
-  it("caps the number at 10 digits", () => {
-    expect(sanitizePhoneInput("123456789012")).toBe("1234567890");
-  });
-});
-
-describe("toInternationalPhoneNumber", () => {
-  it("adds the country code", () => {
-    expect(toInternationalPhoneNumber("9876543210")).toBe("+919876543210");
-  });
-
-  it("returns undefined for an empty number", () => {
-    expect(toInternationalPhoneNumber("")).toBeUndefined();
-  });
-});
+import { getPasswordStrength, parseAuthLink } from "./auth.utils";
 
 describe("getPasswordStrength", () => {
   it.each([

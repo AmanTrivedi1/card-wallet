@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MIN_PASSWORD_LENGTH, PHONE_NUMBER_LENGTH } from "./auth.constants";
+import { MIN_PASSWORD_LENGTH } from "./auth.constants";
 import { VALIDATION_MESSAGES } from "./auth.messages";
 
 /*
@@ -24,14 +24,6 @@ const newPasswordField = z
   .min(1, VALIDATION_MESSAGES.passwordRequired)
   .min(MIN_PASSWORD_LENGTH, VALIDATION_MESSAGES.passwordTooShort);
 
-/** Optional; when given, it must be a full mobile number. */
-const phoneNumberField = z
-  .string()
-  .refine(
-    (value) => !value || value.replace(/\D/g, "").length === PHONE_NUMBER_LENGTH,
-    VALIDATION_MESSAGES.phoneNumberInvalid,
-  );
-
 export const loginSchema = z.object({
   email: emailField,
   password: currentPasswordField,
@@ -40,9 +32,7 @@ export const loginSchema = z.object({
 export const signUpSchema = z.object({
   fullName: z.string().trim().min(1, VALIDATION_MESSAGES.fullNameRequired),
   email: emailField,
-  phoneNumber: phoneNumberField,
   password: newPasswordField,
-  acceptedTerms: z.boolean().refine(Boolean, VALIDATION_MESSAGES.termsRequired),
 });
 
 export const forgotPasswordSchema = z.object({

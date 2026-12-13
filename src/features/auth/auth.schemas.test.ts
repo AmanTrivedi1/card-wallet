@@ -19,9 +19,7 @@ function fieldErrors(result: {
 const validSignUp = {
   fullName: "Test User",
   email: "test@example.com",
-  phoneNumber: "",
   password: "Abcdefg1",
-  acceptedTerms: true,
 };
 
 describe("loginSchema", () => {
@@ -48,23 +46,13 @@ describe("loginSchema", () => {
 });
 
 describe("signUpSchema", () => {
-  it("accepts valid input with no phone number", () => {
+  it("accepts valid input", () => {
     expect(signUpSchema.safeParse(validSignUp).success).toBe(true);
-  });
-
-  it("rejects a partial phone number", () => {
-    const result = signUpSchema.safeParse({ ...validSignUp, phoneNumber: "98765" });
-    expect(fieldErrors(result)).toEqual({ phoneNumber: VALIDATION_MESSAGES.phoneNumberInvalid });
   });
 
   it("requires a password of at least 8 characters", () => {
     const result = signUpSchema.safeParse({ ...validSignUp, password: "short" });
     expect(fieldErrors(result)).toEqual({ password: VALIDATION_MESSAGES.passwordTooShort });
-  });
-
-  it("requires accepting the terms", () => {
-    const result = signUpSchema.safeParse({ ...validSignUp, acceptedTerms: false });
-    expect(fieldErrors(result)).toEqual({ acceptedTerms: VALIDATION_MESSAGES.termsRequired });
   });
 });
 

@@ -1,23 +1,5 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
-import {
-  MIN_PASSWORD_LENGTH,
-  PHONE_COUNTRY_CODE,
-  PHONE_NUMBER_LENGTH,
-  STRONG_PASSWORD_LENGTH,
-} from "./auth.constants";
-
-// ─── Phone numbers ───────────────────────────────────────────────────────────
-
-/** Keeps only digits, capped at the mobile number length. Use on every keystroke. */
-export function sanitizePhoneInput(value: string): string {
-  return value.replace(/\D/g, "").slice(0, PHONE_NUMBER_LENGTH);
-}
-
-/** "9876543210" → "+919876543210". Returns undefined for an empty number. */
-export function toInternationalPhoneNumber(phoneNumber: string): string | undefined {
-  const digits = phoneNumber.replace(/\D/g, "");
-  return digits ? `${PHONE_COUNTRY_CODE}${digits}` : undefined;
-}
+import { MIN_PASSWORD_LENGTH, STRONG_PASSWORD_LENGTH } from "./auth.constants";
 
 // ─── Password strength ───────────────────────────────────────────────────────
 

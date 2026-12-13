@@ -64,10 +64,7 @@ native SecureStore.
 
 ## Signup fields
 
-Signup stores the supplied name and optional `+91` phone number as Supabase
-Auth user metadata. The phone number is not verified and is not used to sign
-in. The design includes Terms and Privacy Policy labels, but no legal-page
-destinations were supplied; those labels remain non-navigable until official
-URLs are provided. Consent is not selected by default. The Login screen's Face
-ID panel is visual-only; biometric enrollment and authentication are not
-configured.
+Signup asks for full name, email and password. The name is stored as Supabase
+Auth user metadata (`full_name`). The design's phone number field, Terms and
+Privacy Policy checkbox and Face ID panel are intentionally not implemented:
+sign-in is email/password only for now, with Google sign-in planned next.
