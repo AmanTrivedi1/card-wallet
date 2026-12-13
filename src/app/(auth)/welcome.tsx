@@ -1,0 +1,59 @@
+import { router } from "expo-router";
+import { Text, View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { AuthScreen } from "@/features/auth/components/auth-screen";
+import { cn } from "@/lib/utils";
+
+const SHOWCASE_CARD_CLASSES = "absolute h-42 w-4/5 rounded-xl border shadow-card";
+
+export default function WelcomeScreen() {
+  return (
+    <AuthScreen contentClassName="px-7 pt-10">
+      <View className="mt-2 h-79">
+        <View
+          className={cn(
+            SHOWCASE_CARD_CLASSES,
+            "top-10 left-[10%] -rotate-[14deg] border-accent/25 bg-card-gold",
+          )}
+        />
+        <View
+          className={cn(
+            SHOWCASE_CARD_CLASSES,
+            "top-21.5 left-[16%] -rotate-[4deg] border-success/20 bg-card-jade",
+          )}
+        />
+        <View
+          className={cn(
+            SHOWCASE_CARD_CLASSES,
+            "top-34 left-[19%] rotate-6 justify-between border-border-strong bg-card-graphite p-5",
+          )}
+        >
+          <View className="flex-row items-center justify-between">
+            <View className="h-6.5 w-9 rounded-sm bg-accent" />
+            <Text className="font-body text-2xs tracking-card text-muted-foreground">PLATINUM</Text>
+          </View>
+          <Text className="font-body-medium text-base tracking-card-number text-foreground">
+            •••• •••• •••• 4821
+          </Text>
+        </View>
+      </View>
+
+      <View className="flex-1 justify-end gap-3.5">
+        <Text className="font-display text-display-lg tracking-hero text-foreground">
+          all your cards.{"\n"}
+          <Text className="font-display-italic text-accent">one quiet vault.</Text>
+        </Text>
+        <Text className="mb-5 font-body text-md text-muted-foreground">
+          Store every credit card securely, see bill dates at a glance and get nudged before a due
+          date slips.
+        </Text>
+        <Button title="Create account" onPress={() => router.push("/signup")} />
+        <Button
+          title="I already have an account"
+          variant="secondary"
+          onPress={() => router.push("/login")}
+        />
+      </View>
+    </AuthScreen>
+  );
+}

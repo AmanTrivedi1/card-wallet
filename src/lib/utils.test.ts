@@ -1,0 +1,16 @@
+import { cn } from "./utils";
+
+describe("cn", () => {
+  it("keeps a custom font size next to a text color", () => {
+    expect(cn("text-caption", "text-destructive")).toBe("text-caption text-destructive");
+  });
+
+  it("lets later classes override earlier ones in the same group", () => {
+    expect(cn("px-6 pt-8", "px-7")).toBe("pt-8 px-7");
+    expect(cn("font-body", "font-body-semibold")).toBe("font-body-semibold");
+  });
+
+  it("drops falsy values", () => {
+    expect(cn("flex-1", false, undefined, "gap-2")).toBe("flex-1 gap-2");
+  });
+});

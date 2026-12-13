@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Log out confirmation</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0B}
+a{color:#D4B483}a:hover{color:#E8CFA3}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0A0A0B; color: #F2F0EB; font-family: Inter, sans-serif; position: relative; overflow: hidden">
+  <div aria-hidden="true" style="padding: 56px 24px 0; display: flex; flex-direction: column; gap: 14px; opacity: 0.35">
+    <div style="height: 92px; border-radius: 22px; background: #151517"></div>
+    <div style="height: 176px; border-radius: 20px; background: #151517; margin-top: 30px"></div>
+    <div style="height: 118px; border-radius: 20px; background: #151517; margin-top: 30px"></div>
+  </div>
+  <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.62)"></div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 24px 40px; border-radius: 32px 32px 0 0; background: #141416; border-top: 1px solid rgba(255,255,255,0.1); box-shadow: 0 -30px 60px rgba(0,0,0,0.6); display: flex; flex-direction: column; align-items: center; text-align: center">
+    <span style="width: 40px; height: 4px; border-radius: 4px; background: #3A3A3E"></span>
+    <span style="margin-top: 32px; width: 72px; height: 72px; border-radius: 50%; background: #1F1412; border: 1px solid rgba(240,138,108,0.35); display: flex; align-items: center; justify-content: center">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F08A6C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"></path></svg>
+    </span>
+    <h1 style="margin: 24px 0 10px; font-family: Fraunces, serif; font-weight: 400; font-size: 28px; letter-spacing: -0.5px">log out of <em style="color: #D4B483">keep.</em>?</h1>
+    <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #9A978F; max-width: 300px">Your cards stay encrypted. You'll need your password or Face ID to open the vault again.</p>
+    <a href="Login.dc.html" style="margin-top: 32px; width: 100%; height: 56px; border-radius: 16px; background: #F08A6C; color: #0A0A0B; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Log out</a>
+    <a href="Profile.dc.html" style="margin-top: 12px; width: 100%; height: 56px; box-sizing: border-box; border-radius: 16px; background: #1D1D20; border: 1px solid rgba(255,255,255,0.1); color: #F2F0EB; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Stay logged in</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add card</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0B}
+a{color:#D4B483}a:hover{color:#E8CFA3}
+input::placeholder{color:#6E6C67}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0A0A0B; color: #F2F0EB; font-family: Inter, sans-serif; display: flex; flex-direction: column; padding: 56px 24px 32px">
+  <div style="display: flex; align-items: center; gap: 14px">
+    <a href="Home.dc.html" aria-label="Back" style="width: 48px; height: 48px; border-radius: 14px; background: #151517; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <h1 style="margin: 0; flex: 1; font-family: Fraunces, serif; font-weight: 400; font-size: 26px">add a <em style="color: #D4B483">card</em></h1>
+    <button aria-label="Scan card with camera" style="width: 48px; height: 48px; border-radius: 14px; background: #151517; border: 1px solid rgba(212,180,131,0.35); display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4B483" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16"></path></svg></button>
+  </div>
+  <div style="margin-top: 20px; height: 176px; box-sizing: border-box; border-radius: 20px; padding: 18px 20px; background: linear-gradient(135deg, #2A2A2F, #111113); border: 1px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 20px 40px rgba(0,0,0,0.6)">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="width: 36px; height: 26px; border-radius: 6px; background: linear-gradient(135deg, #D4B483, #8E7448)"></span>
+      <span style="display: flex"><span style="width: 24px; height: 24px; border-radius: 50%; background: #F08A6C; opacity: 0.85"></span><span style="width: 24px; height: 24px; border-radius: 50%; background: #D4B483; opacity: 0.85; margin-left: -10px"></span></span>
+    </div>
+    <div style="font-size: 19px; letter-spacing: 3px; font-weight: 500">4821 6634 09<span style="color: #4A4A4E">•• ••••</span></div>
+    <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9A978F"><span>AMAN SHARMA</span><span>MM/YY</span></div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 22px">
+    <label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9A978F">CARD NUMBER
+      <input type="text" inputmode="numeric" value="4821 6634 09" style="height: 52px; border-radius: 14px; background: #151517; border: 1px solid #D4B483; color: #F2F0EB; font: 500 16px Inter, sans-serif; letter-spacing: 2px; padding: 0 16px; outline: none">
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9A978F">NAME ON CARD
+      <input type="text" value="Aman Sharma" style="height: 52px; border-radius: 14px; background: #151517; border: 1px solid rgba(255,255,255,0.08); color: #F2F0EB; font: 500 15px Inter, sans-serif; padding: 0 16px; outline: none">
+    </label>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9A978F">EXPIRY
+        <input type="text" placeholder="MM / YY" style="min-width: 0; height: 52px; border-radius: 14px; background: #151517; border: 1px solid rgba(255,255,255,0.08); color: #F2F0EB; font: 500 15px Inter, sans-serif; padding: 0 16px; outline: none">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9A978F">CVV
+        <input type="password" placeholder="•••" style="min-width: 0; height: 52px; border-radius: 14px; background: #151517; border: 1px solid rgba(255,255,255,0.08); color: #F2F0EB; font: 500 15px Inter, sans-serif; padding: 0 16px; outline: none">
+      </label>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9A978F">BILL DATE <span style="font-weight: 400; letter-spacing: 0; color: #6E6C67">· day of every month</span></span>
+      <div style="display: flex; gap: 8px">
+        <button style="flex: 1; height: 48px; border-radius: 14px; background: #151517; border: 1px solid rgba(255,255,255,0.08); color: #9A978F; font: 500 15px Inter, sans-serif">3</button>
+        <button style="flex: 1; height: 48px; border-radius: 14px; background: #151517; border: 1px solid rgba(255,255,255,0.08); color: #9A978F; font: 500 15px Inter, sans-serif">5</button>
+        <button style="flex: 1; height: 48px; border-radius: 14px; background: #D4B483; border: 0; color: #0A0A0B; font: 700 15px Inter, sans-serif">17</button>
+        <button style="flex: 1; height: 48px; border-radius: 14px; background: #151517; border: 1px solid rgba(255,255,255,0.08); color: #9A978F; font: 500 15px Inter, sans-serif">22</button>
+        <button style="flex: 1.4; height: 48px; border-radius: 14px; background: #151517; border: 1px solid rgba(255,255,255,0.08); color: #F2F0EB; font: 500 13px Inter, sans-serif">Other</button>
+      </div>
+    </div>
+  </div>
+  <div style="flex: 1"></div>
+  <div style="display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: #9A978F; margin-bottom: 14px">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7FD1AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+    Encrypted before it's saved
+  </div>
+  <a href="Success.dc.html" style="height: 56px; border-radius: 16px; background: #F2F0EB; color: #0A0A0B; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Save card</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

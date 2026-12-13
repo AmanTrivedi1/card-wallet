@@ -1,56 +1,67 @@
-# Welcome to your Expo app 👋
+# Card Wallet
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A private, Android-first app for keeping your payment cards organized in one
+dark, quiet vault. Built with Expo (React Native), Expo Router, NativeWind and
+Supabase.
 
-## Get started
+> Card Wallet stores card details for reference only. It never processes
+> payments or collects CVV, PIN or OTP codes.
 
-1. Install dependencies
+## Getting started
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Requirements: Node.js LTS and npm. Android Studio is optional (EAS can build
+in the cloud).
 
 ```bash
-npm run reset-project
+npm install
+cp .env.example .env   # then fill in the two Supabase values
+npm start              # starts Metro; press "a" for Android, "w" for web
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+The app needs a Supabase project. See [docs/auth-setup.md](docs/auth-setup.md)
+for the environment variables, the email redirect URLs to allow, and how
+sessions are stored. Restart Metro after changing `.env`.
 
-### Other setup steps
+Native modules (SecureStore, crypto) need a development build rather than Expo
+Go for the full experience: `npx expo run:android` locally, or
+`npx eas-cli@latest build --profile development`.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Scripts
 
-## Learn more
+| Command                | What it does                              |
+| ---------------------- | ----------------------------------------- |
+| `npm start`            | Start the Metro dev server                |
+| `npm run android`      | Start and open on Android                 |
+| `npm run web`          | Start and open in the browser             |
+| `npm run lint`         | Lint with ESLint (`lint:fix` to auto-fix) |
+| `npm run typecheck`    | Type-check with TypeScript                |
+| `npm test`             | Run unit tests with Jest (`test:watch`)   |
+| `npm run format`       | Format every file with Prettier           |
+| `npm run format:check` | Check formatting without changing files   |
 
-To learn more about developing your project with Expo, look at the following resources:
+Before opening a pull request, run `npm run lint`, `npm run typecheck`,
+`npm test` and `npm run format:check`.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Project structure
 
-## Join the community
+```text
+src/
+├── app/            # Routes (Expo Router): one file per screen
+├── components/ui/  # Generic UI: button, inputs, notice, ...
+├── features/auth/  # Everything auth: screens' hooks, service, schemas, provider
+├── lib/            # Supabase client, env, secure storage, theme, utils
+└── providers/      # App-wide provider composition
+global.css          # Design tokens (colors, type scale, radii)
+```
 
-Join our community of developers creating universal apps.
+The full structure, folder responsibilities and **naming conventions** are in
+[docs/architecture/Arc.md §5](docs/architecture/Arc.md). Please follow them.
+Screen designs live in [docs/design/](docs/design/).
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Tech stack
+
+- **Expo SDK 58** with Expo Router (file-based routing, typed routes)
+- **NativeWind v5** (Tailwind CSS) for styling; tokens in `global.css`
+- **react-hook-form + zod** for forms and validation
+- **Supabase** for authentication (PKCE flow, sessions in SecureStore)
+- **Jest** (`jest-expo`) for unit tests; **ESLint** and **Prettier** for code style

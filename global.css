@@ -1,0 +1,128 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@import "nativewind/theme";
+
+/*
+ * Design tokens — the single source of truth for styling.
+ *
+ * Use these through className utilities (e.g. `bg-card`, `text-muted-foreground`,
+ * `rounded-md`, `font-body-semibold`, `text-display-md`).
+ *
+ * Native-only props that can't take a className (icon colors, placeholderTextColor,
+ * selectionColor, navigation theme) read from `src/lib/theme.ts`. If you change a
+ * color here, change it there too.
+ *
+ * Spacing uses Tailwind's default scale: 1 unit = 4px (p-4 = 16px, h-14 = 56px).
+ */
+
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-placeholder: var(--placeholder);
+  --color-raised: var(--raised);
+  --color-track: var(--track);
+  --color-track-strong: var(--track-strong);
+
+  /* Decorative card colors (welcome illustration, future card art) */
+  --color-card-gold: var(--card-gold);
+  --color-card-jade: var(--card-jade);
+  --color-card-graphite: var(--card-graphite);
+}
+
+@theme {
+  /* Fonts — names must match the keys registered with useFonts in src/app/_layout.tsx */
+  --font-body: InterRegular;
+  --font-body-medium: InterMedium;
+  --font-body-semibold: InterSemibold;
+  --font-display: FrauncesRegular;
+  --font-display-italic: FrauncesItalic;
+
+  /* Type scale — every size carries a fixed pixel line height for React Native */
+  --text-2xs: 11px;
+  --text-2xs--line-height: 14px;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-caption: 13px;
+  --text-caption--line-height: 19px;
+  --text-sm: 14px;
+  --text-sm--line-height: 21px;
+  --text-md: 15px;
+  --text-md--line-height: 23px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-display-sm: 30px;
+  --text-display-sm--line-height: 38px;
+  --text-display-md: 34px;
+  --text-display-md--line-height: 42px;
+  --text-display-lg: 38px;
+  --text-display-lg--line-height: 42px;
+
+  /* Letter spacing */
+  --tracking-hero: -1px;
+  --tracking-display: -0.8px;
+  --tracking-label: 1px;
+  --tracking-card: 2px;
+  --tracking-card-number: 3px;
+
+  /* Corner radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Shadows */
+  --shadow-card: 0 24px 30px rgb(0 0 0 / 0.6);
+}
+
+/* Dark-only palette */
+:root {
+  --background: #0a0a0b;
+  --foreground: #f2f0eb;
+  --card: #151517;
+  --card-foreground: #f2f0eb;
+  --popover: #151517;
+  --popover-foreground: #f2f0eb;
+  --primary: #f2f0eb;
+  --primary-foreground: #0a0a0b;
+  --secondary: #151517;
+  --secondary-foreground: #f2f0eb;
+  --muted: #151517;
+  --muted-foreground: #9a978f;
+  --accent: #d4b483;
+  --accent-foreground: #0a0a0b;
+  --destructive: #f08a6c;
+  --success: #7fd1ae;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --input: #151517;
+  --ring: #d4b483;
+  --placeholder: #6e6c67;
+  --raised: #1d1d20;
+  --track: #2a2a2e;
+  --track-strong: #3a3a3e;
+  --card-gold: #211f1b;
+  --card-jade: #17201d;
+  --card-graphite: #1c1c1f;
+}

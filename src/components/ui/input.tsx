@@ -1,0 +1,75 @@
+import { Eye, EyeOff } from "lucide-react-native";
+import { useState, type ComponentProps } from "react";
+import { Pressable, TextInput, View } from "react-native";
+import { COLORS } from "@/lib/theme";
+import { cn } from "@/lib/utils";
+
+type TextInputProps = ComponentProps<typeof TextInput>;
+
+export type InputType = "text" | "email" | "password";
+
+export type InputProps = Omit<TextInputProps, "secureTextEntry"> & {
+  type?: InputType;
+};
+
+const TYPE_DEFAULTS: Record<InputType, Partial<TextInputProps>> = {
+  text: {},
+  email: {
+    accessibilityLabel: "Email",
+    autoCapitalize: "none",
+    autoComplete: "email",
+    autoCorrect: false,
+    keyboardType: "email-address",
+    placeholder: "you@example.com",
+    textContentType: "emailAddress",
+  },
+  password: {
+    accessibilityLabel: "Password",
+    autoCapitalize: "none",
+    autoComplete: "password",
+    autoCorrect: false,
+    placeholder: "Your password",
+    returnKeyType: "done",
+  },
+};
+
+export function Input({ type = "text", className, ...props }: InputProps) {
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const isPassword = type === "password";
+
+  const field = (
+    <TextInput
+      selectionColor={COLORS.accent}
+      placeholderTextColor={COLORS.placeholder}
+      {...TYPE_DEFAULTS[type]}
+      {...props}
+      secureTextEntry={isPassword && !isPasswordVisible}
+      className={cn(
+        "h-13 min-w-0 rounded-md border border-border bg-card px-4 font-body-medium text-md text-foreground focus:border-accent",
+        isPassword && "pr-14",
+        className,
+      )}
+    />
+  );
+
+  if (!isPassword) {
+    return field;
+  }
+
+  const ToggleIcon = isPasswordVisible ? EyeOff : Eye;
+
+  return (
+    <View className="relative">
+      {field}
+      <Pressable
+        accessibilityLabel={isPasswordVisible ? "Hide password" : "Show password"}
+        accessibilityRole="button"
+        hitSlop={4}
+        onPress={() => setIsPasswordVisible((current) => !current)}
+        className="absolute top-0.5 right-0.5 size-12 items-center justify-center active:opacity-70"
+      >
+        <ToggleIcon color={COLORS.mutedForeground} size={20} strokeWidth={1.8} />
+      </Pressable>
+    </View>
+  );
+}
