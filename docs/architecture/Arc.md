@@ -21,11 +21,13 @@ The application will provide:
 - Camera-based card scanning with OCR assistance.
 - Experimental NFC-based card reading, depending on hardware and issuer support.
 - Card details with masked and protected reveal states.
+- One-tap copy of the card number, expiry and CVV (protected by biometrics).
+- Due-date reminders for credit cards.
 - A premium dark-only user interface.
 - Secure synchronization of encrypted records using Supabase.
 - Account, application, and security settings.
 
-**Important:** Card Wallet is a personal card-information vault, not a payment application. It will not process payments, initiate transactions, or collect card authentication information such as CVV, PIN, or OTP.
+**Important:** Card Wallet is a personal card-information vault, not a payment application. It never processes payments or initiates transactions. It stores the full card number and CVV so the user has everything in one place, but only **end-to-end encrypted** (see §8): Supabase and the app's operators can never read them. It never stores card PINs, OTPs or magnetic-stripe/track data.
 
 ---
 
@@ -59,6 +61,18 @@ The application will provide:
 6. Keep the application dark-only. Do not introduce light mode.
 7. Follow the supplied screen designs instead of inventing a different visual direction.
 8. Implement the application incrementally. Do not create unnecessary abstractions or install every proposed dependency immediately.
+
+## 2.2 Card feature decisions
+
+| Area            | Decision                                                                                                                                                                                     |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Card types      | Credit and debit cards. Code name `PaymentCard`, table `payment_cards`, feature folder `src/features/cards/`                                                                                 |
+| Sensitive data  | Full card number, CVV, expiry and name on card are stored, **end-to-end encrypted** on the device before upload                                                                              |
+| Key model       | **Vault passphrase** (Bitwarden-style): the user sets a vault passphrase; it unlocks a random vault key; fingerprint/face unlocks day to day; a one-time recovery key is offered as a backup |
+| Lost passphrase | Card data cannot be recovered by anyone (zero-knowledge). The recovery key is the only backup                                                                                                |
+| Reminders       | Credit cards only, on the **payment due date** (N days before, default 2)                                                                                                                    |
+| Copy            | Copying the number, expiry or CVV requires an unlocked vault; the clipboard is cleared after 30 seconds                                                                                      |
+| Never stored    | Card PIN, OTP, magnetic-stripe/track data, net-banking passwords                                                                                                                             |
 
 ---
 
@@ -476,6 +490,56 @@ everything else. Never use `../`.
 **Spacing:** components don't set their own outer margins. The parent screen
 passes them through `className` (e.g. `<Notice className="mt-4" />`).
 
+## 5.3 Planned structure for the vault and cards features
+
+The target structure once the vault and cards stages (§15.1) are done. Create
+each file in the stage that needs it, never in advance.
+
+```text
+supabase/                              # Supabase CLI project (committed)
+├── migrations/                        # One SQL file per schema change (tables, RLS)
+└── functions/
+    └── bin-lookup/index.ts            # Edge Function: first 6–8 digits → bank info
+
+src/
+├── app/(app)/
+│   ├── vault/
+│   │   ├── setup.tsx                  # Create passphrase + show recovery key
+│   │   └── unlock.tsx                 # Biometric / passphrase unlock
+│   ├── home.tsx                       # Empty state or card stack
+│   ├── cards/
+│   │   ├── add.tsx
+│   │   ├── saved.tsx
+│   │   └── [cardId]/
+│   │       ├── index.tsx              # Details: reveal, copy, remove
+│   │       └── edit.tsx
+│   └── bills.tsx
+├── features/
+│   ├── vault/
+│   │   ├── components/                # Vault-only UI (recovery key display, ...)
+│   │   ├── hooks/                     # use-vault-setup-form, use-vault-unlock, ...
+│   │   ├── providers/vault-provider.tsx   # Lock state + vault key in memory
+│   │   ├── vault.crypto.ts            # encrypt, decrypt, deriveKey, wrapKey, unwrapKey
+│   │   ├── vault.service.ts           # Read/write the `vaults` row
+│   │   ├── vault.schemas.ts           # Passphrase rules (zod)
+│   │   └── vault.types.ts
+│   └── cards/
+│       ├── components/                # card-preview, card-stack, network-logo, ...
+│       ├── hooks/                     # use-cards, use-card, use-add-card-form, use-bin-lookup, ...
+│       ├── cards.constants.ts         # Networks, colors, reminder defaults
+│       ├── cards.schemas.ts           # Form rules: Luhn, expiry, CVV length (zod)
+│       ├── cards.service.ts           # CRUD on `payment_cards` (encrypts/decrypts via vault)
+│       ├── cards.types.ts             # PaymentCard, CardSecrets, ...
+│       └── cards.utils.ts             # Network detection, formatting, masking, next due date
+├── components/ui/                     # New generic pieces only when a 2nd use appears
+└── lib/
+    └── query-client.ts                # TanStack Query client
+```
+
+**Dependency direction:** `app/` → `features/` → `components/`, `lib/`.
+`features/cards` may use `features/vault` (to encrypt/decrypt), never the
+reverse. `components/` never imports from `features/`.
+
 ---
 
 # 6. Main Application Flows
@@ -568,57 +632,102 @@ Sensitive details should be masked by default.
 
 Lock the vault after an appropriate timeout, app backgrounding, logout, or device policy event. Clear sensitive screen state when locking.
 
+**Copy:** the copy buttons (number, expiry, CVV) follow the same path: an unlocked vault is required, the decrypted value goes to the clipboard, and the clipboard is cleared after 30 seconds. Show a short "Copied, clears in 30 s" message.
+
 ---
 
 # 7. Data Model
 
-## 7.1 Initial Supabase tables
+## 7.1 Supabase tables
+
+Every table has Row Level Security enabled; users can only read and write their own rows.
 
 ### `profiles`
 
-| Column     | Type        | Purpose                    |
-| ---------- | ----------- | -------------------------- |
-| id         | UUID        | References `auth.users.id` |
-| created_at | timestamptz | Creation timestamp         |
-| updated_at | timestamptz | Update timestamp           |
+| Column                  | Type        | Purpose                                           |
+| ----------------------- | ----------- | ------------------------------------------------- |
+| id                      | UUID        | References `auth.users.id`                        |
+| full_name               | text        | Display name                                      |
+| reminder_days_before    | integer     | Default reminder offset for new cards (default 2) |
+| created_at / updated_at | timestamptz | Timestamps                                        |
 
-### `vault_records`
+### `vaults` (one row per user)
 
-| Column         | Type        | Purpose                  |
-| -------------- | ----------- | ------------------------ |
-| id             | UUID        | Record ID                |
-| user_id        | UUID        | Record owner             |
-| record_type    | text        | Initially `payment_card` |
-| ciphertext     | text/bytea  | Encrypted payload        |
-| nonce          | text        | Unique encryption nonce  |
-| key_version    | integer     | Encryption key version   |
-| schema_version | integer     | Payload format version   |
-| created_at     | timestamptz | Creation timestamp       |
-| updated_at     | timestamptz | Update timestamp         |
+| Column                           | Type        | Purpose                                                                        |
+| -------------------------------- | ----------- | ------------------------------------------------------------------------------ |
+| user_id                          | UUID        | Owner, primary key                                                             |
+| kdf                              | text        | Key-derivation algorithm and version, e.g. `argon2id-v1` or `pbkdf2-sha256-v1` |
+| kdf_params                       | jsonb       | Salt and cost parameters (salt is random per user)                             |
+| wrapped_vault_key                | text        | The vault key encrypted with the passphrase-derived key                        |
+| wrapped_vault_key_nonce          | text        | Nonce for the above                                                            |
+| recovery_wrapped_vault_key       | text        | The vault key encrypted with the recovery key (nullable)                       |
+| recovery_wrapped_vault_key_nonce | text        | Nonce for the above                                                            |
+| key_version                      | integer     | Vault key version, for rotation                                                |
+| created_at / updated_at          | timestamptz | Timestamps                                                                     |
 
-Avoid unnecessary metadata.
+The passphrase, recovery key and plaintext vault key are **never** sent to Supabase.
 
-Do not place full card numbers or unencrypted sensitive card information in ordinary database columns.
+### `payment_cards`
+
+| Column                  | Type        | Encrypted? | Purpose                                            |
+| ----------------------- | ----------- | ---------- | -------------------------------------------------- |
+| id                      | UUID        | —          | Record ID                                          |
+| user_id                 | UUID        | —          | Owner                                              |
+| card_type               | text        | No         | `credit` or `debit`                                |
+| issuer_name             | text        | No         | Bank, e.g. "Aurum Bank"                            |
+| card_name               | text        | No         | Product or nickname, e.g. "Platinum"               |
+| network                 | text        | No         | `visa`, `mastercard`, `rupay`, `amex`, `other`     |
+| last_four               | text        | No         | Last 4 digits, for the masked list                 |
+| color                   | text        | No         | Card art theme                                     |
+| due_day                 | smallint    | No         | Payment due day of month (1–31), credit cards only |
+| reminder_enabled        | boolean     | No         | Due-date reminder on/off                           |
+| reminder_days_before    | smallint    | No         | Days before the due date                           |
+| encrypted_payload       | text        | **Yes**    | Card number, CVV, expiry month/year, name on card  |
+| payload_nonce           | text        | —          | Unique nonce for this payload                      |
+| key_version             | integer     | —          | Vault key version used                             |
+| schema_version          | integer     | —          | Payload format version                             |
+| created_at / updated_at | timestamptz | —          | Timestamps                                         |
+
+Unencrypted columns hold only what the list, bill and reminder screens need without unlocking the vault. Never put the full card number, CVV or expiry in an unencrypted column.
+
+### `bin_cache`
+
+| Column      | Type        | Purpose                                   |
+| ----------- | ----------- | ----------------------------------------- |
+| bin         | text        | First 6–8 digits, primary key             |
+| issuer_name | text        | Bank name returned by the lookup          |
+| card_type   | text        | `credit` / `debit` (nullable)             |
+| card_level  | text        | e.g. "Platinum" (nullable)                |
+| network     | text        | Network returned by the lookup (nullable) |
+| country     | text        | Issuing country code (nullable)           |
+| fetched_at  | timestamptz | When the lookup was made                  |
+
+Readable by signed-in users, written only by the `bin-lookup` Edge Function. A BIN identifies a bank, not a person or card.
+
+### BIN lookup (Edge Function `bin-lookup`)
+
+1. While typing, the app detects the network and validates the number offline.
+2. After 6+ digits (debounced ~500 ms) the app calls `bin-lookup` with **only the first 6–8 digits**.
+3. The function requires a signed-in user, checks `bin_cache`, and otherwise calls the BIN provider with an API key stored as a Supabase secret.
+4. The result **pre-fills** bank, card type and card name. Every field stays editable, and a failed lookup simply leaves them empty for manual entry.
+
+The full card number never leaves the device unencrypted, and the app never calls the third-party provider directly.
 
 ## 7.2 Sensitive data policy
 
-The safest initial product design is to avoid storing full PAN and retain only the minimum information needed, such as a nickname, issuer, last four digits, and other approved non-sensitive metadata.
+| Data                                                             | Policy                                                              |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Full card number, CVV, expiry, name on card                      | Stored **only** inside `encrypted_payload`, encrypted on the device |
+| Last 4 digits, network, bank, card name, due day                 | Stored in plain columns (needed without unlocking)                  |
+| Card PIN, OTP, magnetic-stripe/track data, net-banking passwords | **Never** collected or stored                                       |
 
-Never collect or store:
-
-- CVV/CVC.
-- Card PIN.
-- OTP.
-- Magnetic stripe or track data.
-- Other card authentication secrets.
-
-If full PAN storage is considered, security and compliance implications must be reviewed before implementation.
+Decrypted values live in memory only while the vault is unlocked, and are never written to logs, analytics, crash reports, AsyncStorage or plain local files.
 
 ## 7.3 Database security
 
 - Enable Row Level Security on every user-owned table.
 - Restrict select, insert, update, and delete operations to the authenticated owner.
-- Use `auth.uid() = user_id` as the ownership basis.
+- Use `auth.uid() = user_id` (or `= id` for `profiles`) as the ownership basis.
 - Never ship a Supabase service-role key in the application.
 - Use migrations for database changes.
 - Use separate development and production Supabase projects where practical.
@@ -629,92 +738,104 @@ If full PAN storage is considered, security and compliance implications must be 
 
 Security is a release requirement, not a future enhancement.
 
-Storing full payment-card numbers may bring the application and its operators into PCI DSS scope, even if the app does not process payments. Private APK distribution does not automatically remove these obligations.
+The vault is **zero-knowledge**: card secrets are encrypted on the device with a key that only the user can unlock. Supabase stores ciphertext and can never decrypt it. This is the same model used by password managers such as Bitwarden and 1Password.
 
-Obtain qualified security and compliance guidance before storing real full card numbers or sharing such functionality with others.
+Storing full card numbers and CVV is acceptable for private distribution under this design. Before publishing the app widely, obtain an independent security review.
 
-If full PAN storage is approved, the design must receive a proper security review.
+## 8.1 Key model (vault passphrase)
 
-Security design requirements:
+```text
+vault passphrase ──KDF (Argon2id / PBKDF2, per-user salt)──► key-encryption key (KEK)
+random 256-bit vault key ──AES-256-GCM with KEK──► wrapped_vault_key (stored in Supabase)
+card payload ──AES-256-GCM with vault key, fresh nonce──► encrypted_payload (stored in Supabase)
+```
 
-1. Encrypt sensitive payloads on the client before network transmission.
-2. Use authenticated encryption such as AES-256-GCM through maintained, reviewed cryptographic libraries.
-3. Generate a fresh, unique nonce for every encryption under the same key.
-4. Keep encryption keys out of source code, app constants, logs, and Supabase.
-5. Use Android Keystore to protect device-specific key material.
-6. Design multi-device recovery deliberately. A device-bound Keystore key cannot automatically decrypt data on another phone.
-7. Never derive the vault key directly from the Supabase password or reuse a session token as an encryption key.
-8. Mask sensitive information by default.
-9. Do not send plaintext card data to Supabase.
-10. Prevent sensitive data from entering logs, analytics, crash reports, and ordinary local persistence.
-11. Clear sensitive data from memory when the vault locks or the user logs out.
-12. Consider screenshot protection and clipboard exposure where platform controls allow.
-13. Threat-model rooted devices, backups, device compromise, account takeover, and lost-device recovery.
+1. **Setup (first time):** the user chooses a vault passphrase. The app generates a random vault key, wraps it with the passphrase-derived key and stores only the wrapped key and KDF parameters in `vaults`.
+2. **Recovery key:** the app shows a one-time random recovery key that also wraps the vault key. The user writes it down. It is the only way back if the passphrase is forgotten.
+3. **Unlock on a new device:** log in, enter the passphrase, unwrap the vault key.
+4. **Daily unlock:** after a passphrase unlock, the vault key is kept in Expo SecureStore (Android Keystore) behind biometric authentication, so fingerprint/face unlocks the vault.
+5. **Change passphrase:** re-wrap the same vault key; card records do not need re-encryption.
 
-Do not implement cryptography or key management from scratch.
+## 8.2 Security requirements
 
-## 8.1 Local storage rules
+1. Encrypt card payloads on the device before any network call.
+2. Use authenticated encryption (AES-256-GCM) from a maintained, reviewed library. Never implement cryptography yourself.
+3. Generate a fresh random nonce for every encryption.
+4. Never send the passphrase, recovery key or plaintext vault key to Supabase, and never derive the vault key from the Supabase login password or session.
+5. A successful Supabase login does not unlock the vault.
+6. Mask card details by default; reveal and copy require an unlocked vault (biometric or passphrase).
+7. Clear the clipboard 30 seconds after copying a card value.
+8. Block screenshots and hide content in the app switcher on screens that show card details.
+9. Auto-lock the vault after inactivity, on backgrounding and on logout, and clear decrypted data from memory.
+10. Keep card data out of logs, analytics and crash reports.
+11. Use synthetic card numbers in tests and screenshots, never real ones.
+12. Threat-model rooted devices, backups, lost devices and account takeover before release.
 
-- Supabase session tokens: Use a supported secure storage adapter.
-- Device-protected key material: Android Keystore through a maintained integration.
-- Encrypted card cache: SQLite or another suitable local database may store ciphertext only.
-- Plaintext sensitive card details: Memory only, for the shortest practical duration.
-- Never store sensitive details in AsyncStorage, plain SQLite columns, preferences, or ordinary files.
+## 8.3 Local storage rules
 
-Check compatibility with the current Expo SDK before selecting native modules.
+| Item                                   | Where                                    |
+| -------------------------------------- | ---------------------------------------- |
+| Supabase session                       | Expo SecureStore (chunked adapter)       |
+| Vault key (after unlock)               | Expo SecureStore, biometric-protected    |
+| Vault passphrase, recovery key         | Never stored                             |
+| Encrypted card cache (optional, later) | Local database storing ciphertext only   |
+| Decrypted card data                    | Memory only, while the vault is unlocked |
 
-Use an Expo development build when native capabilities are required. Expo Go is intended for compatible early UI development.
+Native crypto, biometrics and screen protection need an **Expo development build**; Expo Go is no longer sufficient once the vault is implemented.
 
 ---
 
 # 9. Technology Responsibilities
 
-| Concern               | Technology / approach                                   |
-| --------------------- | ------------------------------------------------------- |
-| Android application   | React Native + Expo                                     |
-| Language              | TypeScript                                              |
-| Navigation            | Expo Router                                             |
-| UI primitives         | React Native Reusables                                  |
-| Styling               | NativeWind                                              |
-| Icons                 | Compatible Lucide React Native package                  |
-| Forms                 | React Hook Form + Zod, if needed                        |
-| Backend client        | `@supabase/supabase-js`                                 |
-| Authentication        | Supabase Auth                                           |
-| Remote data           | Supabase PostgreSQL + RLS                               |
-| Server state          | TanStack Query, if needed                               |
-| Global client state   | React Context or Zustand, if needed                     |
-| Local encrypted cache | SQLite storing ciphertext only                          |
-| Key protection        | Android Keystore via reviewed native integration        |
-| Biometrics            | Expo-compatible/native integration                      |
-| Camera                | Expo Camera or compatible alternative                   |
-| OCR                   | Evaluate ML Kit integration                             |
-| NFC                   | Evaluate Android NFC support and library compatibility  |
-| Tests                 | React Native Testing Library and compatible test runner |
+| Concern                | Technology / approach                                                                        |
+| ---------------------- | -------------------------------------------------------------------------------------------- |
+| Android application    | React Native + Expo                                                                          |
+| Language               | TypeScript                                                                                   |
+| Navigation             | Expo Router                                                                                  |
+| UI primitives          | Own `components/ui` (React Native Reusables-compatible)                                      |
+| Styling                | NativeWind                                                                                   |
+| Icons                  | lucide-react-native                                                                          |
+| Forms                  | React Hook Form + Zod                                                                        |
+| Backend client         | `@supabase/supabase-js`                                                                      |
+| Authentication         | Supabase Auth                                                                                |
+| Remote data            | Supabase PostgreSQL + RLS                                                                    |
+| Server state           | TanStack Query (cards, bills)                                                                |
+| Global client state    | React Context (auth, vault lock state)                                                       |
+| Encryption / KDF       | `react-native-quick-crypto` (AES-256-GCM, PBKDF2/scrypt), or another reviewed native library |
+| Key protection         | Expo SecureStore (Android Keystore) with biometric access                                    |
+| Biometrics             | `expo-local-authentication`                                                                  |
+| Copy to clipboard      | `expo-clipboard`                                                                             |
+| Screenshot protection  | `expo-screen-capture`                                                                        |
+| Card number validation | `card-validator` (Luhn, network detection, expiry; custom RuPay rules if missing)            |
+| Bank detection         | Supabase Edge Function `bin-lookup` + `bin_cache` table                                      |
+| Database schema        | Supabase CLI migrations in `supabase/migrations/`                                            |
+| Due-date reminders     | `expo-notifications` (local notifications)                                                   |
+| Camera / OCR           | Expo Camera + ML Kit (later)                                                                 |
+| NFC                    | Evaluate later                                                                               |
+| Tests                  | Jest (`jest-expo`), React Native Testing Library                                             |
 
-Do not install every dependency immediately. Add dependencies when the corresponding feature is implemented.
+Add each dependency only when its feature is implemented.
 
 ---
 
 # 10. Navigation and Screen Inventory
 
-The initial navigation plan is:
+| Route                                                  | Design | Purpose                                     |
+| ------------------------------------------------------ | ------ | ------------------------------------------- |
+| `(auth)/welcome`, `login`, `signup`, `forgot-password` | 02–04  | Authentication (done)                       |
+| `(app)/vault/setup`                                    | —      | Create vault passphrase + show recovery key |
+| `(app)/vault/unlock`                                   | —      | Unlock with biometrics or passphrase        |
+| `(app)/home`                                           | 06, 07 | Wallet home: empty state or card stack      |
+| `(app)/cards/add`                                      | 08     | Add card                                    |
+| `(app)/cards/saved`                                    | 09     | Card saved confirmation                     |
+| `(app)/cards/[cardId]`                                 | 10     | Card details: reveal, copy, remove          |
+| `(app)/cards/[cardId]/edit`                            | 10     | Edit card                                   |
+| `(app)/bills`                                          | 11     | Upcoming due dates                          |
+| `(app)/profile`                                        | 12, 13 | Profile, settings, log out                  |
 
-| Route                    | Purpose                       |
-| ------------------------ | ----------------------------- |
-| `(auth)/login`           | Login                         |
-| `(auth)/signup`          | Registration                  |
-| `(auth)/forgot-password` | Password recovery             |
-| `(app)/index`            | Wallet home                   |
-| `(app)/cards/add`        | Add-card flow                 |
-| `(app)/cards/scan`       | Camera scanning               |
-| `(app)/cards/[cardId]`   | Card details                  |
-| `(app)/settings`         | Account and security settings |
+The designs have no vault setup/unlock screens yet; build them in the same visual style.
 
-This route inventory is provisional until the actual design references are inspected.
-
-Do not force the supplied designs into these exact routes if the actual screen structure requires a different arrangement.
-
-Keep route components thin. Place reusable screen content and behavior inside feature modules.
+Keep route components thin. Place screen behavior in feature hooks.
 
 ---
 
@@ -852,46 +973,26 @@ This phase must begin by inspecting `docs/design/`.
 
 Do not connect Supabase or real card data during the initial static UI implementation.
 
-## Phase 2 — Authentication
+## Phase 2 — Authentication (done, except profiles)
 
-- Create Supabase project.
-- Configure environment variables.
-- Implement custom login and registration screens.
-- Implement logout and password recovery.
-- Configure secure session persistence.
-- Add RLS-protected user profile data.
-- Test authentication and session restoration.
+- ✅ Custom login, registration, logout and password recovery.
+- ✅ Secure session persistence and restoration.
+- ⏳ Add the RLS-protected `profiles` table.
 
 ## Phase 3 — Vault Security Foundation
 
-- Finalize the security threat model.
-- Decide whether full PAN storage is necessary.
-- Review compliance implications.
-- Define vault encryption and recovery.
-- Integrate reviewed cryptographic and secure-storage libraries.
-- Add security tests.
+Stages 0–2 of §15.1. No card data is stored until this phase is complete.
 
-Do not use real payment-card information until the security design has been reviewed.
+## Phase 4 — Card Management
 
-## Phase 4 — Manual Card Management
-
-- Implement card entry.
-- Add validation.
-- Add confirmation before saving.
-- Encrypt approved sensitive information.
-- Save encrypted records.
-- Implement wallet listing.
-- Implement masked card details.
-- Implement protected reveal.
-- Implement edit and delete.
-- Add synchronization and error handling.
+Stages 3–8 of §15.1.
 
 ## Phase 5 — Device Capabilities
 
 - Add camera capture.
 - Add OCR as a suggestion-only flow.
 - Add NFC only after validating actual feasibility and compatibility.
-- Add biometric vault unlocking.
+- Due-date reminder notifications.
 - Test on physical Android devices.
 
 ## Phase 6 — Private APK Release
@@ -902,6 +1003,35 @@ Do not use real payment-card information until the security design has been revi
 - Test vault recovery.
 - Complete security review.
 - Share the APK privately.
+
+## 15.1 Vault and cards — build stages
+
+Build one stage at a time. Each stage is small, finished, tested and merged
+before the next begins. Do not start work from a later stage early.
+
+| Stage                            | Goal                                                                                                                                                 | Main files                                                                                                         | Done when                                                                            |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| **0. Foundation**                | Commit pending work; add `profiles` (migration + RLS); set `android.package`; switch to a development build; add the TanStack Query provider         | `supabase/migrations/`, `app.json`, `lib/query-client.ts`, `providers/app-providers.tsx`                           | App runs as a dev build on the emulator; a profile row exists per user               |
+| **1. Vault crypto core** (no UI) | Add the crypto library; implement and test encrypt/decrypt and key wrapping; `vaults` table                                                          | `features/vault/vault.crypto.ts`, `vault.types.ts`, `vault.service.ts`, migration                                  | Unit tests prove round-trips, wrong-key failure and tamper detection                 |
+| **2. Vault setup and unlock**    | Passphrase setup, recovery key, biometric + passphrase unlock, auto-lock; signed-in users without an unlocked vault are sent to setup/unlock         | `features/vault/providers`, `hooks`, `components`, `app/(app)/vault/*`                                             | Set up, lock, unlock with fingerprint, unlock on a fresh install with the passphrase |
+| **3. Cards data layer** (no UI)  | `payment_cards` table; types, schemas (Luhn, expiry, CVV), utils (network, formatting, masking, next due date); service with encryption; query hooks | `features/cards/cards.*.ts`, `hooks/use-cards.ts`, migration                                                       | Unit tests cover validation, utils and the encrypt-on-save path                      |
+| **4. BIN lookup**                | Edge Function, `bin_cache`, `use-bin-lookup` hook                                                                                                    | `supabase/functions/bin-lookup/`, migration, `features/cards/hooks/use-bin-lookup.ts`                              | Typing a test BIN pre-fills the bank; failures fall back to manual entry             |
+| **5. Add card**                  | Add-card screen (design 08) with live card preview, formatting, network logo, pre-fill; "Card saved" (09)                                            | `app/(app)/cards/add.tsx`, `saved.tsx`, `features/cards/components/card-preview.tsx`, `hooks/use-add-card-form.ts` | A card is saved encrypted and shows on the saved screen                              |
+| **6. Home**                      | Empty state (06) and card stack (07)                                                                                                                 | `app/(app)/home.tsx`, `features/cards/components/card-stack.tsx`                                                   | Saved cards list masked; empty state for new users                                   |
+| **7. Card details**              | Reveal, copy with 30 s clipboard clear, screenshot blocking, edit, remove with confirmation (10)                                                     | `app/(app)/cards/[cardId]/*`                                                                                       | Copy works and clears; edit and remove update the list                               |
+| **8. Bills**                     | Upcoming due dates for credit cards (11)                                                                                                             | `app/(app)/bills.tsx`, `features/cards/components/bill-*`                                                          | Cards sorted by next due date                                                        |
+
+Reminder notifications, camera/OCR and biometric polish follow in Phase 5.
+
+### Rules for every stage
+
+1. Work on its own Git branch (`feat/cards-stage-<n>-<name>`) and merge only when done.
+2. Follow §5.2 and §5.3: put files exactly where §5.3 says; create them only in the stage that needs them.
+3. Database changes go through a migration in `supabase/migrations/`, never by hand in the dashboard only.
+4. Pass `npm run lint`, `npm run typecheck`, `npm test` and `npm run format:check`.
+5. Check the screens on the Android emulator against the design PNGs.
+6. Update this document if the stage changed a decision, a table or the structure.
+7. Use synthetic card numbers only (e.g. Visa test number `4111 1111 1111 1111`).
 
 ---
 
@@ -949,14 +1079,14 @@ These rules apply to all implementation tasks.
 
 ## 16.4 Security rules
 
-1. Never add CVV, PIN, OTP, or track-data storage.
-2. Never log secrets, tokens, encryption keys, or card details.
-3. Never store plaintext sensitive card data in Supabase.
-4. Never ship a Supabase service-role key in the application.
-5. Never implement homemade cryptography.
-6. Never assume that authentication alone unlocks the vault.
-7. Do not use real payment-card data in tests or mock screenshots.
-8. Request security review before implementing full PAN storage.
+1. Never collect or store card PINs, OTPs, track data or net-banking passwords.
+2. Card number, CVV, expiry and name on card exist outside memory **only** inside the encrypted payload.
+3. Never log secrets, tokens, encryption keys, or card details.
+4. Never store plaintext sensitive card data in Supabase or local storage.
+5. Never ship a Supabase service-role key in the application.
+6. Never implement homemade cryptography.
+7. Never assume that authentication alone unlocks the vault.
+8. Do not use real payment-card data in tests or mock screenshots.
 
 ## 16.5 Implementation workflow
 
@@ -983,37 +1113,30 @@ If a design reference is missing, contradictory, or unclear, report the uncertai
 
 # 17. Open Decisions Before Production
 
-The following items still require confirmation:
+Resolved: full card number and CVV are stored (end-to-end encrypted), vault passphrase key model, due-date reminders, credit and debit cards.
 
+Still open:
+
+- Android package name (`android.package`), required before the first development build.
 - Final supported Android minimum version.
-- Whether full PAN storage is required.
-- Security and compliance review if full PAN is retained.
-- Vault key recovery and multi-device strategy.
-- Exact camera and OCR implementation.
-- NFC feasibility for target cards and devices.
-- Offline synchronization conflict policy.
-- Account deletion and backup deletion policy.
+- Auto-lock timeout (suggested: 5 minutes in background).
+- Whether to also store the statement date for credit cards.
+- BIN lookup provider (test 2–3 with real Indian BINs; binlist.net needs no key).
+- Offline support and sync conflict policy.
+- Account deletion policy (delete vault and cards).
+- Exact camera/OCR and NFC feasibility.
+- Independent security review before any wider distribution.
 - Final release and signing strategy.
 
 ---
 
-# 18. Immediate Next Step for Copilot
+# 18. Immediate Next Step
 
-The next task is **Design Analysis and UI Foundation**, not backend implementation.
+Authentication is complete. The next work is **Stage 0 — Foundation** of §15.1:
 
-Copilot should first:
+1. Commit the pending changes.
+2. Add the `profiles` table with RLS as the first Supabase migration.
+3. Choose `android.package` and run the app as a development build.
+4. Add the TanStack Query provider.
 
-1. Read this complete architecture document.
-2. Inspect `C:\personal\card-wallet\docs\design`.
-3. Identify all PNG and HTML files.
-4. Open and analyze each design reference.
-5. Create a design inventory showing the available screens.
-6. Extract the actual colors, typography, spacing, radii, and reusable components.
-7. Propose the design-token structure and reusable component list.
-8. Present the findings and implementation plan before making substantial UI changes.
-
-After the design analysis is reviewed, implement the screens one by one using the supplied designs.
-
-**Do not start Supabase integration, real card storage, or vault encryption as part of this design-analysis task.**
-
-The immediate objective is to establish a consistent, high-quality React Native UI that accurately follows the supplied screen designs.
+Then continue stage by stage. **Do not store any card data before Stage 2 is complete.**
