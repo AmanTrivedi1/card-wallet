@@ -26,3 +26,6 @@ export const MAX_NAME_ON_CARD_LENGTH = 26;
 
 /** Format version of the encrypted payload, stored in `schema_version`. */
 export const CARD_PAYLOAD_VERSION = 1;
+
+/** Quick-pick bill days on the Add card screen (design 08); "Other" allows any day. */
+export const BILL_DAY_PRESETS = [3, 5, 17, 22] as const;

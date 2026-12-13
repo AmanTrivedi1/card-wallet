@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
@@ -31,6 +32,7 @@ export default function HomeScreen() {
         Your secure wallet area starts here.
       </Text>
       {error ? <Notice className="mt-4" message={error} /> : null}
+      <Button className="mt-8" title="Add a card" onPress={() => router.push("/cards/add")} />
       <Button
         className="mt-8"
         title="Sign out"

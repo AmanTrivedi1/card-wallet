@@ -21,3 +21,19 @@ export const CARD_ERROR_MESSAGES = {
   decryptFailed:
     "We couldn't open this card's details. Lock and unlock your vault, then try again.",
 } as const;
+
+/** Copy for the card screens' loading, empty and result states. */
+export const CARD_SCREEN_MESSAGES = {
+  openingSavedCard: "Opening your saved card…",
+  cardUnavailableTitle: "Card unavailable",
+  cardNotFoundTitle: "Card not found",
+  cardNotFound: "We couldn't find this card in your vault.",
+  backToCards: "Back to my cards",
+  lookingUpBank: "Looking up your bank…",
+  encryptedBeforeSave: "Encrypted before it's saved",
+  savedSummary: (cardTitle: string, lastFour: string) =>
+    `${cardTitle} •• ${lastFour} is now in your vault.`,
+  reminderSummary: (daysBefore: number, dueDayOrdinal: string) =>
+    ` We'll remind you ${daysBefore} ${daysBefore === 1 ? "day" : "days"} before the ${dueDayOrdinal} every month.`,
+  billDateSummary: (dueDayOrdinal: string) => `Bill date · ${dueDayOrdinal}`,
+} as const;

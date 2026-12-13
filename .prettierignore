@@ -7,3 +7,4 @@ docs/design/
 package-lock.json
 expo-env.d.ts
 nativewind-env.d.ts
+supabase/.temp/

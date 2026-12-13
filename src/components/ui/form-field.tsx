@@ -7,6 +7,7 @@ import {
   type RefCallBack,
 } from "react-hook-form";
 import { Text, View } from "react-native";
+import { FieldLabel } from "@/components/ui/field-label";
 
 export type FormFieldInputProps = {
   value: string;
@@ -33,9 +34,7 @@ export function FormField<
 
   return (
     <View className="gap-2">
-      <Text className="font-body-semibold text-xs tracking-label text-muted-foreground uppercase">
-        {label}
-      </Text>
+      <FieldLabel label={label} />
       {children({
         value: field.value,
         onChangeText: field.onChange,

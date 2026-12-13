@@ -2,8 +2,13 @@ import {
   daysUntil,
   detectNetwork,
   formatCardNumber,
+  formatCardNumberPreview,
+  getFormattedCardNumberMaxLength,
+  keepDigits,
   formatExpiry,
   formatExpiryInput,
+  formatOrdinal,
+  getBinPrefill,
   getBinPrefix,
   getCvvLength,
   getLastFour,
@@ -78,9 +83,94 @@ describe("card numbers", () => {
     expect(formatCardNumber("41111")).toBe("4111 1");
   });
 
+  it("keeps only digits", () => {
+    expect(keepDigits(" 12-3a ")).toBe("123");
+  });
+
+  it("allows the longest number plus its spaces in the input", () => {
+    expect(getFormattedCardNumberMaxLength(VISA)).toBe(22); // up to 19 digits + 3 spaces
+    expect(getFormattedCardNumberMaxLength(AMEX)).toBe(17); // 15 digits + 2 spaces
+    expect(getFormattedCardNumberMaxLength(RUPAY)).toBe(19); // 16 digits + 3 spaces
+  });
+
+  it("formats masked preview numbers with network grouping", () => {
+    expect(formatCardNumberPreview("")).toBe("•••• •••• •••• ••••");
+    expect(formatCardNumberPreview("411111")).toBe("4111 11•• •••• ••••");
+    expect(formatCardNumberPreview("4111111111111111")).toBe("4111 1111 1111 1111");
+    expect(formatCardNumberPreview("378282")).toBe("3782 82•••• •••••");
+    expect(formatCardNumberPreview(AMEX)).toBe("3782 822463 10005");
+  });
+
   it("masks and extracts the last four", () => {
     expect(getLastFour("4111 1111 1111 1111")).toBe("1111");
     expect(maskCardNumber("1111")).toBe("•••• 1111");
+  });
+});
+
+describe("BIN prefill", () => {
+  const currentValues = { issuerName: "", cardName: "", cardType: "credit" as const };
+  const binInfo = {
+    issuerName: "Example Bank",
+    cardType: "debit" as const,
+    cardLevel: "Platinum",
+    network: "visa" as const,
+    country: "US",
+  };
+
+  it("fills empty untouched fields and maps card level to card name", () => {
+    expect(getBinPrefill(binInfo, currentValues, {})).toEqual({
+      issuerName: "Example Bank",
+      cardName: "Platinum",
+      cardType: "debit",
+    });
+  });
+
+  it("does not overwrite a field the user edited", () => {
+    expect(
+      getBinPrefill(
+        binInfo,
+        { issuerName: "My Bank", cardName: "Gold", cardType: "credit" },
+        {
+          issuerName: true,
+          cardName: true,
+          cardType: true,
+        },
+      ),
+    ).toEqual({});
+  });
+
+  it("ignores null BIN values", () => {
+    expect(
+      getBinPrefill(
+        { ...binInfo, issuerName: null, cardLevel: null, cardType: null },
+        currentValues,
+        {},
+      ),
+    ).toEqual({});
+  });
+
+  it("preserves string fields that already have values", () => {
+    expect(
+      getBinPrefill(binInfo, { ...currentValues, issuerName: "My Bank", cardName: "Gold" }, {}),
+    ).toEqual({ cardType: "debit" });
+  });
+});
+
+describe("formatOrdinal", () => {
+  it.each([
+    [1, "1st"],
+    [2, "2nd"],
+    [3, "3rd"],
+    [4, "4th"],
+    [11, "11th"],
+    [12, "12th"],
+    [13, "13th"],
+    [21, "21st"],
+    [22, "22nd"],
+    [23, "23rd"],
+    [31, "31st"],
+  ])("formats %i as %s", (day, expected) => {
+    expect(formatOrdinal(day)).toBe(expected);
   });
 });
 

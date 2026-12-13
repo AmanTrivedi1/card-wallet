@@ -411,7 +411,10 @@ src/
 │   │   ├── vault/setup.tsx           # Create passphrase + recovery key
 │   │   ├── vault/unlock.tsx          # Passphrase / fingerprint unlock
 │   │   ├── vault/recover.tsx         # Forgot passphrase: recovery key → new passphrase
-│   │   └── home.tsx                  # Reachable only when the vault is unlocked
+│   │   ├── home.tsx                  # Reachable only when the vault is unlocked
+│   │   └── cards/
+│   │       ├── add.tsx               # Add a card and live preview
+│   │       └── saved.tsx             # Saved-card confirmation
 │   ├── (auth)/                       # Signed-out screens (guarded)
 │   ├── _layout.tsx                   # Fonts, splash, providers, route guards
 │   ├── callback.tsx                  # Email link landing (unguarded)
@@ -421,12 +424,15 @@ src/
 │   └── ui/                           # Generic UI, no feature logic
 │       ├── back-button.tsx
 │       ├── button.tsx                # variants: primary, secondary, link
+│       ├── chip.tsx                  # Generic selectable pill
+│       ├── field-label.tsx           # Uppercase label (with optional hint) for fields and option groups
 │       ├── form-field.tsx            # label + input + error, wired to react-hook-form
 │       ├── form-screen.tsx           # Safe area + keyboard + scroll layout for forms
 │       ├── input.tsx                 # type: text, email, password (with show/hide)
 │       ├── notice.tsx
 │       ├── screen-actions.tsx        # Pins main actions to the bottom of a FormScreen
 │       ├── screen-heading.tsx        # Display heading with italic accent word
+│       ├── screen.tsx                # Safe area + scroll layout for screens without a form
 │       └── status-screen.tsx         # Full-screen loading / message / error state
 ├── features/
 │   └── auth/
@@ -441,15 +447,16 @@ src/
 │       ├── auth.service.ts           # Supabase Auth calls only
 │       ├── auth.types.ts             # Shared auth types
 │       └── auth.utils.ts             # Pure helpers: password strength, link parsing
-│   ├── cards/                        # Stages 3–4: data layer and BIN lookup (screens come in Stages 5–8)
-│   │   ├── hooks/                    # use-cards, use-card-mutations, use-card-secrets, use-bin-lookup
+│   ├── cards/                        # Encrypted card data and card screens
+│   │   ├── components/               # card-preview, network-mark, success-mark
+│   │   ├── hooks/                    # use-cards, use-card-mutations, use-card-secrets, use-bin-lookup, use-add-card-form
 │   │   ├── cards.constants.ts        # Networks, types, colors, limits
 │   │   ├── cards.bin.ts              # Best-effort BIN lookup via the Edge Function
 │   │   ├── cards.messages.ts         # User-facing card copy
 │   │   ├── cards.schemas.ts          # Add/edit form rules (Luhn, expiry, CVV, due day)
 │   │   ├── cards.service.ts          # CRUD on payment_cards; encrypts secrets
 │   │   ├── cards.types.ts            # PaymentCard, CardSecrets, PaymentCardInput, BinInfo
-│   │   └── cards.utils.ts            # Network detection (incl. RuPay), formatting, due dates
+│   │   └── cards.utils.ts            # Network detection, formatting, BIN prefill, due dates
 │   └── vault/
 │       ├── components/               # recovery-key-card
 │       ├── hooks/                    # use-vault-setup-form, use-vault-unlock-form, use-vault-recovery-form
@@ -562,7 +569,7 @@ src/
 │   │   ├── vault.schemas.ts           # Passphrase rules (zod)
 │   │   └── vault.types.ts
 │   └── cards/
-│       ├── components/                # card-preview, card-stack, network-logo, ...
+│       ├── components/                # card-preview, card-stack, network-mark, success-mark, ...
 │       ├── hooks/                     # use-cards, use-card, use-add-card-form, use-bin-lookup, ...
 │       ├── cards.constants.ts         # Networks, colors, reminder defaults
 │       ├── cards.messages.ts
@@ -570,7 +577,7 @@ src/
 │       ├── cards.service.ts           # CRUD on `payment_cards` (encrypts/decrypts via vault)
 │       ├── cards.types.ts             # PaymentCard, CardSecrets, ...
 │       └── cards.utils.ts             # Network detection, formatting, masking, next due date
-├── components/ui/                     # New generic pieces only when a 2nd use appears
+├── components/ui/                     # Generic pieces, including chip for selectable options
 └── lib/
     └── query-client.ts                # TanStack Query client
     └── clipboard.ts                   # Copy secrets, auto-clear after 30 s
@@ -1059,7 +1066,7 @@ before the next begins. Do not start work from a later stage early.
 | **2. Vault setup and unlock** ✅    | Passphrase setup, recovery key, biometric + passphrase unlock, auto-lock; signed-in users without an unlocked vault are sent to setup/unlock         | `features/vault/providers`, `hooks`, `components`, `app/(app)/vault/*`                                               | Set up, lock, unlock with fingerprint, unlock on a fresh install with the passphrase |
 | **3. Cards data layer** (no UI) ✅  | `payment_cards` table; types, schemas (Luhn, expiry, CVV), utils (network, formatting, masking, next due date); service with encryption; query hooks | `features/cards/cards.*.ts`, `hooks/use-cards.ts`, migration                                                         | Unit tests cover validation, utils and the encrypt-on-save path                      |
 | **4. BIN lookup** ✅                | Edge Function, `bin_cache`, `use-bin-lookup` hook                                                                                                    | `supabase/functions/bin-lookup/`, migration, `features/cards/cards.bin.ts`, `features/cards/hooks/use-bin-lookup.ts` | BIN metadata lookup is cached; failures fall back to manual entry                    |
-| **5. Add card**                     | Add-card screen (design 08) with live card preview, formatting, network logo, pre-fill; "Card saved" (09)                                            | `app/(app)/cards/add.tsx`, `saved.tsx`, `features/cards/components/card-preview.tsx`, `hooks/use-add-card-form.ts`   | A card is saved encrypted and shows on the saved screen                              |
+| **5. Add card** ✅                  | Add-card screen (design 08) with live card preview, formatting, network mark, pre-fill; "Card saved" (09)                                            | `app/(app)/cards/add.tsx`, `saved.tsx`, `features/cards/components/card-preview.tsx`, `hooks/use-add-card-form.ts`   | A card is saved encrypted and shows on the saved screen                              |
 | **6. Home**                         | Empty state (06) and card stack (07)                                                                                                                 | `app/(app)/home.tsx`, `features/cards/components/card-stack.tsx`                                                     | Saved cards list masked; empty state for new users                                   |
 | **7. Card details**                 | Reveal, copy with 30 s clipboard clear, screenshot blocking, edit, remove with confirmation (10)                                                     | `app/(app)/cards/[cardId]/*`                                                                                         | Copy works and clears; edit and remove update the list                               |
 | **8. Bills**                        | Upcoming due dates for credit cards (11)                                                                                                             | `app/(app)/bills.tsx`, `features/cards/components/bill-*`                                                            | Cards sorted by next due date                                                        |
@@ -1175,13 +1182,9 @@ Still open:
 
 # 18. Immediate Next Step
 
-**Stage 4 — BIN lookup** is implemented: a `bin_cache` migration with
-authenticated read-only access, the JWT-protected `bin-lookup` Edge Function,
-and a debounced `use-bin-lookup` hook that sends only a 6–8 digit BIN. Results
-are best-effort; a failed lookup leaves manual entry available.
+**Stage 5 — Add card** is implemented: the add-card form uses the Stage 4
+best-effort BIN lookup, previews the card without persisting secrets, saves the
+encrypted card payload, and shows confirmation using only saved metadata.
 
-Before Stage 5, the owner must apply
-`supabase/migrations/20261213110000_create_bin_cache.sql` and deploy the
-`bin-lookup` Edge Function (see [auth-setup.md](../auth-setup.md)).
-
-Next: **Stage 5 — Add card**.
+Next: **Stage 6 — Home** (empty state and card stack, replacing the placeholder
+home screen and its temporary “Add a card” button).

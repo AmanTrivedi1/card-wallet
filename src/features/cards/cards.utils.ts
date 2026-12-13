@@ -1,5 +1,5 @@
 import cardValidator from "card-validator";
-import type { CardNetwork } from "./cards.types";
+import type { BinInfo, CardNetwork, CardType } from "./cards.types";
 
 cardValidator.creditCardType.addCard({
   niceType: "RuPay",
@@ -25,13 +25,20 @@ const NETWORK_BY_TYPE: Record<string, CardNetwork> = {
 
 const DEFAULT_GAPS = [4, 8, 12];
 const DEFAULT_CVV_LENGTH = 3;
+const MAX_CARD_NUMBER_LENGTH = 19;
+const PREVIEW_CARD_NUMBER_LENGTH = 16;
 
-/** Keeps only digits: "4111 1111-1111" → "411111111111". */
-export function normalizeCardNumber(value: string): string {
+// ─── Card numbers ────────────────────────────────────────────────────────────
+
+/** Keeps only digits: "4111 1111-1111" → "411111111111". Also used for CVV and day inputs. */
+export function keepDigits(value: string): string {
   return value.replace(/\D/g, "");
 }
 
-/** Returns the first 8 digits, or the first 6 once at least 6 are available. */
+export function normalizeCardNumber(value: string): string {
+  return keepDigits(value);
+}
+
 export function getBinPrefix(number: string): string | null {
   const digits = normalizeCardNumber(number);
 
@@ -62,24 +69,47 @@ export function getCvvLength(number: string): number {
   return cardInfo(number)?.code.size ?? DEFAULT_CVV_LENGTH;
 }
 
-/** Longest length allowed for this number's network, for the input's maxLength. */
+/** Longest length allowed for this number's network. */
 export function getMaxCardNumberLength(number: string): number {
   const lengths = cardInfo(number)?.lengths;
-  return lengths ? Math.max(...lengths) : 19;
+  return lengths ? Math.max(...lengths) : MAX_CARD_NUMBER_LENGTH;
+}
+
+/** Characters allowed in the formatted number input: the longest number plus its spaces. */
+export function getFormattedCardNumberMaxLength(number: string): number {
+  const maxDigits = getMaxCardNumberLength(number);
+  const gaps = cardInfo(number)?.gaps ?? DEFAULT_GAPS;
+  return maxDigits + gaps.filter((gap) => gap < maxDigits).length;
+}
+
+/** Inserts a space before each gap position: groupDigits("41111111", [4]) → "4111 1111". */
+function groupDigits(characters: string, gaps: number[]): string {
+  return characters
+    .split("")
+    .map((character, index) => (gaps.includes(index) ? ` ${character}` : character))
+    .join("");
 }
 
 /** Groups digits the way the network prints them: "4111 1111 1111 1111", Amex "3782 822463 10005". */
 export function formatCardNumber(number: string): string {
   const digits = normalizeCardNumber(number);
-  const gaps = cardInfo(digits)?.gaps ?? DEFAULT_GAPS;
-  let formatted = "";
-  digits.split("").forEach((digit, index) => {
-    if (gaps.includes(index)) {
-      formatted += " ";
-    }
-    formatted += digit;
-  });
-  return formatted;
+  return groupDigits(digits, cardInfo(digits)?.gaps ?? DEFAULT_GAPS);
+}
+
+/**
+ * The live preview: typed digits, then bullets for the rest, grouped like the
+ * network prints it ("4111 11•• •••• ••••"). Uses the network's usual length
+ * (16 when allowed, otherwise its shortest).
+ */
+export function formatCardNumberPreview(number: string): string {
+  const digits = normalizeCardNumber(number);
+  const info = cardInfo(digits);
+  const lengths = info?.lengths ?? [PREVIEW_CARD_NUMBER_LENGTH];
+  const usualLength = lengths.includes(PREVIEW_CARD_NUMBER_LENGTH)
+    ? PREVIEW_CARD_NUMBER_LENGTH
+    : Math.min(...lengths);
+  const characters = digits.padEnd(Math.max(digits.length, usualLength), "•");
+  return groupDigits(characters, info?.gaps ?? DEFAULT_GAPS);
 }
 
 /** "•••• 1111" for lists and masked views. */
@@ -89,6 +119,41 @@ export function maskCardNumber(lastFour: string): string {
 
 export function getLastFour(number: string): string {
   return normalizeCardNumber(number).slice(-4);
+}
+
+// ─── BIN pre-fill ────────────────────────────────────────────────────────────
+
+type BinPrefillField = "issuerName" | "cardName" | "cardType";
+
+type BinPrefillValues = {
+  issuerName: string;
+  cardName: string;
+  cardType: CardType;
+};
+
+/** BIN lookup values for the fields the user hasn't edited (text fields: only when empty). */
+export function getBinPrefill(
+  binInfo: BinInfo | null,
+  currentValues: BinPrefillValues,
+  dirtyFields: Partial<Record<BinPrefillField, boolean>>,
+): Partial<BinPrefillValues> {
+  if (!binInfo) {
+    return {};
+  }
+
+  const prefill: Partial<BinPrefillValues> = {};
+
+  if (!dirtyFields.issuerName && !currentValues.issuerName && binInfo.issuerName) {
+    prefill.issuerName = binInfo.issuerName;
+  }
+  if (!dirtyFields.cardName && !currentValues.cardName && binInfo.cardLevel) {
+    prefill.cardName = binInfo.cardLevel;
+  }
+  if (!dirtyFields.cardType && binInfo.cardType) {
+    prefill.cardType = binInfo.cardType;
+  }
+
+  return prefill;
 }
 
 // ─── Expiry ──────────────────────────────────────────────────────────────────
@@ -118,7 +183,7 @@ export function formatExpiry(month: number, year: number): string {
 
 /** Adds the slash while typing: "082" → "08/2". */
 export function formatExpiryInput(value: string): string {
-  const digits = value.replace(/\D/g, "").slice(0, 4);
+  const digits = keepDigits(value).slice(0, 4);
   return digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
 }
 
@@ -147,4 +212,23 @@ export function getNextDueDate(dueDay: number, today = new Date()): Date {
 export function daysUntil(date: Date, today = new Date()): number {
   const msPerDay = 24 * 60 * 60 * 1000;
   return Math.round((startOfDay(date).getTime() - startOfDay(today).getTime()) / msPerDay);
+}
+
+/** Formats a day of the month as an English ordinal (for example, 21st). */
+export function formatOrdinal(day: number): string {
+  const remainder = day % 100;
+  if (remainder >= 11 && remainder <= 13) {
+    return `${day}th`;
+  }
+
+  switch (day % 10) {
+    case 1:
+      return `${day}st`;
+    case 2:
+      return `${day}nd`;
+    case 3:
+      return `${day}rd`;
+    default:
+      return `${day}th`;
+  }
 }

@@ -40,6 +40,8 @@ export default function AppLayout() {
       </Stack.Protected>
       <Stack.Protected guard={status === "unlocked"} redirectTo={target}>
         <Stack.Screen name="home" />
+        <Stack.Screen name="cards/add" />
+        <Stack.Screen name="cards/saved" />
       </Stack.Protected>
     </Stack>
   );
