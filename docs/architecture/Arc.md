@@ -410,6 +410,7 @@ src/
 │   ├── (app)/                        # Signed-in screens; _layout guards them by vault state
 │   │   ├── vault/setup.tsx           # Create passphrase + recovery key
 │   │   ├── vault/unlock.tsx          # Passphrase / fingerprint unlock
+│   │   ├── vault/recover.tsx         # Forgot passphrase: recovery key → new passphrase
 │   │   └── home.tsx                  # Reachable only when the vault is unlocked
 │   ├── (auth)/                       # Signed-out screens (guarded)
 │   ├── _layout.tsx                   # Fonts, splash, providers, route guards
@@ -442,7 +443,7 @@ src/
 │       └── auth.utils.ts             # Pure helpers: password strength, link parsing
 │   └── vault/
 │       ├── components/               # recovery-key-card
-│       ├── hooks/                    # use-vault-setup-form, use-vault-unlock-form
+│       ├── hooks/                    # use-vault-setup-form, use-vault-unlock-form, use-vault-recovery-form
 │       ├── providers/
 │       │   └── vault-provider.tsx    # VaultProvider + useVault: lock state, key in memory
 │       ├── vault.constants.ts        # Passphrase length, auto-lock time
@@ -783,6 +784,7 @@ card payload ──AES-256-GCM with vault key, fresh nonce──► encrypted_pa
 3. **Unlock on a new device:** log in, enter the passphrase, unwrap the vault key.
 4. **Daily unlock:** after a passphrase unlock, the vault key is kept in Expo SecureStore (Android Keystore) behind biometric authentication, so fingerprint/face unlocks the vault.
 5. **Change passphrase:** re-wrap the same vault key; card records do not need re-encryption.
+6. **Forgot passphrase:** on the unlock screen, "Forgot passphrase?" asks for the recovery key, checks it on the device, then sets a new passphrase (same vault key, new salt). The recovery key keeps working afterwards.
 
 ## 8.2 Security requirements
 
@@ -848,18 +850,19 @@ Add each dependency only when its feature is implemented.
 
 # 10. Navigation and Screen Inventory
 
-| Route                                                  | Design | Purpose                                     |
-| ------------------------------------------------------ | ------ | ------------------------------------------- |
-| `(auth)/welcome`, `login`, `signup`, `forgot-password` | 02–04  | Authentication (done)                       |
-| `(app)/vault/setup`                                    | —      | Create vault passphrase + show recovery key |
-| `(app)/vault/unlock`                                   | —      | Unlock with biometrics or passphrase        |
-| `(app)/home`                                           | 06, 07 | Wallet home: empty state or card stack      |
-| `(app)/cards/add`                                      | 08     | Add card                                    |
-| `(app)/cards/saved`                                    | 09     | Card saved confirmation                     |
-| `(app)/cards/[cardId]`                                 | 10     | Card details: reveal, copy, remove          |
-| `(app)/cards/[cardId]/edit`                            | 10     | Edit card                                   |
-| `(app)/bills`                                          | 11     | Upcoming due dates                          |
-| `(app)/profile`                                        | 12, 13 | Profile, settings, log out                  |
+| Route                                                  | Design | Purpose                                              |
+| ------------------------------------------------------ | ------ | ---------------------------------------------------- |
+| `(auth)/welcome`, `login`, `signup`, `forgot-password` | 02–04  | Authentication (done)                                |
+| `(app)/vault/setup`                                    | —      | Create vault passphrase + show recovery key          |
+| `(app)/vault/unlock`                                   | —      | Unlock with biometrics or passphrase                 |
+| `(app)/vault/recover`                                  | —      | Forgot passphrase: recovery key, then new passphrase |
+| `(app)/home`                                           | 06, 07 | Wallet home: empty state or card stack               |
+| `(app)/cards/add`                                      | 08     | Add card                                             |
+| `(app)/cards/saved`                                    | 09     | Card saved confirmation                              |
+| `(app)/cards/[cardId]`                                 | 10     | Card details: reveal, copy, remove                   |
+| `(app)/cards/[cardId]/edit`                            | 10     | Edit card                                            |
+| `(app)/bills`                                          | 11     | Upcoming due dates                                   |
+| `(app)/profile`                                        | 12, 13 | Profile, settings, log out                           |
 
 The designs have no vault setup/unlock screens yet; build them in the same visual style.
 
@@ -1160,11 +1163,9 @@ Still open:
 
 # 18. Immediate Next Step
 
-Stages 0–2 are done and verified on the Android emulator (EAS development build):
-foundation (profiles, dev build, TanStack Query) and the vault (crypto core,
-`vaults` table, setup, unlock, auto-lock).
+Stages 0–2 are done and verified on the Android emulator (EAS development build).
+The "Forgot passphrase? Use recovery key" flow is built and unit-tested; verify it
+on a device (unlock screen → Forgot passphrase? → recovery key → new passphrase).
 
-Next:
-
-1. **Vault follow-up:** "Forgot passphrase? Use recovery key" (unwrap with the recovery key, then set a new passphrase).
-2. **Stage 3 — Cards data layer** (§15.1): `payment_cards` table, types, schemas, utils, encrypted service, query hooks.
+Next: **Stage 3 — Cards data layer** (§15.1): `payment_cards` table, types,
+schemas, utils, encrypted service, query hooks.

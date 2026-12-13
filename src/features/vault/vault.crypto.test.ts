@@ -127,3 +127,35 @@ describe("recovery key", () => {
     );
   });
 });
+
+describe("passphrase reset with the recovery key", () => {
+  it("lets the new passphrase in, keeps the old one out, and keeps the recovery key working", async () => {
+    const vaultKey = generateVaultKey();
+    const recoveryKey = generateRecoveryKey();
+    const oldParams = fastParams();
+    const recoveryWrapped = wrapKey(deriveKeyFromRecoveryKey(recoveryKey), vaultKey);
+    const oldWrapped = wrapKey(
+      await deriveKeyFromPassphrase("old passphrase", oldParams),
+      vaultKey,
+    );
+
+    // Reset: unwrap with the recovery key, re-wrap with a new passphrase and salt.
+    const recovered = unwrapKey(deriveKeyFromRecoveryKey(recoveryKey), recoveryWrapped);
+    const newParams = fastParams();
+    const newWrapped = wrapKey(
+      await deriveKeyFromPassphrase("brand new passphrase", newParams),
+      recovered,
+    );
+
+    expect(
+      unwrapKey(await deriveKeyFromPassphrase("brand new passphrase", newParams), newWrapped),
+    ).toEqual(vaultKey);
+    const oldKeyWithNewSalt = await deriveKeyFromPassphrase("old passphrase", newParams);
+    expect(() => unwrapKey(oldKeyWithNewSalt, newWrapped)).toThrow(VaultDecryptError);
+    expect(unwrapKey(deriveKeyFromRecoveryKey(recoveryKey), recoveryWrapped)).toEqual(vaultKey);
+    // Data encrypted before the reset is still readable: the vault key didn't change.
+    const before = encryptText(vaultKey, "card data");
+    expect(decryptText(recovered, before)).toBe("card data");
+    expect(oldWrapped.ciphertext).not.toBe(newWrapped.ciphertext);
+  });
+});

@@ -30,7 +30,7 @@ import {
   setBiometricVaultKeyFlag,
 } from "@/features/vault/vault.key-storage";
 import { VAULT_ERROR_MESSAGES } from "@/features/vault/vault.messages";
-import { fetchVault, insertVault } from "@/features/vault/vault.service";
+import { fetchVault, insertVault, updateVaultPassphrase } from "@/features/vault/vault.service";
 import type { VaultRecord, VaultStatus } from "@/features/vault/vault.types";
 
 export type VaultResult = { ok: true } | { ok: false; error: string };
@@ -43,6 +43,10 @@ export type VaultContextValue = {
   createVault: (passphrase: string, recoveryKey: string) => Promise<VaultResult>;
   unlockWithPassphrase: (passphrase: string) => Promise<VaultResult>;
   unlockWithBiometrics: () => Promise<VaultResult>;
+  /** Checks that a recovery key opens this vault, without unlocking it. */
+  checkRecoveryKey: (recoveryKey: string) => VaultResult;
+  /** Unlocks with the recovery key and replaces the passphrase. */
+  resetPassphrase: (recoveryKey: string, newPassphrase: string) => Promise<VaultResult>;
   lock: () => void;
   /** Reloads the vault after a loading error. */
   retry: () => void;
@@ -248,6 +252,60 @@ export function VaultProvider({ children }: PropsWithChildren) {
     return { ok: true };
   };
 
+  const unwrapWithRecoveryKey = (recoveryKey: string): Uint8Array => {
+    if (!vault) {
+      throw new Error("No vault loaded.");
+    }
+    return unwrapKey(deriveKeyFromRecoveryKey(recoveryKey), vault.recoveryWrappedVaultKey);
+  };
+
+  const checkRecoveryKey = (recoveryKey: string): VaultResult => {
+    try {
+      unwrapWithRecoveryKey(recoveryKey);
+      return { ok: true };
+    } catch (error) {
+      return {
+        ok: false,
+        error:
+          error instanceof VaultDecryptError
+            ? VAULT_ERROR_MESSAGES.wrongRecoveryKey
+            : VAULT_ERROR_MESSAGES.loadFailed,
+      };
+    }
+  };
+
+  const resetPassphrase = async (
+    recoveryKey: string,
+    newPassphrase: string,
+  ): Promise<VaultResult> => {
+    if (!userId) {
+      return { ok: false, error: VAULT_ERROR_MESSAGES.resetFailed };
+    }
+
+    let vaultKey: Uint8Array;
+    try {
+      vaultKey = unwrapWithRecoveryKey(recoveryKey);
+    } catch {
+      return { ok: false, error: VAULT_ERROR_MESSAGES.wrongRecoveryKey };
+    }
+
+    try {
+      // Same vault key, new passphrase: card data never needs re-encrypting.
+      const kdfParams = createKdfParams();
+      const passphraseKey = await deriveKeyFromPassphrase(newPassphrase, kdfParams);
+      const record = await updateVaultPassphrase({
+        userId,
+        kdfParams,
+        wrappedVaultKey: wrapKey(passphraseKey, vaultKey),
+      });
+      updateLoaded({ vault: record });
+      await finishUnlock(vaultKey, !hasBiometricKey);
+      return { ok: true };
+    } catch {
+      return { ok: false, error: VAULT_ERROR_MESSAGES.resetFailed };
+    }
+  };
+
   const lock = () => {
     vaultKeyRef.current = null;
     setUnlockedUserId(null);
@@ -266,6 +324,8 @@ export function VaultProvider({ children }: PropsWithChildren) {
     createVault,
     unlockWithPassphrase,
     unlockWithBiometrics,
+    checkRecoveryKey,
+    resetPassphrase,
     lock,
     retry: () => setLoadAttempt((attempt) => attempt + 1),
     getVaultKey,

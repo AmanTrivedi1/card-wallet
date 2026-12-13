@@ -1,8 +1,10 @@
 import { z } from "zod";
 import { MIN_PASSPHRASE_LENGTH } from "./vault.constants";
+import { isRecoveryKeyFormat } from "./vault.crypto";
 import { VAULT_VALIDATION_MESSAGES } from "./vault.messages";
 
-export const vaultSetupSchema = z
+/** A new passphrase plus its confirmation: vault setup and passphrase reset. */
+export const newPassphraseSchema = z
   .object({
     passphrase: z
       .string()
@@ -15,9 +17,21 @@ export const vaultSetupSchema = z
     path: ["confirmation"],
   });
 
+export const vaultSetupSchema = newPassphraseSchema;
+
 export const vaultUnlockSchema = z.object({
   passphrase: z.string().min(1, VAULT_VALIDATION_MESSAGES.passphraseRequired),
 });
 
+export const recoveryKeySchema = z.object({
+  recoveryKey: z
+    .string()
+    .trim()
+    .min(1, VAULT_VALIDATION_MESSAGES.recoveryKeyRequired)
+    .refine(isRecoveryKeyFormat, VAULT_VALIDATION_MESSAGES.recoveryKeyInvalid),
+});
+
+export type NewPassphraseFormValues = z.infer<typeof newPassphraseSchema>;
+export type RecoveryKeyFormValues = z.infer<typeof recoveryKeySchema>;
 export type VaultSetupFormValues = z.infer<typeof vaultSetupSchema>;
 export type VaultUnlockFormValues = z.infer<typeof vaultUnlockSchema>;

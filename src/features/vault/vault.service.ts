@@ -79,3 +79,32 @@ export async function insertVault(vault: NewVault): Promise<VaultRecord> {
 
   return toRecord(data);
 }
+
+type PassphraseChange = {
+  userId: string;
+  kdfParams: KdfParams;
+  wrappedVaultKey: EncryptedData;
+};
+
+/**
+ * Replaces the passphrase-wrapped copy of the vault key (after a recovery or
+ * passphrase change). The vault key itself, and the recovery copy, stay the same.
+ */
+export async function updateVaultPassphrase(change: PassphraseChange): Promise<VaultRecord> {
+  const { data, error } = await supabase
+    .from("vaults")
+    .update({
+      kdf_params: change.kdfParams,
+      wrapped_vault_key: change.wrappedVaultKey.ciphertext,
+      wrapped_vault_key_nonce: change.wrappedVaultKey.nonce,
+    })
+    .eq("user_id", change.userId)
+    .select()
+    .single<VaultRow>();
+
+  if (error) {
+    throw error;
+  }
+
+  return toRecord(data);
+}

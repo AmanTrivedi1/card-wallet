@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/ui/form-field";
@@ -63,6 +64,11 @@ export default function VaultUnlockScreen() {
             onPress={() => void unlockWithFingerprint()}
           />
         ) : null}
+        <Button
+          variant="link"
+          title="Forgot passphrase?"
+          onPress={() => router.push("/vault/recover")}
+        />
         <Button variant="link" title="Sign out" onPress={() => void signOut()} />
       </ScreenActions>
     </FormScreen>

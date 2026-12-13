@@ -36,6 +36,7 @@ export default function AppLayout() {
       </Stack.Protected>
       <Stack.Protected guard={status === "locked"} redirectTo={target}>
         <Stack.Screen name="vault/unlock" />
+        <Stack.Screen name="vault/recover" />
       </Stack.Protected>
       <Stack.Protected guard={status === "unlocked"} redirectTo={target}>
         <Stack.Screen name="home" />
