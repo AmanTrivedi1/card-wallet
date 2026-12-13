@@ -1,0 +1,65 @@
+import { ActivityIndicator, Text, View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { FieldLabel } from "@/components/ui/field-label";
+import { Notice } from "@/components/ui/notice";
+import { Screen } from "@/components/ui/screen";
+import {
+  CARD_BILLS_MESSAGES,
+  CARD_ERROR_MESSAGES,
+  CARD_HOME_MESSAGES,
+} from "@/features/cards/cards.messages";
+import { BillReminderNote } from "@/features/cards/components/bill-reminder-note";
+import { BillRow } from "@/features/cards/components/bill-row";
+import { useBills } from "@/features/cards/hooks/use-bills";
+
+export default function BillsScreen() {
+  const { monthLabel, bills, reminderDays, isLoading, isError, retry, openCard } = useBills();
+
+  return (
+    <Screen contentClassName="pt-6 pb-32">
+      <Text className="font-body text-caption text-muted-foreground">{monthLabel}</Text>
+      <Text className="mt-1 font-display text-display-sm tracking-display text-foreground">
+        {CARD_BILLS_MESSAGES.titleStart}
+        <Text className="font-display-italic text-accent">{CARD_BILLS_MESSAGES.titleAccent}</Text>
+      </Text>
+
+      {isLoading ? (
+        <View className="mt-10 items-center gap-3">
+          <ActivityIndicator className="text-accent" />
+          <Text className="font-body text-sm text-muted-foreground">
+            {CARD_HOME_MESSAGES.loading}
+          </Text>
+        </View>
+      ) : isError ? (
+        <View className="mt-8 gap-4">
+          <Notice message={CARD_ERROR_MESSAGES.loadFailed} />
+          <Button variant="secondary" title="Try again" onPress={retry} />
+        </View>
+      ) : bills.length === 0 ? (
+        <View className="mt-10 items-center gap-2 px-4">
+          <Text className="text-center font-display text-display-sm text-foreground">
+            {CARD_BILLS_MESSAGES.emptyTitle}
+          </Text>
+          <Text className="text-center font-body text-sm text-muted-foreground">
+            {CARD_BILLS_MESSAGES.emptyBody}
+          </Text>
+        </View>
+      ) : (
+        <>
+          <FieldLabel className="mt-7 mb-3" label={CARD_BILLS_MESSAGES.comingUp} />
+          <View className="gap-2.5">
+            {bills.map((bill) => (
+              <BillRow
+                key={bill.card.id}
+                bill={bill}
+                isNext={bill.daysUntil === bills[0]?.daysUntil}
+                onPress={() => openCard(bill.card.id)}
+              />
+            ))}
+          </View>
+          <BillReminderNote className="mt-4" reminderDays={reminderDays} />
+        </>
+      )}
+    </Screen>
+  );
+}

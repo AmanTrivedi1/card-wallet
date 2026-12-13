@@ -2,6 +2,7 @@ import { Eye, EyeOff, Pencil, Trash2 } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
+import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import {
@@ -31,8 +32,12 @@ export function CardDetailsView({ card, details }: CardDetailsViewProps) {
     copiedField,
     error,
     openEdit,
-    confirmRemove,
+    isRemoveOpen,
+    openRemove,
+    closeRemove,
+    removeCard,
     isRemoving,
+    removeMessage,
   } = details;
   const face = useCardFaceDetails(card);
   const maskedNumber = maskCardNumberLong(card.lastFour);
@@ -153,10 +158,29 @@ export function CardDetailsView({ card, details }: CardDetailsViewProps) {
           variant="destructive"
           icon={Trash2}
           title={CARD_DETAILS_MESSAGES.removeCard}
-          loading={isRemoving}
-          onPress={confirmRemove}
+          onPress={openRemove}
         />
       </View>
+
+      <ConfirmSheet
+        isOpen={isRemoveOpen}
+        onClose={closeRemove}
+        onConfirm={removeCard}
+        icon={Trash2}
+        title={
+          <>
+            {CARD_DETAILS_MESSAGES.removeTitleStart}
+            <Text className="font-display-italic text-accent">
+              {CARD_DETAILS_MESSAGES.removeTitleAccent}
+            </Text>
+            {CARD_DETAILS_MESSAGES.removeTitleEnd}
+          </>
+        }
+        message={removeMessage}
+        confirmLabel={CARD_DETAILS_MESSAGES.removeConfirm}
+        cancelLabel={CARD_DETAILS_MESSAGES.cancel}
+        isConfirming={isRemoving}
+      />
     </Screen>
   );
 }

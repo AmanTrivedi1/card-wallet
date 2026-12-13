@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { usePreventScreenCapture } from "expo-screen-capture";
 import { useEffect, useState } from "react";
-import { Alert, AppState } from "react-native";
+import { AppState } from "react-native";
 import { REVEAL_TIMEOUT_MS } from "@/features/cards/cards.constants";
 import { CARD_DETAILS_MESSAGES, CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
 import type { CardSecrets } from "@/features/cards/cards.types";
@@ -22,6 +22,7 @@ export function useCardDetails(cardId: string) {
   const deleteCard = useDeleteCard();
   const [revealed, setRevealed] = useState<CardSecrets | null>(null);
   const [actionError, setActionError] = useState<string>();
+  const [isRemoveOpen, setIsRemoveOpen] = useState(false);
 
   // Hide revealed details again after a while…
   useEffect(() => {
@@ -58,33 +59,19 @@ export function useCardDetails(cardId: string) {
     }
   };
 
-  const removeCard = async (id: string) => {
-    setActionError(undefined);
-    try {
-      await deleteCard.mutateAsync(id);
-      router.dismissTo("/home");
-    } catch {
-      setActionError(CARD_ERROR_MESSAGES.deleteFailed);
-    }
-  };
-
-  const confirmRemove = () => {
+  const removeCard = async () => {
     if (!card) {
       return;
     }
-    const cardTitle = [card.issuerName, card.cardName].filter(Boolean).join(" ");
-    Alert.alert(
-      CARD_DETAILS_MESSAGES.removeTitle,
-      CARD_DETAILS_MESSAGES.removeBody(cardTitle, card.lastFour),
-      [
-        { text: CARD_DETAILS_MESSAGES.cancel, style: "cancel" },
-        {
-          text: CARD_DETAILS_MESSAGES.removeConfirm,
-          style: "destructive",
-          onPress: () => void removeCard(card.id),
-        },
-      ],
-    );
+    setActionError(undefined);
+    try {
+      await deleteCard.mutateAsync(card.id);
+      setIsRemoveOpen(false);
+      router.dismissTo("/home");
+    } catch {
+      setIsRemoveOpen(false);
+      setActionError(CARD_ERROR_MESSAGES.deleteFailed);
+    }
   };
 
   return {
@@ -97,8 +84,17 @@ export function useCardDetails(cardId: string) {
     copiedField: copied && copied.cardId === cardId ? copied.field : null,
     error: actionError ?? copyError,
     openEdit: () => router.push({ pathname: "/cards/edit/[cardId]", params: { cardId } }),
-    confirmRemove,
+    isRemoveOpen,
+    openRemove: () => setIsRemoveOpen(true),
+    closeRemove: () => setIsRemoveOpen(false),
+    removeCard: () => void removeCard(),
     isRemoving: deleteCard.isPending,
+    removeMessage: card
+      ? CARD_DETAILS_MESSAGES.removeBody(
+          [card.issuerName, card.cardName].filter(Boolean).join(" "),
+          card.lastFour,
+        )
+      : "",
   };
 }
 

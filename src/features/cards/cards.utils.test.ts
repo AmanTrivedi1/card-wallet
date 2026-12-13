@@ -9,7 +9,10 @@ import {
   pickNextCardColor,
   formatDayMonth,
   formatDaysUntil,
+  formatMonthYear,
+  getSharedReminderDays,
   getUpcomingBill,
+  getUpcomingBills,
   maskCardNumberLong,
   getFormattedCardNumberMaxLength,
   keepDigits,
@@ -317,5 +320,58 @@ describe("display helpers", () => {
     expect(getCardDetailValue(secrets, "number")).toBe("4111111111111111");
     expect(getCardDetailValue(secrets, "cvv")).toBe("123");
     expect(getCardDetailValue(secrets, "expiry")).toBe("08/29");
+  });
+});
+
+describe("bills helpers", () => {
+  const today = new Date(2026, 11, 13); // Sunday 13 Dec 2026
+  const card = (overrides: Partial<PaymentCard>): PaymentCard => ({
+    id: "card",
+    cardType: "credit",
+    issuerName: "Example Bank",
+    cardName: null,
+    network: "visa",
+    lastFour: "1111",
+    color: "graphite",
+    dueDay: 17,
+    reminderEnabled: true,
+    reminderDaysBefore: 2,
+    encryptedSecrets: {} as PaymentCard["encryptedSecrets"],
+    keyVersion: 1,
+    schemaVersion: 1,
+    createdAt: "",
+    updatedAt: "",
+    ...overrides,
+  });
+
+  it("lists credit card bills soonest first, skipping debit cards and cards without a day", () => {
+    const bills = getUpcomingBills(
+      [
+        card({ id: "late", dueDay: 28 }),
+        card({ id: "debit", cardType: "debit", dueDay: 14 }),
+        card({ id: "none", dueDay: null }),
+        card({ id: "next-month", dueDay: 5 }),
+        card({ id: "soon", dueDay: 17 }),
+      ],
+      today,
+    );
+    expect(bills.map((bill) => [bill.card.id, bill.daysUntil])).toEqual([
+      ["soon", 4],
+      ["late", 15],
+      ["next-month", 23],
+    ]);
+  });
+
+  it("formats the month and year", () => {
+    expect(formatMonthYear(today)).toBe("December 2026");
+  });
+
+  it("finds the shared reminder lead time", () => {
+    expect(getSharedReminderDays([card({}), card({ id: "b" })])).toBe(2);
+    expect(getSharedReminderDays([card({}), card({ id: "b", reminderDaysBefore: 3 })])).toBe(
+      "mixed",
+    );
+    expect(getSharedReminderDays([card({ reminderEnabled: false })])).toBeNull();
+    expect(getSharedReminderDays([])).toBeNull();
   });
 });

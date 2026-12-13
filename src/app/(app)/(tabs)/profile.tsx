@@ -1,0 +1,84 @@
+import { LogOut } from "lucide-react-native";
+import { Text, View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { ConfirmSheet } from "@/components/ui/confirm-sheet";
+import { FieldLabel } from "@/components/ui/field-label";
+import { Screen } from "@/components/ui/screen";
+import { SettingsRow } from "@/components/ui/settings-row";
+import { useProfile } from "@/features/profile/hooks/use-profile";
+import { PROFILE_MESSAGES } from "@/features/profile/profile.messages";
+
+export default function ProfileScreen() {
+  const {
+    fullName,
+    initials,
+    email,
+    lockVault,
+    isLogOutOpen,
+    openLogOut,
+    closeLogOut,
+    logOut,
+    versionLabel,
+  } = useProfile();
+
+  return (
+    <Screen contentClassName="pt-6 pb-32">
+      <View className="flex-row items-center gap-4 rounded-2xl border border-border bg-card p-5">
+        <View className="size-16 items-center justify-center rounded-full border border-accent/50 bg-raised">
+          <Text className="font-body-semibold text-lg text-accent">{initials}</Text>
+        </View>
+        <View className="min-w-0 flex-1">
+          <Text
+            className="font-display text-display-sm tracking-display text-foreground"
+            numberOfLines={1}
+          >
+            {fullName}
+          </Text>
+          <Text className="font-body text-sm text-muted-foreground" numberOfLines={1}>
+            {email}
+          </Text>
+        </View>
+      </View>
+
+      <FieldLabel className="mt-7 mb-3" label={PROFILE_MESSAGES.security} />
+      <View className="overflow-hidden rounded-xl border border-border bg-card">
+        <SettingsRow label={PROFILE_MESSAGES.lockVault} onPress={lockVault} />
+        <SettingsRow
+          hasDivider
+          label={PROFILE_MESSAGES.autoLock}
+          value={PROFILE_MESSAGES.autoLockValue}
+        />
+      </View>
+
+      <Button
+        className="mt-7"
+        variant="destructive"
+        icon={LogOut}
+        title={PROFILE_MESSAGES.logOut}
+        onPress={openLogOut}
+      />
+      <Text className="mt-4 text-center font-body text-caption text-muted-foreground">
+        {versionLabel}
+      </Text>
+
+      <ConfirmSheet
+        isOpen={isLogOutOpen}
+        onClose={closeLogOut}
+        onConfirm={logOut}
+        icon={LogOut}
+        title={
+          <>
+            {PROFILE_MESSAGES.logOutTitleStart}
+            <Text className="font-display-italic text-accent">
+              {PROFILE_MESSAGES.logOutTitleAccent}
+            </Text>
+            {PROFILE_MESSAGES.logOutTitleEnd}
+          </>
+        }
+        message={PROFILE_MESSAGES.logOutBody}
+        confirmLabel={PROFILE_MESSAGES.logOut}
+        cancelLabel={PROFILE_MESSAGES.stayLoggedIn}
+      />
+    </Screen>
+  );
+}

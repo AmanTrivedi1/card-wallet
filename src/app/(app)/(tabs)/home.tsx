@@ -27,18 +27,19 @@ export default function HomeScreen() {
     nextBillLabel,
     openAddCard,
     openCard,
-    openAccountMenu,
+    openProfile,
+    sendTestNotification,
   } = useWalletHome();
   const hasCards = cards.length > 0;
 
   return (
-    <Screen contentClassName="pt-6">
+    <Screen contentClassName="pt-6 pb-32">
       <WalletHeader
         greeting={greeting}
         firstName={firstName}
         initials={initials}
         onAddPress={hasCards ? openAddCard : undefined}
-        onAvatarPress={openAccountMenu}
+        onAvatarPress={openProfile}
       />
 
       {isLoading ? (
@@ -81,6 +82,14 @@ export default function HomeScreen() {
               />
             ))}
           </View>
+
+          {__DEV__ ? (
+            <Button
+              variant="link"
+              title={CARD_HOME_MESSAGES.testNotification}
+              onPress={sendTestNotification}
+            />
+          ) : null}
         </>
       )}
     </Screen>

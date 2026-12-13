@@ -1,0 +1,43 @@
+import { Tabs } from "expo-router/js-tabs";
+import { CalendarDays, CreditCard, UserRound } from "lucide-react-native";
+import { TabBar } from "@/components/ui/tab-bar";
+import { TAB_LABELS } from "@/lib/navigation.messages";
+import { COLORS } from "@/lib/theme";
+
+/** The signed-in, unlocked app: Cards, Bills and Profile tabs. */
+export default function TabsLayout() {
+  return (
+    <Tabs
+      tabBar={(props) => <TabBar {...props} />}
+      screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: COLORS.background } }}
+    >
+      <Tabs.Screen
+        name="home"
+        options={{
+          title: TAB_LABELS.cards,
+          tabBarIcon: ({ color, size }) => (
+            <CreditCard color={color} size={size} strokeWidth={1.8} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="bills"
+        options={{
+          title: TAB_LABELS.bills,
+          tabBarIcon: ({ color, size }) => (
+            <CalendarDays color={color} size={size} strokeWidth={1.8} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: TAB_LABELS.profile,
+          tabBarIcon: ({ color, size }) => (
+            <UserRound color={color} size={size} strokeWidth={1.8} />
+          ),
+        }}
+      />
+    </Tabs>
+  );
+}

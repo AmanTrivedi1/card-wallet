@@ -32,3 +32,12 @@ export const AUTH_FALLBACK_MESSAGES = {
   updatePassword: "We couldn't update your password. Try again.",
   authLink: AUTH_ERROR_MESSAGES.invalidLink,
 } as const;
+
+/** Intro screen (design 01), the first screen signed-out users see. */
+export const INTRO_MESSAGES = {
+  appName: "card wallet",
+  taglineFirst: "every card you own.",
+  taglineSecond: "locked, organised, never late.",
+  getStarted: "Get started",
+  securityNote: "AES-256 encrypted · only you hold the key",
+} as const;

@@ -1,7 +1,7 @@
 import { Stack } from "expo-router";
 
 export const unstable_settings = {
-  anchor: "welcome",
+  anchor: "intro",
 };
 
 export default function AuthLayout() {

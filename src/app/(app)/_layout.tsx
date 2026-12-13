@@ -29,7 +29,7 @@ export default function AppLayout() {
 
   // Where to send the user when the screen they're on stops being allowed.
   const target =
-    status === "needs-setup" ? "vault/setup" : status === "locked" ? "vault/unlock" : "home";
+    status === "needs-setup" ? "vault/setup" : status === "locked" ? "vault/unlock" : "(tabs)";
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
@@ -41,7 +41,7 @@ export default function AppLayout() {
         <Stack.Screen name="vault/recover" />
       </Stack.Protected>
       <Stack.Protected guard={status === "unlocked"} redirectTo={target}>
-        <Stack.Screen name="home" />
+        <Stack.Screen name="(tabs)" />
         <Stack.Screen name="cards/add" />
         <Stack.Screen name="cards/saved" />
         <Stack.Screen name="cards/[cardId]" />

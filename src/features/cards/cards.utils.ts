@@ -256,6 +256,25 @@ export function formatDaysUntil(days: number): string {
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const FULL_MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** 13 Dec 2026 → "December 2026". */
+export function formatMonthYear(date: Date): string {
+  return `${FULL_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+}
 
 /** 17 Dec 2026 → "17 Dec". */
 export function formatDayMonth(date: Date): string {
@@ -273,22 +292,36 @@ export type UpcomingBill = {
   daysUntil: number;
 };
 
-/** The credit card whose next due date comes soonest, or null if none has a due day. */
+/** Credit cards with a bill day, by next due date (soonest first). */
+export function getUpcomingBills(cards: PaymentCard[], today = new Date()): UpcomingBill[] {
+  return cards
+    .filter((card) => card.cardType === "credit" && card.dueDay !== null)
+    .map((card) => {
+      const dueDate = getNextDueDate(card.dueDay!, today);
+      return { card, dueDate, daysUntil: daysUntil(dueDate, today) };
+    })
+    .sort((a, b) => a.daysUntil - b.daysUntil);
+}
+
+/** The credit card with the soonest bill, or null when no card has a bill day. */
 export function getUpcomingBill(cards: PaymentCard[], today = new Date()): UpcomingBill | null {
-  let upcoming: UpcomingBill | null = null;
+  return getUpcomingBills(cards, today)[0] ?? null;
+}
 
-  for (const card of cards) {
-    if (card.cardType !== "credit" || card.dueDay === null) {
-      continue;
-    }
-    const dueDate = getNextDueDate(card.dueDay, today);
-    const days = daysUntil(dueDate, today);
-    if (!upcoming || days < upcoming.daysUntil) {
-      upcoming = { card, dueDate, daysUntil: days };
-    }
+/**
+ * The reminder lead time shared by every bill with a reminder: a number of days,
+ * "mixed" when cards differ, or null when no bill has a reminder.
+ */
+export function getSharedReminderDays(cards: PaymentCard[]): number | "mixed" | null {
+  const days = new Set(
+    cards
+      .filter((card) => card.cardType === "credit" && card.dueDay !== null && card.reminderEnabled)
+      .map((card) => card.reminderDaysBefore),
+  );
+  if (days.size === 0) {
+    return null;
   }
-
-  return upcoming;
+  return days.size === 1 ? [...days][0]! : "mixed";
 }
 
 // ─── Display helpers ─────────────────────────────────────────────────────────

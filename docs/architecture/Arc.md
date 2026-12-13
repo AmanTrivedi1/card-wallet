@@ -411,7 +411,11 @@ src/
 │   │   ├── vault/setup.tsx           # Create passphrase + recovery key
 │   │   ├── vault/unlock.tsx          # Passphrase / fingerprint unlock
 │   │   ├── vault/recover.tsx         # Forgot passphrase: recovery key → new passphrase
-│   │   ├── home.tsx                  # Wallet home: greeting, stats, card stack or empty state
+│   │   ├── (tabs)/                   # Bottom tabs (custom TabBar)
+│   │   │   ├── _layout.tsx           # Cards · Bills · Profile
+│   │   │   ├── home.tsx              # Cards: greeting, stats, card list or empty state
+│   │   │   ├── bills.tsx             # Bill dates: upcoming bills, reminder note
+│   │   │   └── profile.tsx           # Name, email, lock vault, auto-lock, log out
 │   │   └── cards/
 │   │       ├── add.tsx               # Add a card and live preview
 │   │       ├── saved.tsx             # Saved-card confirmation
@@ -434,6 +438,10 @@ src/
 │       ├── notice.tsx
 │       ├── screen-actions.tsx        # Pins main actions to the bottom of a FormScreen
 │       ├── screen-heading.tsx        # Display heading with italic accent word
+│       ├── bottom-sheet.tsx          # Slide-up panel over a dimmed screen
+│       ├── confirm-sheet.tsx         # Confirm a final action (log out, remove card)
+│       ├── settings-row.tsx          # Row in a grouped settings list
+│       ├── tab-bar.tsx               # Floating bottom tab bar
 │       ├── screen.tsx                # Safe area + scroll layout for screens without a form
 │       └── status-screen.tsx         # Full-screen loading / message / error state
 ├── features/
@@ -449,9 +457,10 @@ src/
 │       ├── auth.service.ts           # Supabase Auth calls only
 │       ├── auth.types.ts             # Shared auth types
 │       └── auth.utils.ts             # Pure helpers: password strength, link parsing
+│   ├── profile/                      # Profile tab: use-profile, profile.messages
 │   ├── cards/                        # Encrypted card data and card screens
 │   │   ├── components/               # card-face (the one card drawing), card-preview, card-list-item, card-color-picker, card-form, card-details-view, card-detail-row, card-status-screen, edit-card-form, network-mark, success-mark, empty-vault, wallet-header, wallet-stats, upcoming-bill-banner
-│   │   ├── hooks/                    # use-cards, use-card-mutations, use-card-secrets, use-bin-lookup, use-card-form (add + edit), use-card-details, use-card-face-details, use-bill-reminder-sync, use-wallet-home, use-copy-card-detail
+│   │   ├── hooks/                    # use-cards, use-card-mutations, use-card-secrets, use-bin-lookup, use-card-form (add + edit), use-card-details, use-card-face-details, use-bill-reminder-sync, use-bills, use-wallet-home, use-copy-card-detail
 │   │   ├── cards.constants.ts        # Networks, types, colors, limits
 │   │   ├── cards.bin.ts              # Best-effort BIN lookup via the Edge Function
 │   │   ├── cards.reminders.ts        # Plans bill reminder dates (pure, tested)
@@ -478,6 +487,7 @@ src/
 │   ├── env.ts                        # Validated EXPO_PUBLIC_* environment variables
 │   ├── format.ts                     # Greeting, first name, initials
 │   ├── notifications.ts              # Local notifications: permission, schedule, cancel
+│   ├── navigation.messages.ts        # Tab labels
 │   ├── pkce-crypto.ts                # Web Crypto polyfill for Hermes
 │   ├── query-client.ts               # TanStack Query client (server data cache)
 │   ├── supabase.ts                   # Supabase client
@@ -591,7 +601,8 @@ src/
 **Dependency direction:** `app/` → `features/` → `components/`, `lib/`.
 `features/vault` uses `features/auth` only through `useAuth()`.
 `features/cards` may use `features/vault` (to encrypt/decrypt), never the
-reverse. `components/` never imports from `features/`.
+reverse. `features/profile` (Profile tab) may use `features/auth` and
+`features/vault`. `components/` never imports from `features/`.
 
 ---
 
@@ -874,19 +885,19 @@ Add each dependency only when its feature is implemented.
 
 # 10. Navigation and Screen Inventory
 
-| Route                                                  | Design | Purpose                                              |
-| ------------------------------------------------------ | ------ | ---------------------------------------------------- |
-| `(auth)/welcome`, `login`, `signup`, `forgot-password` | 02–04  | Authentication (done)                                |
-| `(app)/vault/setup`                                    | —      | Create vault passphrase + show recovery key          |
-| `(app)/vault/unlock`                                   | —      | Unlock with biometrics or passphrase                 |
-| `(app)/vault/recover`                                  | —      | Forgot passphrase: recovery key, then new passphrase |
-| `(app)/home`                                           | 06, 07 | Wallet home: empty state or card stack               |
-| `(app)/cards/add`                                      | 08     | Add card                                             |
-| `(app)/cards/saved`                                    | 09     | Card saved confirmation                              |
-| `(app)/cards/[cardId]`                                 | 10     | Card details: reveal, copy, remove                   |
-| `(app)/cards/edit/[cardId]`                            | 10     | Edit card                                            |
-| `(app)/bills`                                          | 11     | Upcoming due dates                                   |
-| `(app)/profile`                                        | 12, 13 | Profile, settings, log out                           |
+| Route                                                           | Design | Purpose                                              |
+| --------------------------------------------------------------- | ------ | ---------------------------------------------------- |
+| `(auth)/intro`, `welcome`, `login`, `signup`, `forgot-password` | 01–04  | Authentication (done)                                |
+| `(app)/vault/setup`                                             | —      | Create vault passphrase + show recovery key          |
+| `(app)/vault/unlock`                                            | —      | Unlock with biometrics or passphrase                 |
+| `(app)/vault/recover`                                           | —      | Forgot passphrase: recovery key, then new passphrase |
+| `(app)/home`                                                    | 06, 07 | Wallet home: empty state or card stack               |
+| `(app)/cards/add`                                               | 08     | Add card                                             |
+| `(app)/cards/saved`                                             | 09     | Card saved confirmation                              |
+| `(app)/cards/[cardId]`                                          | 10     | Card details: reveal, copy, remove                   |
+| `(app)/cards/edit/[cardId]`                                     | 10     | Edit card                                            |
+| `(app)/bills`                                                   | 11     | Upcoming due dates                                   |
+| `(app)/profile`                                                 | 12, 13 | Profile, settings, log out                           |
 
 The designs have no vault setup/unlock screens yet; build them in the same visual style.
 
@@ -1074,7 +1085,7 @@ before the next begins. Do not start work from a later stage early.
 | **5. Add card** ✅                  | Add-card screen (design 08) with live card preview, formatting, network mark, pre-fill; "Card saved" (09)                                            | `app/(app)/cards/add.tsx`, `saved.tsx`, `features/cards/components/card-preview.tsx`, `hooks/use-add-card-form.ts`   | A card is saved encrypted and shows on the saved screen                              |
 | **6. Home** ✅                      | Empty state (06) and scrolling card list with quick copy                                                                                             | `app/(app)/home.tsx`, `features/cards/components/card-list-item.tsx`                                                 | Saved cards list masked; empty state for new users                                   |
 | **7. Card details** ✅              | Reveal, copy with 30 s clipboard clear, screenshot blocking, edit, remove with confirmation (10)                                                     | `app/(app)/cards/[cardId]/*`                                                                                         | Copy works and clears; edit and remove update the list                               |
-| **8. Bills**                        | Upcoming due dates for credit cards (11)                                                                                                             | `app/(app)/bills.tsx`, `features/cards/components/bill-*`                                                            | Cards sorted by next due date                                                        |
+| **8. Bills** ✅                     | Upcoming due dates for credit cards (11)                                                                                                             | `app/(app)/bills.tsx`, `features/cards/components/bill-*`                                                            | Cards sorted by next due date                                                        |
 
 Bill reminder notifications are done (see §18). Camera/OCR and biometric polish follow in Phase 5.
 
@@ -1227,6 +1238,23 @@ single new EAS dev build covers this stage and reminders.
 - All reminders are cancelled on sign-out.
 - Text shows only bank, card name and last four, never number, CVV or expiry.
 
-Next: **Stage 8 — Bills** (upcoming due dates screen, design 11), then the
-Profile screen with the bottom tab bar, then a preview APK + EAS Update for
-sharing.
+**Stage 8 — Bills** is done: bottom tabs (Cards · Bills · Profile) with a
+custom floating `TabBar`; the Bills tab (design 11) shows upcoming credit-card bills soonest first (tap to
+open the card) and a note on when reminders go out. A simple Profile tab
+(design 12, trimmed) shows name, email, Lock vault now, auto-lock time and Log
+out with confirmation; the Home avatar opens it. `useUserIdentity` (auth)
+provides name, initials and email to Home and Profile.
+
+Polish after Stage 8: the intro screen (design 01, `(auth)/intro`, named
+"card wallet.") is the first screen signed-out users see, and "Get started"
+leads to Welcome; Log out opens the slide-up sheet from design 13
+(`ConfirmSheet`, built on `BottomSheet`); Remove card uses the same
+`ConfirmSheet`. Use `ConfirmSheet` for every final or destructive confirmation
+instead of a native alert. The design's 7-day strip was left out on purpose: with a handful of cards,
+the soonest-first list is clearer than a day filter.
+
+Left from design 12 for later: Edit profile, biometric toggle, auto-lock
+choice, change password, help & privacy.
+
+Next: a **preview APK** (standalone, small, shareable) and **EAS Update** for
+shipping changes to installed apps.

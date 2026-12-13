@@ -85,6 +85,8 @@
   --text-md--line-height: calc(23 / 15);
   --text-base: 16px;
   --text-base--line-height: calc(24 / 16);
+  --text-lg: 17px;
+  --text-lg--line-height: calc(22 / 17);
   --text-display-sm: 30px;
   --text-display-sm--line-height: calc(38 / 30);
   --text-display-md: 34px;

@@ -13,6 +13,8 @@ const buttonVariants = cva("flex-row items-center justify-center gap-2", {
       link: "self-center py-2",
       // Outlined red action, e.g. "Remove card".
       destructive: "h-14 rounded-lg border border-destructive/40 px-6",
+      // Filled red action that confirms something final, e.g. "Log out" in a sheet.
+      danger: "h-14 rounded-lg bg-destructive px-6",
     },
   },
   defaultVariants: {
@@ -27,6 +29,7 @@ const labelVariants = cva("font-body-semibold", {
       secondary: "text-base text-foreground",
       link: "text-sm text-accent",
       destructive: "text-base text-destructive",
+      danger: "text-base text-background",
     },
   },
   defaultVariants: {
@@ -40,6 +43,7 @@ const ICON_COLORS = {
   secondary: COLORS.foreground,
   link: COLORS.accent,
   destructive: COLORS.destructive,
+  danger: COLORS.background,
 } as const;
 
 export type ButtonProps = Omit<PressableProps, "children" | "style"> &

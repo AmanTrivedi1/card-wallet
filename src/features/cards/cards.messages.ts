@@ -76,11 +76,14 @@ export const CARD_HOME_MESSAGES = {
   reminderSet: (daysBefore: number) =>
     `Reminder set · ${daysBefore} ${daysBefore === 1 ? "day" : "days"} before`,
   noReminder: "No reminder set",
-  accountMenuTitle: "Your account",
-  lockVault: "Lock vault",
-  signOut: "Sign out",
-  cancel: "Cancel",
   loading: "Loading your cards…",
+  // Development build only.
+  testNotification: "Send test notification",
+  testNotificationSent: "Test notification on its way",
+  testNotificationSentBody: "Lock your phone or switch apps: it arrives in about 5 seconds.",
+  notificationsOff: "Notifications are off",
+  notificationsOffBody:
+    "Allow notifications for Card Wallet in your phone settings to get bill reminders.",
 } as const;
 
 /** Quick-copy buttons on each card. */
@@ -126,7 +129,9 @@ export const CARD_DETAILS_MESSAGES = {
   dueDay: (ordinal: string) => `${ordinal} of every month`,
   editCard: "Edit card",
   removeCard: "Remove card",
-  removeTitle: "Remove this card?",
+  removeTitleStart: "remove this ",
+  removeTitleAccent: "card",
+  removeTitleEnd: "?",
   removeBody: (cardTitle: string, lastFour: string) =>
     `${cardTitle} •• ${lastFour} will be deleted from your vault. This can't be undone.`,
   removeConfirm: "Remove",
@@ -136,6 +141,26 @@ export const CARD_DETAILS_MESSAGES = {
 
 /** Bill reminder notifications. Never include the card number, CVV or expiry. */
 export const CARD_REMINDER_MESSAGES = {
+  testTitle: "Card Wallet",
+  testBody: "Test reminder: bill notifications are working.",
   title: (cardTitle: string, lastFour: string) => `${cardTitle} •• ${lastFour}`,
   body: (when: string, dayMonth: string) => `Bill due ${when} · ${dayMonth}`,
+} as const;
+
+/** Copy for the Bills tab (design 11). */
+export const CARD_BILLS_MESSAGES = {
+  titleStart: "bill ",
+  titleAccent: "dates",
+  comingUp: "Coming up",
+  daysLeft: (days: number) => (days === 0 ? "Today" : days === 1 ? "Tomorrow" : `${days} days`),
+  billLine: (lastFour: string, dayMonth: string) => `•• ${lastFour} · ${dayMonth}`,
+  openBill: (cardTitle: string, dayMonth: string) => `${cardTitle}, bill on ${dayMonth}`,
+  reminderStart: "Reminders go out ",
+  reminderDays: (days: number) =>
+    days === 0 ? "on the day of" : `${days} ${days === 1 ? "day" : "days"} before`,
+  reminderEnd: " each bill date",
+  reminderMixed: "Reminders go out before each bill date, as set on each card.",
+  reminderNone: "No reminders are on. Turn them on from a card's Edit screen.",
+  emptyTitle: "No bill dates yet",
+  emptyBody: "Give a credit card a bill date from its Edit screen and it will show up here.",
 } as const;

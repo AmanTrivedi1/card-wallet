@@ -98,6 +98,21 @@ async function replaceNow(notifications: LocalNotification[]): Promise<void> {
   scheduledKey = key;
 }
 
+/** Shows one notification after a few seconds (development testing only). */
+export async function scheduleTestNotification(
+  notification: Omit<LocalNotification, "date">,
+  afterSeconds = 5,
+): Promise<void> {
+  await scheduleNotificationAsync({
+    content: { title: notification.title, body: notification.body, data: notification.data },
+    trigger: {
+      type: SchedulableTriggerInputTypes.TIME_INTERVAL,
+      seconds: afterSeconds,
+      channelId: REMINDER_CHANNEL.id,
+    },
+  });
+}
+
 /** Cancels every scheduled notification (e.g. on sign-out). */
 export function cancelScheduledNotifications(): Promise<void> {
   return enqueue(async () => {

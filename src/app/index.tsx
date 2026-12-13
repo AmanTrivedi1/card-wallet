@@ -13,5 +13,5 @@ export default function IndexScreen() {
     return <Redirect href="/reset-password" />;
   }
 
-  return <Redirect href={session ? "/home" : "/welcome"} />;
+  return <Redirect href={session ? "/home" : "/intro"} />;
 }

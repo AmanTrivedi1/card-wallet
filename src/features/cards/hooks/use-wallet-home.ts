@@ -1,36 +1,52 @@
 import { router } from "expo-router";
 import { Alert } from "react-native";
-import { useAuth } from "@/features/auth/providers/auth-provider";
-import { CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
-import { formatDaysUntil, getUpcomingBill } from "@/features/cards/cards.utils";
+import { useUserIdentity } from "@/features/auth/hooks/use-user-identity";
+import { CARD_HOME_MESSAGES, CARD_REMINDER_MESSAGES } from "@/features/cards/cards.messages";
+import { formatDayMonth, formatDaysUntil, getUpcomingBill } from "@/features/cards/cards.utils";
 import { useCards } from "@/features/cards/hooks/use-cards";
 import { useCopyCardDetail } from "@/features/cards/hooks/use-copy-card-detail";
-import { useVault } from "@/features/vault/providers/vault-provider";
-import { getFirstName, getGreeting, getInitials } from "@/lib/format";
+import { getGreeting } from "@/lib/format";
+import { ensureNotificationPermission, scheduleTestNotification } from "@/lib/notifications";
 
 /** Everything the Home screen shows: greeting, cards with quick copy, and the next bill. */
 export function useWalletHome() {
-  const { user, signOut } = useAuth();
-  const { lock } = useVault();
+  const { firstName, initials } = useUserIdentity();
   const { data: cards = [], isLoading, isError, refetch } = useCards();
   const { copyDetail, copied, copyError } = useCopyCardDetail();
 
-  const metadataName = user?.user_metadata?.full_name;
-  const fullName = typeof metadataName === "string" && metadataName.trim() ? metadataName : "";
   const upcomingBill = getUpcomingBill(cards);
 
-  const openAccountMenu = () => {
-    Alert.alert(CARD_HOME_MESSAGES.accountMenuTitle, user?.email ?? undefined, [
-      { text: CARD_HOME_MESSAGES.lockVault, onPress: lock },
-      { text: CARD_HOME_MESSAGES.signOut, style: "destructive", onPress: () => void signOut() },
-      { text: CARD_HOME_MESSAGES.cancel, style: "cancel" },
-    ]);
+  /** Development only: a sample reminder in ~5 s, using the next bill if there is one. */
+  const sendTestNotification = async () => {
+    if (!(await ensureNotificationPermission())) {
+      Alert.alert(CARD_HOME_MESSAGES.notificationsOff, CARD_HOME_MESSAGES.notificationsOffBody);
+      return;
+    }
+    const card = upcomingBill?.card;
+    await scheduleTestNotification(
+      card && upcomingBill
+        ? {
+            title: CARD_REMINDER_MESSAGES.title(
+              [card.issuerName, card.cardName].filter(Boolean).join(" "),
+              card.lastFour,
+            ),
+            body: CARD_REMINDER_MESSAGES.body(
+              formatDaysUntil(upcomingBill.daysUntil),
+              formatDayMonth(upcomingBill.dueDate),
+            ),
+          }
+        : { title: CARD_REMINDER_MESSAGES.testTitle, body: CARD_REMINDER_MESSAGES.testBody },
+    );
+    Alert.alert(
+      CARD_HOME_MESSAGES.testNotificationSent,
+      CARD_HOME_MESSAGES.testNotificationSentBody,
+    );
   };
 
   return {
     greeting: getGreeting(),
-    firstName: getFirstName(fullName) || (user?.email?.split("@")[0] ?? ""),
-    initials: getInitials(fullName) || (user?.email?.[0]?.toUpperCase() ?? ""),
+    firstName,
+    initials,
     cards,
     isLoading,
     isError,
@@ -43,6 +59,8 @@ export function useWalletHome() {
     nextBillLabel: upcomingBill ? formatDaysUntil(upcomingBill.daysUntil) : null,
     openAddCard: () => router.push("/cards/add"),
     openCard: (cardId: string) => router.push({ pathname: "/cards/[cardId]", params: { cardId } }),
-    openAccountMenu,
+    openProfile: () => router.navigate("/profile"),
+    /** Development builds only (see home.tsx). */
+    sendTestNotification: () => void sendTestNotification().catch(() => undefined),
   };
 }
