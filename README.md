@@ -1,11 +1,138 @@
 # Card Wallet
 
 A private, Android-first app for keeping your payment cards organized in one
-dark, quiet vault. Built with Expo (React Native), Expo Router, NativeWind and
-Supabase.
+dark, quiet vault, with bill reminders so a due date never slips. Built with
+Expo (React Native), Expo Router, NativeWind and Supabase.
 
-> Card Wallet stores card details for reference only. It never processes
-> payments or collects CVV, PIN or OTP codes.
+> Card Wallet stores card details for your own reference. It never makes
+> payments and never asks for a PIN or OTP. The full card number and CVV are
+> **end-to-end encrypted on your phone** before they are saved: the server only
+> ever sees locked data. See [Arc: how your data is stored](#arc-how-your-data-is-stored).
+
+## Demo
+
+|                               Intro                                |                               Welcome                                |                                Sign up                                |                               Log in                                |
+| :----------------------------------------------------------------: | :------------------------------------------------------------------: | :-------------------------------------------------------------------: | :-----------------------------------------------------------------: |
+| <img src="assets/demo/img9.jpeg" width="200" alt="Intro screen" /> | <img src="assets/demo/img8.jpeg" width="200" alt="Welcome screen" /> | <img src="assets/demo/img10.jpeg" width="200" alt="Sign up screen" /> | <img src="assets/demo/img7.jpeg" width="200" alt="Log in screen" /> |
+
+|                              Create your vault                               |                            Empty vault                            |                                   Your cards                                    |                                Bill dates                                 |
+| :--------------------------------------------------------------------------: | :---------------------------------------------------------------: | :-----------------------------------------------------------------------------: | :-----------------------------------------------------------------------: |
+| <img src="assets/demo/img6.jpeg" width="200" alt="Vault passphrase setup" /> | <img src="assets/demo/img2.jpeg" width="200" alt="Empty vault" /> | <img src="assets/demo/img5.jpeg" width="200" alt="Card list with quick copy" /> | <img src="assets/demo/img4.jpeg" width="200" alt="Upcoming bill dates" /> |
+
+|                                       Profile                                       |
+| :---------------------------------------------------------------------------------: |
+| <img src="assets/demo/img3.jpeg" width="200" alt="Profile and security settings" /> |
+
+## Arc: how your data is stored
+
+Card Wallet uses **Supabase** for two things: signing in, and storing your
+cards. The important idea: **your cards are locked on your phone before they
+leave it**, with a key that only your phone can open.
+
+### 1. Where the key lives
+
+```mermaid
+flowchart LR
+  subgraph Phone["📱 Your phone (keys live here)"]
+    P[Vault passphrase<br/>never sent anywhere] --> K[Vault key<br/>random, kept in memory]
+    K --> C[Your cards<br/>readable only on screen]
+  end
+  subgraph Cloud["☁️ Supabase (locked data only)"]
+    LK[Locked vault key]
+    LC[Locked cards]
+  end
+  K -- locked copy --> LK
+  C -- locked copy --> LC
+```
+
+- When you create your vault, the phone generates a **random vault key**.
+- Your **vault passphrase** is turned into a second key with **Argon2id**
+  (64 MiB memory, 3 passes) and used to lock the vault key with **AES-256-GCM**.
+  Only that locked copy is saved in Supabase.
+- A second locked copy uses your **recovery key** (shown once at setup), so you
+  can reset a forgotten passphrase. Nobody else can.
+- Unlocking downloads the locked copy and opens it **on the phone**. The real
+  key stays in memory only, and the vault locks again after 5 minutes in the
+  background. Fingerprint unlock keeps a copy in the phone's secure storage.
+
+### 2. Signing in (Supabase Auth)
+
+Accounts are handled by Supabase Auth (email and password, PKCE flow).
+Passwords are stored by Supabase as a **bcrypt hash**, a one-way scramble that
+cannot be turned back into the password. Your login password and your vault
+passphrase are **separate**: the passphrase never reaches Supabase.
+
+### 3. The database
+
+```mermaid
+erDiagram
+  AUTH_USERS ||--o| PROFILES : has
+  AUTH_USERS ||--o| VAULTS : has
+  AUTH_USERS ||--o{ PAYMENT_CARDS : owns
+  AUTH_USERS {
+    uuid id PK
+    text email
+    text encrypted_password "bcrypt hash"
+  }
+  PROFILES {
+    uuid id PK
+    text full_name
+    smallint reminder_days_before
+  }
+  VAULTS {
+    uuid user_id PK
+    text kdf "argon2id-v1"
+    text wrapped_vault_key "locked by passphrase"
+    text recovery_wrapped_vault_key "locked by recovery key"
+  }
+  PAYMENT_CARDS {
+    uuid id PK
+    uuid user_id FK
+    text issuer_name
+    text card_name
+    text network
+    text last_four
+    smallint due_day
+    text encrypted_payload "locked secrets"
+    text payload_nonce
+  }
+```
+
+Each card is split into two parts:
+
+| Stored as readable data (needed for lists and reminders) | Stored **only encrypted** (`encrypted_payload`) |
+| -------------------------------------------------------- | ----------------------------------------------- |
+| Bank and card name, credit or debit, network, color      | Full card number                                |
+| Last four digits                                         | CVV                                             |
+| Bill day and reminder settings                           | Expiry date                                     |
+|                                                          | Name on card                                    |
+
+- `encrypted_payload` is the card's secrets locked with AES-256-GCM. Without
+  the vault key it is unreadable, to Supabase, to the developer, to anyone.
+- `payload_nonce` is a random "one-time number" made fresh for every save, so
+  the same card saved twice looks completely different.
+- **Row Level Security** is on for every table: a signed-in user can only read
+  and change their own rows.
+
+### 4. What happens when you save a card
+
+```mermaid
+sequenceDiagram
+  participant You
+  participant Phone as Card Wallet (phone)
+  participant DB as Supabase
+  You->>Phone: Enter number, CVV, expiry, name
+  Phone->>Phone: Lock secrets with the vault key (AES-256-GCM)
+  Phone->>DB: Save bank, last four, bill day + locked secrets
+  DB-->>Phone: Saved (can't read the locked part)
+  Note over Phone,DB: Reveal and copy decrypt on the phone, only when you tap
+```
+
+Extra protections in the app: screenshots are blocked on card screens, copied
+card details are cleared from the clipboard after 30 seconds, and bill
+reminders show only the bank, card name and last four digits.
+
+The full design notes are in [docs/architecture/Arc.md](docs/architecture/Arc.md).
 
 ## Getting started
 
@@ -48,8 +175,8 @@ Before opening a pull request, run `npm run lint`, `npm run typecheck`,
 src/
 ├── app/            # Routes (Expo Router): one file per screen
 ├── components/ui/  # Generic UI: button, inputs, notice, ...
-├── features/auth/  # Everything auth: screens' hooks, service, schemas, provider
-├── lib/            # Supabase client, env, secure storage, theme, utils
+├── features/       # auth, vault (encryption), cards, profile: hooks, services, schemas
+├── lib/            # Supabase client, env, notifications, clipboard, theme, utils
 └── providers/      # App-wide provider composition
 global.css          # Design tokens (colors, type scale, radii)
 ```
@@ -63,5 +190,10 @@ Screen designs live in [docs/design/](docs/design/).
 - **Expo SDK 58** with Expo Router (file-based routing, typed routes)
 - **NativeWind v5** (Tailwind CSS) for styling; tokens in `global.css`
 - **react-hook-form + zod** for forms and validation
-- **Supabase** for authentication (PKCE flow, sessions in SecureStore)
+- **Supabase** for authentication (PKCE flow, sessions in SecureStore) and
+  the encrypted card database (Row Level Security on every table)
+- **react-native-quick-crypto** for Argon2id, AES-256-GCM and HKDF
+- **expo-notifications** for local bill reminders, **expo-screen-capture**
+  to block screenshots on card screens
+- **EAS Build and EAS Update** for shareable APKs and over-the-air updates
 - **Jest** (`jest-expo`) for unit tests; **ESLint** and **Prettier** for code style
