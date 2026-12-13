@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="48" height="48"><defs><radialGradient id="bg" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#1F2540"/><stop offset="1" stop-color="#07080D"/></radialGradient></defs><rect width="1024" height="1024" fill="url(#bg)"/><g transform="translate(512 512) scale(0.92) translate(-512 -512)">  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7E2B4"/>
+      <stop offset="0.55" stop-color="#E0B877"/>
+      <stop offset="1" stop-color="#B98A4A"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DDFB94"/>
+      <stop offset="0.5" stop-color="#C6F36A"/>
+      <stop offset="1" stop-color="#86B534"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3A2C17"/>
+      <stop offset="1" stop-color="#1E170C"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <!-- back card -->
+  <g transform="translate(512 512) rotate(-16) translate(-300 -230)" filter="url(#shadow)">
+    <rect width="600" height="380" rx="58" fill="url(#lime)"/>
+  </g>
+  <!-- front card -->
+  <g transform="translate(512 512) rotate(6) translate(-300 -150)" filter="url(#shadow)">
+    <rect width="600" height="380" rx="58" fill="url(#gold)"/>
+    <rect x="64" y="96" width="120" height="92" rx="18" fill="url(#chip)"/>
+    <path d="M64 142 H184 M124 96 V188" stroke="#E0B877" stroke-width="6" opacity="0.55"/>
+    <rect x="64" y="262" width="300" height="26" rx="13" fill="#1E170C" opacity="0.28"/>
+    <rect x="64" y="304" width="180" height="22" rx="11" fill="#1E170C" opacity="0.18"/>
+    <g fill="none" stroke="#1E170C" stroke-width="12" stroke-linecap="round" opacity="0.3"><path d="M470 276 a40 40 0 0 1 0 56"/><path d="M494 258 a66 66 0 0 1 0 92"/><path d="M518 240 a92 92 0 0 1 0 128"/></g>
+  </g></g></svg>

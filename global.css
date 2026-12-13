@@ -43,15 +43,11 @@
   --color-raised: var(--raised);
   --color-track: var(--track);
   --color-track-strong: var(--track-strong);
-
-  /* Card art colors (saved cards, welcome illustration) */
   --color-card-gold: var(--card-gold);
   --color-card-jade: var(--card-jade);
   --color-card-graphite: var(--card-graphite);
   --color-card-navy: var(--card-navy);
   --color-card-plum: var(--card-plum);
-
-  /* Tinted card edges, so each card color is recognizable at a glance */
   --color-card-graphite-edge: var(--card-graphite-edge);
   --color-card-gold-edge: var(--card-gold-edge);
   --color-card-jade-edge: var(--card-jade-edge);
@@ -60,19 +56,11 @@
 }
 
 @theme {
-  /* Fonts — names must match the keys registered with useFonts in src/app/_layout.tsx */
   --font-body: InterRegular;
   --font-body-medium: InterMedium;
   --font-body-semibold: InterSemibold;
   --font-display: FrauncesRegular;
   --font-display-italic: FrauncesItalic;
-
-  /*
-   * Type scale. Line heights MUST be unitless ratios (line height ÷ font size),
-   * like Tailwind's defaults. On native, NativeWind multiplies a line-height
-   * number by the font size, so "42px" would become 42 × 38 = 1596 and push
-   * text off-screen. calc(42 / 38) gives exactly 42px on both web and native.
-   */
   --text-2xs: 11px;
   --text-2xs--line-height: calc(14 / 11);
   --text-xs: 12px;
@@ -93,59 +81,52 @@
   --text-display-md--line-height: calc(42 / 34);
   --text-display-lg: 38px;
   --text-display-lg--line-height: calc(42 / 38);
-
-  /* Letter spacing */
   --tracking-hero: -1px;
   --tracking-display: -0.8px;
   --tracking-label: 1px;
   --tracking-card: 2px;
   --tracking-card-number: 3px;
-
-  /* Corner radii */
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 14px;
   --radius-lg: 16px;
   --radius-xl: 20px;
-
-  /* Shadows */
   --shadow-card: 0 24px 30px rgb(0 0 0 / 0.6);
 }
 
-/* Dark-only palette */
 :root {
-  --background: #0a0a0b;
-  --foreground: #f2f0eb;
-  --card: #151517;
-  --card-foreground: #f2f0eb;
-  --popover: #151517;
-  --popover-foreground: #f2f0eb;
-  --primary: #f2f0eb;
-  --primary-foreground: #0a0a0b;
-  --secondary: #151517;
-  --secondary-foreground: #f2f0eb;
-  --muted: #151517;
-  --muted-foreground: #9a978f;
-  --accent: #d4b483;
-  --accent-foreground: #0a0a0b;
-  --destructive: #f08a6c;
-  --success: #7fd1ae;
+  --background: #090909;
+  --foreground: #F5F5F0;
+  --card: #141414;
+  --card-foreground: #F5F5F0;
+  --popover: #191919;
+  --popover-foreground: #F5F5F0;
+  --primary: #C6F36A;
+  --primary-foreground: #101010;
+  --secondary: #202020;
+  --secondary-foreground: #EAEAE5;
+  --muted: #191919;
+  --muted-foreground: #929292;
+  --accent: #C6F36A;
+  --accent-foreground: #101010;
+  --destructive: #F07878;
+  --success: #A5D96A;
   --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.12);
-  --input: #151517;
-  --ring: #d4b483;
-  --placeholder: #6e6c67;
-  --raised: #1d1d20;
-  --track: #2a2a2e;
-  --track-strong: #3a3a3e;
-  --card-gold: #211f1b;
-  --card-jade: #17201d;
-  --card-graphite: #1c1c1f;
-  --card-navy: #151b29;
-  --card-plum: #21172a;
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --input: #191919;
+  --ring: #C6F36A;
+  --placeholder: #686868;
+  --raised: #242424;
+  --track: #292929;
+  --track-strong: #3A3A3A;
+  --card-gold: #211F19;
+  --card-jade: #172019;
+  --card-graphite: #1B1B1B;
+  --card-navy: #171B23;
+  --card-plum: #211923;
   --card-graphite-edge: rgba(255, 255, 255, 0.12);
-  --card-gold-edge: rgba(212, 180, 131, 0.35);
-  --card-jade-edge: rgba(127, 209, 174, 0.3);
-  --card-navy-edge: rgba(120, 150, 255, 0.3);
-  --card-plum-edge: rgba(200, 140, 230, 0.3);
+  --card-gold-edge: rgba(207, 180, 119, 0.30);
+  --card-jade-edge: rgba(165, 217, 106, 0.28);
+  --card-navy-edge: rgba(145, 165, 205, 0.28);
+  --card-plum-edge: rgba(190, 145, 205, 0.28);
 }

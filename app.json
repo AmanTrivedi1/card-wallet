@@ -9,7 +9,7 @@
     "userInterfaceStyle": "dark",
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B0D16",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -28,7 +28,7 @@
         {
           "backgroundColor": "#08090B",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 160
         }
       ],
       "expo-secure-store",
@@ -49,6 +49,13 @@
         "projectId": "4437843f-0f35-4379-819e-fa4d7241e0bc"
       }
     },
-    "owner": "amantrivedi1"
+    "owner": "amantrivedi1",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/4437843f-0f35-4379-819e-fa4d7241e0bc"
+    },
+    "ios": {}
   }
 }
