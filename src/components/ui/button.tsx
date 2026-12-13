@@ -2,11 +2,13 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { ActivityIndicator, Pressable, Text, type PressableProps } from "react-native";
 import { cn } from "@/lib/utils";
 
-const buttonVariants = cva("h-14 flex-row items-center justify-center rounded-lg px-6", {
+const buttonVariants = cva("flex-row items-center justify-center", {
   variants: {
     variant: {
-      primary: "bg-primary",
-      secondary: "border border-border bg-card",
+      primary: "h-14 rounded-lg bg-primary px-6",
+      secondary: "h-14 rounded-lg border border-border bg-card px-6",
+      // Text-only action, e.g. "Sign out" or "Back" under a main button.
+      link: "self-center py-2",
     },
   },
   defaultVariants: {
@@ -14,11 +16,12 @@ const buttonVariants = cva("h-14 flex-row items-center justify-center rounded-lg
   },
 });
 
-const labelVariants = cva("font-body-semibold text-base", {
+const labelVariants = cva("font-body-semibold", {
   variants: {
     variant: {
-      primary: "text-primary-foreground",
-      secondary: "text-foreground",
+      primary: "text-base text-primary-foreground",
+      secondary: "text-base text-foreground",
+      link: "text-sm text-accent",
     },
   },
   defaultVariants: {

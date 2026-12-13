@@ -3,13 +3,13 @@ import { View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/ui/form-field";
+import { FormScreen } from "@/components/ui/form-screen";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
+import { ScreenActions } from "@/components/ui/screen-actions";
+import { ScreenHeading } from "@/components/ui/screen-heading";
 import { MIN_PASSWORD_LENGTH } from "@/features/auth/auth.constants";
-import { AuthActions } from "@/features/auth/components/auth-actions";
 import { AuthFooter } from "@/features/auth/components/auth-footer";
-import { AuthHeading } from "@/features/auth/components/auth-heading";
-import { AuthScreen } from "@/features/auth/components/auth-screen";
 import { PasswordStrengthMeter } from "@/features/auth/components/password-strength-meter";
 import { useSignUpForm } from "@/features/auth/hooks/use-sign-up-form";
 
@@ -19,9 +19,9 @@ export default function SignUpScreen() {
 
   if (isConfirmationPending) {
     return (
-      <AuthScreen>
+      <FormScreen>
         <BackButton fallback="/welcome" />
-        <AuthHeading
+        <ScreenHeading
           className="my-7"
           start="check your "
           accent="email"
@@ -31,17 +31,17 @@ export default function SignUpScreen() {
           message="If your address is eligible, you'll receive an email with the next steps to confirm your account."
           variant="success"
         />
-        <AuthActions>
+        <ScreenActions>
           <Button title="Back to Log in" onPress={() => router.replace("/login")} />
-        </AuthActions>
-      </AuthScreen>
+        </ScreenActions>
+      </FormScreen>
     );
   }
 
   return (
-    <AuthScreen>
+    <FormScreen>
       <BackButton fallback="/welcome" />
-      <AuthHeading
+      <ScreenHeading
         className="my-7"
         start="create your "
         accent="vault"
@@ -95,10 +95,10 @@ export default function SignUpScreen() {
 
       {submitError ? <Notice className="mt-4" message={submitError} /> : null}
 
-      <AuthActions className="pt-12 pb-0">
+      <ScreenActions className="pt-12 pb-0">
         <Button title="Continue" loading={isSubmitting} onPress={() => void submit()} />
         <AuthFooter prompt="Already a member?" action="Log in" href="/login" />
-      </AuthActions>
-    </AuthScreen>
+      </ScreenActions>
+    </FormScreen>
   );
 }

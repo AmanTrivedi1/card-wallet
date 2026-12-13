@@ -407,7 +407,10 @@ only when a feature needs them.
 ```text
 src/
 ├── app/                              # Expo Router routes and layouts only
-│   ├── (app)/                        # Signed-in screens (guarded)
+│   ├── (app)/                        # Signed-in screens; _layout guards them by vault state
+│   │   ├── vault/setup.tsx           # Create passphrase + recovery key
+│   │   ├── vault/unlock.tsx          # Passphrase / fingerprint unlock
+│   │   └── home.tsx                  # Reachable only when the vault is unlocked
 │   ├── (auth)/                       # Signed-out screens (guarded)
 │   ├── _layout.tsx                   # Fonts, splash, providers, route guards
 │   ├── callback.tsx                  # Email link landing (unguarded)
@@ -416,13 +419,17 @@ src/
 ├── components/
 │   └── ui/                           # Generic UI, no feature logic
 │       ├── back-button.tsx
-│       ├── button.tsx                # variants: primary, secondary
+│       ├── button.tsx                # variants: primary, secondary, link
 │       ├── form-field.tsx            # label + input + error, wired to react-hook-form
+│       ├── form-screen.tsx           # Safe area + keyboard + scroll layout for forms
 │       ├── input.tsx                 # type: text, email, password (with show/hide)
-│       └── notice.tsx
+│       ├── notice.tsx
+│       ├── screen-actions.tsx        # Pins main actions to the bottom of a FormScreen
+│       ├── screen-heading.tsx        # Display heading with italic accent word
+│       └── status-screen.tsx         # Full-screen loading / message / error state
 ├── features/
 │   └── auth/
-│       ├── components/               # Auth-only UI (auth-screen, auth-heading, ...)
+│       ├── components/               # Auth-only UI (auth-footer, password-strength-meter)
 │       ├── hooks/                    # use-login-form, use-sign-up-form, ...
 │       ├── providers/
 │       │   └── auth-provider.tsx     # AuthProvider + useAuth: the one auth state source
@@ -433,15 +440,31 @@ src/
 │       ├── auth.service.ts           # Supabase Auth calls only
 │       ├── auth.types.ts             # Shared auth types
 │       └── auth.utils.ts             # Pure helpers: password strength, link parsing
+│   └── vault/
+│       ├── components/               # recovery-key-card
+│       ├── hooks/                    # use-vault-setup-form, use-vault-unlock-form
+│       ├── providers/
+│       │   └── vault-provider.tsx    # VaultProvider + useVault: lock state, key in memory
+│       ├── vault.constants.ts        # Passphrase length, auto-lock time
+│       ├── vault.crypto.ts           # Argon2id, AES-256-GCM, HKDF, recovery key
+│       ├── vault.key-storage.ts      # Biometric copy of the vault key (SecureStore)
+│       ├── vault.messages.ts         # User-facing vault copy
+│       ├── vault.schemas.ts          # Passphrase form rules (zod)
+│       ├── vault.service.ts          # Read/write the `vaults` row
+│       └── vault.types.ts
 ├── lib/                              # App-wide infrastructure
 │   ├── auth-storage.ts               # Chunked SecureStore adapter for the session
+│   ├── clipboard.ts                  # Copy secrets; clears the clipboard after 30 s
+│   ├── env.ts                        # Validated EXPO_PUBLIC_* environment variables
 │   ├── pkce-crypto.ts                # Web Crypto polyfill for Hermes
+│   ├── query-client.ts               # TanStack Query client (server data cache)
 │   ├── supabase.ts                   # Supabase client
 │   ├── theme.ts                      # Colors for native-only props, fonts, nav theme
 │   └── utils.ts                      # cn() class merging
 └── providers/
     └── app-providers.tsx             # Composes every app-wide provider
 global.css                            # Design tokens (colors, type, radii, ...)
+supabase/migrations/                  # Database schema changes (SQL), applied in order
 ```
 
 ## 5.1 Folder responsibilities
@@ -520,6 +543,9 @@ src/
 │   │   ├── hooks/                     # use-vault-setup-form, use-vault-unlock, ...
 │   │   ├── providers/vault-provider.tsx   # Lock state + vault key in memory
 │   │   ├── vault.crypto.ts            # encrypt, decrypt, deriveKey, wrapKey, unwrapKey
+│   │   ├── vault.constants.ts         # Passphrase length, auto-lock time
+│   │   ├── vault.key-storage.ts       # Biometric copy of the vault key
+│   │   ├── vault.messages.ts
 │   │   ├── vault.service.ts           # Read/write the `vaults` row
 │   │   ├── vault.schemas.ts           # Passphrase rules (zod)
 │   │   └── vault.types.ts
@@ -534,9 +560,11 @@ src/
 ├── components/ui/                     # New generic pieces only when a 2nd use appears
 └── lib/
     └── query-client.ts                # TanStack Query client
+    └── clipboard.ts                   # Copy secrets, auto-clear after 30 s
 ```
 
 **Dependency direction:** `app/` → `features/` → `components/`, `lib/`.
+`features/vault` uses `features/auth` only through `useAuth()`.
 `features/cards` may use `features/vault` (to encrypt/decrypt), never the
 reverse. `components/` never imports from `features/`.
 
@@ -803,8 +831,8 @@ Native crypto, biometrics and screen protection need an **Expo development build
 | Global client state    | React Context (auth, vault lock state)                                                       |
 | Encryption / KDF       | `react-native-quick-crypto` (AES-256-GCM, PBKDF2/scrypt), or another reviewed native library |
 | Key protection         | Expo SecureStore (Android Keystore) with biometric access                                    |
-| Biometrics             | `expo-local-authentication`                                                                  |
-| Copy to clipboard      | `expo-clipboard`                                                                             |
+| Biometrics             | Expo SecureStore `requireAuthentication` (no extra library needed)                           |
+| Copy to clipboard      | `expo-clipboard` through `src/lib/clipboard.ts` (auto-clear after 30 s)                      |
 | Screenshot protection  | `expo-screen-capture`                                                                        |
 | Card number validation | `card-validator` (Luhn, network detection, expiry; custom RuPay rules if missing)            |
 | Bank detection         | Supabase Edge Function `bin-lookup` + `bin_cache` table                                      |
@@ -1009,17 +1037,17 @@ Stages 3–8 of §15.1.
 Build one stage at a time. Each stage is small, finished, tested and merged
 before the next begins. Do not start work from a later stage early.
 
-| Stage                            | Goal                                                                                                                                                 | Main files                                                                                                         | Done when                                                                            |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| **0. Foundation**                | Commit pending work; add `profiles` (migration + RLS); set `android.package`; switch to a development build; add the TanStack Query provider         | `supabase/migrations/`, `app.json`, `lib/query-client.ts`, `providers/app-providers.tsx`                           | App runs as a dev build on the emulator; a profile row exists per user               |
-| **1. Vault crypto core** (no UI) | Add the crypto library; implement and test encrypt/decrypt and key wrapping; `vaults` table                                                          | `features/vault/vault.crypto.ts`, `vault.types.ts`, `vault.service.ts`, migration                                  | Unit tests prove round-trips, wrong-key failure and tamper detection                 |
-| **2. Vault setup and unlock**    | Passphrase setup, recovery key, biometric + passphrase unlock, auto-lock; signed-in users without an unlocked vault are sent to setup/unlock         | `features/vault/providers`, `hooks`, `components`, `app/(app)/vault/*`                                             | Set up, lock, unlock with fingerprint, unlock on a fresh install with the passphrase |
-| **3. Cards data layer** (no UI)  | `payment_cards` table; types, schemas (Luhn, expiry, CVV), utils (network, formatting, masking, next due date); service with encryption; query hooks | `features/cards/cards.*.ts`, `hooks/use-cards.ts`, migration                                                       | Unit tests cover validation, utils and the encrypt-on-save path                      |
-| **4. BIN lookup**                | Edge Function, `bin_cache`, `use-bin-lookup` hook                                                                                                    | `supabase/functions/bin-lookup/`, migration, `features/cards/hooks/use-bin-lookup.ts`                              | Typing a test BIN pre-fills the bank; failures fall back to manual entry             |
-| **5. Add card**                  | Add-card screen (design 08) with live card preview, formatting, network logo, pre-fill; "Card saved" (09)                                            | `app/(app)/cards/add.tsx`, `saved.tsx`, `features/cards/components/card-preview.tsx`, `hooks/use-add-card-form.ts` | A card is saved encrypted and shows on the saved screen                              |
-| **6. Home**                      | Empty state (06) and card stack (07)                                                                                                                 | `app/(app)/home.tsx`, `features/cards/components/card-stack.tsx`                                                   | Saved cards list masked; empty state for new users                                   |
-| **7. Card details**              | Reveal, copy with 30 s clipboard clear, screenshot blocking, edit, remove with confirmation (10)                                                     | `app/(app)/cards/[cardId]/*`                                                                                       | Copy works and clears; edit and remove update the list                               |
-| **8. Bills**                     | Upcoming due dates for credit cards (11)                                                                                                             | `app/(app)/bills.tsx`, `features/cards/components/bill-*`                                                          | Cards sorted by next due date                                                        |
+| Stage                               | Goal                                                                                                                                                 | Main files                                                                                                         | Done when                                                                            |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| **0. Foundation** ✅                | Commit pending work; add `profiles` (migration + RLS); set `android.package`; switch to a development build; add the TanStack Query provider         | `supabase/migrations/`, `app.json`, `lib/query-client.ts`, `providers/app-providers.tsx`                           | App runs as a dev build on the emulator; a profile row exists per user               |
+| **1. Vault crypto core** (no UI) ✅ | Add the crypto library; implement and test encrypt/decrypt and key wrapping; `vaults` table                                                          | `features/vault/vault.crypto.ts`, `vault.types.ts`, `vault.service.ts`, migration                                  | Unit tests prove round-trips, wrong-key failure and tamper detection                 |
+| **2. Vault setup and unlock** ✅    | Passphrase setup, recovery key, biometric + passphrase unlock, auto-lock; signed-in users without an unlocked vault are sent to setup/unlock         | `features/vault/providers`, `hooks`, `components`, `app/(app)/vault/*`                                             | Set up, lock, unlock with fingerprint, unlock on a fresh install with the passphrase |
+| **3. Cards data layer** (no UI)     | `payment_cards` table; types, schemas (Luhn, expiry, CVV), utils (network, formatting, masking, next due date); service with encryption; query hooks | `features/cards/cards.*.ts`, `hooks/use-cards.ts`, migration                                                       | Unit tests cover validation, utils and the encrypt-on-save path                      |
+| **4. BIN lookup**                   | Edge Function, `bin_cache`, `use-bin-lookup` hook                                                                                                    | `supabase/functions/bin-lookup/`, migration, `features/cards/hooks/use-bin-lookup.ts`                              | Typing a test BIN pre-fills the bank; failures fall back to manual entry             |
+| **5. Add card**                     | Add-card screen (design 08) with live card preview, formatting, network logo, pre-fill; "Card saved" (09)                                            | `app/(app)/cards/add.tsx`, `saved.tsx`, `features/cards/components/card-preview.tsx`, `hooks/use-add-card-form.ts` | A card is saved encrypted and shows on the saved screen                              |
+| **6. Home**                         | Empty state (06) and card stack (07)                                                                                                                 | `app/(app)/home.tsx`, `features/cards/components/card-stack.tsx`                                                   | Saved cards list masked; empty state for new users                                   |
+| **7. Card details**                 | Reveal, copy with 30 s clipboard clear, screenshot blocking, edit, remove with confirmation (10)                                                     | `app/(app)/cards/[cardId]/*`                                                                                       | Copy works and clears; edit and remove update the list                               |
+| **8. Bills**                        | Upcoming due dates for credit cards (11)                                                                                                             | `app/(app)/bills.tsx`, `features/cards/components/bill-*`                                                          | Cards sorted by next due date                                                        |
 
 Reminder notifications, camera/OCR and biometric polish follow in Phase 5.
 
@@ -1132,11 +1160,11 @@ Still open:
 
 # 18. Immediate Next Step
 
-Authentication is complete. The next work is **Stage 0 — Foundation** of §15.1:
+Stages 0–2 are done and verified on the Android emulator (EAS development build):
+foundation (profiles, dev build, TanStack Query) and the vault (crypto core,
+`vaults` table, setup, unlock, auto-lock).
 
-1. Commit the pending changes.
-2. Add the `profiles` table with RLS as the first Supabase migration.
-3. Choose `android.package` and run the app as a development build.
-4. Add the TanStack Query provider.
+Next:
 
-Then continue stage by stage. **Do not store any card data before Stage 2 is complete.**
+1. **Vault follow-up:** "Forgot passphrase? Use recovery key" (unwrap with the recovery key, then set a new passphrase).
+2. **Stage 3 — Cards data layer** (§15.1): `payment_cards` table, types, schemas, utils, encrypted service, query hooks.

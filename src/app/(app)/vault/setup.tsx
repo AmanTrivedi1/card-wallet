@@ -1,0 +1,105 @@
+import { View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { FormField } from "@/components/ui/form-field";
+import { FormScreen } from "@/components/ui/form-screen";
+import { Input } from "@/components/ui/input";
+import { Notice } from "@/components/ui/notice";
+import { ScreenActions } from "@/components/ui/screen-actions";
+import { ScreenHeading } from "@/components/ui/screen-heading";
+import { useAuth } from "@/features/auth/providers/auth-provider";
+import { RecoveryKeyCard } from "@/features/vault/components/recovery-key-card";
+import { useVaultSetupForm } from "@/features/vault/hooks/use-vault-setup-form";
+import { MIN_PASSPHRASE_LENGTH } from "@/features/vault/vault.constants";
+
+export default function VaultSetupScreen() {
+  const { signOut } = useAuth();
+  const {
+    step,
+    control,
+    setFocus,
+    recoveryKey,
+    continueToRecoveryKey,
+    confirmAndCreate,
+    backToPassphrase,
+    submitError,
+    isCreating,
+  } = useVaultSetupForm();
+
+  if (step === "recovery-key") {
+    return (
+      <FormScreen>
+        <ScreenHeading
+          className="my-7"
+          start="save your "
+          accent="recovery key"
+          subtitle="It's the only way back into your vault if you forget your passphrase."
+        />
+        <RecoveryKeyCard recoveryKey={recoveryKey} />
+        <Notice
+          className="mt-4"
+          message="Write it down and keep it somewhere safe and offline. We can't show it again, and we can't recover your cards without it."
+        />
+        {submitError ? <Notice className="mt-4" message={submitError} /> : null}
+
+        <ScreenActions>
+          <Button
+            title="I've saved it · Create vault"
+            loading={isCreating}
+            onPress={() => void confirmAndCreate()}
+          />
+          <Button variant="link" title="Back" disabled={isCreating} onPress={backToPassphrase} />
+        </ScreenActions>
+      </FormScreen>
+    );
+  }
+
+  return (
+    <FormScreen>
+      <ScreenHeading
+        className="my-7"
+        start="secure your "
+        accent="vault"
+        subtitle="Create a vault passphrase. It encrypts your cards on this phone, and we never see it."
+      />
+
+      <View className="gap-4">
+        <FormField control={control} name="passphrase" label="Vault passphrase">
+          {(input) => (
+            <Input
+              type="password"
+              {...input}
+              accessibilityLabel="Vault passphrase"
+              autoComplete="new-password"
+              onSubmitEditing={() => setFocus("confirmation")}
+              placeholder={`At least ${MIN_PASSPHRASE_LENGTH} characters`}
+              returnKeyType="next"
+              submitBehavior="submit"
+            />
+          )}
+        </FormField>
+        <FormField control={control} name="confirmation" label="Confirm passphrase">
+          {(input) => (
+            <Input
+              type="password"
+              {...input}
+              accessibilityLabel="Confirm passphrase"
+              autoComplete="new-password"
+              onSubmitEditing={() => void continueToRecoveryKey()}
+              placeholder="Re-enter your passphrase"
+            />
+          )}
+        </FormField>
+      </View>
+
+      <Notice
+        className="mt-4"
+        message="This is different from your login password. If you forget it and lose your recovery key, no one can recover your cards, not even us."
+      />
+
+      <ScreenActions>
+        <Button title="Continue" onPress={() => void continueToRecoveryKey()} />
+        <Button variant="link" title="Sign out" onPress={() => void signOut()} />
+      </ScreenActions>
+    </FormScreen>
+  );
+}

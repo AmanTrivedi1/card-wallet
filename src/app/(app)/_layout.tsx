@@ -1,9 +1,45 @@
 import { Stack } from "expo-router";
+import { Button } from "@/components/ui/button";
+import { StatusScreen } from "@/components/ui/status-screen";
+import { useVault } from "@/features/vault/providers/vault-provider";
 
-export const unstable_settings = {
-  anchor: "home",
-};
-
+/**
+ * Signed-in area. The vault decides which screens are reachable:
+ * no vault → setup, locked → unlock, unlocked → the app itself.
+ */
 export default function AppLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  const { status, retry } = useVault();
+
+  if (status === "loading") {
+    return <StatusScreen loading message="Opening your vault…" />;
+  }
+
+  if (status === "error") {
+    return (
+      <StatusScreen
+        title="Vault unavailable"
+        message="We couldn't reach your vault. Check your connection and try again."
+      >
+        <Button variant="secondary" title="Try again" onPress={retry} />
+      </StatusScreen>
+    );
+  }
+
+  // Where to send the user when the screen they're on stops being allowed.
+  const target =
+    status === "needs-setup" ? "vault/setup" : status === "locked" ? "vault/unlock" : "home";
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Protected guard={status === "needs-setup"} redirectTo={target}>
+        <Stack.Screen name="vault/setup" />
+      </Stack.Protected>
+      <Stack.Protected guard={status === "locked"} redirectTo={target}>
+        <Stack.Screen name="vault/unlock" />
+      </Stack.Protected>
+      <Stack.Protected guard={status === "unlocked"} redirectTo={target}>
+        <Stack.Screen name="home" />
+      </Stack.Protected>
+    </Stack>
+  );
 }

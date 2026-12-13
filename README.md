@@ -31,7 +31,7 @@ Go for the full experience: `npx expo run:android` locally, or
 | Command                | What it does                              |
 | ---------------------- | ----------------------------------------- |
 | `npm start`            | Start the Metro dev server                |
-| `npm run android`      | Start and open on Android                 |
+| `npm run android`      | Build and install the Android dev build   |
 | `npm run web`          | Start and open in the browser             |
 | `npm run lint`         | Lint with ESLint (`lint:fix` to auto-fix) |
 | `npm run typecheck`    | Type-check with TypeScript                |

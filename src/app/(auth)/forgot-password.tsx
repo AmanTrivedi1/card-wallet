@@ -2,20 +2,20 @@ import { router } from "expo-router";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/ui/form-field";
+import { FormScreen } from "@/components/ui/form-screen";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
-import { AuthActions } from "@/features/auth/components/auth-actions";
-import { AuthHeading } from "@/features/auth/components/auth-heading";
-import { AuthScreen } from "@/features/auth/components/auth-screen";
+import { ScreenActions } from "@/components/ui/screen-actions";
+import { ScreenHeading } from "@/components/ui/screen-heading";
 import { useForgotPasswordForm } from "@/features/auth/hooks/use-forgot-password-form";
 
 export default function ForgotPasswordScreen() {
   const { control, submit, submitError, isSubmitting, isSent } = useForgotPasswordForm();
 
   return (
-    <AuthScreen>
+    <FormScreen>
       <BackButton fallback="/login" />
-      <AuthHeading
+      <ScreenHeading
         className="my-7"
         start="reset your "
         accent="password"
@@ -43,13 +43,13 @@ export default function ForgotPasswordScreen() {
         />
       ) : null}
 
-      <AuthActions>
+      <ScreenActions>
         {isSent ? (
           <Button title="Back to Log in" onPress={() => router.replace("/login")} />
         ) : (
           <Button title="Send recovery link" loading={isSubmitting} onPress={() => void submit()} />
         )}
-      </AuthActions>
-    </AuthScreen>
+      </ScreenActions>
+    </FormScreen>
   );
 }

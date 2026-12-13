@@ -68,3 +68,53 @@ Signup asks for full name, email and password. The name is stored as Supabase
 Auth user metadata (`full_name`). The design's phone number field, Terms and
 Privacy Policy checkbox and Face ID panel are intentionally not implemented:
 sign-in is email/password only for now, with Google sign-in planned next.
+
+## Database migrations
+
+Schema changes live in `supabase/migrations/` as SQL files, applied in name
+order:
+
+1. `20261213080000_create_profiles.sql`: the `profiles` table (one row per
+   user, protected by Row Level Security), a trigger that adds the row at
+   sign-up, and a backfill for existing users.
+2. `20261213090000_create_vaults.sql`: the `vaults` table (one per user, only
+   encrypted key material, protected by Row Level Security).
+
+Apply a migration in one of two ways:
+
+1. **Dashboard (simplest):** open **SQL Editor** in the Supabase dashboard,
+   paste each file's contents (in order) and run it once.
+2. **Supabase CLI:** `npx supabase login`, then
+   `npx supabase link --project-ref <your-project-ref>`, then
+   `npx supabase db push`.
+
+Check it worked (SQL Editor): every user should have a profile row.
+
+```sql
+select count(*) as users,
+       (select count(*) from public.profiles) as profiles
+from auth.users;
+```
+
+## Development build
+
+The app includes `expo-dev-client` and native libraries (crypto), so it runs as its
+own Android app (package `com.amantrivedi.cardwallet`) instead of inside Expo Go.
+
+**Build it in the cloud with EAS** (local Windows builds fail on the 260-character
+path limit):
+
+1. Once: `npx eas-cli@latest login`.
+2. `npx eas-cli@latest build --profile development --platform android`
+   (EAS project `@amantrivedi1/card-wallet`; Supabase values come from EAS
+   environment variables, not `.env`).
+3. With the emulator running: `npx eas-cli@latest build:run --platform android --latest`
+   installs it.
+
+**Daily development:** `npx expo start --dev-client`, then open Card Wallet on the
+emulator and pick the server (`adb reverse tcp:8081 tcp:8081` lets the emulator
+use `http://localhost:8081`). Code changes reload instantly.
+
+**Rebuild only** after adding a library with native code, changing native settings
+in `app.json` (name, icon, splash, package, permissions, scheme), or upgrading the
+Expo SDK. Deep links use the `cardwallet://callback` scheme in this build.

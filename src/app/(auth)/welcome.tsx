@@ -1,14 +1,14 @@
 import { router } from "expo-router";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
-import { AuthScreen } from "@/features/auth/components/auth-screen";
+import { FormScreen } from "@/components/ui/form-screen";
 import { cn } from "@/lib/utils";
 
 const SHOWCASE_CARD_CLASSES = "absolute h-42 w-4/5 rounded-xl border shadow-card";
 
 export default function WelcomeScreen() {
   return (
-    <AuthScreen contentClassName="px-7 pt-10">
+    <FormScreen contentClassName="px-7 pt-10">
       <View className="mt-2 h-79">
         <View
           className={cn(
@@ -54,6 +54,6 @@ export default function WelcomeScreen() {
           onPress={() => router.push("/login")}
         />
       </View>
-    </AuthScreen>
+    </FormScreen>
   );
 }

@@ -1,13 +1,14 @@
 import { Text, View } from "react-native";
 
-type AuthHeadingProps = {
+export type ScreenHeadingProps = {
   start: string;
   accent: string;
   subtitle: string;
   className?: string;
 };
 
-export function AuthHeading({ start, accent, subtitle, className }: AuthHeadingProps) {
+/** Large display heading with an italic accent word and a subtitle. */
+export function ScreenHeading({ start, accent, subtitle, className }: ScreenHeadingProps) {
   return (
     <View className={className}>
       <Text className="font-display text-display-md tracking-display text-foreground">

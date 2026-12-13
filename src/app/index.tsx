@@ -1,12 +1,12 @@
 import { Redirect } from "expo-router";
-import { AuthStatusScreen } from "@/features/auth/components/auth-status-screen";
+import { StatusScreen } from "@/components/ui/status-screen";
 import { useAuth } from "@/features/auth/providers/auth-provider";
 
 export default function IndexScreen() {
   const { isLoading, session, isRecoveryPending } = useAuth();
 
   if (isLoading) {
-    return <AuthStatusScreen loading message="Restoring your session…" />;
+    return <StatusScreen loading message="Restoring your session…" />;
   }
 
   if (isRecoveryPending) {

@@ -3,20 +3,20 @@ import { Pressable, Text, View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/ui/form-field";
+import { FormScreen } from "@/components/ui/form-screen";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
+import { ScreenHeading } from "@/components/ui/screen-heading";
 import { AuthFooter } from "@/features/auth/components/auth-footer";
-import { AuthHeading } from "@/features/auth/components/auth-heading";
-import { AuthScreen } from "@/features/auth/components/auth-screen";
 import { useLoginForm } from "@/features/auth/hooks/use-login-form";
 
 export default function LoginScreen() {
   const { control, setFocus, submit, submitError, isSubmitting } = useLoginForm();
 
   return (
-    <AuthScreen>
+    <FormScreen>
       <BackButton fallback="/welcome" />
-      <AuthHeading
+      <ScreenHeading
         className="my-7"
         start="welcome "
         accent="back"
@@ -64,6 +64,6 @@ export default function LoginScreen() {
         action="Create an account"
         href="/signup"
       />
-    </AuthScreen>
+    </FormScreen>
   );
 }

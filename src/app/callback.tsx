@@ -1,7 +1,7 @@
 import * as Linking from "expo-linking";
 import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { AuthStatusScreen } from "@/features/auth/components/auth-status-screen";
+import { StatusScreen } from "@/components/ui/status-screen";
 import { useAuth } from "@/features/auth/providers/auth-provider";
 
 export default function AuthCallbackScreen() {
@@ -42,7 +42,7 @@ export default function AuthCallbackScreen() {
 
   if (error) {
     return (
-      <AuthStatusScreen
+      <StatusScreen
         title="Link expired"
         message={error}
         action={{ label: "Back to Log in", href: "/login" }}
@@ -51,7 +51,7 @@ export default function AuthCallbackScreen() {
   }
 
   return (
-    <AuthStatusScreen
+    <StatusScreen
       loading
       title="Opening your secure link"
       message="Please wait while we verify your account."

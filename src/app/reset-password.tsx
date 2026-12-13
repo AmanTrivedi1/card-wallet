@@ -3,12 +3,12 @@ import { View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/ui/form-field";
+import { FormScreen } from "@/components/ui/form-screen";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
+import { ScreenActions } from "@/components/ui/screen-actions";
+import { ScreenHeading } from "@/components/ui/screen-heading";
 import { MIN_PASSWORD_LENGTH } from "@/features/auth/auth.constants";
-import { AuthActions } from "@/features/auth/components/auth-actions";
-import { AuthHeading } from "@/features/auth/components/auth-heading";
-import { AuthScreen } from "@/features/auth/components/auth-screen";
 import { useResetPasswordForm } from "@/features/auth/hooks/use-reset-password-form";
 import { useAuth } from "@/features/auth/providers/auth-provider";
 
@@ -18,26 +18,26 @@ export default function ResetPasswordScreen() {
 
   if (!isRecoveryPending) {
     return (
-      <AuthScreen>
+      <FormScreen>
         <BackButton fallback="/login" />
-        <AuthHeading
+        <ScreenHeading
           className="my-7"
           start="recovery "
           accent="link"
           subtitle="Open a valid password recovery email to continue."
         />
         <Notice message="No active password recovery session was found." />
-        <AuthActions>
+        <ScreenActions>
           <Button title="Request a new link" onPress={() => router.replace("/forgot-password")} />
-        </AuthActions>
-      </AuthScreen>
+        </ScreenActions>
+      </FormScreen>
     );
   }
 
   return (
-    <AuthScreen>
+    <FormScreen>
       <BackButton fallback="/login" />
-      <AuthHeading
+      <ScreenHeading
         className="my-7"
         start="choose a new "
         accent="password"
@@ -74,9 +74,9 @@ export default function ResetPasswordScreen() {
 
       {submitError ? <Notice className="mt-4" message={submitError} /> : null}
 
-      <AuthActions>
+      <ScreenActions>
         <Button title="Update password" loading={isSubmitting} onPress={() => void submit()} />
-      </AuthActions>
-    </AuthScreen>
+      </ScreenActions>
+    </FormScreen>
   );
 }

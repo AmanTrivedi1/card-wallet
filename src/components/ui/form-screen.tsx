@@ -3,11 +3,12 @@ import { KeyboardAvoidingView, Platform, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { cn } from "@/lib/utils";
 
-type AuthScreenProps = PropsWithChildren<{
+export type FormScreenProps = PropsWithChildren<{
   contentClassName?: string;
 }>;
 
-export function AuthScreen({ children, contentClassName }: AuthScreenProps) {
+/** Full-screen layout for forms: safe area, keyboard avoidance and scrolling. */
+export function FormScreen({ children, contentClassName }: FormScreenProps) {
   return (
     <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
       <KeyboardAvoidingView
