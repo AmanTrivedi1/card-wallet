@@ -5,15 +5,10 @@ import { getCardDetailValue, type CardDetailField } from "@/features/cards/cards
 import { useCardSecrets } from "@/features/cards/hooks/use-card-secrets";
 import { copySensitiveText } from "@/lib/clipboard";
 
-/** How long the "copied" message stays on screen. */
 const COPIED_MESSAGE_MS = 2500;
 
 type CopiedDetail = { cardId: string; field: CardDetailField };
 
-/**
- * Quick copy for a card's number, CVV or expiry. Decrypts only the tapped
- * value, at tap time, copies it (clipboard clears after 30 s) and keeps nothing.
- */
 export function useCopyCardDetail() {
   const { revealSecrets } = useCardSecrets();
   const [copied, setCopied] = useState<CopiedDetail | null>(null);

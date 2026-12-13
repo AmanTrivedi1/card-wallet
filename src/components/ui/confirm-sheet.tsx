@@ -10,12 +10,10 @@ export type ConfirmSheetProps = {
   onClose: () => void;
   onConfirm: () => void;
   icon: LucideIcon;
-  /** Display heading; may contain an accent <Text>, e.g. "log out of <accent>card wallet</accent>?". */
   title: ReactNode;
   message: string;
   confirmLabel: string;
   cancelLabel: string;
-  /** Shows a spinner on the confirm button while the action runs. */
   isConfirming?: boolean;
 };
 

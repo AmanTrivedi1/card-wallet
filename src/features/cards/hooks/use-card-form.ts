@@ -39,18 +39,14 @@ const EMPTY_VALUES: CardFormValues = {
   cardName: "",
   color: DEFAULT_CARD_COLOR,
   dueDay: "",
-  // A bill reminder is on whenever a bill day is chosen (toPaymentCardInput
-  // turns it off without one), matching the "Card saved" design.
   reminderEnabled: true,
   reminderDaysBefore: DEFAULT_REMINDER_DAYS_BEFORE,
 };
 
 const BILL_DAY_PRESET_SET = new Set<number>(BILL_DAY_PRESETS);
 
-/** Form values to start from: empty for a new card, the saved card's values when editing. */
 function useInitialValues(card: PaymentCard | undefined) {
   const { revealSecrets } = useCardSecrets();
-  // Decrypt once, when the edit screen opens. The values live only in the form.
   const [initial] = useState<{ values: CardFormValues; hasError: boolean }>(() => {
     if (!card) {
       return { values: EMPTY_VALUES, hasError: false };
@@ -64,13 +60,7 @@ function useInitialValues(card: PaymentCard | undefined) {
   return initial;
 }
 
-/**
- * Add / edit card form: validation, live preview values, BIN pre-fill,
- * bill-day and reminder selection, and saving. Pass `card` to edit it.
- * The screens only lay out what this returns.
- */
 export function useCardForm(card?: PaymentCard) {
-  // The form shows the full card number: keep it out of screenshots.
   usePreventScreenCapture();
   const isEditing = Boolean(card);
   const initial = useInitialValues(card);
@@ -100,7 +90,6 @@ export function useCardForm(card?: PaymentCard) {
   const updateCard = useUpdateCard();
   const { dirtyFields } = form.formState;
 
-  // New cards: suggest a color the user hasn't used yet, so cards look different on Home.
   useEffect(() => {
     if (!isEditing && savedCards && !dirtyFields.color) {
       setValue("color", pickNextCardColor(savedCards.map((saved) => saved.color)), {
@@ -109,7 +98,6 @@ export function useCardForm(card?: PaymentCard) {
     }
   }, [isEditing, savedCards, dirtyFields.color, setValue]);
 
-  // Pre-fill bank details from the BIN lookup, without overwriting what's there.
   useEffect(() => {
     if (!binInfo) {
       return;
@@ -144,20 +132,17 @@ export function useCardForm(card?: PaymentCard) {
     setValue("dueDay", value, { shouldDirty: true, shouldValidate: true });
   };
 
-  /** Picks a preset bill day; picking the selected one again clears it. */
   const selectBillDay = (day: number) => {
     const isSameDay = !isOtherDaySelected && dueDay === String(day);
     setIsOtherDaySelected(false);
     setDueDay(isSameDay ? "" : String(day));
   };
 
-  /** Shows (or hides) the input for a bill day that isn't a preset. */
   const toggleOtherDay = () => {
     setIsOtherDaySelected((current) => !current);
     setDueDay("");
   };
 
-  /** Turns the reminder off (null) or on, N days before the bill date. */
   const selectReminder = (daysBefore: number | null) => {
     setValue("reminderEnabled", daysBefore !== null, { shouldDirty: true });
     if (daysBefore !== null) {

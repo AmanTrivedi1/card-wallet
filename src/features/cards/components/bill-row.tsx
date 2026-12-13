@@ -6,12 +6,10 @@ import { cn } from "@/lib/utils";
 
 export type BillRowProps = {
   bill: UpcomingBill;
-  /** Bills due on the soonest date are highlighted. */
   isNext: boolean;
   onPress: () => void;
 };
 
-/** One upcoming bill: card swatch, card name, last four and date, days left. */
 export function BillRow({ bill, isNext, onPress }: BillRowProps) {
   const { card, dueDate, daysUntil } = bill;
   const cardTitle = [card.issuerName, card.cardName].filter(Boolean).join(" ");

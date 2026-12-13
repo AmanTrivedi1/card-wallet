@@ -4,7 +4,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export type BottomSheetProps = PropsWithChildren<{
   isOpen: boolean;
-  /** Called on backdrop tap and the Android back button. */
   onClose: () => void;
 }>;
 

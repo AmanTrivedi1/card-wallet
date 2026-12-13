@@ -1,7 +1,6 @@
 import { useAuth } from "@/features/auth/providers/auth-provider";
 import { getFirstName, getInitials } from "@/lib/format";
 
-/** The signed-in user's display name, first name, initials and email. */
 export function useUserIdentity() {
   const { user } = useAuth();
   const metadataName = user?.user_metadata?.full_name;

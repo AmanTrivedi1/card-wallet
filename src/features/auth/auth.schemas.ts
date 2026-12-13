@@ -15,10 +15,8 @@ const emailField = z
   .min(1, VALIDATION_MESSAGES.emailRequired)
   .regex(EMAIL_PATTERN, VALIDATION_MESSAGES.emailInvalid);
 
-/** For logging in: any existing password is accepted. */
 const currentPasswordField = z.string().min(1, VALIDATION_MESSAGES.passwordRequired);
 
-/** For choosing a password: sign-up and password reset. */
 const newPasswordField = z
   .string()
   .min(1, VALIDATION_MESSAGES.passwordRequired)

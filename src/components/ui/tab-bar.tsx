@@ -4,7 +4,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { COLORS } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-/** Height of the floating tab bar, without the safe-area inset. Tab screens pad by this. */
 export const TAB_BAR_HEIGHT = 68;
 
 /**

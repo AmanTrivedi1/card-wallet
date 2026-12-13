@@ -25,8 +25,6 @@ export function useSignUpForm() {
       setSubmitError(result.error);
       return;
     }
-
-    // No session means Supabase sent a confirmation email first.
     if (!result.data.session) {
       setIsConfirmationPending(true);
     }

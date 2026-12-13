@@ -5,12 +5,10 @@ import { cn } from "@/lib/utils";
 
 type WalletStatsProps = {
   cardsCount: number;
-  /** e.g. "in 4 days"; null when no card has a bill day. */
   nextBillLabel: string | null;
   className?: string;
 };
 
-/** The "Cards saved" and "Next bill" tiles (design 07). */
 export function WalletStats({ cardsCount, nextBillLabel, className }: WalletStatsProps) {
   return (
     <View className={cn("flex-row gap-3", className)}>

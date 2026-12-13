@@ -8,7 +8,6 @@ export type CardStatusScreenProps = {
   isError: boolean;
 };
 
-/** What a card screen shows while its card loads, fails to load, or doesn't exist. */
 export function CardStatusScreen({ isLoading, isError }: CardStatusScreenProps) {
   if (isLoading) {
     return <StatusScreen loading message={CARD_SCREEN_MESSAGES.openingSavedCard} />;

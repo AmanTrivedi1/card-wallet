@@ -23,7 +23,6 @@ export type CardFormProps = {
   form: CardFormState;
 };
 
-/** Live preview and fields shared by the Add card and Edit card screens. */
 export function CardForm({ form }: CardFormProps) {
   const {
     control,

@@ -1,7 +1,6 @@
 import { isAuthError, isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { AUTH_ERROR_MESSAGES } from "./auth.messages";
 
-/** Supabase error codes: https://supabase.com/docs/guides/auth/debugging/error-codes */
 const MESSAGES_BY_ERROR_CODE: Record<string, string> = {
   invalid_credentials: AUTH_ERROR_MESSAGES.invalidCredentials,
   email_not_confirmed: AUTH_ERROR_MESSAGES.emailNotConfirmed,
@@ -19,7 +18,6 @@ const MESSAGES_BY_ERROR_CODE: Record<string, string> = {
   signup_disabled: AUTH_ERROR_MESSAGES.signUpDisabled,
 };
 
-/** Fallback for errors without a code, such as a failed fetch. */
 const MESSAGES_BY_TEXT: readonly [patterns: readonly string[], message: string][] = [
   [["network", "fetch", "timeout"], AUTH_ERROR_MESSAGES.network],
   [["rate limit", "too many requests"], AUTH_ERROR_MESSAGES.rateLimited],
@@ -38,7 +36,6 @@ function getErrorText(error: unknown): string {
   return "";
 }
 
-/** Turns any error thrown or returned by Supabase into a message safe to show users. */
 export function toFriendlyAuthError(error: unknown, fallbackMessage: string): string {
   if (isAuthRetryableFetchError(error)) {
     return AUTH_ERROR_MESSAGES.network;

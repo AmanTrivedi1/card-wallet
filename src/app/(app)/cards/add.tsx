@@ -21,7 +21,6 @@ export default function AddCardScreen() {
           {CARD_FORM_MESSAGES.addTitleStart}
           <Text className="font-display-italic text-accent">{CARD_FORM_MESSAGES.titleAccent}</Text>
         </Text>
-        {/* Space for the design's scan button (camera scanning comes in Phase 5). */}
         <View className="size-12" />
       </View>
 

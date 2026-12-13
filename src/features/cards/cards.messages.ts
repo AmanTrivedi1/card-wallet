@@ -3,7 +3,6 @@ import type { CardColor, CardType } from "./cards.types";
 
 export const CARD_TYPE_LABELS: Record<CardType, string> = { credit: "Credit", debit: "Debit" };
 
-/** Spoken names for the card colors (screen readers). */
 export const CARD_COLOR_LABELS: Record<CardColor, string> = {
   graphite: "Graphite",
   gold: "Gold",
@@ -12,7 +11,6 @@ export const CARD_COLOR_LABELS: Record<CardColor, string> = {
   plum: "Plum",
 };
 
-/** The line under the bank name, e.g. "Neo Platinum · Credit". */
 export function getCardSubtitle(cardName: string | null, cardType: CardType): string {
   const name = cardName?.trim();
   return name ? `${name} · ${CARD_TYPE_LABELS[cardType]}` : CARD_TYPE_LABELS[cardType];
@@ -40,7 +38,6 @@ export const CARD_ERROR_MESSAGES = {
     "We couldn't open this card's details. Lock and unlock your vault, then try again.",
 } as const;
 
-/** Copy for the card screens' loading, empty and result states. */
 export const CARD_SCREEN_MESSAGES = {
   openingSavedCard: "Opening your saved card…",
   cardUnavailableTitle: "Card unavailable",
@@ -58,7 +55,6 @@ export const CARD_SCREEN_MESSAGES = {
   billDateSummary: (dueDayOrdinal: string) => `Bill date · ${dueDayOrdinal}`,
 } as const;
 
-/** Copy for the Home screen (designs 06 and 07). */
 export const CARD_HOME_MESSAGES = {
   cardsSaved: "Cards saved",
   nextBill: "Next bill",
@@ -77,7 +73,6 @@ export const CARD_HOME_MESSAGES = {
     `Reminder set · ${daysBefore} ${daysBefore === 1 ? "day" : "days"} before`,
   noReminder: "No reminder set",
   loading: "Loading your cards…",
-  // Development build only.
   testNotification: "Send test notification",
   testNotificationSent: "Test notification on its way",
   testNotificationSentBody: "Lock your phone or switch apps: it arrives in about 5 seconds.",
@@ -86,7 +81,6 @@ export const CARD_HOME_MESSAGES = {
     "Allow notifications for Card Wallet in your phone settings to get bill reminders.",
 } as const;
 
-/** Quick-copy buttons on each card. */
 export const CARD_COPY_MESSAGES = {
   number: "Number",
   cvv: "CVV",
@@ -96,7 +90,6 @@ export const CARD_COPY_MESSAGES = {
     `Copy ${fieldLabel} of card ending ${lastFour}`,
 } as const;
 
-/** Labels shared by the add and edit card forms. */
 export const CARD_FORM_MESSAGES = {
   addTitleStart: "add a ",
   editTitleStart: "edit ",
@@ -109,7 +102,6 @@ export const CARD_FORM_MESSAGES = {
   reminderDays: (days: number) => `${days} ${days === 1 ? "day" : "days"}`,
 } as const;
 
-/** Copy for the card details screen (design 10). */
 export const CARD_DETAILS_MESSAGES = {
   titleStart: "card ",
   titleAccent: "details",
@@ -139,7 +131,6 @@ export const CARD_DETAILS_MESSAGES = {
   hidden: "••••",
 } as const;
 
-/** Bill reminder notifications. Never include the card number, CVV or expiry. */
 export const CARD_REMINDER_MESSAGES = {
   testTitle: "Card Wallet",
   testBody: "Test reminder: bill notifications are working.",
@@ -147,7 +138,6 @@ export const CARD_REMINDER_MESSAGES = {
   body: (when: string, dayMonth: string) => `Bill due ${when} · ${dayMonth}`,
 } as const;
 
-/** Copy for the Bills tab (design 11). */
 export const CARD_BILLS_MESSAGES = {
   titleStart: "bill ",
   titleAccent: "dates",

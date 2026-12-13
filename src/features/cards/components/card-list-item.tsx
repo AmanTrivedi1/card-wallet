@@ -21,15 +21,12 @@ const COPY_FIELDS: CardDetailField[] = ["number", "cvv", "expiry"];
 
 export type CardListItemProps = {
   card: PaymentCard;
-  /** The field of this card that was just copied, if any. */
   copiedField: CardDetailField | null;
   onCopy: (card: PaymentCard, field: CardDetailField) => void;
-  /** Opens card details. */
   onPress: () => void;
   className?: string;
 };
 
-/** One full card on Home with quick-copy buttons for its number, CVV and expiry. */
 export function CardListItem({ card, copiedField, onCopy, onPress, className }: CardListItemProps) {
   const { nameOnCard, expiry } = useCardFaceDetails(card);
   const billDate = card.dueDay !== null ? formatDayMonth(getNextDueDate(card.dueDay)) : undefined;

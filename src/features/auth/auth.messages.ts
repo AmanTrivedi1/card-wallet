@@ -1,6 +1,5 @@
 import { MIN_PASSWORD_LENGTH } from "./auth.constants";
 
-/** Shown next to form fields before anything is sent to Supabase. */
 export const VALIDATION_MESSAGES = {
   emailRequired: "Enter your email address.",
   emailInvalid: "Enter a valid email address.",
@@ -10,7 +9,6 @@ export const VALIDATION_MESSAGES = {
   fullNameRequired: "Enter your full name.",
 } as const;
 
-/** Friendly versions of errors Supabase returns. */
 export const AUTH_ERROR_MESSAGES = {
   invalidCredentials: "The email or password is incorrect.",
   emailNotConfirmed: "Please confirm your email before logging in.",
@@ -23,7 +21,6 @@ export const AUTH_ERROR_MESSAGES = {
   signUpDisabled: "New sign-ups are currently turned off.",
 } as const;
 
-/** Used when an error doesn't match anything in AUTH_ERROR_MESSAGES. */
 export const AUTH_FALLBACK_MESSAGES = {
   signUp: "We couldn't create your account. Try again.",
   signIn: "We couldn't log you in. Try again.",
@@ -33,7 +30,6 @@ export const AUTH_FALLBACK_MESSAGES = {
   authLink: AUTH_ERROR_MESSAGES.invalidLink,
 } as const;
 
-/** Intro screen (design 01), the first screen signed-out users see. */
 export const INTRO_MESSAGES = {
   appName: "card wallet",
   taglineFirst: "every card you own.",

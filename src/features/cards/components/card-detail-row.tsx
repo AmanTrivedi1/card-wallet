@@ -6,16 +6,13 @@ import { cn } from "@/lib/utils";
 export type CardDetailRowProps = {
   label: string;
   value: string;
-  /** Shows a copy button when given. */
   onCopy?: () => void;
   isCopied?: boolean;
   copyLabel?: string;
-  /** Wider letter spacing for numbers. */
   isNumeric?: boolean;
   hasDivider?: boolean;
 };
 
-/** One labelled line in the card details list, with an optional copy button. */
 export function CardDetailRow({
   label,
   value,

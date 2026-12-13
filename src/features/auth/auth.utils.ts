@@ -1,10 +1,7 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { MIN_PASSWORD_LENGTH, STRONG_PASSWORD_LENGTH } from "./auth.constants";
 
-// ─── Password strength ───────────────────────────────────────────────────────
-
 export type PasswordStrength = {
-  /** 0–4: one point per rule met. */
   score: number;
   level: "empty" | "weak" | "fair" | "strong";
 };
@@ -29,8 +26,6 @@ export function getPasswordStrength(password: string): PasswordStrength {
   return { score, level: score === 2 ? "fair" : "weak" };
 }
 
-// ─── Auth links (email confirmation / password recovery) ─────────────────────
-
 const EMAIL_OTP_TYPES = [
   "signup",
   "invite",
@@ -46,18 +41,9 @@ function isEmailOtpType(value: string | null): value is LinkOtpType {
   return EMAIL_OTP_TYPES.includes(value as LinkOtpType);
 }
 
-/**
- * What an email link carries to sign the user in:
- * - "code": the normal PKCE link (`?code=...`).
- * - "tokenHash": a link from a custom email template (`?token_hash=...&type=...`).
- */
 export type AuthLinkCredentials =
   { kind: "code"; code: string } | { kind: "tokenHash"; tokenHash: string; type: LinkOtpType };
 
-/**
- * Reads the credentials from an auth link. Returns null when the link is
- * malformed, reports an error, or carries no credentials.
- */
 export function parseAuthLink(url: string): AuthLinkCredentials | null {
   let parsedUrl: URL;
   try {
@@ -66,7 +52,6 @@ export function parseAuthLink(url: string): AuthLinkCredentials | null {
     return null;
   }
 
-  // Supabase can put errors in the query string or the #fragment.
   const hashParams = new URLSearchParams(parsedUrl.hash.replace(/^#/, ""));
   const getParam = (key: string) => parsedUrl.searchParams.get(key) ?? hashParams.get(key);
 

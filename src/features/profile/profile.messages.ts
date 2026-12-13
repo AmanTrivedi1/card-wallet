@@ -1,6 +1,5 @@
 import { AUTO_LOCK_AFTER_MS } from "@/features/vault/vault.constants";
 
-/** Copy for the Profile tab (designs 12 and 13). */
 export const PROFILE_MESSAGES = {
   security: "Security",
   lockVault: "Lock vault now",

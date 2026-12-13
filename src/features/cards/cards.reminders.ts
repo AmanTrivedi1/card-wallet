@@ -3,7 +3,6 @@ import { CARD_REMINDER_MESSAGES } from "./cards.messages";
 import type { PaymentCard } from "./cards.types";
 import { daysUntil, dueDateIn, formatDayMonth, formatDaysUntil } from "./cards.utils";
 
-/** One bill reminder to schedule on the phone. */
 export type BillReminder = {
   cardId: string;
   fireAt: Date;
@@ -12,11 +11,6 @@ export type BillReminder = {
   body: string;
 };
 
-/**
- * The next bill reminders for every credit card with a bill day and the
- * reminder turned on: up to REMINDERS_PER_CARD each, at REMINDER_HOUR on
- * the day `reminderDaysBefore` days before the due date. Pure: no side effects.
- */
 export function planBillReminders(cards: PaymentCard[], now = new Date()): BillReminder[] {
   const reminders: BillReminder[] = [];
 
@@ -27,7 +21,6 @@ export function planBillReminders(cards: PaymentCard[], now = new Date()): BillR
 
     const cardTitle = [card.issuerName, card.cardName].filter(Boolean).join(" ");
     let planned = 0;
-    // Look one extra month ahead: this month's reminder may already be past.
     for (let offset = 0; planned < REMINDERS_PER_CARD && offset <= REMINDERS_PER_CARD; offset++) {
       const dueDate = dueDateIn(now.getFullYear(), now.getMonth() + offset, card.dueDay);
       const fireAt = new Date(

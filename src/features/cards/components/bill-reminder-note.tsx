@@ -5,12 +5,10 @@ import { COLORS } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 export type BillReminderNoteProps = {
-  /** Days shared by every reminder, "mixed", or null when none is on. */
   reminderDays: number | "mixed" | null;
   className?: string;
 };
 
-/** Dashed note under the bills list saying when reminders go out. */
 export function BillReminderNote({ reminderDays, className }: BillReminderNoteProps) {
   return (
     <View

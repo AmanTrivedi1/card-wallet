@@ -10,7 +10,6 @@ export default function IntroScreen() {
   return (
     <SafeAreaView className="flex-1 bg-background px-7" edges={["top", "bottom"]}>
       <View className="flex-1 items-center justify-center">
-        {/* Decorative rings behind the logo. */}
         <View className="absolute size-80 rounded-full border border-border" />
         <View className="absolute size-54 rounded-full border border-border" />
 

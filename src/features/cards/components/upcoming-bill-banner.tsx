@@ -8,7 +8,6 @@ type UpcomingBillBannerProps = {
   className?: string;
 };
 
-/** "17 DEC · Aurum Platinum bill · Reminder set" row under the card stack (design 07). */
 export function UpcomingBillBanner({ bill, className }: UpcomingBillBannerProps) {
   const { card, dueDate } = bill;
   const cardTitle = [card.issuerName, card.cardName].filter(Boolean).join(" ");

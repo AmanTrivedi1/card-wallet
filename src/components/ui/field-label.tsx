@@ -3,12 +3,10 @@ import { cn } from "@/lib/utils";
 
 export type FieldLabelProps = {
   label: string;
-  /** Muted text after the label, e.g. "day of every month". */
   hint?: string;
   className?: string;
 };
 
-/** The small uppercase label above a field or a group of options. */
 export function FieldLabel({ label, hint, className }: FieldLabelProps) {
   return (
     <Text

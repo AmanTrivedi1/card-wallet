@@ -15,7 +15,6 @@ export type EditCardFormProps = {
   card: PaymentCard;
 };
 
-/** The Edit card screen body: the shared card form, filled with the saved card. */
 export function EditCardForm({ card }: EditCardFormProps) {
   const form = useCardForm(card);
 

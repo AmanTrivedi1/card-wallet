@@ -5,7 +5,6 @@ import { useAuth } from "@/features/auth/providers/auth-provider";
 import { PROFILE_MESSAGES } from "@/features/profile/profile.messages";
 import { useVault } from "@/features/vault/providers/vault-provider";
 
-/** Everything the Profile tab shows and does: identity, lock vault, log out. */
 export function useProfile() {
   const identity = useUserIdentity();
   const { signOut } = useAuth();
@@ -13,7 +12,6 @@ export function useProfile() {
   const [isLogOutOpen, setIsLogOutOpen] = useState(false);
 
   const logOut = () => {
-    // Close the sheet first; signing out then moves the app to the intro screen.
     setIsLogOutOpen(false);
     void signOut();
   };

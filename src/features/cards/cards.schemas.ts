@@ -18,11 +18,6 @@ import {
   parseExpiry,
 } from "./cards.utils";
 
-/*
- * Add/edit card form rules. Inputs are the raw strings from text fields;
- * the parsed output is clean (digits only, trimmed, uppercase name).
- */
-
 export const cardFormSchema = z
   .object({
     cardType: z.enum(CARD_TYPES),
@@ -57,13 +52,11 @@ export const cardFormSchema = z
       .max(MAX_ISSUER_NAME_LENGTH, CARD_VALIDATION_MESSAGES.issuerTooLong),
     cardName: z.string().trim().max(MAX_CARD_NAME_LENGTH),
     color: z.enum(CARD_COLORS),
-    /** "" (not set) or a day of the month, as typed. Credit cards only. */
     dueDay: z.string().trim(),
     reminderEnabled: z.boolean(),
     reminderDaysBefore: z.number().int().min(0).max(MAX_REMINDER_DAYS_BEFORE),
   })
   .superRefine((values, context) => {
-    // The CVV length depends on the network (Amex: 4 digits).
     const cvvLength = getCvvLength(values.number);
     if (!new RegExp(`^\\d{${cvvLength}}$`).test(values.cvv)) {
       context.addIssue({
@@ -88,7 +81,6 @@ export const cardFormSchema = z
 export type CardFormValues = z.input<typeof cardFormSchema>;
 export type ParsedCardForm = z.output<typeof cardFormSchema>;
 
-/** Converts validated form values into what the card service saves. */
 export function toPaymentCardInput(values: ParsedCardForm): PaymentCardInput {
   const expiry = parseExpiry(values.expiry)!;
   const isCredit = values.cardType === "credit";
@@ -112,7 +104,6 @@ export function toPaymentCardInput(values: ParsedCardForm): PaymentCardInput {
   };
 }
 
-/** Fills the card form from a saved card and its decrypted secrets (edit mode). */
 export function toCardFormValues(card: PaymentCard, secrets: CardSecrets): CardFormValues {
   return {
     cardType: card.cardType,
@@ -124,7 +115,6 @@ export function toCardFormValues(card: PaymentCard, secrets: CardSecrets): CardF
     cardName: card.cardName ?? "",
     color: card.color,
     dueDay: card.dueDay === null ? "" : String(card.dueDay),
-    // Reminders are on by default once a bill day is picked (see toPaymentCardInput).
     reminderEnabled: card.dueDay === null ? true : card.reminderEnabled,
     reminderDaysBefore: card.reminderDaysBefore,
   };

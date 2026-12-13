@@ -5,14 +5,11 @@ import { cn } from "@/lib/utils";
 
 export type SettingsRowProps = {
   label: string;
-  /** Optional value on the right, e.g. "After 5 min". */
   value?: string;
-  /** Makes the row tappable and shows a chevron. */
   onPress?: () => void;
   hasDivider?: boolean;
 };
 
-/** One row in a grouped settings list (design 12). */
 export function SettingsRow({ label, value, onPress, hasDivider = false }: SettingsRowProps) {
   const content = (
     <>

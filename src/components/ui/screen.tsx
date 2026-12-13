@@ -7,7 +7,6 @@ export type ScreenProps = PropsWithChildren<{
   contentClassName?: string;
 }>;
 
-/** Full-screen layout for screens without a form: safe area and scrolling. */
 export function Screen({ children, contentClassName }: ScreenProps) {
   return (
     <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>

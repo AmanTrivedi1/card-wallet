@@ -21,7 +21,6 @@ function failure(error: string): AuthResult<never> {
   return { ok: false, error };
 }
 
-/** Runs a Supabase request and converts both returned and thrown errors. */
 async function runAuthRequest<TResponse extends { error: AuthError | null }, TData>(
   request: () => Promise<TResponse>,
   toData: (response: TResponse) => TData,

@@ -7,7 +7,6 @@ export type ScreenHeadingProps = {
   className?: string;
 };
 
-/** Large display heading with an italic accent word and a subtitle. */
 export function ScreenHeading({ start, accent, subtitle, className }: ScreenHeadingProps) {
   return (
     <View className={className}>

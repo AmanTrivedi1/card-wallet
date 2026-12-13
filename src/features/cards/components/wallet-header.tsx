@@ -10,7 +10,6 @@ type WalletHeaderProps = {
   onAvatarPress: () => void;
 };
 
-/** "Good evening, Aman" with the add button and the account avatar (designs 06/07). */
 export function WalletHeader({
   greeting,
   firstName,

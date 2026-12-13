@@ -4,7 +4,6 @@ import type { PaymentCardInput } from "@/features/cards/cards.types";
 import { CARDS_QUERY_KEY } from "@/features/cards/hooks/use-cards";
 import { useVault } from "@/features/vault/providers/vault-provider";
 
-/** Encrypts and saves a new card, then refreshes the list. */
 export function useCreateCard() {
   const { getVaultKey } = useVault();
   const queryClient = useQueryClient();

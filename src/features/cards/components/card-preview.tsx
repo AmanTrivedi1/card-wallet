@@ -15,7 +15,6 @@ export type CardPreviewProps = {
   className?: string;
 };
 
-/** Live card artwork for the Add card screen, with placeholders while fields are empty. */
 export function CardPreview({
   number,
   nameOnCard,

@@ -29,7 +29,6 @@ export function useBillReminderSync() {
         })),
       );
     };
-    // Best effort: a reminder that can't be scheduled must never break the app.
     sync().catch(() => undefined);
   }, [cards]);
 }

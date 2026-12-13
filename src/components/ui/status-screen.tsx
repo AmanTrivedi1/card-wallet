@@ -13,11 +13,9 @@ export type StatusScreenProps = {
   message: string;
   action?: StatusAction;
   loading?: boolean;
-  /** Extra content under the message, e.g. a "Try again" button. */
   children?: ReactNode;
 };
 
-/** A full-screen centered message, used for loading, success and error states. */
 export function StatusScreen({
   title,
   message,

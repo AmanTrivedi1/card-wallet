@@ -27,7 +27,6 @@ export default function AppLayout() {
     );
   }
 
-  // Where to send the user when the screen they're on stops being allowed.
   const target =
     status === "needs-setup" ? "vault/setup" : status === "locked" ? "vault/unlock" : "(tabs)";
 

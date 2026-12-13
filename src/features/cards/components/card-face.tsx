@@ -4,7 +4,6 @@ import type { CardColor, CardNetwork } from "@/features/cards/cards.types";
 import { NetworkMark } from "@/features/cards/components/network-mark";
 import { cn } from "@/lib/utils";
 
-/** Background and tinted edge per card color (card-* tokens in global.css). */
 export const CARD_COLOR_CLASSES: Record<CardColor, string> = {
   graphite: "bg-card-graphite border-card-graphite-edge",
   gold: "bg-card-gold border-card-gold-edge",
@@ -15,26 +14,19 @@ export const CARD_COLOR_CLASSES: Record<CardColor, string> = {
 
 export type CardFaceProps = {
   issuerName: string;
-  /** e.g. "Neo Platinum · Credit". */
   subtitle?: string;
-  /** Masked or formatted number, e.g. "•••• •••• •••• 5648". */
   numberText: string;
   nameOnCard?: string;
-  /** "MM/YY". */
   expiry?: string;
   network: CardNetwork;
   color: CardColor;
-  /** Small highlighted pill, e.g. "bill on 7 Jan". */
   badge?: string;
-  /** Makes the card face tappable (e.g. open card details). */
   onPress?: () => void;
   accessibilityLabel?: string;
-  /** Extra content inside the card, under the face (e.g. quick-copy buttons). */
   children?: ReactNode;
   className?: string;
 };
 
-/** The one drawing of a payment card, used by Home, Add card and card details. */
 export function CardFace({
   issuerName,
   subtitle,

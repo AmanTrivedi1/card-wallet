@@ -15,7 +15,6 @@ export function useCardFaceDetails(card: PaymentCard) {
       expiry: formatExpiry(secrets.expiryMonth, secrets.expiryYear),
     };
   } catch {
-    // Can't decrypt (e.g. the vault just locked): show the card without these details.
     return { nameOnCard: undefined, expiry: undefined };
   }
 }

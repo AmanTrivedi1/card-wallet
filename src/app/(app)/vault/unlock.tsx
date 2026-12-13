@@ -22,7 +22,6 @@ export default function VaultUnlockScreen() {
     isBiometricPending,
   } = useVaultUnlockForm();
 
-  // Offer the fingerprint prompt straight away, once per visit.
   const hasPromptedRef = useRef(false);
   useEffect(() => {
     if (canUnlockWithBiometrics && !hasPromptedRef.current) {

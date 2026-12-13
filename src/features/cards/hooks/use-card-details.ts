@@ -24,7 +24,6 @@ export function useCardDetails(cardId: string) {
   const [actionError, setActionError] = useState<string>();
   const [isRemoveOpen, setIsRemoveOpen] = useState(false);
 
-  // Hide revealed details again after a while…
   useEffect(() => {
     if (!revealed) {
       return;
@@ -33,7 +32,6 @@ export function useCardDetails(cardId: string) {
     return () => clearTimeout(timeout);
   }, [revealed]);
 
-  // …and as soon as the app leaves the screen (app switcher, home button).
   useEffect(() => {
     const subscription = AppState.addEventListener("change", (state) => {
       if (state !== "active") {

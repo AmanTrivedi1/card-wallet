@@ -8,7 +8,6 @@ type EmptyVaultProps = {
   onAddPress: () => void;
 };
 
-/** Home with no cards yet (design 06): illustration, message and "Add a card". */
 export function EmptyVault({ onAddPress }: EmptyVaultProps) {
   return (
     <View className="flex-1 items-center justify-center gap-7">

@@ -6,7 +6,6 @@ import {
 } from "@/features/cards/cards.utils";
 import { useCards } from "@/features/cards/hooks/use-cards";
 
-/** Everything the Bills tab shows: upcoming bills, soonest first, and the reminder note. */
 export function useBills() {
   const { data: cards = [], isLoading, isError, refetch } = useCards();
 

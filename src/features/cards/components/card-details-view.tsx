@@ -23,7 +23,6 @@ export type CardDetailsViewProps = {
   details: CardDetailsState;
 };
 
-/** Card details layout (design 10): card face, reveal, copy rows, bill info, edit and remove. */
 export function CardDetailsView({ card, details }: CardDetailsViewProps) {
   const {
     revealed,

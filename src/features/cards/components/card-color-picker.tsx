@@ -13,7 +13,6 @@ export type CardColorPickerProps = {
   className?: string;
 };
 
-/** Row of card color swatches, so each saved card is easy to recognize. */
 export function CardColorPicker({ value, onChange, className }: CardColorPickerProps) {
   return (
     <View accessibilityRole="radiogroup" className={cn("flex-row gap-3", className)}>

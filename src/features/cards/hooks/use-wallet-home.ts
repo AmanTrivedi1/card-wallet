@@ -8,7 +8,6 @@ import { useCopyCardDetail } from "@/features/cards/hooks/use-copy-card-detail";
 import { getGreeting } from "@/lib/format";
 import { ensureNotificationPermission, scheduleTestNotification } from "@/lib/notifications";
 
-/** Everything the Home screen shows: greeting, cards with quick copy, and the next bill. */
 export function useWalletHome() {
   const { firstName, initials } = useUserIdentity();
   const { data: cards = [], isLoading, isError, refetch } = useCards();
@@ -16,7 +15,6 @@ export function useWalletHome() {
 
   const upcomingBill = getUpcomingBill(cards);
 
-  /** Development only: a sample reminder in ~5 s, using the next bill if there is one. */
   const sendTestNotification = async () => {
     if (!(await ensureNotificationPermission())) {
       Alert.alert(CARD_HOME_MESSAGES.notificationsOff, CARD_HOME_MESSAGES.notificationsOffBody);
@@ -52,7 +50,6 @@ export function useWalletHome() {
     isError,
     retry: () => void refetch(),
     copyDetail: (...args: Parameters<typeof copyDetail>) => void copyDetail(...args),
-    /** The field just copied on a given card, for its "copied" feedback. */
     getCopiedField: (cardId: string) => (copied?.cardId === cardId ? copied.field : null),
     copyError,
     upcomingBill,
@@ -60,7 +57,6 @@ export function useWalletHome() {
     openAddCard: () => router.push("/cards/add"),
     openCard: (cardId: string) => router.push({ pathname: "/cards/[cardId]", params: { cardId } }),
     openProfile: () => router.navigate("/profile"),
-    /** Development builds only (see home.tsx). */
     sendTestNotification: () => void sendTestNotification().catch(() => undefined),
   };
 }

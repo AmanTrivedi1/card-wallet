@@ -9,9 +9,7 @@ import { supabase } from "@/lib/supabase";
 export type AuthContextValue = {
   user: User | null;
   session: Session | null;
-  /** True until Supabase has restored any saved session at startup. */
   isLoading: boolean;
-  /** True after the user opens a password recovery link, until they set a new password. */
   isRecoveryPending: boolean;
   signUp: (input: SignUpInput) => Promise<AuthResult<AuthSessionData>>;
   signIn: (email: string, password: string) => Promise<AuthResult<AuthSessionData>>;
@@ -21,12 +19,9 @@ export type AuthContextValue = {
   completeAuthLink: (url: string) => Promise<AuthResult<null>>;
 };
 
-// Not exported: read it through useAuth(), which checks the provider is present.
 const AuthContext = createContext<AuthContextValue | null>(null);
-
 export function useAuth(): AuthContextValue {
   const context = useContext(AuthContext);
-
   if (!context) {
     throw new Error("useAuth must be used within an AuthProvider.");
   }
@@ -51,11 +46,9 @@ export function AuthProvider({ children }: PropsWithChildren) {
       setSession(nextSession);
 
       switch (event) {
-        // Fires once at startup, with the saved session or null (also when restoring fails).
         case "INITIAL_SESSION":
           setIsLoading(false);
           break;
-        // Fires when a recovery link is opened (see completeAuthLink).
         case "PASSWORD_RECOVERY":
           setIsRecoveryPending(true);
           break;
@@ -64,7 +57,6 @@ export function AuthProvider({ children }: PropsWithChildren) {
           break;
         case "SIGNED_OUT":
           setIsRecoveryPending(false);
-          // Bill reminders belong to this user: none may fire after sign-out.
           void cancelScheduledNotifications().catch(() => undefined);
           break;
       }
