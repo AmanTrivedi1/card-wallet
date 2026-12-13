@@ -1,9 +1,6 @@
 import cardValidator from "card-validator";
 import type { CardNetwork } from "./cards.types";
 
-// ─── Networks ────────────────────────────────────────────────────────────────
-
-// card-validator has no RuPay rules, so register them (RuPay BIN ranges, 16 digits).
 cardValidator.creditCardType.addCard({
   niceType: "RuPay",
   type: "rupay",
@@ -32,6 +29,17 @@ const DEFAULT_CVV_LENGTH = 3;
 /** Keeps only digits: "4111 1111-1111" → "411111111111". */
 export function normalizeCardNumber(value: string): string {
   return value.replace(/\D/g, "");
+}
+
+/** Returns the first 8 digits, or the first 6 once at least 6 are available. */
+export function getBinPrefix(number: string): string | null {
+  const digits = normalizeCardNumber(number);
+
+  if (digits.length >= 8) {
+    return digits.slice(0, 8);
+  }
+
+  return digits.length >= 6 ? digits.slice(0, 6) : null;
 }
 
 function cardInfo(number: string) {

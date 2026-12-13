@@ -4,6 +4,7 @@ import {
   formatCardNumber,
   formatExpiry,
   formatExpiryInput,
+  getBinPrefix,
   getCvvLength,
   getLastFour,
   getNextDueDate,
@@ -13,6 +14,21 @@ import {
   normalizeCardNumber,
   parseExpiry,
 } from "./cards.utils";
+
+describe("BIN prefix", () => {
+  it("uses six digits until eight digits are available", () => {
+    expect(getBinPrefix("4111 11")).toBe("411111");
+    expect(getBinPrefix("4111 111")).toBe("411111");
+  });
+
+  it("uses the first eight digits when available", () => {
+    expect(getBinPrefix("4111 1111 1111 1111")).toBe("41111111");
+  });
+
+  it("does not look up fewer than six digits", () => {
+    expect(getBinPrefix("4111")).toBeNull();
+  });
+});
 
 // Synthetic test numbers only (Luhn-valid, never real cards).
 const VISA = "4111111111111111";

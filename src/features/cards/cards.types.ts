@@ -5,6 +5,14 @@ export type CardNetwork = (typeof CARD_NETWORKS)[number];
 export type CardType = (typeof CARD_TYPES)[number];
 export type CardColor = (typeof CARD_COLORS)[number];
 
+export type BinInfo = {
+  issuerName: string | null;
+  cardType: CardType | null;
+  cardLevel: string | null;
+  network: CardNetwork | null;
+  country: string | null;
+};
+
 /** The sensitive part of a card. Exists decrypted only in memory, only while needed. */
 export type CardSecrets = {
   number: string;

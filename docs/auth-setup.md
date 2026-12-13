@@ -82,13 +82,16 @@ order:
 3. `20261213100000_create_payment_cards.sql`: the `payment_cards` table (card
    metadata plus the encrypted number, CVV, expiry and name on card; Row Level
    Security).
+4. `20261213110000_create_bin_cache.sql`: BIN issuer metadata, readable by
+   signed-in users and writable only by the Edge Function service role.
 
 Apply a migration in one of two ways:
 
 1. **Dashboard (simplest):** open **SQL Editor** in the Supabase dashboard,
    paste each file's contents (in order) and run it once.
-2. **Supabase CLI:** `npx supabase login`, then
-   `npx supabase link --project-ref <your-project-ref>`, then
+2. **Supabase CLI:** if the local CLI project is not initialized, first run
+   `npx supabase init`; then run `npx supabase login`,
+   `npx supabase link --project-ref <your-project-ref>`, and
    `npx supabase db push`.
 
 Check it worked (SQL Editor): every user should have a profile row.
@@ -98,6 +101,26 @@ select count(*) as users,
        (select count(*) from public.profiles) as profiles
 from auth.users;
 ```
+
+## BIN lookup
+
+The app sends only the card number's first 6–8 digits to the `bin-lookup` Edge
+Function. The function checks `bin_cache` and otherwise queries binlist.net;
+the default provider needs no API key. Never add a service-role key to app
+configuration.
+
+This repository currently has no Supabase CLI config (`config.toml` or
+`config.jsonc`). Before the first CLI use, initialize it once with
+`npx supabase init`.
+
+1. Apply `supabase/migrations/20261213110000_create_bin_cache.sql` in the
+   Supabase SQL Editor.
+2. Run `npx supabase login`.
+3. Run `npx supabase link --project-ref <project-ref>`. The project ref is the
+   subdomain in `EXPO_PUBLIC_SUPABASE_URL`.
+4. Deploy with `npx supabase functions deploy bin-lookup`.
+5. Optional for a future paid BIN provider: set its key as a Supabase secret
+   with `npx supabase secrets set BIN_API_KEY=…`. Do not put the key in the app.
 
 ## Development build
 

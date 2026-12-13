@@ -441,13 +441,14 @@ src/
 │       ├── auth.service.ts           # Supabase Auth calls only
 │       ├── auth.types.ts             # Shared auth types
 │       └── auth.utils.ts             # Pure helpers: password strength, link parsing
-│   ├── cards/                        # Stage 3: data layer (screens come in Stages 5–8)
-│   │   ├── hooks/                    # use-cards, use-card-mutations, use-card-secrets
+│   ├── cards/                        # Stages 3–4: data layer and BIN lookup (screens come in Stages 5–8)
+│   │   ├── hooks/                    # use-cards, use-card-mutations, use-card-secrets, use-bin-lookup
 │   │   ├── cards.constants.ts        # Networks, types, colors, limits
+│   │   ├── cards.bin.ts              # Best-effort BIN lookup via the Edge Function
 │   │   ├── cards.messages.ts         # User-facing card copy
 │   │   ├── cards.schemas.ts          # Add/edit form rules (Luhn, expiry, CVV, due day)
 │   │   ├── cards.service.ts          # CRUD on payment_cards; encrypts secrets
-│   │   ├── cards.types.ts            # PaymentCard, CardSecrets, PaymentCardInput
+│   │   ├── cards.types.ts            # PaymentCard, CardSecrets, PaymentCardInput, BinInfo
 │   │   └── cards.utils.ts            # Network detection (incl. RuPay), formatting, due dates
 │   └── vault/
 │       ├── components/               # recovery-key-card
@@ -473,7 +474,9 @@ src/
 └── providers/
     └── app-providers.tsx             # Composes every app-wide provider
 global.css                            # Design tokens (colors, type, radii, ...)
-supabase/migrations/                  # Database schema changes (SQL), applied in order
+supabase/
+├── migrations/                       # Database schema changes (SQL), applied in order
+└── functions/bin-lookup/             # JWT-protected BIN lookup Edge Function
 ```
 
 ## 5.1 Folder responsibilities
@@ -746,10 +749,10 @@ Readable by signed-in users, written only by the `bin-lookup` Edge Function. A B
 
 1. While typing, the app detects the network and validates the number offline.
 2. After 6+ digits (debounced ~500 ms) the app calls `bin-lookup` with **only the first 6–8 digits**.
-3. The function requires a signed-in user, checks `bin_cache`, and otherwise calls the BIN provider with an API key stored as a Supabase secret.
-4. The result **pre-fills** bank, card type and card name. Every field stays editable, and a failed lookup simply leaves them empty for manual entry.
+3. The function requires a signed-in user, checks `bin_cache`, and otherwise calls binlist.net. No key is required; a future paid provider key belongs in a Supabase secret, never in the app.
+4. The result **pre-fills** bank, card type and card level. Every field stays editable, and a failed lookup simply leaves them empty for manual entry.
 
-The full card number never leaves the device unencrypted, and the app never calls the third-party provider directly.
+The full card number never leaves the device, and the app never calls the third-party provider directly.
 
 ## 7.2 Sensitive data policy
 
@@ -1049,17 +1052,17 @@ Stages 3–8 of §15.1.
 Build one stage at a time. Each stage is small, finished, tested and merged
 before the next begins. Do not start work from a later stage early.
 
-| Stage                               | Goal                                                                                                                                                 | Main files                                                                                                         | Done when                                                                            |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| **0. Foundation** ✅                | Commit pending work; add `profiles` (migration + RLS); set `android.package`; switch to a development build; add the TanStack Query provider         | `supabase/migrations/`, `app.json`, `lib/query-client.ts`, `providers/app-providers.tsx`                           | App runs as a dev build on the emulator; a profile row exists per user               |
-| **1. Vault crypto core** (no UI) ✅ | Add the crypto library; implement and test encrypt/decrypt and key wrapping; `vaults` table                                                          | `features/vault/vault.crypto.ts`, `vault.types.ts`, `vault.service.ts`, migration                                  | Unit tests prove round-trips, wrong-key failure and tamper detection                 |
-| **2. Vault setup and unlock** ✅    | Passphrase setup, recovery key, biometric + passphrase unlock, auto-lock; signed-in users without an unlocked vault are sent to setup/unlock         | `features/vault/providers`, `hooks`, `components`, `app/(app)/vault/*`                                             | Set up, lock, unlock with fingerprint, unlock on a fresh install with the passphrase |
-| **3. Cards data layer** (no UI) ✅  | `payment_cards` table; types, schemas (Luhn, expiry, CVV), utils (network, formatting, masking, next due date); service with encryption; query hooks | `features/cards/cards.*.ts`, `hooks/use-cards.ts`, migration                                                       | Unit tests cover validation, utils and the encrypt-on-save path                      |
-| **4. BIN lookup**                   | Edge Function, `bin_cache`, `use-bin-lookup` hook                                                                                                    | `supabase/functions/bin-lookup/`, migration, `features/cards/hooks/use-bin-lookup.ts`                              | Typing a test BIN pre-fills the bank; failures fall back to manual entry             |
-| **5. Add card**                     | Add-card screen (design 08) with live card preview, formatting, network logo, pre-fill; "Card saved" (09)                                            | `app/(app)/cards/add.tsx`, `saved.tsx`, `features/cards/components/card-preview.tsx`, `hooks/use-add-card-form.ts` | A card is saved encrypted and shows on the saved screen                              |
-| **6. Home**                         | Empty state (06) and card stack (07)                                                                                                                 | `app/(app)/home.tsx`, `features/cards/components/card-stack.tsx`                                                   | Saved cards list masked; empty state for new users                                   |
-| **7. Card details**                 | Reveal, copy with 30 s clipboard clear, screenshot blocking, edit, remove with confirmation (10)                                                     | `app/(app)/cards/[cardId]/*`                                                                                       | Copy works and clears; edit and remove update the list                               |
-| **8. Bills**                        | Upcoming due dates for credit cards (11)                                                                                                             | `app/(app)/bills.tsx`, `features/cards/components/bill-*`                                                          | Cards sorted by next due date                                                        |
+| Stage                               | Goal                                                                                                                                                 | Main files                                                                                                           | Done when                                                                            |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| **0. Foundation** ✅                | Commit pending work; add `profiles` (migration + RLS); set `android.package`; switch to a development build; add the TanStack Query provider         | `supabase/migrations/`, `app.json`, `lib/query-client.ts`, `providers/app-providers.tsx`                             | App runs as a dev build on the emulator; a profile row exists per user               |
+| **1. Vault crypto core** (no UI) ✅ | Add the crypto library; implement and test encrypt/decrypt and key wrapping; `vaults` table                                                          | `features/vault/vault.crypto.ts`, `vault.types.ts`, `vault.service.ts`, migration                                    | Unit tests prove round-trips, wrong-key failure and tamper detection                 |
+| **2. Vault setup and unlock** ✅    | Passphrase setup, recovery key, biometric + passphrase unlock, auto-lock; signed-in users without an unlocked vault are sent to setup/unlock         | `features/vault/providers`, `hooks`, `components`, `app/(app)/vault/*`                                               | Set up, lock, unlock with fingerprint, unlock on a fresh install with the passphrase |
+| **3. Cards data layer** (no UI) ✅  | `payment_cards` table; types, schemas (Luhn, expiry, CVV), utils (network, formatting, masking, next due date); service with encryption; query hooks | `features/cards/cards.*.ts`, `hooks/use-cards.ts`, migration                                                         | Unit tests cover validation, utils and the encrypt-on-save path                      |
+| **4. BIN lookup** ✅                | Edge Function, `bin_cache`, `use-bin-lookup` hook                                                                                                    | `supabase/functions/bin-lookup/`, migration, `features/cards/cards.bin.ts`, `features/cards/hooks/use-bin-lookup.ts` | BIN metadata lookup is cached; failures fall back to manual entry                    |
+| **5. Add card**                     | Add-card screen (design 08) with live card preview, formatting, network logo, pre-fill; "Card saved" (09)                                            | `app/(app)/cards/add.tsx`, `saved.tsx`, `features/cards/components/card-preview.tsx`, `hooks/use-add-card-form.ts`   | A card is saved encrypted and shows on the saved screen                              |
+| **6. Home**                         | Empty state (06) and card stack (07)                                                                                                                 | `app/(app)/home.tsx`, `features/cards/components/card-stack.tsx`                                                     | Saved cards list masked; empty state for new users                                   |
+| **7. Card details**                 | Reveal, copy with 30 s clipboard clear, screenshot blocking, edit, remove with confirmation (10)                                                     | `app/(app)/cards/[cardId]/*`                                                                                         | Copy works and clears; edit and remove update the list                               |
+| **8. Bills**                        | Upcoming due dates for credit cards (11)                                                                                                             | `app/(app)/bills.tsx`, `features/cards/components/bill-*`                                                            | Cards sorted by next due date                                                        |
 
 Reminder notifications, camera/OCR and biometric polish follow in Phase 5.
 
@@ -1172,13 +1175,13 @@ Still open:
 
 # 18. Immediate Next Step
 
-**Stage 3 — Cards data layer** is done (branch `feat/cards-stage-3-data-layer`):
-`payment_cards` migration with RLS, card types, form rules (Luhn, expiry, CVV,
-due day), network detection including RuPay, formatting, due-date helpers, the
-encrypting card service and TanStack Query hooks, with 35 unit tests. The card
-list cache is cleared when the vault locks or the user signs out.
+**Stage 4 — BIN lookup** is implemented: a `bin_cache` migration with
+authenticated read-only access, the JWT-protected `bin-lookup` Edge Function,
+and a debounced `use-bin-lookup` hook that sends only a 6–8 digit BIN. Results
+are best-effort; a failed lookup leaves manual entry available.
 
-Apply `supabase/migrations/20261213100000_create_payment_cards.sql` in Supabase.
+Before Stage 5, the owner must apply
+`supabase/migrations/20261213110000_create_bin_cache.sql` and deploy the
+`bin-lookup` Edge Function (see [auth-setup.md](../auth-setup.md)).
 
-Next: **Stage 4 — BIN lookup** (Edge Function `bin-lookup`, `bin_cache`,
-`use-bin-lookup`).
+Next: **Stage 5 — Add card**.
