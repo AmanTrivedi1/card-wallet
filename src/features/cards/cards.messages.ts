@@ -127,7 +127,7 @@ export const CARD_DETAILS_MESSAGES = {
 } as const;
 
 export const NFC_MESSAGES = {
-  scan: "Scan via NFC",
+  scan: "NFC",
   manual: "Enter manually",
   retry: "Try again",
   settings: "Open settings",
