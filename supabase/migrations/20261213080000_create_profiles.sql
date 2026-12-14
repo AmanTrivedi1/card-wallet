@@ -1,5 +1,5 @@
 -- Stage 0: one profile row per user, for app settings that don't belong in auth.users.
--- See docs/architecture/Arc.md §7.1.
+-- See docs/architecture/architecture.md §7.1.
 
 create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,

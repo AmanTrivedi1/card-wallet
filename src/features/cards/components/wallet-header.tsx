@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { COLORS } from "@/lib/theme";
+import { COLORS } from "@/theme/colors";
 
 type WalletHeaderProps = {
   greeting: string;

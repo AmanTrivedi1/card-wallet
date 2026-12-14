@@ -1,8 +1,8 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { LucideIcon } from "lucide-react-native";
 import { ActivityIndicator, Pressable, Text, type PressableProps } from "react-native";
-import { COLORS } from "@/lib/theme";
-import { cn } from "@/lib/utils";
+import { COLORS } from "@/theme/colors";
+import { cn } from "@/utils/cn";
 
 const buttonVariants = cva("flex-row items-center justify-center gap-2", {
   variants: {

@@ -1,6 +1,6 @@
 -- Stage 3: the user's saved cards. Card number, CVV, expiry and name on card
 -- are encrypted on the device and stored only in encrypted_payload.
--- See docs/architecture/Arc.md §7.1 and §7.2.
+-- See docs/architecture/architecture.md §7.1 and §7.2.
 
 create table public.payment_cards (
   id uuid primary key default gen_random_uuid(),

@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useVault } from "@/features/vault/providers/vault-provider";
-import { generateRecoveryKey } from "@/features/vault/vault.crypto";
+import { generateRecoveryKey } from "@/features/vault/security/vault-crypto";
 import { vaultSetupSchema, type VaultSetupFormValues } from "@/features/vault/vault.schemas";
 
 type SetupStep = "passphrase" | "recovery-key";

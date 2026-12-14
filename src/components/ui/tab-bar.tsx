@@ -1,8 +1,8 @@
 import type { BottomTabBarProps } from "expo-router/js-tabs";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { COLORS } from "@/lib/theme";
-import { cn } from "@/lib/utils";
+import { COLORS } from "@/theme/colors";
+import { cn } from "@/utils/cn";
 
 export const TAB_BAR_HEIGHT = 68;
 

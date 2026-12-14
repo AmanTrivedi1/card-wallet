@@ -12,11 +12,12 @@ import {
   getCardSubtitle,
 } from "@/features/cards/cards.messages";
 import type { PaymentCard } from "@/features/cards/cards.types";
-import { formatCardNumber, formatOrdinal, maskCardNumberLong } from "@/features/cards/cards.utils";
-import { CardDetailRow } from "@/features/cards/components/card-detail-row";
-import { CardFace } from "@/features/cards/components/card-face";
 import type { CardDetailsState } from "@/features/cards/hooks/use-card-details";
 import { useCardFaceDetails } from "@/features/cards/hooks/use-card-face-details";
+import { formatCardNumber, maskCardNumberLong } from "@/features/cards/utils/card-number";
+import { formatOrdinal } from "@/utils/date";
+import { CardDetailRow } from "./card-detail-row";
+import { CardFace } from "./card-face";
 
 export type CardDetailsViewProps = {
   card: PaymentCard;

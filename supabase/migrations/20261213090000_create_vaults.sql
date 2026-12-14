@@ -1,6 +1,6 @@
 -- Stage 1/2: one vault per user. Holds only encrypted (wrapped) key material.
 -- The passphrase, recovery key and plaintext vault key never reach the database.
--- See docs/architecture/Arc.md §7.1 and §8.1.
+-- See docs/architecture/architecture.md §7.1 and §8.1.
 
 create table public.vaults (
   user_id uuid primary key references auth.users (id) on delete cascade,

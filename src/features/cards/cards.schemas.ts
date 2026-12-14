@@ -1,4 +1,10 @@
 import { z } from "zod";
+import { formatExpiry, isExpired, parseExpiry } from "@/features/cards/utils/card-expiry";
+import {
+  getCvvLength,
+  isValidCardNumber,
+  normalizeCardNumber,
+} from "@/features/cards/utils/card-number";
 import {
   CARD_COLORS,
   CARD_TYPES,
@@ -9,14 +15,6 @@ import {
 } from "./cards.constants";
 import { CARD_VALIDATION_MESSAGES } from "./cards.messages";
 import type { CardSecrets, PaymentCard, PaymentCardInput } from "./cards.types";
-import {
-  formatExpiry,
-  getCvvLength,
-  isExpired,
-  isValidCardNumber,
-  normalizeCardNumber,
-  parseExpiry,
-} from "./cards.utils";
 
 export const cardFormSchema = z
   .object({

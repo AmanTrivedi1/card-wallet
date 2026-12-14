@@ -3,9 +3,9 @@ import { Pressable, View } from "react-native";
 import { CARD_COLORS } from "@/features/cards/cards.constants";
 import { CARD_COLOR_LABELS } from "@/features/cards/cards.messages";
 import type { CardColor } from "@/features/cards/cards.types";
-import { CARD_COLOR_CLASSES } from "@/features/cards/components/card-face";
-import { COLORS } from "@/lib/theme";
-import { cn } from "@/lib/utils";
+import { COLORS } from "@/theme/colors";
+import { cn } from "@/utils/cn";
+import { CARD_COLOR_CLASSES } from "./card-face";
 
 export type CardColorPickerProps = {
   value: CardColor;

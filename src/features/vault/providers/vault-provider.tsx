@@ -8,7 +8,6 @@ import {
 } from "react";
 import { AppState } from "react-native";
 import { useAuth } from "@/features/auth/providers/auth-provider";
-import { AUTO_LOCK_AFTER_MS } from "@/features/vault/vault.constants";
 import {
   createKdfParams,
   decodeKey,
@@ -20,7 +19,7 @@ import {
   unwrapKey,
   VaultDecryptError,
   wrapKey,
-} from "@/features/vault/vault.crypto";
+} from "@/features/vault/security/vault-crypto";
 import {
   canUseBiometricUnlock,
   deleteBiometricVaultKey,
@@ -28,9 +27,14 @@ import {
   readBiometricVaultKey,
   saveBiometricVaultKey,
   setBiometricVaultKeyFlag,
-} from "@/features/vault/vault.key-storage";
+} from "@/features/vault/security/vault-key-storage";
+import {
+  fetchVault,
+  insertVault,
+  updateVaultPassphrase,
+} from "@/features/vault/services/vault.service";
+import { AUTO_LOCK_AFTER_MS } from "@/features/vault/vault.constants";
 import { VAULT_ERROR_MESSAGES } from "@/features/vault/vault.messages";
-import { fetchVault, insertVault, updateVaultPassphrase } from "@/features/vault/vault.service";
 import type { VaultRecord, VaultStatus } from "@/features/vault/vault.types";
 import { queryClient } from "@/lib/query-client";
 
@@ -78,7 +82,7 @@ type LoadState = LoadedVault | { userId: string; attempt: number; failed: true }
 
 /**
  * Owns the vault's lock state. The vault key exists only in memory (a ref,
- * never React state or storage) while unlocked. See Arc.md §8.
+ * never React state or storage) while unlocked. See architecture.md §8.
  */
 export function VaultProvider({ children }: PropsWithChildren) {
   const { session } = useAuth();

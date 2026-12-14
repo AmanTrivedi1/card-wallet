@@ -1,6 +1,6 @@
 import { Link, type Href } from "expo-router";
 import { Pressable, Text, View } from "react-native";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/cn";
 
 type AuthFooterProps = {
   prompt: string;

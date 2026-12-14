@@ -23,7 +23,7 @@ module.exports = defineConfig([
           alphabetize: { order: "asc", caseInsensitive: true },
         },
       ],
-      // Use "./" within a folder and "@/" everywhere else (see docs/architecture/Arc.md §5.2).
+      // Use "./" within a folder and "@/" everywhere else (see docs/architecture/architecture.md §5.2).
       // CSS is exempt: global.css lives outside src/, where "@/" can't reach.
       "no-restricted-imports": [
         "error",

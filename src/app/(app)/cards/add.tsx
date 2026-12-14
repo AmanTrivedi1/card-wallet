@@ -11,10 +11,10 @@ import {
   NFC_MESSAGES,
 } from "@/features/cards/cards.messages";
 import { CardForm } from "@/features/cards/components/card-form";
-import { CardNfcSheet } from "@/features/cards/components/card-nfc-sheet";
 import { useCardForm } from "@/features/cards/hooks/use-card-form";
-import { useCardNfc } from "@/features/cards/hooks/use-card-nfc";
-import { COLORS } from "@/lib/theme";
+import { CardNfcSheet } from "@/features/cards/nfc/card-nfc-sheet";
+import { useCardNfc } from "@/features/cards/nfc/use-card-nfc";
+import { COLORS } from "@/theme/colors";
 
 export default function AddCardScreen() {
   const form = useCardForm();
@@ -24,9 +24,9 @@ export default function AddCardScreen() {
     <FormScreen contentClassName="pt-6">
       <View className="flex-row items-center gap-3">
         <BackButton fallback="/home" />
-        <Text className="text-foreground flex-1 font-display text-display-md tracking-display">
+        <Text className="flex-1 font-display text-display-md tracking-display text-foreground">
           {CARD_FORM_MESSAGES.addTitleStart}
-          <Text className="text-accent font-display-italic">{CARD_FORM_MESSAGES.titleAccent}</Text>
+          <Text className="font-display-italic text-accent">{CARD_FORM_MESSAGES.titleAccent}</Text>
         </Text>
         {nfc.supported && (
           <Button
@@ -48,7 +48,7 @@ export default function AddCardScreen() {
       <ScreenActions className="pt-10 pb-0">
         <View className="flex-row items-center justify-center gap-2">
           <Lock color={COLORS.success} size={14} strokeWidth={2} />
-          <Text className="text-muted-foreground font-body text-caption">
+          <Text className="font-body text-caption text-muted-foreground">
             {CARD_SCREEN_MESSAGES.encryptedBeforeSave}
           </Text>
         </View>

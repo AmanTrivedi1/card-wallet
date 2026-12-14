@@ -4,12 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
-import { formatOrdinal } from "@/features/cards/cards.utils";
 import { CARD_COLOR_CLASSES } from "@/features/cards/components/card-face";
 import { CardStatusScreen } from "@/features/cards/components/card-status-screen";
 import { SuccessMark } from "@/features/cards/components/success-mark";
 import { useCard } from "@/features/cards/hooks/use-cards";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/cn";
+import { formatOrdinal } from "@/utils/date";
 
 export default function CardSavedScreen() {
   const { cardId } = useLocalSearchParams<{ cardId?: string }>();

@@ -8,7 +8,6 @@ import {
   DEFAULT_CARD_COLOR,
   DEFAULT_REMINDER_DAYS_BEFORE,
 } from "@/features/cards/cards.constants";
-import type { ScannedCard } from "@/features/cards/cards.emv";
 import { CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
 import {
   cardFormSchema,
@@ -18,17 +17,18 @@ import {
   type ParsedCardForm,
 } from "@/features/cards/cards.schemas";
 import type { PaymentCard } from "@/features/cards/cards.types";
+import type { ScannedCard } from "@/features/cards/nfc/emv-reader";
+import { getBinPrefill } from "@/features/cards/utils/bin-prefill";
+import { pickNextCardColor } from "@/features/cards/utils/card-format";
 import {
   detectNetwork,
-  getBinPrefill,
   getCvvLength,
   getFormattedCardNumberMaxLength,
-  pickNextCardColor,
-} from "@/features/cards/cards.utils";
-import { useBinLookup } from "@/features/cards/hooks/use-bin-lookup";
-import { useCreateCard, useUpdateCard } from "@/features/cards/hooks/use-card-mutations";
-import { useCardSecrets } from "@/features/cards/hooks/use-card-secrets";
-import { useCards } from "@/features/cards/hooks/use-cards";
+} from "@/features/cards/utils/card-number";
+import { useBinLookup } from "./use-bin-lookup";
+import { useCreateCard, useUpdateCard } from "./use-card-mutations";
+import { useCardSecrets } from "./use-card-secrets";
+import { useCards } from "./use-cards";
 
 const EMPTY_VALUES: CardFormValues = {
   cardType: "credit",

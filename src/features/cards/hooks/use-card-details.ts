@@ -5,10 +5,10 @@ import { AppState } from "react-native";
 import { REVEAL_TIMEOUT_MS } from "@/features/cards/cards.constants";
 import { CARD_DETAILS_MESSAGES, CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
 import type { CardSecrets } from "@/features/cards/cards.types";
-import { useDeleteCard } from "@/features/cards/hooks/use-card-mutations";
-import { useCardSecrets } from "@/features/cards/hooks/use-card-secrets";
-import { useCard } from "@/features/cards/hooks/use-cards";
-import { useCopyCardDetail } from "@/features/cards/hooks/use-copy-card-detail";
+import { useDeleteCard } from "./use-card-mutations";
+import { useCardSecrets } from "./use-card-secrets";
+import { useCard } from "./use-cards";
+import { useCopyCardDetail } from "./use-copy-card-detail";
 
 /**
  * Card details: reveal the number and CVV for a short time, quick copy,

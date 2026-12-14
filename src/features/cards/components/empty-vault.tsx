@@ -2,7 +2,7 @@ import { Plus } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
-import { COLORS } from "@/lib/theme";
+import { COLORS } from "@/theme/colors";
 
 type EmptyVaultProps = {
   onAddPress: () => void;

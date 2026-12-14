@@ -7,7 +7,7 @@ import {
   type RefCallBack,
 } from "react-hook-form";
 import { Text, View } from "react-native";
-import { FieldLabel } from "@/components/ui/field-label";
+import { FieldLabel } from "./field-label";
 
 export type FormFieldInputProps = {
   value: string;

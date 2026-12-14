@@ -29,6 +29,3 @@ export const BILL_DAY_PRESETS = [3, 5, 17, 22] as const;
 export const REMINDER_DAY_PRESETS = [1, 2, 3, 5] as const;
 
 export const REVEAL_TIMEOUT_MS = 30_000;
-
-export const REMINDERS_PER_CARD = 3;
-export const REMINDER_HOUR = 10;

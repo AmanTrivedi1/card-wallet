@@ -132,7 +132,7 @@ Extra protections in the app: screenshots are blocked on card screens, copied
 card details are cleared from the clipboard after 30 seconds, and bill
 reminders show only the bank, card name and last four digits.
 
-The full design notes are in [docs/architecture/Arc.md](docs/architecture/Arc.md).
+The full design notes are in [docs/architecture/architecture.md](docs/architecture/architecture.md).
 
 ## Getting started
 
@@ -175,14 +175,16 @@ Before opening a pull request, run `npm run lint`, `npm run typecheck`,
 src/
 ├── app/            # Routes (Expo Router): one file per screen
 ├── components/ui/  # Generic UI: button, inputs, notice, ...
-├── features/       # auth, vault (encryption), cards, profile: hooks, services, schemas
-├── lib/            # Supabase client, env, notifications, clipboard, theme, utils
-└── providers/      # App-wide provider composition
+├── features/       # auth, bills, cards (including NFC), profile, vault
+├── lib/            # Supabase client, env, notifications, clipboard, storage
+├── providers/      # App-wide provider composition
+├── theme/          # Native colors, typography and navigation
+└── utils/          # Shared date, text and class name helpers
 global.css          # Design tokens (colors, type scale, radii)
 ```
 
 The full structure, folder responsibilities and **naming conventions** are in
-[docs/architecture/Arc.md §5](docs/architecture/Arc.md). Please follow them.
+[docs/architecture/architecture.md §5](docs/architecture/architecture.md). Please follow them.
 Screen designs live in [docs/design/](docs/design/).
 
 ## Tech stack

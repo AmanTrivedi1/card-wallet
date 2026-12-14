@@ -2,7 +2,7 @@ import { router } from "expo-router";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { FormScreen } from "@/components/ui/form-screen";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/cn";
 
 const SHOWCASE_CARD_CLASSES = "absolute h-42 w-4/5 rounded-xl border shadow-card";
 

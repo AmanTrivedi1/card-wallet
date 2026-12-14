@@ -12,8 +12,8 @@ import { useEffect } from "react";
 import { Text, View } from "react-native";
 import { useAuth } from "@/features/auth/providers/auth-provider";
 import { configureNotifications } from "@/lib/notifications";
-import { FONT_FAMILY } from "@/lib/theme";
 import { AppProviders } from "@/providers/app-providers";
+import { FONT_FAMILY } from "@/theme/typography";
 
 void SplashScreen.preventAutoHideAsync();
 configureNotifications();

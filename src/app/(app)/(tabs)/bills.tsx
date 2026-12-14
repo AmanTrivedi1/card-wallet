@@ -3,14 +3,11 @@ import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
-import {
-  CARD_BILLS_MESSAGES,
-  CARD_ERROR_MESSAGES,
-  CARD_HOME_MESSAGES,
-} from "@/features/cards/cards.messages";
-import { BillReminderNote } from "@/features/cards/components/bill-reminder-note";
-import { BillRow } from "@/features/cards/components/bill-row";
-import { useBills } from "@/features/cards/hooks/use-bills";
+import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
+import { BillReminderNote } from "@/features/bills/components/bill-reminder-note";
+import { BillRow } from "@/features/bills/components/bill-row";
+import { useBills } from "@/features/bills/hooks/use-bills";
+import { CARD_ERROR_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
 
 export default function BillsScreen() {
   const { monthLabel, bills, reminderDays, isLoading, isError, retry, openCard } = useBills();

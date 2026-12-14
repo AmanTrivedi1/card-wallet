@@ -7,9 +7,9 @@ import { Notice } from "@/components/ui/notice";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { CARD_FORM_MESSAGES, CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
 import type { PaymentCard } from "@/features/cards/cards.types";
-import { CardForm } from "@/features/cards/components/card-form";
 import { useCardForm } from "@/features/cards/hooks/use-card-form";
-import { COLORS } from "@/lib/theme";
+import { COLORS } from "@/theme/colors";
+import { CardForm } from "./card-form";
 
 export type EditCardFormProps = {
   card: PaymentCard;

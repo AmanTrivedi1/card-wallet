@@ -1,21 +1,19 @@
 import { Check, Copy } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
+import { getNextDueDate } from "@/features/bills/bill-schedule";
 import {
   CARD_COPY_MESSAGES,
   CARD_HOME_MESSAGES,
   getCardSubtitle,
 } from "@/features/cards/cards.messages";
 import type { PaymentCard } from "@/features/cards/cards.types";
-import {
-  formatDayMonth,
-  getNextDueDate,
-  maskCardNumberLong,
-  type CardDetailField,
-} from "@/features/cards/cards.utils";
-import { CardFace } from "@/features/cards/components/card-face";
 import { useCardFaceDetails } from "@/features/cards/hooks/use-card-face-details";
-import { COLORS } from "@/lib/theme";
-import { cn } from "@/lib/utils";
+import { type CardDetailField } from "@/features/cards/utils/card-format";
+import { maskCardNumberLong } from "@/features/cards/utils/card-number";
+import { COLORS } from "@/theme/colors";
+import { cn } from "@/utils/cn";
+import { formatDayMonth } from "@/utils/date";
+import { CardFace } from "./card-face";
 
 const COPY_FIELDS: CardDetailField[] = ["number", "cvv", "expiry"];
 

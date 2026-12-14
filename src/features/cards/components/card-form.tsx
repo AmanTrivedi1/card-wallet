@@ -14,10 +14,11 @@ import {
   CARD_SCREEN_MESSAGES,
   CARD_TYPE_LABELS,
 } from "@/features/cards/cards.messages";
-import { formatCardNumber, formatExpiryInput, keepDigits } from "@/features/cards/cards.utils";
-import { CardColorPicker } from "@/features/cards/components/card-color-picker";
-import { CardPreview } from "@/features/cards/components/card-preview";
 import type { CardFormState } from "@/features/cards/hooks/use-card-form";
+import { formatExpiryInput } from "@/features/cards/utils/card-expiry";
+import { formatCardNumber, keepDigits } from "@/features/cards/utils/card-number";
+import { CardColorPicker } from "./card-color-picker";
+import { CardPreview } from "./card-preview";
 
 export type CardFormProps = {
   form: CardFormState;

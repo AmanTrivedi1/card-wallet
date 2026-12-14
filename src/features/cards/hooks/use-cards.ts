@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchCards } from "@/features/cards/cards.service";
+import { fetchCards } from "@/features/cards/services/cards.service";
 import { useVault } from "@/features/vault/providers/vault-provider";
 
 export const CARDS_QUERY_KEY = ["cards"] as const;

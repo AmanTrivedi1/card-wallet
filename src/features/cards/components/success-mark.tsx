@@ -1,6 +1,6 @@
 import { Check } from "lucide-react-native";
 import { View } from "react-native";
-import { COLORS } from "@/lib/theme";
+import { COLORS } from "@/theme/colors";
 
 export function SuccessMark() {
   return (

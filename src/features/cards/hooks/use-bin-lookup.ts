@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { lookupBin } from "@/features/cards/cards.bin";
-import { getBinPrefix } from "@/features/cards/cards.utils";
+import { lookupBin } from "@/features/cards/services/bin-lookup.service";
+import { getBinPrefix } from "@/features/cards/utils/card-number";
 import { useVault } from "@/features/vault/providers/vault-provider";
 
 function useDebouncedValue<T>(value: T, delay: number): T | undefined {

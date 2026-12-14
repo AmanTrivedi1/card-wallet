@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from "react";
 import { View } from "react-native";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/cn";
 
 export type ScreenActionsProps = PropsWithChildren<{
   className?: string;

@@ -1,7 +1,7 @@
 import type { PropsWithChildren } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/cn";
 
 export type FormScreenProps = PropsWithChildren<{
   contentClassName?: string;

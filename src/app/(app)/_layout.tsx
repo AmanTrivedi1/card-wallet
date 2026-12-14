@@ -1,7 +1,7 @@
 import { Stack } from "expo-router";
 import { Button } from "@/components/ui/button";
 import { StatusScreen } from "@/components/ui/status-screen";
-import { useBillReminderSync } from "@/features/cards/hooks/use-bill-reminder-sync";
+import { useBillReminderSync } from "@/features/bills/hooks/use-bill-reminder-sync";
 import { useVault } from "@/features/vault/providers/vault-provider";
 
 /**

@@ -4,7 +4,7 @@ import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "@/components/ui/button";
 import { INTRO_MESSAGES } from "@/features/auth/auth.messages";
-import { COLORS } from "@/lib/theme";
+import { COLORS } from "@/theme/colors";
 
 export default function IntroScreen() {
   return (

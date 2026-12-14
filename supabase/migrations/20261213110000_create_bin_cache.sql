@@ -1,5 +1,5 @@
 -- Stage 4: cache issuer metadata by BIN. A BIN identifies a bank, not a person
--- or card. See docs/architecture/Arc.md §7.1.
+-- or card. See docs/architecture/architecture.md §7.1.
 
 create table public.bin_cache (
   bin text primary key check (bin ~ '^[0-9]{6,8}$'),

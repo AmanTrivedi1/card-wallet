@@ -11,7 +11,7 @@
  * `rounded-md`, `font-body-semibold`, `text-display-md`).
  *
  * Native-only props that can't take a className (icon colors, placeholderTextColor,
- * selectionColor, navigation theme) read from `src/lib/theme.ts`. If you change a
+ * selectionColor, navigation theme) read from `src/theme/colors.ts`. If you change a
  * color here, change it there too.
  *
  * Spacing uses Tailwind's default scale: 1 unit = 4px (p-4 = 16px, h-14 = 56px).
@@ -96,36 +96,36 @@
 
 :root {
   --background: #090909;
-  --foreground: #F5F5F0;
+  --foreground: #f5f5f0;
   --card: #141414;
-  --card-foreground: #F5F5F0;
+  --card-foreground: #f5f5f0;
   --popover: #191919;
-  --popover-foreground: #F5F5F0;
-  --primary: #C6F36A;
+  --popover-foreground: #f5f5f0;
+  --primary: #c6f36a;
   --primary-foreground: #101010;
   --secondary: #202020;
-  --secondary-foreground: #EAEAE5;
+  --secondary-foreground: #eaeae5;
   --muted: #191919;
   --muted-foreground: #929292;
-  --accent: #C6F36A;
+  --accent: #c6f36a;
   --accent-foreground: #101010;
-  --destructive: #F07878;
-  --success: #A5D96A;
+  --destructive: #f07878;
+  --success: #a5d96a;
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.14);
   --input: #191919;
-  --ring: #C6F36A;
+  --ring: #c6f36a;
   --placeholder: #686868;
   --raised: #242424;
   --track: #292929;
-  --track-strong: #3A3A3A;
-  --card-gold: #211F19;
+  --track-strong: #3a3a3a;
+  --card-gold: #211f19;
   --card-jade: #172019;
-  --card-graphite: #1B1B1B;
-  --card-navy: #171B23;
+  --card-graphite: #1b1b1b;
+  --card-navy: #171b23;
   --card-plum: #211923;
   --card-graphite-edge: rgba(255, 255, 255, 0.12);
-  --card-gold-edge: rgba(207, 180, 119, 0.30);
+  --card-gold-edge: rgba(207, 180, 119, 0.3);
   --card-jade-edge: rgba(165, 217, 106, 0.28);
   --card-navy-edge: rgba(145, 165, 205, 0.28);
   --card-plum-edge: rgba(190, 145, 205, 0.28);

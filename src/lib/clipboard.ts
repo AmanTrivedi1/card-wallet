@@ -1,6 +1,6 @@
 import * as Clipboard from "expo-clipboard";
 
-/** How long copied secrets stay on the clipboard. See Arc.md §8.2. */
+/** How long copied secrets stay on the clipboard. See architecture.md §8.2. */
 export const SENSITIVE_CLIPBOARD_TTL_MS = 30_000;
 
 let clearTimer: ReturnType<typeof setTimeout> | null = null;

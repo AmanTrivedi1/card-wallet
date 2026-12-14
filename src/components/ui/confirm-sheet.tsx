@@ -1,9 +1,9 @@
 import type { LucideIcon } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
-import { BottomSheet } from "@/components/ui/bottom-sheet";
-import { Button } from "@/components/ui/button";
-import { COLORS } from "@/lib/theme";
+import { COLORS } from "@/theme/colors";
+import { BottomSheet } from "./bottom-sheet";
+import { Button } from "./button";
 
 export type ConfirmSheetProps = {
   isOpen: boolean;

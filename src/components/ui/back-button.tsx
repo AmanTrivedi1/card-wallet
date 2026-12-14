@@ -1,7 +1,7 @@
 import { router, type Href } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
 import { Pressable } from "react-native";
-import { COLORS } from "@/lib/theme";
+import { COLORS } from "@/theme/colors";
 
 export type BackButtonProps = {
   fallback?: Href;

@@ -1,8 +1,8 @@
 import type { Session, User } from "@supabase/supabase-js";
 import { createContext, useContext, useEffect, useState, type PropsWithChildren } from "react";
-import * as authService from "@/features/auth/auth.service";
 import type { AuthResult, AuthSessionData, SignUpInput } from "@/features/auth/auth.types";
 import { useSupabaseAutoRefresh } from "@/features/auth/hooks/use-supabase-auto-refresh";
+import * as authService from "@/features/auth/services/auth.service";
 import { cancelScheduledNotifications } from "@/lib/notifications";
 import { supabase } from "@/lib/supabase";
 

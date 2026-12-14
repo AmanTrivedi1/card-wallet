@@ -1,5 +1,5 @@
-import { decryptCardSecrets } from "@/features/cards/cards.service";
 import type { CardSecrets, PaymentCard } from "@/features/cards/cards.types";
+import { decryptCardSecrets } from "@/features/cards/services/cards.service";
 import { useVault } from "@/features/vault/providers/vault-provider";
 
 export function useCardSecrets() {
