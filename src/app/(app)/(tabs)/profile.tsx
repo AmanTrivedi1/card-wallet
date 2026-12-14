@@ -5,10 +5,14 @@ import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { FieldLabel } from "@/components/ui/field-label";
 import { Screen } from "@/components/ui/screen";
 import { SettingsRow } from "@/components/ui/settings-row";
+import { AppearanceSheet } from "@/features/profile/components/appearance-sheet";
+import { useAppearance } from "@/features/profile/hooks/use-appearance";
 import { useProfile } from "@/features/profile/hooks/use-profile";
 import { PROFILE_MESSAGES } from "@/features/profile/profile.messages";
 
 export default function ProfileScreen() {
+  const appearance = useAppearance();
+  const { mode, accent } = appearance.preference;
   const {
     fullName,
     initials,
@@ -42,6 +46,14 @@ export default function ProfileScreen() {
         </View>
       </View>
 
+      <FieldLabel className="mt-7 mb-3" label={PROFILE_MESSAGES.preferences} />
+      <View className="overflow-hidden rounded-xl border border-border bg-card">
+        <SettingsRow
+          label={PROFILE_MESSAGES.appearance}
+          onPress={appearance.open}
+          value={`${PROFILE_MESSAGES.modes[mode]} · ${PROFILE_MESSAGES.accents[accent]}`}
+        />
+      </View>
       <FieldLabel className="mt-7 mb-3" label={PROFILE_MESSAGES.security} />
       <View className="overflow-hidden rounded-xl border border-border bg-card">
         <SettingsRow label={PROFILE_MESSAGES.lockVault} onPress={lockVault} />
@@ -73,6 +85,7 @@ export default function ProfileScreen() {
         </Text>
       </View>
 
+      <AppearanceSheet appearance={appearance} />
       <ConfirmSheet
         isOpen={isLogOutOpen}
         onClose={closeLogOut}

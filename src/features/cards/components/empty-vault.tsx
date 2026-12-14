@@ -2,20 +2,21 @@ import { Plus } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
-import { COLORS } from "@/theme/colors";
+import { useTheme } from "@/theme/use-theme";
 
 type EmptyVaultProps = {
   onAddPress: () => void;
 };
 
 export function EmptyVault({ onAddPress }: EmptyVaultProps) {
+  const { colors } = useTheme();
   return (
     <View className="flex-1 items-center justify-center gap-7">
       <View className="h-56 w-full items-center justify-center">
         <View className="absolute h-40 w-4/5 -rotate-[8deg] rounded-xl border border-dashed border-border-strong" />
         <View className="h-40 w-3/4 items-center justify-center rounded-xl border border-border bg-card shadow-card">
           <View className="size-16 items-center justify-center rounded-full border border-accent/40">
-            <Plus color={COLORS.accent} size={28} strokeWidth={1.8} />
+            <Plus color={colors.accent} size={28} strokeWidth={1.8} />
           </View>
         </View>
       </View>

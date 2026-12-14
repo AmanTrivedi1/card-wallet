@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
-import { COLORS } from "@/theme/colors";
+import { useTheme } from "@/theme/use-theme";
 import { BottomSheet } from "./bottom-sheet";
 import { Button } from "./button";
 
@@ -32,11 +32,12 @@ export function ConfirmSheet({
   cancelLabel,
   isConfirming = false,
 }: ConfirmSheetProps) {
+  const { colors } = useTheme();
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose}>
       <View className="items-center">
         <View className="size-18 items-center justify-center rounded-full border border-destructive/40 bg-destructive/10">
-          <Icon color={COLORS.destructive} size={26} strokeWidth={1.8} />
+          <Icon color={colors.destructive} size={26} strokeWidth={1.8} />
         </View>
         <Text className="mt-5 text-center font-display text-display-sm tracking-display text-foreground">
           {title}

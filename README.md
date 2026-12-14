@@ -1,8 +1,12 @@
 # Card Wallet
 
-A private, Android-first app for keeping your payment cards organized in one
-dark, quiet vault, with bill reminders so a due date never slips. Built with
+An Android-first app for keeping your payment cards organized in one
+private vault, with bill reminders so a due date never slips. Built with
 Expo (React Native), Expo Router, NativeWind and Supabase.
+
+Choose **Profile → Appearance** to preview Light or Dark with any of 15
+accent colors. Tap **Done** to remember it on this device, or dismiss
+the sheet to cancel. The default is Dark with Lime. Saved card colors stay the same.
 
 > Card Wallet stores card details for your own reference. It never makes
 > payments and never asks for a PIN or OTP. The full card number and CVV are
@@ -178,7 +182,7 @@ src/
 ├── features/       # auth, bills, cards (including NFC), profile, vault
 ├── lib/            # Supabase client, env, notifications, clipboard, storage
 ├── providers/      # App-wide provider composition
-├── theme/          # Native colors, typography and navigation
+├── theme/          # Appearance, palettes, typography and navigation
 └── utils/          # Shared date, text and class name helpers
 global.css          # Design tokens (colors, type scale, radii)
 ```
@@ -190,7 +194,7 @@ Screen designs live in [docs/design/](docs/design/).
 ## Tech stack
 
 - **Expo SDK 58** with Expo Router (file-based routing, typed routes)
-- **NativeWind v5** (Tailwind CSS) for styling; tokens in `global.css`
+- **NativeWind v5** (Tailwind CSS) for styling; palettes in `src/theme/colors.ts` and utility tokens in `global.css`
 - **react-hook-form + zod** for forms and validation
 - **Supabase** for authentication (PKCE flow, sessions in SecureStore) and
   the encrypted card database (Row Level Security on every table)

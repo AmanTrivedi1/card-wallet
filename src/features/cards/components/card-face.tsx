@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import type { CardColor, CardNetwork } from "@/features/cards/cards.types";
+import { CardSurface } from "@/theme/theme-provider";
 import { cn } from "@/utils/cn";
 import { NetworkMark } from "./network-mark";
 
@@ -42,65 +43,67 @@ export function CardFace({
   className,
 }: CardFaceProps) {
   return (
-    <View
-      className={cn(
-        "overflow-hidden rounded-xl border shadow-card",
-        CARD_COLOR_CLASSES[color],
-        className,
-      )}
-    >
-      <Pressable
-        accessibilityLabel={accessibilityLabel}
-        accessibilityRole={onPress ? "button" : undefined}
-        disabled={!onPress}
-        onPress={onPress}
-        className="h-52 justify-between p-5 active:opacity-80"
+    <CardSurface>
+      <View
+        className={cn(
+          "overflow-hidden rounded-xl border shadow-card",
+          CARD_COLOR_CLASSES[color],
+          className,
+        )}
       >
-        <View className="flex-row items-start justify-between gap-3">
-          <View className="min-w-0 flex-1">
-            <Text className="font-body-semibold text-base text-foreground" numberOfLines={1}>
-              {issuerName}
-            </Text>
-            {subtitle ? (
-              <Text className="font-body text-sm text-muted-foreground" numberOfLines={1}>
-                {subtitle}
+        <Pressable
+          accessibilityLabel={accessibilityLabel}
+          accessibilityRole={onPress ? "button" : undefined}
+          disabled={!onPress}
+          onPress={onPress}
+          className="h-52 justify-between p-5 active:opacity-80"
+        >
+          <View className="flex-row items-start justify-between gap-3">
+            <View className="min-w-0 flex-1">
+              <Text className="font-body-semibold text-base text-foreground" numberOfLines={1}>
+                {issuerName}
               </Text>
-            ) : null}
+              {subtitle ? (
+                <Text className="font-body text-sm text-muted-foreground" numberOfLines={1}>
+                  {subtitle}
+                </Text>
+              ) : null}
+            </View>
+            <View className="h-7 w-10 rounded-sm bg-accent" />
           </View>
-          <View className="h-7 w-10 rounded-sm bg-accent" />
-        </View>
 
-        <View className="flex-row items-center justify-between gap-3">
-          <Text
-            adjustsFontSizeToFit
-            className="min-w-0 flex-1 font-body-medium text-base tracking-card-number text-foreground"
-            numberOfLines={1}
-          >
-            {numberText}
-          </Text>
-          <NetworkMark network={network} />
-        </View>
-
-        <View className="flex-row items-end justify-between gap-3">
-          <View className="min-w-0 flex-1">
+          <View className="flex-row items-center justify-between gap-3">
             <Text
-              className="font-body text-caption text-muted-foreground uppercase"
+              adjustsFontSizeToFit
+              className="min-w-0 flex-1 font-body-medium text-base tracking-card-number text-foreground"
               numberOfLines={1}
             >
-              {nameOnCard || " "}
+              {numberText}
             </Text>
-            <Text className="font-body-medium text-caption text-foreground">
-              {expiry ? `exp ${expiry}` : " "}
-            </Text>
+            <NetworkMark network={network} />
           </View>
-          {badge ? (
-            <View className="rounded-full bg-destructive/15 px-3 py-1.5">
-              <Text className="font-body-semibold text-caption text-destructive">{badge}</Text>
+
+          <View className="flex-row items-end justify-between gap-3">
+            <View className="min-w-0 flex-1">
+              <Text
+                className="font-body text-caption text-muted-foreground uppercase"
+                numberOfLines={1}
+              >
+                {nameOnCard || " "}
+              </Text>
+              <Text className="font-body-medium text-caption text-foreground">
+                {expiry ? `exp ${expiry}` : " "}
+              </Text>
             </View>
-          ) : null}
-        </View>
-      </Pressable>
-      {children}
-    </View>
+            {badge ? (
+              <View className="rounded-full bg-destructive/15 px-3 py-1.5">
+                <Text className="font-body-semibold text-caption text-destructive">{badge}</Text>
+              </View>
+            ) : null}
+          </View>
+        </Pressable>
+        {children}
+      </View>
+    </CardSurface>
   );
 }

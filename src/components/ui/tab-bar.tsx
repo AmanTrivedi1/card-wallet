@@ -1,7 +1,7 @@
 import type { BottomTabBarProps } from "expo-router/js-tabs";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { COLORS } from "@/theme/colors";
+import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
 
 export const TAB_BAR_HEIGHT = 68;
@@ -11,6 +11,7 @@ export const TAB_BAR_HEIGHT = 68;
  * (`title`) and icon (`tabBarIcon`) in its Tabs.Screen options.
  */
 export function TabBar({ state, descriptors, navigateToTab }: BottomTabBarProps) {
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
 
   return (
@@ -40,7 +41,7 @@ export function TabBar({ state, descriptors, navigateToTab }: BottomTabBarProps)
           >
             {options.tabBarIcon?.({
               focused: isFocused,
-              color: isFocused ? COLORS.accent : COLORS.mutedForeground,
+              color: isFocused ? colors.accent : colors.mutedForeground,
               size: 22,
             })}
             <Text

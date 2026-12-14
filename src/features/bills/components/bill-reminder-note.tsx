@@ -1,7 +1,7 @@
 import { Bell } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
-import { COLORS } from "@/theme/colors";
+import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
 
 export type BillReminderNoteProps = {
@@ -10,6 +10,7 @@ export type BillReminderNoteProps = {
 };
 
 export function BillReminderNote({ reminderDays, className }: BillReminderNoteProps) {
+  const { colors } = useTheme();
   return (
     <View
       className={cn(
@@ -17,7 +18,7 @@ export function BillReminderNote({ reminderDays, className }: BillReminderNotePr
         className,
       )}
     >
-      <Bell color={COLORS.accent} size={20} strokeWidth={1.8} />
+      <Bell color={colors.accent} size={20} strokeWidth={1.8} />
       <Text className="min-w-0 flex-1 font-body text-sm text-muted-foreground">
         {typeof reminderDays === "number" ? (
           <>

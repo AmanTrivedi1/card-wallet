@@ -8,7 +8,7 @@ import { ScreenActions } from "@/components/ui/screen-actions";
 import { CARD_FORM_MESSAGES, CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
 import type { PaymentCard } from "@/features/cards/cards.types";
 import { useCardForm } from "@/features/cards/hooks/use-card-form";
-import { COLORS } from "@/theme/colors";
+import { useTheme } from "@/theme/use-theme";
 import { CardForm } from "./card-form";
 
 export type EditCardFormProps = {
@@ -16,6 +16,7 @@ export type EditCardFormProps = {
 };
 
 export function EditCardForm({ card }: EditCardFormProps) {
+  const { colors } = useTheme();
   const form = useCardForm(card);
 
   return (
@@ -38,7 +39,7 @@ export function EditCardForm({ card }: EditCardFormProps) {
 
           <ScreenActions className="pt-10 pb-0">
             <View className="flex-row items-center justify-center gap-2">
-              <Lock color={COLORS.success} size={14} strokeWidth={2} />
+              <Lock color={colors.success} size={14} strokeWidth={2} />
               <Text className="font-body text-caption text-muted-foreground">
                 {CARD_SCREEN_MESSAGES.encryptedBeforeSave}
               </Text>

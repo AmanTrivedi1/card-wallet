@@ -1,15 +1,19 @@
-import { DarkTheme } from "expo-router/react-navigation";
-import { COLORS } from "./colors";
+import { DarkTheme, DefaultTheme } from "expo-router/react-navigation";
+import type { ThemeColors } from "./colors";
+import type { ThemeMode } from "./theme.types";
 
-export const NAV_THEME = {
-  ...DarkTheme,
-  colors: {
-    ...DarkTheme.colors,
-    background: COLORS.background,
-    border: COLORS.border,
-    card: COLORS.card,
-    notification: COLORS.destructive,
-    primary: COLORS.primary,
-    text: COLORS.foreground,
-  },
-};
+export function getNavigationTheme(mode: ThemeMode, colors: ThemeColors) {
+  const base = mode === "dark" ? DarkTheme : DefaultTheme;
+  return {
+    ...base,
+    colors: {
+      ...base.colors,
+      background: colors.background,
+      border: colors.border,
+      card: colors.card,
+      notification: colors.destructive,
+      primary: colors.primary,
+      text: colors.foreground,
+    },
+  };
+}

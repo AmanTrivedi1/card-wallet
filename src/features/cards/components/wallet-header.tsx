@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { COLORS } from "@/theme/colors";
+import { useTheme } from "@/theme/use-theme";
 
 type WalletHeaderProps = {
   greeting: string;
@@ -17,6 +17,7 @@ export function WalletHeader({
   onAddPress,
   onAvatarPress,
 }: WalletHeaderProps) {
+  const { colors } = useTheme();
   return (
     <View className="flex-row items-center justify-between">
       <View className="min-w-0 flex-1">
@@ -36,7 +37,7 @@ export function WalletHeader({
             onPress={onAddPress}
             className="size-14 items-center justify-center rounded-full bg-primary active:opacity-70"
           >
-            <Plus color={COLORS.background} size={24} strokeWidth={2} />
+            <Plus color={colors.primaryForeground} size={24} strokeWidth={2} />
           </Pressable>
         ) : null}
         <Pressable

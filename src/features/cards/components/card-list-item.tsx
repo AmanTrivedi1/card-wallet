@@ -6,7 +6,7 @@ import type { PaymentCard } from "@/features/cards/cards.types";
 import { useCardFaceDetails } from "@/features/cards/hooks/use-card-face-details";
 import { getCardSubtitle, type CardDetailField } from "@/features/cards/utils/card-format";
 import { maskCardNumberLong } from "@/features/cards/utils/card-number";
-import { COLORS } from "@/theme/colors";
+import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
 import { formatDayMonth } from "@/utils/date";
 import { CardFace } from "./card-face";
@@ -75,6 +75,7 @@ type CopyButtonProps = {
 };
 
 function CopyButton({ label, accessibilityLabel, isCopied, hasDivider, onPress }: CopyButtonProps) {
+  const { colors } = useTheme();
   const Icon = isCopied ? Check : Copy;
 
   return (
@@ -87,7 +88,7 @@ function CopyButton({ label, accessibilityLabel, isCopied, hasDivider, onPress }
         hasDivider && "border-l border-border",
       )}
     >
-      <Icon color={isCopied ? COLORS.success : COLORS.mutedForeground} size={15} strokeWidth={2} />
+      <Icon color={isCopied ? colors.success : colors.mutedForeground} size={15} strokeWidth={2} />
       <Text
         className={cn(
           "font-body-medium text-sm",

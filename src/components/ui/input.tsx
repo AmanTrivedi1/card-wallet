@@ -1,7 +1,7 @@
 import { Eye, EyeOff } from "lucide-react-native";
 import { useState, type ComponentProps } from "react";
 import { Pressable, TextInput, View } from "react-native";
-import { COLORS } from "@/theme/colors";
+import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
 
 type TextInputProps = ComponentProps<typeof TextInput>;
@@ -34,13 +34,14 @@ const TYPE_DEFAULTS: Record<InputType, Partial<TextInputProps>> = {
 };
 
 export function Input({ type = "text", className, ...props }: InputProps) {
+  const { colors } = useTheme();
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const isPassword = type === "password";
 
   const field = (
     <TextInput
-      selectionColor={COLORS.accent}
-      placeholderTextColor={COLORS.placeholder}
+      selectionColor={colors.accent}
+      placeholderTextColor={colors.placeholder}
       {...TYPE_DEFAULTS[type]}
       {...props}
       secureTextEntry={isPassword && !isPasswordVisible}
@@ -68,7 +69,7 @@ export function Input({ type = "text", className, ...props }: InputProps) {
         onPress={() => setIsPasswordVisible((current) => !current)}
         className="absolute top-0.5 right-0.5 size-12 items-center justify-center active:opacity-70"
       >
-        <ToggleIcon color={COLORS.mutedForeground} size={20} strokeWidth={1.8} />
+        <ToggleIcon color={colors.mutedForeground} size={20} strokeWidth={1.8} />
       </Pressable>
     </View>
   );

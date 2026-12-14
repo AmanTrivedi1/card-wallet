@@ -1,6 +1,6 @@
 import { Check, Copy } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { COLORS } from "@/theme/colors";
+import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
 
 export type CardDetailRowProps = {
@@ -22,6 +22,7 @@ export function CardDetailRow({
   isNumeric = false,
   hasDivider = true,
 }: CardDetailRowProps) {
+  const { colors } = useTheme();
   const Icon = isCopied ? Check : Copy;
 
   return (
@@ -49,7 +50,7 @@ export function CardDetailRow({
           className="size-11 items-center justify-center rounded-md border border-border active:opacity-70"
         >
           <Icon
-            color={isCopied ? COLORS.success : COLORS.mutedForeground}
+            color={isCopied ? colors.success : colors.mutedForeground}
             size={18}
             strokeWidth={2}
           />

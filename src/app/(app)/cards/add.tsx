@@ -14,9 +14,10 @@ import { CardForm } from "@/features/cards/components/card-form";
 import { useCardForm } from "@/features/cards/hooks/use-card-form";
 import { CardNfcSheet } from "@/features/cards/nfc/card-nfc-sheet";
 import { useCardNfc } from "@/features/cards/nfc/use-card-nfc";
-import { COLORS } from "@/theme/colors";
+import { useTheme } from "@/theme/use-theme";
 
 export default function AddCardScreen() {
+  const { colors } = useTheme();
   const form = useCardForm();
   const nfc = useCardNfc(form.applyScan);
 
@@ -47,7 +48,7 @@ export default function AddCardScreen() {
 
       <ScreenActions className="pt-10 pb-0">
         <View className="flex-row items-center justify-center gap-2">
-          <Lock color={COLORS.success} size={14} strokeWidth={2} />
+          <Lock color={colors.success} size={14} strokeWidth={2} />
           <Text className="font-body text-caption text-muted-foreground">
             {CARD_SCREEN_MESSAGES.encryptedBeforeSave}
           </Text>

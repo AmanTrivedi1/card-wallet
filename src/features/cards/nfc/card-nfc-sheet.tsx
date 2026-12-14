@@ -3,10 +3,11 @@ import { Pressable, Text, View } from "react-native";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { Button } from "@/components/ui/button";
 import { NFC_MESSAGES } from "@/features/cards/cards.messages";
-import { COLORS } from "@/theme/colors";
+import { useTheme } from "@/theme/use-theme";
 import type { CardNfc } from "./use-card-nfc";
 
 export function CardNfcSheet({ nfc }: { nfc: CardNfc }) {
+  const { colors } = useTheme();
   const { state, close, scan, openSettings } = nfc;
 
   if (state === "closed") {
@@ -24,14 +25,14 @@ export function CardNfcSheet({ nfc }: { nfc: CardNfc }) {
           onPress={close}
           className="absolute top-0 right-0 size-12 items-center justify-center"
         >
-          <X size={24} color={COLORS.foreground} />
+          <X size={24} color={colors.foreground} />
         </Pressable>
         <View className="size-40 items-center justify-center">
           {state === "scanning" && (
             <View className="absolute size-40 animate-pulse rounded-full border border-accent/20" />
           )}
           <View className="size-28 items-center justify-center rounded-full border border-accent/20 bg-accent/5">
-            <SmartphoneNfc size={50} strokeWidth={1.4} color={COLORS.success} />
+            <SmartphoneNfc size={50} strokeWidth={1.4} color={colors.success} />
           </View>
         </View>
         <Text

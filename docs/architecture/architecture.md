@@ -22,7 +22,7 @@ The application provides:
 - Card details with masked and protected reveal states.
 - One-tap copy of the card number, expiry and CVV while the vault is unlocked.
 - Due-date reminders for credit cards.
-- A premium dark-only user interface.
+- Manual Light and Dark modes with 15 accent colors.
 - Secure synchronization of encrypted records using Supabase.
 - Account, application, and security settings.
 
@@ -42,7 +42,7 @@ The application provides:
 | UI components       | React Native Reusables                |
 | Styling             | NativeWind / Tailwind-style utilities |
 | Icons               | Lucide React Native-compatible icons  |
-| Visual theme        | Dark-only                             |
+| Visual theme        | Light or Dark with a chosen accent    |
 | Design reference    | Local PNG and HTML screen designs     |
 | Backend             | Supabase                              |
 | Authentication      | Supabase Auth with custom app screens |
@@ -57,7 +57,7 @@ The application provides:
 3. Use NativeWind for styling.
 4. Use React Native Reusables for reusable UI primitives.
 5. Use Expo Router for navigation.
-6. Keep the application dark-only. Do not introduce light mode.
+6. Default to Dark with Lime. Respect the saved device preference.
 7. Follow the supplied screen designs instead of inventing a different visual direction.
 8. Implement the application incrementally. Do not create unnecessary abstractions or install every proposed dependency immediately.
 
@@ -259,27 +259,24 @@ Prefer existing project assets when available. Do not replace a provided asset w
 
 ## 3.5 Design tokens
 
-After inspecting the references, create centralized design tokens.
+### Appearance
 
-Suggested organization:
+Profile opens the Appearance bottom sheet. Users choose Light or Dark and one
+of 15 accents arranged in three rows of five. Mono uses an off-white accent in
+Dark mode and near-black in Light mode. The default is Dark with Lime. The device
+setting applies across accounts and does not follow the operating system.
 
-```text
-src/theme/
-├── colors.ts
-├── spacing.ts
-├── typography.ts
-├── radii.ts
-├── shadows.ts
-└── index.ts
-```
-
-This is a proposed organization. Adapt it to the existing project structure if appropriate.
-
-All shared UI components should consume these tokens rather than defining unrelated values independently.
-
-Use one dark theme only.
-
-Do not create placeholder tokens and treat them as final without checking the actual designs.
+- `src/theme/colors.ts` defines the two base palettes and mode-specific accent
+  shades. The same colors supply NativeWind variables, native props and navigation.
+- `AppThemeProvider` restores the preference before the navigator mounts.
+  It also sets the status bar icon style. The native splash stays unchanged.
+- `useAppearance` previews changes immediately. Done saves only the mode and
+  accent in SecureStore under `card-wallet.appearance`. Closing the sheet, pressing
+  Back or leaving Profile on vault lock discards an unconfirmed preview.
+- An invalid or unreadable preference falls back to Dark with Lime. A failed
+  save leaves the sheet open for retry or cancellation.
+- `CardSurface` keeps card text and copy controls readable on the five fixed
+  dark card backgrounds. Changing appearance never changes saved card colors.
 
 ## 3.6 Reusable component identification
 
@@ -368,6 +365,8 @@ each other.
 ```mermaid
 flowchart TD
     App["Expo Router screens and layouts"] --> UI["Shared UI components"]
+    App --> Theme["AppThemeProvider and appearance preview"]
+    Theme --> Preference["Device preference in SecureStore"]
     App --> Auth["AuthProvider and auth hooks"]
     App --> Vault["VaultProvider"]
     App --> Cards["Cards hooks and forms"]
@@ -394,7 +393,7 @@ flowchart TD
 
 Supabase stores the vault and card rows. The in-memory card query holds
 readable metadata and encrypted secrets. The Bills tab derives its list from
-that same query. Profile reads the auth and vault providers.
+that same query. Profile reads the auth, vault and theme providers.
 
 ## 4.1 Architectural principles
 
@@ -475,7 +474,7 @@ src/
 │   │   ├── nfc/                      # NFC sheet, hook, nfc-reader.ts and emv-reader.ts
 │   │   ├── services/                 # cards.service.ts and bin-lookup.service.ts
 │   │   └── utils/                    # Card numbers, expiry, display and BIN prefill
-│   ├── profile/                      # Profile hook and messages
+│   ├── profile/                      # Appearance sheet, hooks and messages
 │   └── vault/
 │       ├── __tests__/                # Schemas and security/
 │       ├── components/               # Recovery key display
@@ -484,7 +483,7 @@ src/
 │       ├── security/                 # vault-crypto.ts and vault-key-storage.ts
 │       └── services/vault.service.ts # Supabase vault records
 ├── lib/                              # Supabase, session storage, notifications and infrastructure
-├── theme/                            # colors.ts, typography.ts and navigation.ts
+├── theme/                            # Palettes, provider, storage, typography and navigation
 ├── utils/                            # cn.ts, date.ts and format.ts
 └── providers/
     └── app-providers.tsx             # Composes every app-wide provider
@@ -503,12 +502,11 @@ supabase/
   feature types, validation schemas, constants and copy at the feature root.
   Place tests in the feature's `__tests__/` folder.
 - `src/lib/` holds infrastructure such as Supabase, storage and notifications.
-- `src/theme/` holds native colors, font names and navigation styling.
+- `src/theme/` owns appearance preferences, palettes, font names and navigation styling.
 - `src/utils/` holds helpers shared across features.
 - `src/providers/`: Composition of app-wide providers only. A provider that
   belongs to a feature lives in that feature's `providers/` folder.
-- `global.css`: The design tokens. Style with `className` utilities; use
-  `src/theme/colors.ts` only for props that can't take a class (icon colors etc.).
+- `global.css` maps theme variables to utility classes and defines card artwork, type and radii. Read native colors through `useTheme().colors`.
 - `assets/`: Application fonts, images and icons.
 - `docs/design/`: Original visual references. Do not modify these files during
   ordinary UI implementation.
@@ -986,7 +984,7 @@ Add each dependency only when its feature is implemented.
 | `(app)/cards/[cardId]`                                          | 10     | Card details: reveal, copy, remove                   |
 | `(app)/cards/edit/[cardId]`                                     | 10     | Edit card                                            |
 | `(app)/bills`                                                   | 11     | Upcoming due dates                                   |
-| `(app)/profile`                                                 | 12, 13 | Profile, settings, log out                           |
+| `(app)/profile`                                                 | 12, 13 | Profile, appearance, settings, log out               |
 
 The designs have no vault setup/unlock screens yet; build them in the same visual style.
 
@@ -1213,7 +1211,7 @@ These rules apply to all implementation tasks.
 6. Use React Native components, not web components.
 7. Do not use a WebView to render the supplied HTML as the application UI.
 8. Use React Native Reusables and NativeWind.
-9. Maintain the dark-only theme.
+9. Check both display modes and preserve the selected accent.
 10. Reuse common components instead of duplicating visual implementations.
 11. Compare the result with the supplied PNG references.
 12. Preserve the original design intent when adapting web-specific layout behavior to React Native.

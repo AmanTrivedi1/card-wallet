@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { COLORS } from "@/theme/colors";
+import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
 
 export type SettingsRowProps = {
@@ -11,11 +11,12 @@ export type SettingsRowProps = {
 };
 
 export function SettingsRow({ label, value, onPress, hasDivider = false }: SettingsRowProps) {
+  const { colors } = useTheme();
   const content = (
     <>
       <Text className="min-w-0 flex-1 font-body text-md text-foreground">{label}</Text>
       {value ? <Text className="font-body text-sm text-muted-foreground">{value}</Text> : null}
-      {onPress ? <ChevronRight color={COLORS.mutedForeground} size={18} strokeWidth={2} /> : null}
+      {onPress ? <ChevronRight color={colors.mutedForeground} size={18} strokeWidth={2} /> : null}
     </>
   );
   const className = cn(
