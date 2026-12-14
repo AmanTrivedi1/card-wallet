@@ -6,12 +6,11 @@ import { Inter_400Regular } from "@expo-google-fonts/inter/400Regular";
 import { Inter_500Medium } from "@expo-google-fonts/inter/500Medium";
 import { Inter_600SemiBold } from "@expo-google-fonts/inter/600SemiBold";
 import { useFonts } from "expo-font";
-import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { Text, View } from "react-native";
-import { useAuth } from "@/features/auth/providers/auth-provider";
 import { configureNotifications } from "@/lib/notifications";
+import { RootNavigator } from "@/navigation/root-navigator";
 import { AppProviders } from "@/providers/app-providers";
 import { FONT_FAMILY } from "@/theme/typography";
 
@@ -51,29 +50,5 @@ export default function RootLayout() {
     <AppProviders>
       <RootNavigator />
     </AppProviders>
-  );
-}
-
-function RootNavigator() {
-  const { isLoading, session } = useAuth();
-
-  useEffect(() => {
-    if (!isLoading) {
-      SplashScreen.hide();
-    }
-  }, [isLoading]);
-
-  return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="index" />
-      <Stack.Screen name="callback" />
-      <Stack.Screen name="reset-password" />
-      <Stack.Protected guard={!session} redirectTo="(app)">
-        <Stack.Screen name="(auth)" />
-      </Stack.Protected>
-      <Stack.Protected guard={Boolean(session)} redirectTo="(auth)">
-        <Stack.Screen name="(app)" />
-      </Stack.Protected>
-    </Stack>
   );
 }

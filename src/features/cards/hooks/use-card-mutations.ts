@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { PaymentCardInput } from "@/features/cards/cards.types";
 import { createCard, deleteCard, updateCard } from "@/features/cards/services/cards.service";
-import { useVault } from "@/features/vault/providers/vault-provider";
+import { useVault } from "@/features/vault/hooks/use-vault";
 import { CARDS_QUERY_KEY } from "./use-cards";
 
 export function useCreateCard() {

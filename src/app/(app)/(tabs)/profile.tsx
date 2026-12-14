@@ -12,7 +12,7 @@ import { PROFILE_MESSAGES } from "@/features/profile/profile.messages";
 
 export default function ProfileScreen() {
   const appearance = useAppearance();
-  const { mode, accent } = appearance.preference;
+  const { mode, accent, customColor } = appearance.preference;
   const {
     fullName,
     initials,
@@ -51,7 +51,7 @@ export default function ProfileScreen() {
         <SettingsRow
           label={PROFILE_MESSAGES.appearance}
           onPress={appearance.open}
-          value={`${PROFILE_MESSAGES.modes[mode]} · ${PROFILE_MESSAGES.accents[accent]}`}
+          value={`${PROFILE_MESSAGES.modes[mode]} · ${customColor ?? PROFILE_MESSAGES.accents[accent]}`}
         />
       </View>
       <FieldLabel className="mt-7 mb-3" label={PROFILE_MESSAGES.security} />

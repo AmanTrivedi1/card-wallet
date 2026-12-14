@@ -9,8 +9,8 @@ import { Notice } from "@/components/ui/notice";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { ScreenHeading } from "@/components/ui/screen-heading";
 import { MIN_PASSWORD_LENGTH } from "@/features/auth/auth.constants";
+import { useAuth } from "@/features/auth/hooks/use-auth";
 import { useResetPasswordForm } from "@/features/auth/hooks/use-reset-password-form";
-import { useAuth } from "@/features/auth/providers/auth-provider";
 
 export default function ResetPasswordScreen() {
   const { isRecoveryPending } = useAuth();

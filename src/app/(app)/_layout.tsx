@@ -2,7 +2,7 @@ import { Stack } from "expo-router";
 import { Button } from "@/components/ui/button";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { useBillReminderSync } from "@/features/bills/hooks/use-bill-reminder-sync";
-import { useVault } from "@/features/vault/providers/vault-provider";
+import { useVault } from "@/features/vault/hooks/use-vault";
 
 /**
  * Signed-in area. The vault decides which screens are reachable:

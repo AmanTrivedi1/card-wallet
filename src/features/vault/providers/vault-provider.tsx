@@ -1,13 +1,11 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  type PropsWithChildren,
-} from "react";
+import { useEffect, useRef, useState, type PropsWithChildren } from "react";
 import { AppState } from "react-native";
-import { useAuth } from "@/features/auth/providers/auth-provider";
+import { useAuth } from "@/features/auth/hooks/use-auth";
+import {
+  VaultContext,
+  type VaultContextValue,
+  type VaultResult,
+} from "@/features/vault/hooks/use-vault";
 import {
   createKdfParams,
   decodeKey,
@@ -37,40 +35,6 @@ import { AUTO_LOCK_AFTER_MS } from "@/features/vault/vault.constants";
 import { VAULT_ERROR_MESSAGES } from "@/features/vault/vault.messages";
 import type { VaultRecord, VaultStatus } from "@/features/vault/vault.types";
 import { queryClient } from "@/lib/query-client";
-
-export type VaultResult = { ok: true } | { ok: false; error: string };
-
-export type VaultContextValue = {
-  status: VaultStatus;
-  /** True when a fingerprint/face unlock is set up on this phone. */
-  canUnlockWithBiometrics: boolean;
-  /** Creates the vault (first time only) and unlocks it. */
-  createVault: (passphrase: string, recoveryKey: string) => Promise<VaultResult>;
-  unlockWithPassphrase: (passphrase: string) => Promise<VaultResult>;
-  unlockWithBiometrics: () => Promise<VaultResult>;
-  /** Checks that a recovery key opens this vault, without unlocking it. */
-  checkRecoveryKey: (recoveryKey: string) => VaultResult;
-  /** Unlocks with the recovery key and replaces the passphrase. */
-  resetPassphrase: (recoveryKey: string, newPassphrase: string) => Promise<VaultResult>;
-  lock: () => void;
-  /** Reloads the vault after a loading error. */
-  retry: () => void;
-  /** The vault key, for encrypting/decrypting card data. Throws when locked. */
-  getVaultKey: () => Uint8Array;
-};
-
-// Not exported: read it through useVault(), which checks the provider is present.
-const VaultContext = createContext<VaultContextValue | null>(null);
-
-export function useVault(): VaultContextValue {
-  const context = useContext(VaultContext);
-
-  if (!context) {
-    throw new Error("useVault must be used within a VaultProvider.");
-  }
-
-  return context;
-}
 
 type LoadedVault = {
   userId: string;

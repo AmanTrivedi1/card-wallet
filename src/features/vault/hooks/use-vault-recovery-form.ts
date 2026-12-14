@@ -1,13 +1,13 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useVault } from "@/features/vault/providers/vault-provider";
 import {
   newPassphraseSchema,
   recoveryKeySchema,
   type NewPassphraseFormValues,
   type RecoveryKeyFormValues,
 } from "@/features/vault/vault.schemas";
+import { useVault } from "./use-vault";
 
 type RecoveryStep = "recovery-key" | "new-passphrase";
 

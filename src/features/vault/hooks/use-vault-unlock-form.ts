@@ -1,8 +1,8 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useVault } from "@/features/vault/providers/vault-provider";
 import { vaultUnlockSchema, type VaultUnlockFormValues } from "@/features/vault/vault.schemas";
+import { useVault } from "./use-vault";
 
 export function useVaultUnlockForm() {
   const { unlockWithPassphrase, unlockWithBiometrics, canUnlockWithBiometrics } = useVault();

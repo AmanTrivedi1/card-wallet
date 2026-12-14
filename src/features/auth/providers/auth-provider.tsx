@@ -1,33 +1,10 @@
-import type { Session, User } from "@supabase/supabase-js";
-import { createContext, useContext, useEffect, useState, type PropsWithChildren } from "react";
-import type { AuthResult, AuthSessionData, SignUpInput } from "@/features/auth/auth.types";
+import type { Session } from "@supabase/supabase-js";
+import { useEffect, useState, type PropsWithChildren } from "react";
+import { AuthContext, type AuthContextValue } from "@/features/auth/hooks/use-auth";
 import { useSupabaseAutoRefresh } from "@/features/auth/hooks/use-supabase-auto-refresh";
 import * as authService from "@/features/auth/services/auth.service";
 import { cancelScheduledNotifications } from "@/lib/notifications";
 import { supabase } from "@/lib/supabase";
-
-export type AuthContextValue = {
-  user: User | null;
-  session: Session | null;
-  isLoading: boolean;
-  isRecoveryPending: boolean;
-  signUp: (input: SignUpInput) => Promise<AuthResult<AuthSessionData>>;
-  signIn: (email: string, password: string) => Promise<AuthResult<AuthSessionData>>;
-  signOut: () => Promise<AuthResult<null>>;
-  sendPasswordRecovery: (email: string) => Promise<AuthResult<null>>;
-  updatePassword: (password: string) => Promise<AuthResult<null>>;
-  completeAuthLink: (url: string) => Promise<AuthResult<null>>;
-};
-
-const AuthContext = createContext<AuthContextValue | null>(null);
-export function useAuth(): AuthContextValue {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider.");
-  }
-
-  return context;
-}
 
 /**
  * The single source of truth for the signed-in user. All state comes from

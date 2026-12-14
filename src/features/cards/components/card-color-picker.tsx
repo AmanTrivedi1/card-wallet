@@ -3,7 +3,7 @@ import { Pressable, View } from "react-native";
 import { CARD_COLORS } from "@/features/cards/cards.constants";
 import { CARD_COLOR_LABELS } from "@/features/cards/cards.messages";
 import type { CardColor } from "@/features/cards/cards.types";
-import { ACCENT_COLORS } from "@/theme/colors";
+import { getColors } from "@/theme/colors";
 import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
 import { CARD_COLOR_CLASSES } from "./card-face";
@@ -16,6 +16,7 @@ export type CardColorPickerProps = {
 
 export function CardColorPicker({ value, onChange, className }: CardColorPickerProps) {
   const { preference } = useTheme();
+  const checkColor = getColors({ ...preference, mode: "dark" }).accent;
   return (
     <View accessibilityRole="radiogroup" className={cn("flex-row gap-3", className)}>
       {CARD_COLORS.map((color) => {
@@ -33,9 +34,7 @@ export function CardColorPicker({ value, onChange, className }: CardColorPickerP
               isSelected && "border-accent",
             )}
           >
-            {isSelected ? (
-              <Check color={ACCENT_COLORS.dark[preference.accent]} size={18} strokeWidth={2.5} />
-            ) : null}
+            {isSelected ? <Check color={checkColor} size={18} strokeWidth={2.5} /> : null}
           </Pressable>
         );
       })}

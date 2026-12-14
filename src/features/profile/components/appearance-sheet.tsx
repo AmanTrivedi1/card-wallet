@@ -1,4 +1,4 @@
-import { Check, Moon, Sun, X } from "lucide-react-native";
+import { X } from "lucide-react-native";
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { Button } from "@/components/ui/button";
@@ -8,18 +8,34 @@ import { PROFILE_MESSAGES as messages } from "@/features/profile/profile.message
 import { ACCENT_COLORS } from "@/theme/colors";
 import { THEME_ACCENTS, THEME_MODES } from "@/theme/theme.types";
 import { useTheme } from "@/theme/use-theme";
-import { cn } from "@/utils/cn";
+import { AccentColorOption } from "./accent-color-option";
+import { CustomColorInput } from "./custom-color-input";
+import { DisplayModeOption } from "./display-mode-option";
 
 type AppearanceSheetProps = { appearance: ReturnType<typeof useAppearance> };
 
 export function AppearanceSheet({ appearance }: AppearanceSheetProps) {
-  const { preference, preview, isOpen, isSaving, saveFailed, close, confirm } = appearance;
+  const {
+    preference,
+    selectedAccent,
+    selectMode,
+    selectAccent,
+    isOpen,
+    isSaving,
+    saveFailed,
+    close,
+    confirm,
+  } = appearance;
   const { height } = useWindowDimensions();
   const { colors } = useTheme();
+  const palette = ACCENT_COLORS[preference.mode];
+
   return (
     <BottomSheet isOpen={isOpen} onClose={close}>
       <ScrollView
         style={{ maxHeight: height * 0.75 }}
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
         bounces={false}
         showsVerticalScrollIndicator={false}
       >
@@ -43,33 +59,15 @@ export function AppearanceSheet({ appearance }: AppearanceSheetProps) {
           accessibilityLabel={messages.displayMode}
           className="flex-row gap-3"
         >
-          {THEME_MODES.map((mode) => {
-            const selected = mode === preference.mode;
-            const Icon = mode === "light" ? Sun : Moon;
-            return (
-              <Pressable
-                key={mode}
-                accessibilityRole="radio"
-                accessibilityLabel={messages.modes[mode]}
-                accessibilityState={{ checked: selected }}
-                disabled={isSaving}
-                onPress={() => preview({ ...preference, mode })}
-                className={cn(
-                  "flex-1 items-center gap-2 rounded-lg border-2 py-4 active:opacity-70",
-                  selected ? "border-accent bg-accent/10" : "border-border bg-muted",
-                )}
-              >
-                <Icon
-                  color={selected ? colors.accent : colors.foreground}
-                  size={26}
-                  strokeWidth={1.8}
-                />
-                <Text className="font-body-semibold text-md text-foreground">
-                  {messages.modes[mode]}
-                </Text>
-              </Pressable>
-            );
-          })}
+          {THEME_MODES.map((mode) => (
+            <DisplayModeOption
+              key={mode}
+              mode={mode}
+              selected={mode === preference.mode}
+              disabled={isSaving}
+              onSelect={selectMode}
+            />
+          ))}
         </View>
         <FieldLabel className="mt-6 mb-3" label={messages.accentColor} />
         <View
@@ -77,44 +75,24 @@ export function AppearanceSheet({ appearance }: AppearanceSheetProps) {
           accessibilityLabel={messages.accentColor}
           className="flex-row flex-wrap gap-y-3"
         >
-          {THEME_ACCENTS.map((accent) => {
-            const selected = accent === preference.accent;
-            return (
-              <Pressable
-                key={accent}
-                accessibilityRole="radio"
-                accessibilityLabel={messages.accents[accent]}
-                accessibilityState={{ checked: selected }}
-                disabled={isSaving}
-                onPress={() => preview({ ...preference, accent })}
-                className="w-1/5 items-center gap-1 active:opacity-70"
-              >
-                <View
-                  className={cn(
-                    "size-12 items-center justify-center rounded-full border-2",
-                    selected ? "border-accent" : "border-transparent",
-                  )}
-                >
-                  <View
-                    className="size-9 items-center justify-center rounded-full"
-                    style={{ backgroundColor: ACCENT_COLORS[preference.mode][accent] }}
-                  >
-                    {selected ? (
-                      <Check color={colors.accentForeground} size={20} strokeWidth={2.5} />
-                    ) : null}
-                  </View>
-                </View>
-                <Text
-                  numberOfLines={1}
-                  adjustsFontSizeToFit
-                  className="w-full text-center font-body-medium text-caption text-foreground"
-                >
-                  {messages.accents[accent]}
-                </Text>
-              </Pressable>
-            );
-          })}
+          {THEME_ACCENTS.map((accent) => (
+            <AccentColorOption
+              key={accent}
+              accent={accent}
+              color={palette[accent]}
+              checkColor={colors.accentForeground}
+              selected={accent === selectedAccent}
+              disabled={isSaving}
+              onSelect={selectAccent}
+            />
+          ))}
         </View>
+        <CustomColorInput
+          value={appearance.input}
+          invalid={appearance.invalid}
+          onChange={appearance.changeColor}
+          disabled={isSaving}
+        />
         {saveFailed ? (
           <Text
             accessibilityRole="alert"
@@ -123,7 +101,13 @@ export function AppearanceSheet({ appearance }: AppearanceSheetProps) {
             {messages.saveAppearanceFailed}
           </Text>
         ) : null}
-        <Button className="mt-7" title={messages.done} onPress={confirm} loading={isSaving} />
+        <Button
+          className="mt-7"
+          title={messages.done}
+          disabled={appearance.invalid}
+          onPress={confirm}
+          loading={isSaving}
+        />
       </ScrollView>
     </BottomSheet>
   );

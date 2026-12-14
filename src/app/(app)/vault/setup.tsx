@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { ScreenHeading } from "@/components/ui/screen-heading";
-import { useAuth } from "@/features/auth/providers/auth-provider";
+import { useAuth } from "@/features/auth/hooks/use-auth";
 import { RecoveryKeyCard } from "@/features/vault/components/recovery-key-card";
 import { useVaultSetupForm } from "@/features/vault/hooks/use-vault-setup-form";
 import { MIN_PASSPHRASE_LENGTH } from "@/features/vault/vault.constants";

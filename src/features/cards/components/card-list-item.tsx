@@ -1,15 +1,13 @@
-import { Check, Copy } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { getNextDueDate } from "@/features/bills/bill-schedule";
 import { CARD_COPY_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
 import type { PaymentCard } from "@/features/cards/cards.types";
 import { useCardFaceDetails } from "@/features/cards/hooks/use-card-face-details";
 import { getCardSubtitle, type CardDetailField } from "@/features/cards/utils/card-format";
 import { maskCardNumberLong } from "@/features/cards/utils/card-number";
-import { useTheme } from "@/theme/use-theme";
-import { cn } from "@/utils/cn";
 import { formatDayMonth } from "@/utils/date";
 import { CardFace } from "./card-face";
+import { CopyButton } from "./copy-button";
 
 const COPY_FIELDS: CardDetailField[] = ["number", "cvv", "expiry"];
 
@@ -63,40 +61,5 @@ export function CardListItem({ card, copiedField, onCopy, onPress, className }: 
         </Text>
       ) : null}
     </CardFace>
-  );
-}
-
-type CopyButtonProps = {
-  label: string;
-  accessibilityLabel: string;
-  isCopied: boolean;
-  hasDivider: boolean;
-  onPress: () => void;
-};
-
-function CopyButton({ label, accessibilityLabel, isCopied, hasDivider, onPress }: CopyButtonProps) {
-  const { colors } = useTheme();
-  const Icon = isCopied ? Check : Copy;
-
-  return (
-    <Pressable
-      accessibilityLabel={accessibilityLabel}
-      accessibilityRole="button"
-      onPress={onPress}
-      className={cn(
-        "min-h-12 flex-1 flex-row items-center justify-center gap-2 active:bg-raised",
-        hasDivider && "border-l border-border",
-      )}
-    >
-      <Icon color={isCopied ? colors.success : colors.mutedForeground} size={15} strokeWidth={2} />
-      <Text
-        className={cn(
-          "font-body-medium text-sm",
-          isCopied ? "text-success" : "text-muted-foreground",
-        )}
-      >
-        {label}
-      </Text>
-    </Pressable>
   );
 }

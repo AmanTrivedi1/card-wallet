@@ -2,11 +2,11 @@ import { nativeApplicationVersion, nativeBuildVersion } from "expo-application";
 import * as Clipboard from "expo-clipboard";
 import * as Updates from "expo-updates";
 import { useEffect, useState } from "react";
+import { useAuth } from "@/features/auth/hooks/use-auth";
 import { useUserIdentity } from "@/features/auth/hooks/use-user-identity";
-import { useAuth } from "@/features/auth/providers/auth-provider";
 import { PROFILE_MESSAGES } from "@/features/profile/profile.messages";
 import { formatAppVersion, getUpdateInfo } from "@/features/profile/utils/app-version";
-import { useVault } from "@/features/vault/providers/vault-provider";
+import { useVault } from "@/features/vault/hooks/use-vault";
 
 const COPY_MESSAGE_MS = 2500;
 

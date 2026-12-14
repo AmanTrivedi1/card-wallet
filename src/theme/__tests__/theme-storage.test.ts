@@ -7,6 +7,7 @@ jest.mock("expo-secure-store", () => ({ getItemAsync: jest.fn(), setItemAsync: j
 describe("theme storage", () => {
   it.each([
     null,
+    '{"mode":"light","accent":"lime","customColor":"#bad"}',
     "invalid",
     "null",
     '{"mode":"system","accent":"lime"}',
@@ -24,6 +25,17 @@ describe("theme storage", () => {
     jest.mocked(SecureStore.getItemAsync).mockResolvedValueOnce(raw);
     expect(await loadTheme()).toEqual(preference);
     expect(SecureStore.getItemAsync).toHaveBeenLastCalledWith(key);
+  });
+
+  it("stores the original custom color along with its fallback preset", async () => {
+    const preference = { mode: "light", accent: "cyan", customColor: "#FFFFFF" } as const;
+    await saveTheme(preference);
+    expect(SecureStore.setItemAsync).toHaveBeenLastCalledWith(
+      "card-wallet.appearance",
+      JSON.stringify(preference),
+    );
+    jest.mocked(SecureStore.getItemAsync).mockResolvedValueOnce(JSON.stringify(preference));
+    expect(await loadTheme()).toEqual(preference);
   });
 
   it("allows startup even when storage is unavailable", async () => {

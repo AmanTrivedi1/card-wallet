@@ -1,3 +1,4 @@
+import { adjustAccent, readableText } from "@/theme/utils/custom-color";
 import type { ThemePreference } from "./theme.types";
 
 const bases = {
@@ -76,9 +77,13 @@ export const ACCENT_COLORS = {
   },
 } satisfies Record<ThemePreference["mode"], Record<ThemePreference["accent"], string>>;
 
-export function getColors({ mode, accent }: ThemePreference) {
+export function getColors({ mode, accent, customColor }: ThemePreference) {
   const base = bases[mode];
-  const highlight = ACCENT_COLORS[mode][accent];
+  // Raised surfaces have the least contrast with accent text in both palettes.
+  const highlight = customColor
+    ? adjustAccent(customColor, base.raised)
+    : ACCENT_COLORS[mode][accent];
+  const primaryForeground = customColor ? readableText(highlight) : base.primaryForeground;
   return {
     ...base,
     cardForeground: base.foreground,
@@ -87,7 +92,8 @@ export function getColors({ mode, accent }: ThemePreference) {
     input: base.popover,
     primary: highlight,
     accent: highlight,
-    accentForeground: base.primaryForeground,
+    primaryForeground,
+    accentForeground: primaryForeground,
     ring: highlight,
   };
 }

@@ -19,6 +19,6 @@ export const THEME_ACCENTS = [
 
 export type ThemeMode = (typeof THEME_MODES)[number];
 export type ThemeAccent = (typeof THEME_ACCENTS)[number];
-export type ThemePreference = { mode: ThemeMode; accent: ThemeAccent };
+export type ThemePreference = { mode: ThemeMode; accent: ThemeAccent; customColor?: string };
 
 export const DEFAULT_THEME: ThemePreference = { mode: "dark", accent: "lime" };

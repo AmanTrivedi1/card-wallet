@@ -5,7 +5,8 @@ private vault, with bill reminders so a due date never slips. Built with
 Expo (React Native), Expo Router, NativeWind and Supabase.
 
 Choose **Profile → Appearance** to preview Light or Dark with any of 15
-accent colors. Tap **Done** to remember it on this device, or dismiss
+accent colors or enter a six-digit HEX code such as `#FF8855`. The app keeps your
+original color and adjusts its shade for contrast when needed. Tap **Done** to remember it on this device, or dismiss
 the sheet to cancel. The default is Dark with Lime. Saved card colors stay the same.
 
 > Card Wallet stores card details for your own reference. It never makes

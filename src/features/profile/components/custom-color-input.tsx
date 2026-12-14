@@ -1,0 +1,83 @@
+import { Check, X } from "lucide-react-native";
+import { Pressable, Text, View } from "react-native";
+import { FieldLabel } from "@/components/ui/field-label";
+import { Input } from "@/components/ui/input";
+import { PROFILE_MESSAGES as messages } from "@/features/profile/profile.messages";
+import { useTheme } from "@/theme/use-theme";
+import { readableText } from "@/theme/utils/custom-color";
+import { cn } from "@/utils/cn";
+
+type CustomColorInputProps = {
+  value: string;
+  onChange: (value: string) => void;
+  invalid: boolean;
+  disabled: boolean;
+};
+
+export function CustomColorInput({ value, onChange, invalid, disabled }: CustomColorInputProps) {
+  const { colors, preference } = useTheme();
+  const original = invalid ? undefined : preference.customColor;
+  const adjusted = original && original !== colors.accent;
+
+  return (
+    <View className="mt-6">
+      <FieldLabel label={messages.customColor} className="mb-3" />
+      <View className="relative">
+        <Input
+          accessibilityLabel={messages.customColor}
+          autoCapitalize="characters"
+          autoCorrect={false}
+          spellCheck={false}
+          editable={!disabled}
+          placeholder={messages.customPlaceholder}
+          value={value}
+          onChangeText={onChange}
+          returnKeyType="done"
+          className={cn(
+            "bg-input pr-14",
+            original && "border-accent pl-14",
+            invalid && "border-destructive focus:border-destructive",
+          )}
+        />
+        {original ? (
+          <View
+            pointerEvents="none"
+            className="absolute top-2.5 left-3 size-8 items-center justify-center rounded-full border border-border-strong"
+            style={{ backgroundColor: original }}
+          >
+            <Check color={readableText(original)} size={18} strokeWidth={2.5} />
+          </View>
+        ) : null}
+        {value ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={messages.clearColor}
+            disabled={disabled}
+            onPress={() => onChange("")}
+            className="absolute top-0.5 right-0.5 size-12 items-center justify-center active:opacity-70"
+          >
+            <X size={20} color={colors.mutedForeground} />
+          </Pressable>
+        ) : null}
+      </View>
+      {invalid ? (
+        <Text
+          accessibilityLiveRegion="polite"
+          className="mt-2 font-body text-caption text-destructive"
+        >
+          {messages.invalidColor}
+        </Text>
+      ) : original ? (
+        <View className="mt-2 flex-row items-center gap-2">
+          {adjusted ? <View className="size-3 rounded-full bg-accent" /> : null}
+          <Text
+            accessibilityLiveRegion="polite"
+            className="font-body text-caption text-muted-foreground"
+          >
+            {adjusted ? messages.adjustedColor : messages.exactColor}
+          </Text>
+        </View>
+      ) : null}
+    </View>
+  );
+}

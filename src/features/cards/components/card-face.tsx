@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import type { CardColor, CardNetwork } from "@/features/cards/cards.types";
-import { CardSurface } from "@/theme/theme-provider";
+import { CardSurface } from "@/theme/card-surface";
 import { cn } from "@/utils/cn";
 import { NetworkMark } from "./network-mark";
 

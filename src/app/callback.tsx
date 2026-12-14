@@ -2,7 +2,7 @@ import * as Linking from "expo-linking";
 import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { StatusScreen } from "@/components/ui/status-screen";
-import { useAuth } from "@/features/auth/providers/auth-provider";
+import { useAuth } from "@/features/auth/hooks/use-auth";
 
 export default function AuthCallbackScreen() {
   const url = Linking.useLinkingURL();

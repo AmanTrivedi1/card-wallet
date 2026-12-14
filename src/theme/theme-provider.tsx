@@ -6,7 +6,7 @@ import { getColors, getThemeVariables } from "./colors";
 import { getNavigationTheme } from "./navigation";
 import { loadTheme, saveTheme } from "./theme-storage";
 import type { ThemePreference } from "./theme.types";
-import { ThemeContext, useTheme } from "./use-theme";
+import { ThemeContext } from "./use-theme";
 
 export function AppThemeProvider({ children }: PropsWithChildren) {
   const [saved, setSaved] = useState<ThemePreference | null>(null);
@@ -48,21 +48,6 @@ export function AppThemeProvider({ children }: PropsWithChildren) {
           {children}
         </ThemeProvider>
       </VariableContextProvider>
-    </ThemeContext.Provider>
-  );
-}
-
-// Payment card artwork always uses dark surfaces, including the copy controls.
-export function CardSurface({ children }: PropsWithChildren) {
-  const theme = useTheme();
-  const colors = useMemo(
-    () => getColors({ mode: "dark", accent: theme.preference.accent }),
-    [theme.preference.accent],
-  );
-  const variables = useMemo(() => getThemeVariables(colors), [colors]);
-  return (
-    <ThemeContext.Provider value={{ ...theme, colors }}>
-      <VariableContextProvider value={variables}>{children}</VariableContextProvider>
     </ThemeContext.Provider>
   );
 }

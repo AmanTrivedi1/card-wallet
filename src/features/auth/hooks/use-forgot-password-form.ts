@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { forgotPasswordSchema, type ForgotPasswordFormValues } from "@/features/auth/auth.schemas";
-import { useAuth } from "@/features/auth/providers/auth-provider";
+import { useAuth } from "./use-auth";
 
 export function useForgotPasswordForm() {
   const { sendPasswordRecovery } = useAuth();

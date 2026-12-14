@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { resetPasswordSchema, type ResetPasswordFormValues } from "@/features/auth/auth.schemas";
-import { useAuth } from "@/features/auth/providers/auth-provider";
+import { useAuth } from "./use-auth";
 
 export function useResetPasswordForm() {
   const { updatePassword } = useAuth();

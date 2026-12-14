@@ -262,7 +262,7 @@ Prefer existing project assets when available. Do not replace a provided asset w
 ### Appearance
 
 Profile opens the Appearance bottom sheet. Users choose Light or Dark and one
-of 15 accents arranged in three rows of five. Mono uses an off-white accent in
+of 15 presets arranged in three rows of five, or enter a custom HEX color. Mono uses an off-white accent in
 Dark mode and near-black in Light mode. The default is Dark with Lime. The device
 setting applies across accounts and does not follow the operating system.
 
@@ -270,9 +270,16 @@ setting applies across accounts and does not follow the operating system.
   shades. The same colors supply NativeWind variables, native props and navigation.
 - `AppThemeProvider` restores the preference before the navigator mounts.
   It also sets the status bar icon style. The native splash stays unchanged.
-- `useAppearance` previews changes immediately. Done saves only the mode and
-  accent in SecureStore under `card-wallet.appearance`. Closing the sheet, pressing
-  Back or leaving Profile on vault lock discards an unconfirmed preview.
+- `useAppearance` previews changes immediately. Done saves the mode, preset
+  and optional original HEX color in SecureStore under `card-wallet.appearance`.
+  Closing the sheet, pressing Back or leaving Profile on vault lock discards
+  an unconfirmed preview.
+- Custom colors accept six hexadecimal digits with an optional leading hash.
+  The last valid preview stays visible during editing. Invalid input disables Done.
+  Clearing the input restores the last preset. Selecting a preset clears the input.
+  The palette adjusts the displayed shade toward black or white for at least
+  4.5:1 contrast against raised surfaces and chooses black or white button text.
+  Mode changes always start from the original HEX value.
 - An invalid or unreadable preference falls back to Dark with Lime. A failed
   save leaves the sheet open for retry or cancellation.
 - `CardSurface` keeps card text and copy controls readable on the five fixed
