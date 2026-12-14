@@ -39,6 +39,7 @@
     "react-native": "0.88.2",
     "react-native-css": "4.0.0-rc.1",
     "react-native-gesture-handler": "~3.3.0",
+    "react-native-nfc-manager": "4",
     "react-native-nitro-modules": "^0.37.2",
     "react-native-quick-base64": "^3.0.3",
     "react-native-quick-crypto": "^1.1.11",

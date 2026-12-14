@@ -154,3 +154,19 @@ export const CARD_BILLS_MESSAGES = {
   emptyTitle: "No bill dates yet",
   emptyBody: "Give a credit card a bill date from its Edit screen and it will show up here.",
 } as const;
+
+export const NFC_MESSAGES = {
+  scan: "Scan via NFC",
+  manual: "Enter manually",
+  retry: "Try again",
+  settings: "Open settings",
+  scanning: { title: "Ready to scan", message: "Hold your card against the back of your phone." },
+  disabled: {
+    title: "Turn on NFC",
+    message: "Enable NFC in your device settings to scan your card.",
+  },
+  failed: {
+    title: "Couldn't read card",
+    message: "Hold the card still and try again, or enter the details manually.",
+  },
+} as const;

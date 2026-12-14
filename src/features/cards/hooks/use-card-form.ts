@@ -1,13 +1,14 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { router } from "expo-router";
 import { usePreventScreenCapture } from "expo-screen-capture";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import {
   BILL_DAY_PRESETS,
   DEFAULT_CARD_COLOR,
   DEFAULT_REMINDER_DAYS_BEFORE,
 } from "@/features/cards/cards.constants";
+import type { ScannedCard } from "@/features/cards/cards.emv";
 import { CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
 import {
   cardFormSchema,
@@ -128,6 +129,40 @@ export function useCardForm(card?: PaymentCard) {
     }
   }, [binInfo, dirtyFields, getValues, setValue]);
 
+  const applyScan = useCallback(
+    (scan: ScannedCard) => {
+      const previous = getValues();
+      const changed = previous.number && previous.number !== scan.number;
+      const options = { shouldDirty: true, shouldValidate: true };
+
+      setValue("number", scan.number, options);
+
+      if (changed) {
+        setValue("cvv", "", { shouldDirty: true });
+
+        if (!scan.expiry) {
+          setValue("expiry", "", { shouldDirty: true });
+        }
+
+        if (!scan.nameOnCard) {
+          setValue("nameOnCard", "", { shouldDirty: true });
+        }
+
+        setValue("issuerName", "", { shouldDirty: true });
+        setValue("cardName", "", { shouldDirty: true });
+      }
+
+      if (scan.expiry) {
+        setValue("expiry", scan.expiry, options);
+      }
+
+      if (scan.nameOnCard) {
+        setValue("nameOnCard", scan.nameOnCard, options);
+      }
+    },
+    [getValues, setValue],
+  );
+
   const setDueDay = (value: string) => {
     setValue("dueDay", value, { shouldDirty: true, shouldValidate: true });
   };
@@ -168,6 +203,7 @@ export function useCardForm(card?: PaymentCard) {
 
   return {
     isEditing,
+    applyScan,
     loadError: initial.hasError ? CARD_ERROR_MESSAGES.decryptFailed : undefined,
     control,
     setFocus: form.setFocus,

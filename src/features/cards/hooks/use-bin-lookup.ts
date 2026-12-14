@@ -29,5 +29,5 @@ export function useBinLookup(cardNumber: string) {
     retry: 0,
   });
 
-  return { binInfo: data ?? null, isLookingUp: isFetching };
+  return { binInfo: bin === debouncedBin ? (data ?? null) : null, isLookingUp: isFetching };
 }
