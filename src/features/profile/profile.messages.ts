@@ -12,5 +12,12 @@ export const PROFILE_MESSAGES = {
   logOutBody:
     "Your cards stay encrypted. You'll need your password and vault passphrase to open them again.",
   stayLoggedIn: "Stay logged in",
-  version: (version: string) => `Card Wallet v${version}`,
+  appName: "Card Wallet",
+  localUpdate: "Update · Local development",
+  bundledUpdate: "Update · Bundled with app",
+  unavailableUpdate: "Update · Unavailable",
+  update: (shortId: string) => `Update · ${shortId}`,
+  copyUpdateHint: "Long press to copy the full update ID",
+  updateCopied: "Update ID copied",
+  updateCopyFailed: "Couldn’t copy update ID",
 } as const;

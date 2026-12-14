@@ -19,6 +19,8 @@ export default function ProfileScreen() {
     closeLogOut,
     logOut,
     versionLabel,
+    updateLabel,
+    copyUpdateId,
   } = useProfile();
 
   return (
@@ -57,9 +59,19 @@ export default function ProfileScreen() {
         title={PROFILE_MESSAGES.logOut}
         onPress={openLogOut}
       />
-      <Text className="mt-4 text-center font-body text-caption text-muted-foreground">
-        {versionLabel}
-      </Text>
+      <View className="mt-4 gap-1">
+        <Text className="text-center font-body text-caption text-muted-foreground">
+          {versionLabel}
+        </Text>
+        <Text
+          accessibilityHint={copyUpdateId ? PROFILE_MESSAGES.copyUpdateHint : undefined}
+          accessibilityLiveRegion="polite"
+          onLongPress={copyUpdateId}
+          className="text-center font-body text-caption text-muted-foreground"
+        >
+          {updateLabel}
+        </Text>
+      </View>
 
       <ConfirmSheet
         isOpen={isLogOutOpen}

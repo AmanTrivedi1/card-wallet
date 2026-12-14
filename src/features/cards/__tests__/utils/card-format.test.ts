@@ -1,5 +1,9 @@
 import { cleanIssuerName } from "@/features/cards/utils/bin-prefill";
-import { getCardDetailValue, pickNextCardColor } from "@/features/cards/utils/card-format";
+import {
+  getCardDetailValue,
+  getCardSubtitle,
+  pickNextCardColor,
+} from "@/features/cards/utils/card-format";
 
 describe("display helpers", () => {
   it.each([
@@ -12,6 +16,12 @@ describe("display helpers", () => {
     ["Example Bank", "Example Bank"],
   ])("cleans %p to %p", (name, expected) => {
     expect(cleanIssuerName(name)).toBe(expected);
+  });
+
+  it("trims the card name and falls back to the card type", () => {
+    expect(getCardSubtitle(" Platinum ", "credit")).toBe("Platinum · Credit");
+    expect(getCardSubtitle("  ", "debit")).toBe("Debit");
+    expect(getCardSubtitle(null, "credit")).toBe("Credit");
   });
 
   it("picks the first unused color, then cycles", () => {

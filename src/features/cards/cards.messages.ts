@@ -11,11 +11,6 @@ export const CARD_COLOR_LABELS: Record<CardColor, string> = {
   plum: "Plum",
 };
 
-export function getCardSubtitle(cardName: string | null, cardType: CardType): string {
-  const name = cardName?.trim();
-  return name ? `${name} · ${CARD_TYPE_LABELS[cardType]}` : CARD_TYPE_LABELS[cardType];
-}
-
 export const CARD_VALIDATION_MESSAGES = {
   numberRequired: "Enter the card number.",
   numberInvalid: "This card number isn't valid. Check it for typos.",

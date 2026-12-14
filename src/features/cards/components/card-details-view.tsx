@@ -9,11 +9,11 @@ import {
   CARD_COPY_MESSAGES,
   CARD_DETAILS_MESSAGES,
   CARD_TYPE_LABELS,
-  getCardSubtitle,
 } from "@/features/cards/cards.messages";
 import type { PaymentCard } from "@/features/cards/cards.types";
 import type { CardDetailsState } from "@/features/cards/hooks/use-card-details";
 import { useCardFaceDetails } from "@/features/cards/hooks/use-card-face-details";
+import { getCardSubtitle } from "@/features/cards/utils/card-format";
 import { formatCardNumber, maskCardNumberLong } from "@/features/cards/utils/card-number";
 import { formatOrdinal } from "@/utils/date";
 import { CardDetailRow } from "./card-detail-row";

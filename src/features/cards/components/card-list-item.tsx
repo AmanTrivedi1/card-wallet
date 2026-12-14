@@ -1,14 +1,10 @@
 import { Check, Copy } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { getNextDueDate } from "@/features/bills/bill-schedule";
-import {
-  CARD_COPY_MESSAGES,
-  CARD_HOME_MESSAGES,
-  getCardSubtitle,
-} from "@/features/cards/cards.messages";
+import { CARD_COPY_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
 import type { PaymentCard } from "@/features/cards/cards.types";
 import { useCardFaceDetails } from "@/features/cards/hooks/use-card-face-details";
-import { type CardDetailField } from "@/features/cards/utils/card-format";
+import { getCardSubtitle, type CardDetailField } from "@/features/cards/utils/card-format";
 import { maskCardNumberLong } from "@/features/cards/utils/card-number";
 import { COLORS } from "@/theme/colors";
 import { cn } from "@/utils/cn";

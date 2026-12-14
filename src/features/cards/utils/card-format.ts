@@ -1,7 +1,13 @@
 import { CARD_COLORS } from "@/features/cards/cards.constants";
-import type { CardColor, CardSecrets } from "@/features/cards/cards.types";
+import { CARD_TYPE_LABELS } from "@/features/cards/cards.messages";
+import type { CardColor, CardSecrets, CardType } from "@/features/cards/cards.types";
 import { formatExpiry } from "./card-expiry";
 import { normalizeCardNumber } from "./card-number";
+
+export function getCardSubtitle(cardName: string | null, cardType: CardType): string {
+  const name = cardName?.trim();
+  return name ? `${name} · ${CARD_TYPE_LABELS[cardType]}` : CARD_TYPE_LABELS[cardType];
+}
 
 export function pickNextCardColor(usedColors: CardColor[]): CardColor {
   return (
