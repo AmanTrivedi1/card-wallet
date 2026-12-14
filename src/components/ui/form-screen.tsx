@@ -1,20 +1,75 @@
-import type { PropsWithChildren } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import { useRef, type ComponentRef, type PropsWithChildren, type ReactNode } from "react";
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  TextInput,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { cn } from "@/utils/cn";
+import { getFormScrollTarget } from "@/utils/form-scroll";
+import { Button, type ButtonProps } from "./button";
+
+type FormAction = Pick<ButtonProps, "title" | "loading" | "disabled"> & {
+  onPress: () => void;
+};
 
 export type FormScreenProps = PropsWithChildren<{
   contentClassName?: string;
+  action?: FormAction;
+  actionHint?: ReactNode;
 }>;
 
-export function FormScreen({ children, contentClassName }: FormScreenProps) {
+export function FormScreen({ children, contentClassName, action, actionHint }: FormScreenProps) {
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const content = useRef<ComponentRef<typeof View>>(null);
+  const viewport = useRef(0);
+  const offset = useRef(0);
+
+  // Use the space above the fixed footer, including when the keyboard changes height.
+  const revealInput = () => {
+    const input = TextInput.State.currentlyFocusedInput();
+    if (!input || !content.current || !viewport.current) return;
+    input.measureLayout(content.current, (_, top, __, height) => {
+      if (input !== TextInput.State.currentlyFocusedInput()) return;
+      const y = getFormScrollTarget({
+        top,
+        height,
+        offset: offset.current,
+        viewport: viewport.current,
+      });
+      if (y !== null) scroll.current?.scrollTo({ y, animated: true });
+    });
+  };
+
+  const handleLayout = (event: LayoutChangeEvent) => {
+    const height = event.nativeEvent.layout.height;
+    const shrank = height < viewport.current;
+    viewport.current = height;
+    if (shrank) revealInput();
+  };
+
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    offset.current = event.nativeEvent.contentOffset.y;
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
       <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior={Platform.OS === "ios" || action ? "padding" : undefined}
         className="flex-1"
       >
         <ScrollView
+          ref={scroll}
+          innerViewRef={content}
+          onFocus={action ? revealInput : undefined}
+          onLayout={action ? handleLayout : undefined}
+          onScroll={action ? handleScroll : undefined}
+          scrollEventThrottle={action ? 16 : undefined}
           className="flex-1"
           contentContainerClassName={cn("grow px-6 pt-8 pb-5", contentClassName)}
           keyboardShouldPersistTaps="handled"
@@ -22,6 +77,17 @@ export function FormScreen({ children, contentClassName }: FormScreenProps) {
         >
           {children}
         </ScrollView>
+        {action ? (
+          <View className="gap-3 border-t border-border bg-background px-6 py-3">
+            {actionHint}
+            <Button
+              title={action.title}
+              loading={action.loading}
+              disabled={action.disabled}
+              onPress={() => void action.onPress()}
+            />
+          </View>
+        ) : null}
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

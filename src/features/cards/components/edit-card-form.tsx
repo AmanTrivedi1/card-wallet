@@ -1,26 +1,21 @@
-import { Lock } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
-import { Button } from "@/components/ui/button";
-import { FormScreen } from "@/components/ui/form-screen";
 import { Notice } from "@/components/ui/notice";
-import { ScreenActions } from "@/components/ui/screen-actions";
-import { CARD_FORM_MESSAGES, CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
+import { CARD_FORM_MESSAGES } from "@/features/cards/cards.messages";
 import type { PaymentCard } from "@/features/cards/cards.types";
 import { useCardForm } from "@/features/cards/hooks/use-card-form";
-import { useTheme } from "@/theme/use-theme";
 import { CardForm } from "./card-form";
+import { CardFormScreen } from "./card-form-screen";
 
 export type EditCardFormProps = {
   card: PaymentCard;
 };
 
 export function EditCardForm({ card }: EditCardFormProps) {
-  const { colors } = useTheme();
   const form = useCardForm(card);
 
   return (
-    <FormScreen contentClassName="pt-6">
+    <CardFormScreen form={form}>
       <View className="flex-row items-center gap-3">
         <BackButton fallback="/home" />
         <Text className="flex-1 font-display text-display-md tracking-display text-foreground">
@@ -32,26 +27,8 @@ export function EditCardForm({ card }: EditCardFormProps) {
       {form.loadError ? (
         <Notice className="mt-5" message={form.loadError} />
       ) : (
-        <>
-          <CardForm form={form} />
-
-          {form.submitError ? <Notice className="mt-4" message={form.submitError} /> : null}
-
-          <ScreenActions className="pt-10 pb-0">
-            <View className="flex-row items-center justify-center gap-2">
-              <Lock color={colors.success} size={14} strokeWidth={2} />
-              <Text className="font-body text-caption text-muted-foreground">
-                {CARD_SCREEN_MESSAGES.encryptedBeforeSave}
-              </Text>
-            </View>
-            <Button
-              title={CARD_FORM_MESSAGES.saveChanges}
-              loading={form.isSubmitting}
-              onPress={() => void form.submit()}
-            />
-          </ScreenActions>
-        </>
+        <CardForm form={form} />
       )}
-    </FormScreen>
+    </CardFormScreen>
   );
 }

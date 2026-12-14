@@ -25,7 +25,13 @@ export default function VaultRecoverScreen() {
 
   if (step === "new-passphrase") {
     return (
-      <FormScreen>
+      <FormScreen
+        action={{
+          title: "Save passphrase · Unlock",
+          loading: isResetting,
+          onPress: submitNewPassphrase,
+        }}
+      >
         <ScreenHeading
           className="my-7"
           start="choose a new "
@@ -65,11 +71,6 @@ export default function VaultRecoverScreen() {
         {submitError ? <Notice className="mt-4" message={submitError} /> : null}
 
         <ScreenActions>
-          <Button
-            title="Save passphrase · Unlock"
-            loading={isResetting}
-            onPress={() => void submitNewPassphrase()}
-          />
           <Button variant="link" title="Back" disabled={isResetting} onPress={backToRecoveryKey} />
         </ScreenActions>
       </FormScreen>
@@ -77,7 +78,7 @@ export default function VaultRecoverScreen() {
   }
 
   return (
-    <FormScreen>
+    <FormScreen action={{ title: "Continue", onPress: submitRecoveryKey }}>
       <BackButton fallback="/vault/unlock" />
       <ScreenHeading
         className="my-7"
@@ -101,10 +102,6 @@ export default function VaultRecoverScreen() {
       </FormField>
 
       {submitError ? <Notice className="mt-4" message={submitError} /> : null}
-
-      <ScreenActions>
-        <Button title="Continue" onPress={() => void submitRecoveryKey()} />
-      </ScreenActions>
     </FormScreen>
   );
 }

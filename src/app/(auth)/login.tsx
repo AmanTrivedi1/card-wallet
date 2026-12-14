@@ -1,7 +1,6 @@
 import { Link } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
-import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/ui/form-field";
 import { FormScreen } from "@/components/ui/form-screen";
 import { Input } from "@/components/ui/input";
@@ -14,7 +13,7 @@ export default function LoginScreen() {
   const { control, setFocus, submit, submitError, isSubmitting } = useLoginForm();
 
   return (
-    <FormScreen>
+    <FormScreen action={{ title: "Log in", loading: isSubmitting, onPress: submit }}>
       <BackButton fallback="/welcome" />
       <ScreenHeading
         className="my-7"
@@ -50,13 +49,6 @@ export default function LoginScreen() {
       </View>
 
       {submitError ? <Notice className="mt-4" message={submitError} /> : null}
-
-      <Button
-        className="mt-6"
-        title="Log in"
-        loading={isSubmitting}
-        onPress={() => void submit()}
-      />
 
       <AuthFooter
         className="mt-auto pt-7"

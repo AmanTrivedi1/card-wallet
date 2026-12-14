@@ -450,7 +450,7 @@ src/
 │       ├── form-screen.tsx           # Safe area + keyboard + scroll layout for forms
 │       ├── input.tsx                 # type: text, email, password (with show/hide)
 │       ├── notice.tsx
-│       ├── screen-actions.tsx        # Pins main actions to the bottom of a FormScreen
+│       ├── screen-actions.tsx        # Bottom-aligned actions inside scrollable forms
 │       ├── screen-heading.tsx        # Display heading with italic accent word
 │       ├── bottom-sheet.tsx          # Slide-up panel over a dimmed screen
 │       ├── confirm-sheet.tsx         # Confirm a final action (log out, remove card)
@@ -841,6 +841,19 @@ Unencrypted columns hold only what the list, bill and reminder screens need with
 | fetched_at  | timestamptz | When the lookup was made                  |
 
 Readable by signed-in users, written only by the `bin-lookup` Edge Function. A BIN identifies a bank, not a person or card.
+
+### Card preview and editing
+
+The wallet, details and live preview share `NetworkMark`. It renders one of nine
+local SVGs from `src/features/cards/assets/network-logos.json`. Unknown networks
+leave the logo area empty. No network request is needed for the artwork.
+
+Authentication, vault and card forms pass their primary action to `FormScreen`.
+It keeps that button above the keyboard while secondary actions scroll with the fields.
+Add and Edit share `CardFormScreen`, which adds the encryption hint and save errors.
+The keyboard and footer reduce the space available to the scroll view. On focus
+or when that space shrinks, the form scrolls obscured inputs into view. The bill
+date and reminder controls remain in the scrollable section.
 
 ### BIN lookup (Edge Function `bin-lookup`)
 

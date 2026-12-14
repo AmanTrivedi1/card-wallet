@@ -1,7 +1,6 @@
 import { router } from "expo-router";
 import { View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
-import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/ui/form-field";
 import { FormScreen } from "@/components/ui/form-screen";
 import { Input } from "@/components/ui/input";
@@ -19,7 +18,7 @@ export default function SignUpScreen() {
 
   if (isConfirmationPending) {
     return (
-      <FormScreen>
+      <FormScreen action={{ title: "Back to Log in", onPress: () => router.replace("/login") }}>
         <BackButton fallback="/welcome" />
         <ScreenHeading
           className="my-7"
@@ -31,15 +30,12 @@ export default function SignUpScreen() {
           message="If your address is eligible, you'll receive an email with the next steps to confirm your account."
           variant="success"
         />
-        <ScreenActions>
-          <Button title="Back to Log in" onPress={() => router.replace("/login")} />
-        </ScreenActions>
       </FormScreen>
     );
   }
 
   return (
-    <FormScreen>
+    <FormScreen action={{ title: "Continue", loading: isSubmitting, onPress: submit }}>
       <BackButton fallback="/welcome" />
       <ScreenHeading
         className="my-7"
@@ -96,7 +92,6 @@ export default function SignUpScreen() {
       {submitError ? <Notice className="mt-4" message={submitError} /> : null}
 
       <ScreenActions className="pt-12 pb-0">
-        <Button title="Continue" loading={isSubmitting} onPress={() => void submit()} />
         <AuthFooter prompt="Already a member?" action="Log in" href="/login" />
       </ScreenActions>
     </FormScreen>

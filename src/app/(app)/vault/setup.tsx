@@ -27,7 +27,13 @@ export default function VaultSetupScreen() {
 
   if (step === "recovery-key") {
     return (
-      <FormScreen>
+      <FormScreen
+        action={{
+          title: "I've saved it · Create vault",
+          loading: isCreating,
+          onPress: confirmAndCreate,
+        }}
+      >
         <ScreenHeading
           className="my-7"
           start="save your "
@@ -42,11 +48,6 @@ export default function VaultSetupScreen() {
         {submitError ? <Notice className="mt-4" message={submitError} /> : null}
 
         <ScreenActions>
-          <Button
-            title="I've saved it · Create vault"
-            loading={isCreating}
-            onPress={() => void confirmAndCreate()}
-          />
           <Button variant="link" title="Back" disabled={isCreating} onPress={backToPassphrase} />
         </ScreenActions>
       </FormScreen>
@@ -54,7 +55,7 @@ export default function VaultSetupScreen() {
   }
 
   return (
-    <FormScreen>
+    <FormScreen action={{ title: "Continue", onPress: continueToRecoveryKey }}>
       <ScreenHeading
         className="my-7"
         start="secure your "
@@ -97,7 +98,6 @@ export default function VaultSetupScreen() {
       />
 
       <ScreenActions>
-        <Button title="Continue" onPress={() => void continueToRecoveryKey()} />
         <Button variant="link" title="Sign out" onPress={() => void signOut()} />
       </ScreenActions>
     </FormScreen>

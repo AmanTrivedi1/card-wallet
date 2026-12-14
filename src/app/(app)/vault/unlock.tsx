@@ -31,7 +31,7 @@ export default function VaultUnlockScreen() {
   }, [canUnlockWithBiometrics, unlockWithFingerprint]);
 
   return (
-    <FormScreen>
+    <FormScreen action={{ title: "Unlock", loading: isSubmitting, onPress: submit }}>
       <ScreenHeading
         className="my-7"
         start="unlock your "
@@ -54,7 +54,6 @@ export default function VaultUnlockScreen() {
       {submitError ? <Notice className="mt-4" message={submitError} /> : null}
 
       <ScreenActions>
-        <Button title="Unlock" loading={isSubmitting} onPress={() => void submit()} />
         {canUnlockWithBiometrics ? (
           <Button
             variant="secondary"

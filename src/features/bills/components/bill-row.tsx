@@ -1,7 +1,9 @@
+import { CreditCard } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { type UpcomingBill } from "@/features/bills/bill-schedule";
 import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
-import { CARD_COLOR_CLASSES } from "@/features/cards/components/card-face";
+import { NetworkMark } from "@/features/cards/components/network-mark";
+import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
 import { formatDayMonth } from "@/utils/date";
 
@@ -13,6 +15,7 @@ export type BillRowProps = {
 
 export function BillRow({ bill, isNext, onPress }: BillRowProps) {
   const { card, dueDate, daysUntil } = bill;
+  const { colors } = useTheme();
   const cardTitle = [card.issuerName, card.cardName].filter(Boolean).join(" ");
   const dayMonth = formatDayMonth(dueDate);
 
@@ -26,7 +29,13 @@ export function BillRow({ bill, isNext, onPress }: BillRowProps) {
         isNext ? "border-destructive/30" : "border-border",
       )}
     >
-      <View className={cn("h-9 w-13 rounded-md border", CARD_COLOR_CLASSES[card.color])} />
+      <View className="h-9 w-13 items-center justify-center rounded-sm border border-border">
+        {card.network === "other" ? (
+          <CreditCard color={colors.mutedForeground} size={22} />
+        ) : (
+          <NetworkMark network={card.network} width={48} />
+        )}
+      </View>
       <View className="min-w-0 flex-1">
         <Text className="font-body-semibold text-md text-foreground" numberOfLines={1}>
           {cardTitle}

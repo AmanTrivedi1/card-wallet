@@ -1,12 +1,10 @@
 import { router } from "expo-router";
 import { View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
-import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/ui/form-field";
 import { FormScreen } from "@/components/ui/form-screen";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
-import { ScreenActions } from "@/components/ui/screen-actions";
 import { ScreenHeading } from "@/components/ui/screen-heading";
 import { MIN_PASSWORD_LENGTH } from "@/features/auth/auth.constants";
 import { useAuth } from "@/features/auth/hooks/use-auth";
@@ -18,7 +16,9 @@ export default function ResetPasswordScreen() {
 
   if (!isRecoveryPending) {
     return (
-      <FormScreen>
+      <FormScreen
+        action={{ title: "Request a new link", onPress: () => router.replace("/forgot-password") }}
+      >
         <BackButton fallback="/login" />
         <ScreenHeading
           className="my-7"
@@ -27,15 +27,12 @@ export default function ResetPasswordScreen() {
           subtitle="Open a valid password recovery email to continue."
         />
         <Notice message="No active password recovery session was found." />
-        <ScreenActions>
-          <Button title="Request a new link" onPress={() => router.replace("/forgot-password")} />
-        </ScreenActions>
       </FormScreen>
     );
   }
 
   return (
-    <FormScreen>
+    <FormScreen action={{ title: "Update password", loading: isSubmitting, onPress: submit }}>
       <BackButton fallback="/login" />
       <ScreenHeading
         className="my-7"
@@ -73,10 +70,6 @@ export default function ResetPasswordScreen() {
       </View>
 
       {submitError ? <Notice className="mt-4" message={submitError} /> : null}
-
-      <ScreenActions>
-        <Button title="Update password" loading={isSubmitting} onPress={() => void submit()} />
-      </ScreenActions>
     </FormScreen>
   );
 }

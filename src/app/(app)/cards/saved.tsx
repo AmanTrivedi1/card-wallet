@@ -4,11 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
-import { CARD_COLOR_CLASSES } from "@/features/cards/components/card-face";
 import { CardStatusScreen } from "@/features/cards/components/card-status-screen";
 import { SuccessMark } from "@/features/cards/components/success-mark";
 import { useCard } from "@/features/cards/hooks/use-cards";
-import { cn } from "@/utils/cn";
 import { formatOrdinal } from "@/utils/date";
 
 export default function CardSavedScreen() {
@@ -37,20 +35,6 @@ export default function CardSavedScreen() {
           {CARD_SCREEN_MESSAGES.savedSummary(cardTitle, card.lastFour)}
           {reminder}
         </Text>
-
-        <View className="mt-7 w-full flex-row items-center gap-3 rounded-xl border border-border bg-card p-4">
-          <View className={cn("h-12 w-16 rounded-md border", CARD_COLOR_CLASSES[card.color])} />
-          <View className="min-w-0 flex-1 gap-1">
-            <Text className="font-body-semibold text-sm text-foreground" numberOfLines={1}>
-              {cardTitle}
-            </Text>
-            {dueDayOrdinal ? (
-              <Text className="font-body text-caption text-muted-foreground">
-                {CARD_SCREEN_MESSAGES.billDateSummary(dueDayOrdinal)}
-              </Text>
-            ) : null}
-          </View>
-        </View>
       </View>
 
       <ScreenActions className="w-full gap-3 pt-10 pb-0">
