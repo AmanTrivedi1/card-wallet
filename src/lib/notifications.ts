@@ -4,6 +4,7 @@ import {
   cancelScheduledNotificationAsync,
   getAllScheduledNotificationsAsync,
   getPermissionsAsync,
+  type NotificationRequest,
   requestPermissionsAsync,
   scheduleNotificationAsync,
   SchedulableTriggerInputTypes,
@@ -34,15 +35,10 @@ function enqueue(task: () => Promise<void>): Promise<void> {
 }
 
 /** Call once at startup: show reminders as banners even while the app is open. */
-export function configureNotifications(): void {
-  // Remove pre-upgrade reminders even if the user has not unlocked the vault yet.
-  void enqueue(async () => {
-    const scheduled = await getAllScheduledNotificationsAsync();
-    const legacy = scheduled.filter(
-      ({ content }) => content.data?.cardId || content.title?.includes("\u2022\u2022"),
-    );
-    await Promise.all(legacy.map(({ identifier }) => cancelScheduledNotificationAsync(identifier)));
-  }).catch(() => undefined);
+export function configureNotifications(reminderTitle: string): void {
+  void enqueue(() => migrateReminders(reminderTitle)).catch(() => {
+    console.warn("Could not migrate bill reminders. The next card sync will retry.");
+  });
   setNotificationHandler({
     handleNotification: async () => ({
       shouldShowBanner: true,
@@ -92,19 +88,59 @@ async function replaceNow(notifications: LocalNotification[]): Promise<void> {
     return;
   }
 
-  await ensureReminderChannel();
-  await cancelAllScheduledNotificationsAsync();
-  for (const item of notifications) {
-    await scheduleNotificationAsync({
-      content: { title: item.title, body: item.body },
-      trigger: {
-        type: SchedulableTriggerInputTypes.DATE,
-        date: item.date,
-        channelId: REMINDER_CHANNEL.id,
-      },
-    });
-  }
+  const previous = await getAllScheduledNotificationsAsync();
+  scheduledKey = null;
+  await swapReminders(previous, notifications);
   scheduledKey = key;
+}
+
+// Expo's Android scheduler returns an absolute date as "value" in the native bundle.
+function reminderDate({ trigger }: NotificationRequest): Date | null {
+  if (!trigger || !("type" in trigger) || trigger.type !== SchedulableTriggerInputTypes.DATE)
+    return null;
+  const value = "value" in trigger ? trigger.value : trigger.date;
+  if (typeof value !== "number" && !(value instanceof Date)) return null;
+  const date = new Date(value);
+  return date.getTime() > Date.now() ? date : null;
+}
+
+// Before unlock, replace only legacy alerts whose original delivery time is known.
+async function migrateReminders(title: string) {
+  const scheduled = await getAllScheduledNotificationsAsync();
+  const legacy: NotificationRequest[] = [];
+  const replacements: LocalNotification[] = [];
+  for (const request of scheduled) {
+    const { content } = request;
+    if (!content.data?.cardId && !content.title?.includes("\u2022\u2022")) continue;
+    const date = reminderDate(request);
+    if (!date) continue;
+    legacy.push(request);
+    replacements.push({ date, title, body: content.body ?? "" });
+  }
+  if (legacy.length) await swapReminders(legacy, replacements);
+}
+
+async function swapReminders(previous: NotificationRequest[], notifications: LocalNotification[]) {
+  const added: string[] = [];
+  try {
+    if (notifications.length) await ensureReminderChannel();
+    for (const item of notifications) {
+      const id = await scheduleNotificationAsync({
+        content: { title: item.title, body: item.body },
+        trigger: {
+          type: SchedulableTriggerInputTypes.DATE,
+          date: item.date,
+          channelId: REMINDER_CHANNEL.id,
+        },
+      });
+      added.push(id);
+    }
+  } catch (error) {
+    // Roll back just this attempt. The previous schedule is still intact.
+    await Promise.allSettled(added.map((id) => cancelScheduledNotificationAsync(id)));
+    throw error;
+  }
+  await Promise.all(previous.map(({ identifier }) => cancelScheduledNotificationAsync(identifier)));
 }
 
 /** Shows one notification after a few seconds (development testing only). */

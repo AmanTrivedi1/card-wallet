@@ -641,7 +641,11 @@ vault. Locking wipes the active key buffer and invalidates the session token.
 Only an unlock that started in the current session can install a key. Signing
 out or switching accounts also resets loaded vault data, retry state and the
 unlocked user ID, clears the query client and requests cancellation of reminders.
-Biometric key deletion runs after any pending enrollment. Profile, vault setup
+The vault session is created once per provider. Its background timestamp survives
+an unlock that finishes while the app is away. Biometric cleanup runs after pending
+enrollment and retries both deletions once. Persistent failures disable biometric
+access in memory and attempt to save a revocation flag for the next login.
+Profile, vault setup
 and unlock show sign-out errors and allow retry if authentication remains active.
 
 ## 6.2 Adding a card
@@ -758,7 +762,9 @@ so leaving one screen does not remove another screen's protection.
 decrypts the payload locally and copies only the selected number, CVV or
 expiry. The same helper handles the recovery key. Android copies use the
 sensitive flag. After 30 seconds the helper compares the clipboard text and
-copy revision before clearing. This is best effort: the OS may suspend the app
+copy revision before clearing. A background copy waits for the app to regain focus.
+A denied read or write gets one foreground retry. New copies cancel older retries.
+Cleanup is best effort because the OS may suspend the app
 or deny reads, and a read and clear are separate operations. iOS uses local-only
 clipboard items with a native 30-second expiry.
 
@@ -782,7 +788,9 @@ flowchart TD
     Any -->|No| Sync
     Sync --> Changed{"Dates or notification text changed?"}
     Changed -->|No| Keep["Keep existing schedule"]
-    Changed -->|Yes| Replace["Cancel old alerts and schedule the new list"]
+    Changed -->|Yes| Replace{"All new alerts scheduled?"}
+    Replace -->|Yes| Remove["Cancel previous reminders"]
+    Replace -->|No| Rollback["Cancel newly added alerts and keep previous reminders"]
 ```
 
 Due days beyond the end of a short month fall on its last day. Alerts
@@ -1359,8 +1367,9 @@ single new EAS dev build covers this stage and reminders.
   after a final "Don't allow" it is never asked again.
 - Sign-out and account changes request cancellation of pending reminders.
 - Alerts show Card Wallet and due timing. They contain no issuer, card name,
-  last four digits or card ID. Startup removes older identifying schedules.
-  Unlock once after upgrading so the card sync can rebuild private reminders.
+  last four digits or card ID. Startup replaces identifying reminders with private ones at the same time
+  when the original date is available. Other reminders wait for the next successful
+  sync after unlock. Scheduling failures leave the previous alerts in place.
 
 **Stage 8 — Bills** is done: bottom tabs (Cards · Bills · Profile) with a
 custom floating `TabBar`; the Bills tab (design 11) shows upcoming credit-card bills soonest first (tap to

@@ -1,11 +1,23 @@
 import * as Clipboard from "expo-clipboard";
-import { Platform } from "react-native";
+import { AppState, Platform } from "react-native";
 import { copySensitiveText, SENSITIVE_CLIPBOARD_TTL_MS } from "@/lib/clipboard";
 
 jest.mock("expo-clipboard", () => ({ setStringAsync: jest.fn(), getStringAsync: jest.fn() }));
 const write = jest.mocked(Clipboard.setStringAsync);
 const read = jest.mocked(Clipboard.getStringAsync);
 const os = Platform.OS;
+const initialState = AppState.currentState;
+const mockListeners = new Map<string, (state: string) => void>();
+jest.mock("react-native", () => ({
+  Platform: { OS: "android" },
+  AppState: {
+    currentState: "active",
+    addEventListener: (event: string, listener: (state: string) => void) => {
+      mockListeners.set(event, listener);
+      return { remove: () => mockListeners.delete(event) };
+    },
+  },
+}));
 
 beforeEach(() => {
   jest.useFakeTimers();
@@ -16,6 +28,8 @@ beforeEach(() => {
 
 afterEach(() => {
   Platform.OS = os;
+  AppState.currentState = initialState;
+  mockListeners.clear();
   jest.useRealTimers();
 });
 
@@ -73,4 +87,36 @@ it("uses local-only native expiry on iOS without reading the clipboard", async (
   );
   await jest.advanceTimersByTimeAsync(SENSITIVE_CLIPBOARD_TTL_MS);
   expect(read).not.toHaveBeenCalled();
+});
+
+it("defers an expired copy until foreground and removes the retry listener", async () => {
+  read.mockResolvedValue("secret");
+  await copySensitiveText("secret");
+  AppState.currentState = "background";
+  await jest.advanceTimersByTimeAsync(SENSITIVE_CLIPBOARD_TTL_MS);
+  expect(read).not.toHaveBeenCalled();
+  AppState.currentState = "active";
+  mockListeners.get("change")?.("active");
+  await jest.advanceTimersByTimeAsync(0);
+  expect(write).toHaveBeenLastCalledWith("");
+  expect(mockListeners.size).toBe(0);
+});
+
+it("rechecks after denied access without clearing a replacement", async () => {
+  read.mockRejectedValueOnce(new Error("denied")).mockResolvedValueOnce("other");
+  await copySensitiveText("secret");
+  await jest.advanceTimersByTimeAsync(SENSITIVE_CLIPBOARD_TTL_MS);
+  mockListeners.get("focus")?.("active");
+  await jest.advanceTimersByTimeAsync(0);
+  expect(read).toHaveBeenCalledTimes(2);
+  expect(write).toHaveBeenCalledTimes(1);
+});
+
+it("cancels a deferred cleanup when another secret is copied", async () => {
+  read.mockResolvedValueOnce("");
+  await copySensitiveText("first");
+  await jest.advanceTimersByTimeAsync(SENSITIVE_CLIPBOARD_TTL_MS);
+  expect(mockListeners.size).toBeGreaterThan(0);
+  await copySensitiveText("second");
+  expect(mockListeners.size).toBe(0);
 });

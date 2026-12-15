@@ -30,7 +30,9 @@ export function useBillReminderSync() {
         })),
       );
     };
-    sync().catch(() => undefined);
+    void sync().catch(() => {
+      console.warn("Could not sync bill reminders. The next card sync will retry.");
+    });
     return () => {
       active = false;
     };

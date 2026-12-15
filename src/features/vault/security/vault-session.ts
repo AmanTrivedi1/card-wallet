@@ -1,7 +1,21 @@
+import type { AppStateStatus } from "react-native";
+import { AUTO_LOCK_AFTER_MS } from "@/features/vault/vault.constants";
+
 /** A fresh token invalidates pending unlocks, even when the same user signs in again. */
 export function createVaultSession() {
   let token = Symbol();
   let key: Uint8Array | null = null;
+
+  let backgroundedAt: number | null = null;
+
+  // An unlock can finish while backgrounded. Keep the original timestamp until resume.
+  function shouldLock(state: AppStateStatus, now = Date.now()) {
+    if (state === "background") backgroundedAt ??= now;
+    if (state !== "active" || backgroundedAt === null) return false;
+    const elapsed = now - backgroundedAt;
+    backgroundedAt = null;
+    return key !== null && elapsed > AUTO_LOCK_AFTER_MS;
+  }
 
   function reset() {
     key?.fill(0);
@@ -24,5 +38,5 @@ export function createVaultSession() {
     return key;
   }
 
-  return { reset, unlock, getKey, isCurrent: (owner: symbol) => owner === token };
+  return { reset, unlock, getKey, shouldLock, isCurrent: (owner: symbol) => owner === token };
 }

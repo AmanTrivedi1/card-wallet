@@ -9,13 +9,14 @@ import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { Text, View } from "react-native";
+import { CARD_REMINDER_MESSAGES } from "@/features/bills/bills.messages";
 import { configureNotifications } from "@/lib/notifications";
 import { RootNavigator } from "@/navigation/root-navigator";
 import { AppProviders } from "@/providers/app-providers";
 import { FONT_FAMILY } from "@/theme/typography";
 
 void SplashScreen.preventAutoHideAsync();
-configureNotifications();
+configureNotifications(CARD_REMINDER_MESSAGES.title);
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({

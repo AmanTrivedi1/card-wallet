@@ -1,27 +1,64 @@
 import * as Notifications from "expo-notifications";
 import { configureNotifications, replaceScheduledNotifications } from "@/lib/notifications";
 
+const mockDate = Date.now() + 86400000;
+const mockPrevious = [
+  {
+    identifier: "old",
+    content: { data: { cardId: "private" }, body: "Bill due tomorrow" },
+    trigger: { type: "date", value: mockDate },
+  },
+  {
+    identifier: "masked",
+    content: { title: "Bank \u2022\u2022 1111" },
+    trigger: { type: "date", date: mockDate },
+  },
+  { identifier: "new", content: { title: "Card Wallet" } },
+];
 jest.mock("expo-notifications", () => ({
   setNotificationHandler: jest.fn(),
-  getAllScheduledNotificationsAsync: jest.fn(async () => [
-    { identifier: "old", content: { data: { cardId: "private" } } },
-    { identifier: "masked", content: { title: "Bank \u2022\u2022 1111" } },
-    { identifier: "new", content: { title: "Card Wallet" } },
-  ]),
+  getAllScheduledNotificationsAsync: jest.fn(async () => mockPrevious),
   cancelScheduledNotificationAsync: jest.fn(),
   cancelAllScheduledNotificationsAsync: jest.fn(),
   scheduleNotificationAsync: jest.fn(),
   SchedulableTriggerInputTypes: { DATE: "date" },
 }));
 
-it("removes identifying legacy alerts before the next sync and excludes metadata", async () => {
-  configureNotifications();
-  const message = { title: "Card Wallet", body: "Bill due tomorrow" };
-  await replaceScheduledNotifications([{ ...message, date: new Date() }]);
-  expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledTimes(2);
-  expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith("masked");
-  expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith("old");
-  expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledWith(
-    expect.objectContaining({ content: message }),
-  );
+const schedule = jest.mocked(Notifications.scheduleNotificationAsync);
+const cancel = jest.mocked(Notifications.cancelScheduledNotificationAsync);
+const message = { title: "Card Wallet", body: "Bill due tomorrow", date: new Date(mockDate) };
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  schedule.mockResolvedValue("replacement");
+});
+
+it("migrates legacy alerts at the original time before cancelling identifying copies", async () => {
+  configureNotifications(message.title);
+  // The empty sync runs after migration on the same queue.
+  jest
+    .mocked(Notifications.getAllScheduledNotificationsAsync)
+    .mockResolvedValueOnce(mockPrevious as unknown as Notifications.NotificationRequest[])
+    .mockResolvedValueOnce([]);
+  await replaceScheduledNotifications([]);
+  expect(cancel).toHaveBeenCalledTimes(2);
+  expect(cancel).toHaveBeenCalledWith("masked");
+  expect(cancel).toHaveBeenCalledWith("old");
+  expect(schedule).toHaveBeenCalledTimes(2);
+  expect(schedule).toHaveBeenNthCalledWith(1, {
+    content: { title: message.title, body: message.body },
+    trigger: expect.objectContaining({ date: message.date }),
+  });
+  expect(cancel.mock.invocationCallOrder[0]).toBeGreaterThan(schedule.mock.invocationCallOrder[1]);
+});
+
+it("rolls back partial schedules without deleting existing reminders and permits a retry", async () => {
+  schedule.mockResolvedValueOnce("partial").mockRejectedValueOnce(new Error("unavailable"));
+  await expect(replaceScheduledNotifications([message, message])).rejects.toThrow("unavailable");
+  expect(cancel.mock.calls).toEqual([["partial"]]);
+  expect(Notifications.cancelAllScheduledNotificationsAsync).not.toHaveBeenCalled();
+  await replaceScheduledNotifications([message, message]);
+  expect(schedule).toHaveBeenCalledTimes(4);
+  expect(cancel).toHaveBeenCalledWith("old");
+  expect(cancel.mock.invocationCallOrder[1]).toBeGreaterThan(schedule.mock.invocationCallOrder[3]);
 });

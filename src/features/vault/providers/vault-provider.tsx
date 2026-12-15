@@ -38,7 +38,6 @@ import {
   insertVault,
   updateVaultPassphrase,
 } from "@/features/vault/services/vault.service";
-import { AUTO_LOCK_AFTER_MS } from "@/features/vault/vault.constants";
 import { VAULT_ERROR_MESSAGES } from "@/features/vault/vault.messages";
 import type { VaultRecord, VaultStatus } from "@/features/vault/vault.types";
 import { queryClient } from "@/lib/query-client";
@@ -63,7 +62,11 @@ export function VaultProvider({ children }: PropsWithChildren) {
   const [loadState, setLoadState] = useState<LoadState | null>(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [unlockedUserId, setUnlockedUserId] = useState<string | null>(null);
-  const vaultSession = useRef(createVaultSession());
+  const sessionRef = useRef<ReturnType<typeof createVaultSession> | null>(null);
+  const getVaultSession = useCallback(() => {
+    sessionRef.current ??= createVaultSession();
+    return sessionRef.current;
+  }, []);
   const previousUserIdRef = useRef<string | null>(null);
 
   // Status is derived: anything loaded for another user or attempt counts as loading.
@@ -97,15 +100,15 @@ export function VaultProvider({ children }: PropsWithChildren) {
       setLoadAttempt(0);
       setUnlockedUserId(null);
     }
-    const active = vaultSession.current;
+    const activeSession = getVaultSession();
     return () => {
-      active.reset();
+      activeSession.reset();
     };
-  }, [userId]);
+  }, [userId, getVaultSession]);
 
   useEffect(() => {
     if (!userId) return;
-    const token = vaultSession.current.reset();
+    const token = getVaultSession().reset();
     let isActive = true;
     const attempt = loadAttempt;
 
@@ -130,35 +133,24 @@ export function VaultProvider({ children }: PropsWithChildren) {
     return () => {
       isActive = false;
     };
-  }, [userId, loadAttempt]);
+  }, [userId, loadAttempt, getVaultSession]);
 
   const lock = useCallback(() => {
-    const token = vaultSession.current.reset();
+    const token = getVaultSession().reset();
     setLoadState((previous) =>
       previous && !("failed" in previous) ? { ...previous, token } : previous,
     );
     setUnlockedUserId(null);
     queryClient.clear();
-  }, []);
+  }, [getVaultSession]);
 
   // Auto-lock after the app has been in the background too long.
   useEffect(() => {
-    let backgroundedAt: number | null = null;
-
     const subscription = AppState.addEventListener("change", (state) => {
-      if (state === "background") {
-        backgroundedAt = Date.now();
-      } else if (state === "active" && backgroundedAt !== null) {
-        const elapsed = Date.now() - backgroundedAt;
-        backgroundedAt = null;
-        if (elapsed > AUTO_LOCK_AFTER_MS && unlockedUserId) {
-          lock();
-        }
-      }
+      if (getVaultSession().shouldLock(state)) lock();
     });
-
     return () => subscription.remove();
-  }, [lock, unlockedUserId]);
+  }, [lock, getVaultSession]);
 
   const updateLoaded = (changes: Partial<LoadedVault>) => {
     setLoadState((previous) =>
@@ -173,7 +165,7 @@ export function VaultProvider({ children }: PropsWithChildren) {
     offerBiometrics: boolean,
     record?: VaultRecord,
   ): Promise<VaultResult> => {
-    if (!userId || !loaded || !vaultSession.current.unlock(loaded.token, vaultKey)) {
+    if (!userId || !loaded || !getVaultSession().unlock(loaded.token, vaultKey)) {
       return { ok: false, error: VAULT_ERROR_MESSAGES.loadFailed };
     }
     if (record) updateLoaded({ vault: record });
@@ -195,7 +187,7 @@ export function VaultProvider({ children }: PropsWithChildren) {
     try {
       const kdfParams = createKdfParams();
       const passphraseKey = await deriveKeyFromPassphrase(passphrase, kdfParams);
-      if (!loaded || !vaultSession.current.isCurrent(loaded.token)) {
+      if (!loaded || !getVaultSession().isCurrent(loaded.token)) {
         return { ok: false, error: VAULT_ERROR_MESSAGES.createFailed };
       }
       const vaultKey = generateVaultKey();
@@ -292,7 +284,7 @@ export function VaultProvider({ children }: PropsWithChildren) {
       // Same vault key, new passphrase: card data never needs re-encrypting.
       const kdfParams = createKdfParams();
       const passphraseKey = await deriveKeyFromPassphrase(newPassphrase, kdfParams);
-      if (!loaded || !vaultSession.current.isCurrent(loaded.token)) {
+      if (!loaded || !getVaultSession().isCurrent(loaded.token)) {
         vaultKey.fill(0);
         return { ok: false, error: VAULT_ERROR_MESSAGES.resetFailed };
       }
@@ -307,7 +299,7 @@ export function VaultProvider({ children }: PropsWithChildren) {
     }
   };
 
-  const getVaultKey = () => vaultSession.current.getKey(loaded?.token);
+  const getVaultKey = () => getVaultSession().getKey(loaded?.token);
 
   const value: VaultContextValue = {
     status,

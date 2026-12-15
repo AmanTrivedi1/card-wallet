@@ -15,6 +15,8 @@ const BIOMETRIC_OPTIONS: SecureStore.SecureStoreOptions = {
 // Sign-out must delete the key after any enrollment already in flight.
 let pendingWrite: Promise<void> = Promise.resolve();
 
+const pendingRemoval = new Set<string>();
+
 function storageKey(userId: string) {
   return `cardwallet.vault-key.${userId}`;
 }
@@ -39,7 +41,7 @@ async function saveBiometricVaultKey(userId: string, encodedKey: string): Promis
 
 /** Shows the biometric prompt and returns the stored key, or null if missing, cancelled or invalid. */
 export async function readBiometricVaultKey(userId: string): Promise<string | null> {
-  if (!canUseBiometricUnlock()) {
+  if (pendingRemoval.has(userId) || !canUseBiometricUnlock()) {
     return null;
   }
   try {
@@ -49,45 +51,34 @@ export async function readBiometricVaultKey(userId: string): Promise<string | nu
   }
 }
 
-/** Removes the stored key (sign-out, or when it stops working, e.g. new fingerprint enrolled). */
-async function deleteBiometricVaultKey(userId: string): Promise<void> {
-  if (Platform.OS === "web") {
-    return;
-  }
-  try {
-    await SecureStore.deleteItemAsync(storageKey(userId), BIOMETRIC_OPTIONS);
-  } catch {
-    // Nothing stored, or already invalidated: nothing to clean up.
-  }
+/** Delete both entries independently so a failed key deletion cannot leave unlock enabled. */
+async function removeBiometricEntries(userId: string): Promise<boolean> {
+  const key = storageKey(userId);
+  const results = await Promise.allSettled([
+    SecureStore.deleteItemAsync(key, BIOMETRIC_OPTIONS),
+    SecureStore.deleteItemAsync(key + ".enabled"),
+  ]);
+  return results.every((result) => result.status === "fulfilled");
 }
 
-/** True if a biometric copy of the key exists, without prompting. */
 export async function hasBiometricVaultKey(userId: string): Promise<boolean> {
-  if (!canUseBiometricUnlock()) {
+  if (!canUseBiometricUnlock()) return false;
+  await pendingWrite;
+  // Only inspect the non-secret flag here. Reading the key prompts for biometrics.
+  const flag = await SecureStore.getItemAsync(storageKey(userId) + ".enabled");
+  if (pendingRemoval.has(userId) || flag === "revoked") {
+    await forgetBiometricKey(userId);
     return false;
   }
-  await pendingWrite;
-  // Reading without requireAuthentication fails for protected items, so track
-  // the opt-in separately in a plain (non-secret) flag.
-  return (await SecureStore.getItemAsync(`${storageKey(userId)}.enabled`)) === "true";
-}
-
-async function setBiometricVaultKeyFlag(userId: string, enabled: boolean): Promise<void> {
-  if (Platform.OS === "web") {
-    return;
-  }
-  if (enabled) {
-    await SecureStore.setItemAsync(`${storageKey(userId)}.enabled`, "true");
-  } else {
-    await SecureStore.deleteItemAsync(`${storageKey(userId)}.enabled`);
-  }
+  return flag === "true";
 }
 
 export function storeBiometricKey(userId: string, encodedKey: string): Promise<boolean> {
   const result = pendingWrite
     .then(async () => {
-      if (!(await saveBiometricVaultKey(userId, encodedKey))) return false;
-      await setBiometricVaultKeyFlag(userId, true);
+      if (pendingRemoval.has(userId) || !(await saveBiometricVaultKey(userId, encodedKey)))
+        return false;
+      await SecureStore.setItemAsync(storageKey(userId) + ".enabled", "true");
       return true;
     })
     .catch(() => false);
@@ -96,11 +87,22 @@ export function storeBiometricKey(userId: string, encodedKey: string): Promise<b
 }
 
 export function forgetBiometricKey(userId: string): Promise<void> {
-  pendingWrite = pendingWrite
-    .then(async () => {
-      await deleteBiometricVaultKey(userId);
-      await setBiometricVaultKeyFlag(userId, false);
-    })
-    .catch(() => undefined);
+  if (Platform.OS === "web") return Promise.resolve();
+  pendingRemoval.add(userId);
+  pendingWrite = pendingWrite.then(async () => {
+    // Retry a transient SecureStore failure before deferring to the next login.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (await removeBiometricEntries(userId)) {
+        pendingRemoval.delete(userId);
+        return;
+      }
+    }
+    console.warn("Biometric cleanup failed. Unlock disabled until cleanup succeeds.");
+    try {
+      await SecureStore.setItemAsync(storageKey(userId) + ".enabled", "revoked");
+    } catch {
+      console.warn("Could not persist biometric revocation. Retrying in this session.");
+    }
+  });
   return pendingWrite;
 }
