@@ -5,7 +5,6 @@ import { REMINDER_HOUR, REMINDERS_PER_CARD } from "./bills.constants";
 import { CARD_REMINDER_MESSAGES } from "./bills.messages";
 
 export type BillReminder = {
-  cardId: string;
   fireAt: Date;
   dueDate: Date;
   title: string;
@@ -20,7 +19,6 @@ export function planBillReminders(cards: PaymentCard[], now = new Date()): BillR
       continue;
     }
 
-    const cardTitle = [card.issuerName, card.cardName].filter(Boolean).join(" ");
     let planned = 0;
     for (let offset = 0; planned < REMINDERS_PER_CARD && offset <= REMINDERS_PER_CARD; offset++) {
       const dueDate = dueDateIn(now.getFullYear(), now.getMonth() + offset, card.dueDay);
@@ -35,10 +33,9 @@ export function planBillReminders(cards: PaymentCard[], now = new Date()): BillR
       }
 
       reminders.push({
-        cardId: card.id,
         fireAt,
         dueDate,
-        title: CARD_REMINDER_MESSAGES.title(cardTitle, card.lastFour),
+        title: CARD_REMINDER_MESSAGES.title,
         body: CARD_REMINDER_MESSAGES.body(
           formatDaysUntil(daysUntil(dueDate, fireAt)),
           formatDayMonth(dueDate),

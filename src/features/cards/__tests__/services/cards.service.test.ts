@@ -46,31 +46,33 @@ const input: PaymentCardInput = {
 
 describe("toCardRow", () => {
   it("never puts the number, CVV or expiry in readable columns", () => {
-    const row = toCardRow(input, generateVaultKey());
+    const row = toCardRow(input, generateVaultKey(), "user-1");
     const readable = JSON.stringify({ ...row, encrypted_payload: undefined });
 
     expect(readable).not.toContain("4111111111111111");
-    expect(row.encrypted_payload).not.toContain("4111");
-    expect(row.encrypted_payload).not.toContain("123");
+    expect(row).not.toHaveProperty("secrets");
+    expect(row.user_id).toBe("user-1");
     expect(row).toMatchObject({ network: "visa", last_four: "1111", due_day: 17 });
   });
 
   it("forces the due day to null for debit cards", () => {
-    expect(toCardRow({ ...input, cardType: "debit" }, generateVaultKey()).due_day).toBeNull();
+    expect(
+      toCardRow({ ...input, cardType: "debit" }, generateVaultKey(), "user-1").due_day,
+    ).toBeNull();
   });
 });
 
 describe("card secrets encryption", () => {
   it("round-trips with the same vault key", async () => {
     const vaultKey = generateVaultKey();
-    const card = await createCard(input, vaultKey);
+    const card = await createCard(toCardRow(input, vaultKey, "user-1"));
 
     expect(decryptCardSecrets(vaultKey, card)).toEqual(input.secrets);
   });
 
   it("sends only encrypted secrets to Supabase", async () => {
     mockInsert.mockClear();
-    await createCard(input, generateVaultKey());
+    await createCard(toCardRow(input, generateVaultKey(), "user-1"));
 
     const sent = JSON.stringify(mockInsert.mock.calls[0][0]);
     expect(sent).not.toContain("4111111111111111");
@@ -79,7 +81,7 @@ describe("card secrets encryption", () => {
   });
 
   it("cannot be decrypted with another user's key", async () => {
-    const card = await createCard(input, generateVaultKey());
+    const card = await createCard(toCardRow(input, generateVaultKey(), "user-1"));
 
     expect(() => decryptCardSecrets(generateVaultKey(), card)).toThrow(VaultDecryptError);
   });

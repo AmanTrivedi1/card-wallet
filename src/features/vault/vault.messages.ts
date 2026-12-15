@@ -9,6 +9,7 @@ export const VAULT_VALIDATION_MESSAGES = {
 } as const;
 
 export const VAULT_ERROR_MESSAGES = {
+  copyFailed: "Could not copy the recovery key. Try again.",
   wrongPassphrase: "That passphrase isn't right. Try again.",
   loadFailed: "We couldn't open your vault. Check your connection and try again.",
   createFailed: "We couldn't create your vault. Check your connection and try again.",

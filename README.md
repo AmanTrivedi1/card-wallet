@@ -133,9 +133,11 @@ sequenceDiagram
   Note over Phone,DB: Reveal and copy decrypt on the phone, only when you tap
 ```
 
-Extra protections in the app: screenshots are blocked on card screens, copied
-card details are cleared from the clipboard after 30 seconds, and bill
-reminders show only the bank, card name and last four digits.
+The app requests screenshot protection on password, vault and sensitive card
+screens. It marks sensitive Android clipboard copies as private and attempts
+to clear them after 30 seconds if the text is unchanged. iOS uses local-only
+copies with system expiry. Bill reminders show due timing without identifying
+the bank or card.
 
 The full design notes are in [docs/architecture/architecture.md](docs/architecture/architecture.md).
 

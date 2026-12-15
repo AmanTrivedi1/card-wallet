@@ -1,6 +1,8 @@
 import {
   AndroidImportance,
   cancelAllScheduledNotificationsAsync,
+  cancelScheduledNotificationAsync,
+  getAllScheduledNotificationsAsync,
   getPermissionsAsync,
   requestPermissionsAsync,
   scheduleNotificationAsync,
@@ -17,7 +19,6 @@ export type LocalNotification = {
   title: string;
   body: string;
   date: Date;
-  data?: Record<string, string>;
 };
 
 /** What is scheduled right now, so unchanged lists aren't rescheduled. */
@@ -34,6 +35,14 @@ function enqueue(task: () => Promise<void>): Promise<void> {
 
 /** Call once at startup: show reminders as banners even while the app is open. */
 export function configureNotifications(): void {
+  // Remove pre-upgrade reminders even if the user has not unlocked the vault yet.
+  void enqueue(async () => {
+    const scheduled = await getAllScheduledNotificationsAsync();
+    const legacy = scheduled.filter(
+      ({ content }) => content.data?.cardId || content.title?.includes("\u2022\u2022"),
+    );
+    await Promise.all(legacy.map(({ identifier }) => cancelScheduledNotificationAsync(identifier)));
+  }).catch(() => undefined);
   setNotificationHandler({
     handleNotification: async () => ({
       shouldShowBanner: true,
@@ -87,7 +96,7 @@ async function replaceNow(notifications: LocalNotification[]): Promise<void> {
   await cancelAllScheduledNotificationsAsync();
   for (const item of notifications) {
     await scheduleNotificationAsync({
-      content: { title: item.title, body: item.body, data: item.data },
+      content: { title: item.title, body: item.body },
       trigger: {
         type: SchedulableTriggerInputTypes.DATE,
         date: item.date,
@@ -104,7 +113,7 @@ export async function scheduleTestNotification(
   afterSeconds = 5,
 ): Promise<void> {
   await scheduleNotificationAsync({
-    content: { title: notification.title, body: notification.body, data: notification.data },
+    content: { title: notification.title, body: notification.body },
     trigger: {
       type: SchedulableTriggerInputTypes.TIME_INTERVAL,
       seconds: afterSeconds,

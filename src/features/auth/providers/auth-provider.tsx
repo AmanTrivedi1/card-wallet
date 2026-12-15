@@ -19,7 +19,14 @@ export function AuthProvider({ children }: PropsWithChildren) {
   useSupabaseAutoRefresh();
 
   useEffect(() => {
+    let previousUserId: string | undefined;
     const { data } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      const nextUserId = nextSession?.user.id;
+      if (event === "SIGNED_OUT" || (previousUserId && previousUserId !== nextUserId)) {
+        setIsRecoveryPending(false);
+        void cancelScheduledNotifications().catch(() => undefined);
+      }
+      previousUserId = nextUserId;
       setSession(nextSession);
 
       switch (event) {
@@ -31,10 +38,6 @@ export function AuthProvider({ children }: PropsWithChildren) {
           break;
         case "USER_UPDATED":
           setIsRecoveryPending(false);
-          break;
-        case "SIGNED_OUT":
-          setIsRecoveryPending(false);
-          void cancelScheduledNotifications().catch(() => undefined);
           break;
       }
     });

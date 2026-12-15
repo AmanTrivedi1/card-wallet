@@ -1,7 +1,6 @@
 export const CARD_REMINDER_MESSAGES = {
-  testTitle: "Card Wallet",
   testBody: "Test reminder: bill notifications are working.",
-  title: (cardTitle: string, lastFour: string) => `${cardTitle} •• ${lastFour}`,
+  title: "Card Wallet",
   body: (when: string, dayMonth: string) => `Bill due ${when} · ${dayMonth}`,
 } as const;
 

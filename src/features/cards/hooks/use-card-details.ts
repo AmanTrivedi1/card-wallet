@@ -1,10 +1,10 @@
 import { router } from "expo-router";
-import { usePreventScreenCapture } from "expo-screen-capture";
 import { useEffect, useState } from "react";
 import { AppState } from "react-native";
 import { REVEAL_TIMEOUT_MS } from "@/features/cards/cards.constants";
 import { CARD_DETAILS_MESSAGES, CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
 import type { CardSecrets } from "@/features/cards/cards.types";
+import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { useDeleteCard } from "./use-card-mutations";
 import { useCardSecrets } from "./use-card-secrets";
 import { useCard } from "./use-cards";
@@ -15,7 +15,7 @@ import { useCopyCardDetail } from "./use-copy-card-detail";
  * edit and remove. Screenshots are blocked while the screen is open.
  */
 export function useCardDetails(cardId: string) {
-  usePreventScreenCapture();
+  useSensitiveScreen();
   const { data: card, isLoading, isError } = useCard(cardId);
   const { revealSecrets } = useCardSecrets();
   const { copyDetail, copied, copyError } = useCopyCardDetail();
@@ -63,7 +63,7 @@ export function useCardDetails(cardId: string) {
     }
     setActionError(undefined);
     try {
-      await deleteCard.mutateAsync(card.id);
+      await deleteCard.remove(card.id);
       setIsRemoveOpen(false);
       router.dismissTo("/home");
     } catch {

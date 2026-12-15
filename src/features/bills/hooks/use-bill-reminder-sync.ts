@@ -15,20 +15,24 @@ export function useBillReminderSync() {
       return;
     }
 
+    let active = true;
     const reminders = planBillReminders(cards);
     const sync = async () => {
       if (reminders.length > 0 && !(await ensureNotificationPermission())) {
         return;
       }
+      if (!active) return;
       await replaceScheduledNotifications(
         reminders.map((reminder) => ({
           title: reminder.title,
           body: reminder.body,
           date: reminder.fireAt,
-          data: { cardId: reminder.cardId },
         })),
       );
     };
     sync().catch(() => undefined);
+    return () => {
+      active = false;
+    };
   }, [cards]);
 }

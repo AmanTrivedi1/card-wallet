@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { VAULT_ERROR_MESSAGES } from "@/features/vault/vault.messages";
 import { copySensitiveText } from "@/lib/clipboard";
 
 type RecoveryKeyCardProps = {
@@ -9,7 +11,15 @@ type RecoveryKeyCardProps = {
 
 /** Shows the recovery key in two readable rows, with a copy button. */
 export function RecoveryKeyCard({ recoveryKey }: RecoveryKeyCardProps) {
-  const [isCopied, setIsCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const copyKey = async () => {
+    try {
+      await copySensitiveText(recoveryKey);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("failed");
+    }
+  };
   const groups = recoveryKey.split("-");
   const rows = [groups.slice(0, 4).join("  "), groups.slice(4).join("  ")];
 
@@ -22,7 +32,6 @@ export function RecoveryKeyCard({ recoveryKey }: RecoveryKeyCardProps) {
         {rows.map((row) => (
           <Text
             key={row}
-            selectable
             className="text-center font-body-semibold text-base tracking-card text-foreground"
           >
             {row}
@@ -31,11 +40,10 @@ export function RecoveryKeyCard({ recoveryKey }: RecoveryKeyCardProps) {
       </View>
       <Button
         variant="secondary"
-        title={isCopied ? "Copied · clears in 30 s" : "Copy recovery key"}
-        onPress={() => {
-          void copySensitiveText(recoveryKey).then(() => setIsCopied(true));
-        }}
+        title={copyStatus === "copied" ? "Copied" : "Copy recovery key"}
+        onPress={() => void copyKey()}
       />
+      {copyStatus === "failed" ? <Notice message={VAULT_ERROR_MESSAGES.copyFailed} /> : null}
     </View>
   );
 }

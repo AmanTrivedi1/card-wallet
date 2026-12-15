@@ -1,35 +1,53 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useAuth } from "@/features/auth/hooks/use-auth";
 import type { PaymentCardInput } from "@/features/cards/cards.types";
-import { createCard, deleteCard, updateCard } from "@/features/cards/services/cards.service";
+import {
+  createCard,
+  deleteCard,
+  toCardRow,
+  updateCard,
+  type EncryptedCardRow,
+} from "@/features/cards/services/cards.service";
 import { useVault } from "@/features/vault/hooks/use-vault";
-import { CARDS_QUERY_KEY } from "./use-cards";
+import { cardsQueryKey } from "./use-cards";
 
-export function useCreateCard() {
+function useCardOwner() {
+  const { user } = useAuth();
   const { getVaultKey } = useVault();
   const queryClient = useQueryClient();
 
-  return useMutation({
-    mutationFn: (input: PaymentCardInput) => createCard(input, getVaultKey()),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: CARDS_QUERY_KEY }),
-  });
+  const requireOwner = () => {
+    if (!user) throw new Error("No signed-in user.");
+    return { userId: user.id, vaultKey: getVaultKey() };
+  };
+  const invalidate = (userId: string) =>
+    queryClient.invalidateQueries({ queryKey: cardsQueryKey(userId) });
+  return { requireOwner, invalidate };
 }
 
-export function useUpdateCard() {
-  const { getVaultKey } = useVault();
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ cardId, input }: { cardId: string; input: PaymentCardInput }) =>
-      updateCard(cardId, input, getVaultKey()),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: CARDS_QUERY_KEY }),
+export function useSaveCard(cardId?: string) {
+  const { requireOwner, invalidate } = useCardOwner();
+  const { mutateAsync } = useMutation({
+    mutationFn: (row: EncryptedCardRow) => (cardId ? updateCard(cardId, row) : createCard(row)),
+    onSuccess: (_, row) => invalidate(row.user_id),
   });
+
+  // Mutation variables are cached, so encrypt before handing them to TanStack Query.
+  return (input: PaymentCardInput) => {
+    const { userId, vaultKey } = requireOwner();
+    return mutateAsync(toCardRow(input, vaultKey, userId));
+  };
 }
 
 export function useDeleteCard() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (cardId: string) => deleteCard(cardId),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: CARDS_QUERY_KEY }),
+  const { requireOwner, invalidate } = useCardOwner();
+  const { mutateAsync, isPending } = useMutation({
+    mutationFn: ({ cardId, userId }: { cardId: string; userId: string }) =>
+      deleteCard(cardId, userId),
+    onSuccess: (_, { userId }) => invalidate(userId),
   });
+  return {
+    isPending,
+    remove: (cardId: string) => mutateAsync({ cardId, userId: requireOwner().userId }),
+  };
 }

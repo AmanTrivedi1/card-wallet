@@ -32,10 +32,9 @@ describe("planBillReminders", () => {
     const [first, ...rest] = planBillReminders([makeCard()], now);
 
     expect(first).toEqual({
-      cardId: "card-1",
       fireAt: new Date(2027, 0, 5, 10, 0),
       dueDate: new Date(2027, 0, 7),
-      title: "Example Bank Platinum •• 1111",
+      title: "Card Wallet",
       body: "Bill due in 2 days · 7 Jan",
     });
     expect(rest.map((reminder) => reminder.fireAt)).toEqual([
@@ -88,8 +87,10 @@ describe("planBillReminders", () => {
     expect(planBillReminders(cards, now)).toEqual([]);
   });
 
-  it("never puts more than the bank, card name and last four in the text", () => {
-    const [reminder] = planBillReminders([makeCard({ cardName: null })], now);
-    expect(reminder?.title).toBe("Example Bank •• 1111");
+  it("omits card identifiers and names from every reminder", () => {
+    const reminders = planBillReminders([makeCard()], now);
+    for (const reminder of reminders) {
+      expect(JSON.stringify(reminder)).not.toMatch(/card-1|Example Bank|Platinum|1111/);
+    }
   });
 });

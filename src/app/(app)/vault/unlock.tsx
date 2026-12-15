@@ -7,11 +7,11 @@ import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { ScreenHeading } from "@/components/ui/screen-heading";
-import { useAuth } from "@/features/auth/hooks/use-auth";
+import { useSignOut } from "@/features/auth/hooks/use-sign-out";
 import { useVaultUnlockForm } from "@/features/vault/hooks/use-vault-unlock-form";
 
 export default function VaultUnlockScreen() {
-  const { signOut } = useAuth();
+  const { signOut, isSigningOut, signOutError } = useSignOut();
   const {
     control,
     submit,
@@ -31,7 +31,7 @@ export default function VaultUnlockScreen() {
   }, [canUnlockWithBiometrics, unlockWithFingerprint]);
 
   return (
-    <FormScreen action={{ title: "Unlock", loading: isSubmitting, onPress: submit }}>
+    <FormScreen sensitive action={{ title: "Unlock", loading: isSubmitting, onPress: submit }}>
       <ScreenHeading
         className="my-7"
         start="unlock your "
@@ -67,7 +67,13 @@ export default function VaultUnlockScreen() {
           title="Forgot passphrase?"
           onPress={() => router.push("/vault/recover")}
         />
-        <Button variant="link" title="Sign out" onPress={() => void signOut()} />
+        {signOutError ? <Notice message={signOutError} /> : null}
+        <Button
+          variant="link"
+          title="Sign out"
+          loading={isSigningOut}
+          onPress={() => void signOut()}
+        />
       </ScreenActions>
     </FormScreen>
   );

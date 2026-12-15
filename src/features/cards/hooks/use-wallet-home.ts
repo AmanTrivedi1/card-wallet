@@ -22,20 +22,16 @@ export function useWalletHome() {
       Alert.alert(CARD_HOME_MESSAGES.notificationsOff, CARD_HOME_MESSAGES.notificationsOffBody);
       return;
     }
-    const card = upcomingBill?.card;
     await scheduleTestNotification(
-      card && upcomingBill
+      upcomingBill
         ? {
-            title: CARD_REMINDER_MESSAGES.title(
-              [card.issuerName, card.cardName].filter(Boolean).join(" "),
-              card.lastFour,
-            ),
+            title: CARD_REMINDER_MESSAGES.title,
             body: CARD_REMINDER_MESSAGES.body(
               formatDaysUntil(upcomingBill.daysUntil),
               formatDayMonth(upcomingBill.dueDate),
             ),
           }
-        : { title: CARD_REMINDER_MESSAGES.testTitle, body: CARD_REMINDER_MESSAGES.testBody },
+        : { title: CARD_REMINDER_MESSAGES.title, body: CARD_REMINDER_MESSAGES.testBody },
     );
     Alert.alert(
       CARD_HOME_MESSAGES.testNotificationSent,

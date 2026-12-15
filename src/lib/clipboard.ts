@@ -1,22 +1,34 @@
 import * as Clipboard from "expo-clipboard";
+import { Platform } from "react-native";
 
-/** How long copied secrets stay on the clipboard. See architecture.md §8.2. */
 export const SENSITIVE_CLIPBOARD_TTL_MS = 30_000;
 
-let clearTimer: ReturnType<typeof setTimeout> | null = null;
+let clearTimer: ReturnType<typeof setTimeout> | undefined;
+let revision = 0;
 
-/**
- * Copies a secret (recovery key, card number, CVV) and clears the clipboard
- * after 30 seconds. The timer survives screen changes on purpose.
- */
-export async function copySensitiveText(value: string): Promise<void> {
-  await Clipboard.setStringAsync(value);
-
-  if (clearTimer) {
-    clearTimeout(clearTimer);
+async function clearIfUnchanged(value: string, copy: number) {
+  try {
+    const current = await Clipboard.getStringAsync();
+    if (copy === revision && current === value) {
+      await Clipboard.setStringAsync("");
+    }
+  } catch {
+    // Android can deny clipboard access while the app is in the background.
   }
+}
+
+export async function copySensitiveText(value: string): Promise<void> {
+  const copied = await Clipboard.setStringAsync(value, {
+    android: { isSensitive: true },
+    ios: { localOnly: true, expiresAt: new Date(Date.now() + SENSITIVE_CLIPBOARD_TTL_MS) },
+  });
+  if (!copied) throw new Error("Clipboard write failed.");
+  if (Platform.OS === "ios") return;
+
+  const copy = ++revision;
+  clearTimeout(clearTimer);
   clearTimer = setTimeout(() => {
-    clearTimer = null;
-    void Clipboard.setStringAsync("");
+    clearTimer = undefined;
+    void clearIfUnchanged(value, copy);
   }, SENSITIVE_CLIPBOARD_TTL_MS);
 }

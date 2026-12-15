@@ -29,6 +29,7 @@ export const CARD_ERROR_MESSAGES = {
   loadFailed: "We couldn't load your cards. Check your connection and try again.",
   saveFailed: "We couldn't save this card. Check your connection and try again.",
   deleteFailed: "We couldn't remove this card. Check your connection and try again.",
+  copyFailed: "Could not copy this detail. Try again.",
   decryptFailed:
     "We couldn't open this card's details. Lock and unlock your vault, then try again.",
 } as const;
@@ -80,7 +81,7 @@ export const CARD_COPY_MESSAGES = {
   number: "Number",
   cvv: "CVV",
   expiry: "Expiry",
-  copied: (fieldLabel: string) => `${fieldLabel} copied · clears in 30 s`,
+  copied: (fieldLabel: string) => `${fieldLabel} copied`,
   copyAction: (fieldLabel: string, lastFour: string) =>
     `Copy ${fieldLabel} of card ending ${lastFour}`,
 } as const;

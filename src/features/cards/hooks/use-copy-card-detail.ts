@@ -28,7 +28,7 @@ export function useCopyCardDetail() {
       await copySensitiveText(getCardDetailValue(revealSecrets(card), field));
       setCopied({ cardId: card.id, field });
     } catch {
-      setCopyError(CARD_ERROR_MESSAGES.decryptFailed);
+      setCopyError(CARD_ERROR_MESSAGES.copyFailed);
     }
   };
 

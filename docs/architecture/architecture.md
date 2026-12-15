@@ -70,7 +70,7 @@ The application provides:
 | Key model       | **Vault passphrase** (Bitwarden-style): the user sets a vault passphrase; it unlocks a random vault key; fingerprint/face unlocks day to day; a one-time recovery key is offered as a backup |
 | Lost passphrase | Use the recovery key to reset the passphrase. Enrolled biometrics can still unlock the vault while the protected key remains available                                                       |
 | Reminders       | Credit cards only, on the **payment due date** (N days before, default 2)                                                                                                                    |
-| Copy            | Copying the number, expiry or CVV requires an unlocked vault; the clipboard is cleared after 30 seconds                                                                                      |
+| Copy            | Copying the number, expiry or CVV requires an unlocked vault; copied values expire on iOS or get a best-effort 30-second cleanup on Android                                                  |
 | Never stored    | Card PIN, OTP, magnetic-stripe/track data, net-banking passwords                                                                                                                             |
 
 ---
@@ -630,13 +630,19 @@ flowchart TD
     Open --> Pages["Cards, Bills, Profile and card screens"]
     Pages -->|Manual lock or background timeout| Lock["Clear active key and query cache"]
     Lock --> Unlock
+    Pages --> Logout{"Sign-out successful?"}
+    Logout -->|No| ErrorNotice["Keep session and show retryable error"]
+    Logout -->|Yes| Reset["Reset vault and cache, remove biometric key and cancel reminders"]
 ```
 
 A failed setup, unlock or recovery shows an error on the current form.
 Returning after **more than five minutes in the background** locks an open
-vault. Signing out also clears the previous user's cached data and biometric
-key, requests cancellation of local notifications and returns to signed-out
-routes.
+vault. Locking wipes the active key buffer and invalidates the session token.
+Only an unlock that started in the current session can install a key. Signing
+out or switching accounts also resets loaded vault data, retry state and the
+unlocked user ID, clears the query client and requests cancellation of reminders.
+Biometric key deletion runs after any pending enrollment. Profile, vault setup
+and unlock show sign-out errors and allow retry if authentication remains active.
 
 ## 6.2 Adding a card
 
@@ -683,7 +689,8 @@ flowchart TD
     Valid -->|No| Errors["Show field errors"]
     Errors --> Form
     Valid -->|Yes| Encrypt["Encrypt secrets with the unlocked vault key"]
-    Encrypt --> Insert["Insert metadata, encrypted payload and nonce into payment_cards"]
+    Encrypt --> Mutation["Submit encrypted row and metadata to TanStack Query"]
+    Mutation --> Insert["Insert metadata, encrypted payload and nonce into payment_cards"]
     Encrypt -->|Error| Fail["Show save error and keep form open"]
     Insert -->|Error| Fail
     Fail --> Form
@@ -693,6 +700,12 @@ flowchart TD
     Saved -->|Add another card| Form
 ```
 
+The card list uses `["cards", userId]`. While locked or signed out, the hook
+uses an inactive key with `skipToken`. Reads, writes and invalidation target
+the originating account. Supabase RLS still enforces ownership. Add and Edit
+build the encrypted row before calling `mutateAsync`, keeping raw secrets and
+the vault key out of mutation variables.
+
 Editing uses the same form populated from the decrypted record. A successful
 update invalidates the cards query and goes back. Confirming removal deletes
 the row, invalidates the query and returns to Home.
@@ -700,7 +713,7 @@ the row, invalidates the query and returns to Home.
 ## 6.3 Revealing card details
 
 The details screen requires an unlocked vault. `useCard` selects a card by ID
-from the shared list. The screen handles loading, query errors and a missing
+from the current user's list. The screen handles loading, query errors and a missing
 card before displaying details. The sequence starts with a loaded card.
 
 ```mermaid
@@ -737,12 +750,17 @@ sequenceDiagram
 
 Reveal uses the existing card record and unlocked key. It does not trigger a
 separate biometric prompt or database read. The app requests screen capture
-protection on card details and the add/edit form.
+protection on card details, Add/Edit, vault setup, unlock, recovery, login,
+registration and password reset. Each mounted form uses its own capture key
+so leaving one screen does not remove another screen's protection.
 
 **Copy** works independently of Reveal on Home and Card Details. The app
 decrypts the payload locally and copies only the selected number, CVV or
-expiry. Each successful copy resets the clipboard's 30-second clear timer.
-This timer is separate from the reveal timer and survives screen changes.
+expiry. The same helper handles the recovery key. Android copies use the
+sensitive flag. After 30 seconds the helper compares the clipboard text and
+copy revision before clearing. This is best effort: the OS may suspend the app
+or deny reads, and a read and clear are separate operations. iOS uses local-only
+clipboard items with a native 30-second expiry.
 
 ## 6.4 Bills and local reminders
 
@@ -936,8 +954,8 @@ flowchart TD
 4. Never send the passphrase, recovery key or plaintext vault key to Supabase, and never derive the vault key from the Supabase login password or session.
 5. A successful Supabase login does not unlock the vault.
 6. Mask card details by default; reveal and copy require an unlocked vault (biometric or passphrase).
-7. Clear the clipboard 30 seconds after copying a card value.
-8. Block screenshots and hide content in the app switcher on screens that show card details.
+7. Request 30-second expiry for copied secrets and preserve replacement text (§6.3).
+8. Request screen capture protection on sensitive forms and card details (§6.3).
 9. Lock on manual request or return after more than five minutes in the background. Clear the active key and query cache on lock or sign-out.
 10. Keep card data out of logs, analytics and crash reports.
 11. Use synthetic card numbers in tests and screenshots, never real ones.
@@ -976,7 +994,7 @@ Native crypto, biometrics and screen protection need an **Expo development build
 | Encryption / KDF       | `react-native-quick-crypto` (AES-256-GCM, Argon2id, HKDF-SHA256)                  |
 | Key protection         | Expo SecureStore (Android Keystore) with biometric access                         |
 | Biometrics             | Expo SecureStore `requireAuthentication` (no extra library needed)                |
-| Copy to clipboard      | `expo-clipboard` through `src/lib/clipboard.ts` (auto-clear after 30 s)           |
+| Copy to clipboard      | `expo-clipboard` through `src/lib/clipboard.ts` (30 s cleanup, see §6.3)          |
 | Screenshot protection  | `expo-screen-capture`                                                             |
 | Card number validation | `card-validator` (Luhn, network detection, expiry; custom RuPay rules if missing) |
 | Bank detection         | Supabase Edge Function `bin-lookup` + `bin_cache` table                           |
@@ -1309,7 +1327,7 @@ Still open:
 "Cards saved" and "Next bill" tiles, the upcoming-bill banner, a vertical
 list of full cards (name and expiry decrypted in memory for display; number
 masked) with quick-copy buttons for Number · CVV · Expiry. Copy decrypts the
-payload locally and places only the selected value on the clipboard for 30 s.
+payload locally and places only the selected value on the clipboard with 30 s cleanup (§6.3).
 The empty state offers "Add a card". Tapping the avatar opens Profile.
 
 All card art goes through one `CardFace` component (Home, Add card preview,
@@ -1339,8 +1357,10 @@ single new EAS dev build covers this stage and reminders.
   skips unchanged lists.
 - Notification permission is asked when the first reminder needs scheduling;
   after a final "Don't allow" it is never asked again.
-- All reminders are cancelled on sign-out.
-- Text shows only bank, card name and last four, never number, CVV or expiry.
+- Sign-out and account changes request cancellation of pending reminders.
+- Alerts show Card Wallet and due timing. They contain no issuer, card name,
+  last four digits or card ID. Startup removes older identifying schedules.
+  Unlock once after upgrading so the card sync can rebuild private reminders.
 
 **Stage 8 — Bills** is done: bottom tabs (Cards · Bills · Profile) with a
 custom floating `TabBar`; the Bills tab (design 11) shows upcoming credit-card bills soonest first (tap to

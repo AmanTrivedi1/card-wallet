@@ -20,6 +20,7 @@ export function CardFormScreen({ form, children }: CardFormScreenProps) {
       };
   return (
     <FormScreen
+      sensitive
       contentClassName="pt-6"
       action={action}
       actionHint={

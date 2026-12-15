@@ -17,6 +17,7 @@ export default function ResetPasswordScreen() {
   if (!isRecoveryPending) {
     return (
       <FormScreen
+        sensitive
         action={{ title: "Request a new link", onPress: () => router.replace("/forgot-password") }}
       >
         <BackButton fallback="/login" />
@@ -32,7 +33,10 @@ export default function ResetPasswordScreen() {
   }
 
   return (
-    <FormScreen action={{ title: "Update password", loading: isSubmitting, onPress: submit }}>
+    <FormScreen
+      sensitive
+      action={{ title: "Update password", loading: isSubmitting, onPress: submit }}
+    >
       <BackButton fallback="/login" />
       <ScreenHeading
         className="my-7"

@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type PropsWithChildren } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type PropsWithChildren,
+} from "react";
 import { AppState } from "react-native";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import {
@@ -20,12 +27,12 @@ import {
 } from "@/features/vault/security/vault-crypto";
 import {
   canUseBiometricUnlock,
-  deleteBiometricVaultKey,
+  forgetBiometricKey,
   hasBiometricVaultKey,
   readBiometricVaultKey,
-  saveBiometricVaultKey,
-  setBiometricVaultKeyFlag,
+  storeBiometricKey,
 } from "@/features/vault/security/vault-key-storage";
+import { createVaultSession } from "@/features/vault/security/vault-session";
 import {
   fetchVault,
   insertVault,
@@ -37,6 +44,7 @@ import type { VaultRecord, VaultStatus } from "@/features/vault/vault.types";
 import { queryClient } from "@/lib/query-client";
 
 type LoadedVault = {
+  token: symbol;
   userId: string;
   attempt: number;
   vault: VaultRecord | null;
@@ -55,7 +63,7 @@ export function VaultProvider({ children }: PropsWithChildren) {
   const [loadState, setLoadState] = useState<LoadState | null>(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [unlockedUserId, setUnlockedUserId] = useState<string | null>(null);
-  const vaultKeyRef = useRef<Uint8Array | null>(null);
+  const vaultSession = useRef(createVaultSession());
   const previousUserIdRef = useRef<string | null>(null);
 
   // Status is derived: anything loaded for another user or attempt counts as loading.
@@ -78,23 +86,26 @@ export function VaultProvider({ children }: PropsWithChildren) {
     status = unlockedUserId === userId ? "unlocked" : "locked";
   }
 
-  // Load the vault whenever the signed-in user changes (or on retry).
-  useEffect(() => {
-    vaultKeyRef.current = null;
-
-    // Signed out (or switched user): forget the previous user's biometric key.
-    const previousUserId = previousUserIdRef.current;
-    if (previousUserId && previousUserId !== userId) {
-      queryClient.clear();
-      void deleteBiometricVaultKey(previousUserId);
-      void setBiometricVaultKeyFlag(previousUserId, false);
-    }
+  // Reset before the new account's screens can access the previous session.
+  useLayoutEffect(() => {
+    const previous = previousUserIdRef.current;
     previousUserIdRef.current = userId;
-
-    if (!userId) {
-      return;
+    if (previous && previous !== userId) {
+      queryClient.clear();
+      void forgetBiometricKey(previous);
+      setLoadState(null);
+      setLoadAttempt(0);
+      setUnlockedUserId(null);
     }
+    const active = vaultSession.current;
+    return () => {
+      active.reset();
+    };
+  }, [userId]);
 
+  useEffect(() => {
+    if (!userId) return;
+    const token = vaultSession.current.reset();
     let isActive = true;
     const attempt = loadAttempt;
 
@@ -105,7 +116,7 @@ export function VaultProvider({ children }: PropsWithChildren) {
           hasBiometricVaultKey(userId),
         ]);
         if (isActive) {
-          setLoadState({ userId, attempt, vault: record, hasBiometricKey: biometric });
+          setLoadState({ token, userId, attempt, vault: record, hasBiometricKey: biometric });
         }
       } catch {
         if (isActive) {
@@ -121,6 +132,15 @@ export function VaultProvider({ children }: PropsWithChildren) {
     };
   }, [userId, loadAttempt]);
 
+  const lock = useCallback(() => {
+    const token = vaultSession.current.reset();
+    setLoadState((previous) =>
+      previous && !("failed" in previous) ? { ...previous, token } : previous,
+    );
+    setUnlockedUserId(null);
+    queryClient.clear();
+  }, []);
+
   // Auto-lock after the app has been in the background too long.
   useEffect(() => {
     let backgroundedAt: number | null = null;
@@ -131,35 +151,40 @@ export function VaultProvider({ children }: PropsWithChildren) {
       } else if (state === "active" && backgroundedAt !== null) {
         const elapsed = Date.now() - backgroundedAt;
         backgroundedAt = null;
-        if (elapsed > AUTO_LOCK_AFTER_MS && vaultKeyRef.current) {
-          vaultKeyRef.current = null;
-          queryClient.clear();
-          setUnlockedUserId(null);
+        if (elapsed > AUTO_LOCK_AFTER_MS && unlockedUserId) {
+          lock();
         }
       }
     });
 
     return () => subscription.remove();
-  }, []);
+  }, [lock, unlockedUserId]);
 
   const updateLoaded = (changes: Partial<LoadedVault>) => {
     setLoadState((previous) =>
-      previous && !("failed" in previous) ? { ...previous, ...changes } : previous,
+      previous && !("failed" in previous) && previous.token === loaded?.token
+        ? { ...previous, ...changes }
+        : previous,
     );
   };
 
-  const finishUnlock = async (vaultKey: Uint8Array, offerBiometrics: boolean) => {
-    vaultKeyRef.current = vaultKey;
+  const finishUnlock = async (
+    vaultKey: Uint8Array,
+    offerBiometrics: boolean,
+    record?: VaultRecord,
+  ): Promise<VaultResult> => {
+    if (!userId || !loaded || !vaultSession.current.unlock(loaded.token, vaultKey)) {
+      return { ok: false, error: VAULT_ERROR_MESSAGES.loadFailed };
+    }
+    if (record) updateLoaded({ vault: record });
     setUnlockedUserId(userId);
-
-    // After a passphrase unlock, keep a biometric copy for faster unlocks next time.
-    if (offerBiometrics && userId && canUseBiometricUnlock()) {
-      const saved = await saveBiometricVaultKey(userId, encodeKey(vaultKey));
+    if (offerBiometrics) {
+      const saved = await storeBiometricKey(userId, encodeKey(vaultKey));
       if (saved) {
-        await setBiometricVaultKeyFlag(userId, true);
         updateLoaded({ hasBiometricKey: true });
       }
     }
+    return { ok: true };
   };
 
   const createVault = async (passphrase: string, recoveryKey: string): Promise<VaultResult> => {
@@ -170,6 +195,9 @@ export function VaultProvider({ children }: PropsWithChildren) {
     try {
       const kdfParams = createKdfParams();
       const passphraseKey = await deriveKeyFromPassphrase(passphrase, kdfParams);
+      if (!loaded || !vaultSession.current.isCurrent(loaded.token)) {
+        return { ok: false, error: VAULT_ERROR_MESSAGES.createFailed };
+      }
       const vaultKey = generateVaultKey();
       const record = await insertVault({
         userId,
@@ -178,9 +206,7 @@ export function VaultProvider({ children }: PropsWithChildren) {
         wrappedVaultKey: wrapKey(passphraseKey, vaultKey),
         recoveryWrappedVaultKey: wrapKey(deriveKeyFromRecoveryKey(recoveryKey), vaultKey),
       });
-      updateLoaded({ vault: record });
-      await finishUnlock(vaultKey, true);
-      return { ok: true };
+      return await finishUnlock(vaultKey, true, record);
     } catch {
       return { ok: false, error: VAULT_ERROR_MESSAGES.createFailed };
     }
@@ -194,8 +220,7 @@ export function VaultProvider({ children }: PropsWithChildren) {
     try {
       const passphraseKey = await deriveKeyFromPassphrase(passphrase, vault.kdfParams);
       const vaultKey = unwrapKey(passphraseKey, vault.wrappedVaultKey);
-      await finishUnlock(vaultKey, !hasBiometricKey);
-      return { ok: true };
+      return await finishUnlock(vaultKey, !hasBiometricKey);
     } catch (error) {
       return {
         ok: false,
@@ -208,19 +233,22 @@ export function VaultProvider({ children }: PropsWithChildren) {
   };
 
   const unlockWithBiometrics = async (): Promise<VaultResult> => {
-    if (!userId) {
+    if (!userId || !hasBiometricKey) {
       return { ok: false, error: VAULT_ERROR_MESSAGES.biometricFailed };
     }
 
-    const encodedKey = await readBiometricVaultKey(userId);
-    const vaultKey = encodedKey ? decodeKey(encodedKey) : null;
+    try {
+      const encodedKey = await readBiometricVaultKey(userId);
+      const vaultKey = encodedKey ? decodeKey(encodedKey) : null;
 
-    if (!vaultKey || vaultKey.length !== 32) {
+      if (!vaultKey || vaultKey.length !== 32) {
+        return { ok: false, error: VAULT_ERROR_MESSAGES.biometricFailed };
+      }
+
+      return await finishUnlock(vaultKey, false);
+    } catch {
       return { ok: false, error: VAULT_ERROR_MESSAGES.biometricFailed };
     }
-
-    await finishUnlock(vaultKey, false);
-    return { ok: true };
   };
 
   const unwrapWithRecoveryKey = (recoveryKey: string): Uint8Array => {
@@ -264,32 +292,22 @@ export function VaultProvider({ children }: PropsWithChildren) {
       // Same vault key, new passphrase: card data never needs re-encrypting.
       const kdfParams = createKdfParams();
       const passphraseKey = await deriveKeyFromPassphrase(newPassphrase, kdfParams);
+      if (!loaded || !vaultSession.current.isCurrent(loaded.token)) {
+        vaultKey.fill(0);
+        return { ok: false, error: VAULT_ERROR_MESSAGES.resetFailed };
+      }
       const record = await updateVaultPassphrase({
         userId,
         kdfParams,
         wrappedVaultKey: wrapKey(passphraseKey, vaultKey),
       });
-      updateLoaded({ vault: record });
-      await finishUnlock(vaultKey, !hasBiometricKey);
-      return { ok: true };
+      return await finishUnlock(vaultKey, !hasBiometricKey, record);
     } catch {
       return { ok: false, error: VAULT_ERROR_MESSAGES.resetFailed };
     }
   };
 
-  const lock = () => {
-    vaultKeyRef.current = null;
-    // Drop cached server data (e.g. the card list) while locked.
-    queryClient.clear();
-    setUnlockedUserId(null);
-  };
-
-  const getVaultKey = () => {
-    if (!vaultKeyRef.current) {
-      throw new Error("The vault is locked.");
-    }
-    return vaultKeyRef.current;
-  };
+  const getVaultKey = () => vaultSession.current.getKey(loaded?.token);
 
   const value: VaultContextValue = {
     status,

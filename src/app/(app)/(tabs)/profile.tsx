@@ -3,6 +3,7 @@ import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { FieldLabel } from "@/components/ui/field-label";
+import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { SettingsRow } from "@/components/ui/settings-row";
 import { AppearanceSheet } from "@/features/profile/components/appearance-sheet";
@@ -22,6 +23,8 @@ export default function ProfileScreen() {
     openLogOut,
     closeLogOut,
     logOut,
+    isSigningOut,
+    signOutError,
     versionLabel,
     updateLabel,
     copyUpdateId,
@@ -70,7 +73,9 @@ export default function ProfileScreen() {
         icon={LogOut}
         title={PROFILE_MESSAGES.logOut}
         onPress={openLogOut}
+        loading={isSigningOut}
       />
+      {signOutError ? <Notice className="mt-4" message={signOutError} /> : null}
       <View className="mt-4 gap-1">
         <Text className="text-center font-body text-caption text-muted-foreground">
           {versionLabel}

@@ -6,13 +6,13 @@ import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { ScreenHeading } from "@/components/ui/screen-heading";
-import { useAuth } from "@/features/auth/hooks/use-auth";
+import { useSignOut } from "@/features/auth/hooks/use-sign-out";
 import { RecoveryKeyCard } from "@/features/vault/components/recovery-key-card";
 import { useVaultSetupForm } from "@/features/vault/hooks/use-vault-setup-form";
 import { MIN_PASSPHRASE_LENGTH } from "@/features/vault/vault.constants";
 
 export default function VaultSetupScreen() {
-  const { signOut } = useAuth();
+  const { signOut, isSigningOut, signOutError } = useSignOut();
   const {
     step,
     control,
@@ -28,6 +28,7 @@ export default function VaultSetupScreen() {
   if (step === "recovery-key") {
     return (
       <FormScreen
+        sensitive
         action={{
           title: "I've saved it · Create vault",
           loading: isCreating,
@@ -55,7 +56,7 @@ export default function VaultSetupScreen() {
   }
 
   return (
-    <FormScreen action={{ title: "Continue", onPress: continueToRecoveryKey }}>
+    <FormScreen sensitive action={{ title: "Continue", onPress: continueToRecoveryKey }}>
       <ScreenHeading
         className="my-7"
         start="secure your "
@@ -98,7 +99,13 @@ export default function VaultSetupScreen() {
       />
 
       <ScreenActions>
-        <Button variant="link" title="Sign out" onPress={() => void signOut()} />
+        {signOutError ? <Notice message={signOutError} /> : null}
+        <Button
+          variant="link"
+          title="Sign out"
+          loading={isSigningOut}
+          onPress={() => void signOut()}
+        />
       </ScreenActions>
     </FormScreen>
   );

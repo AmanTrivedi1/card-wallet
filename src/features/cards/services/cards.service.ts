@@ -97,9 +97,10 @@ export function decryptCardSecrets(
 }
 
 /** The database row for a card: readable metadata plus the encrypted secrets. */
-export function toCardRow(input: PaymentCardInput, vaultKey: Uint8Array) {
+export function toCardRow(input: PaymentCardInput, vaultKey: Uint8Array, userId: string) {
   const encrypted = encryptCardSecrets(vaultKey, input.secrets);
   return {
+    user_id: userId,
     card_type: input.cardType,
     issuer_name: input.issuerName,
     card_name: input.cardName,
@@ -119,10 +120,11 @@ export function toCardRow(input: PaymentCardInput, vaultKey: Uint8Array) {
 // ─── Queries ─────────────────────────────────────────────────────────────────
 
 /** The signed-in user's cards, oldest first. Throws on network/database errors. */
-export async function fetchCards(): Promise<PaymentCard[]> {
+export async function fetchCards(userId: string): Promise<PaymentCard[]> {
   const { data, error } = await supabase
     .from("payment_cards")
     .select(CARD_COLUMNS)
+    .eq("user_id", userId)
     .order("created_at", { ascending: true })
     .returns<CardRow[]>();
 
@@ -133,13 +135,12 @@ export async function fetchCards(): Promise<PaymentCard[]> {
   return data.map(toCard);
 }
 
-export async function createCard(
-  input: PaymentCardInput,
-  vaultKey: Uint8Array,
-): Promise<PaymentCard> {
+export type EncryptedCardRow = ReturnType<typeof toCardRow>;
+
+export async function createCard(row: EncryptedCardRow): Promise<PaymentCard> {
   const { data, error } = await supabase
     .from("payment_cards")
-    .insert(toCardRow(input, vaultKey))
+    .insert(row)
     .select(CARD_COLUMNS)
     .single<CardRow>();
 
@@ -150,14 +151,11 @@ export async function createCard(
   return toCard(data);
 }
 
-export async function updateCard(
-  cardId: string,
-  input: PaymentCardInput,
-  vaultKey: Uint8Array,
-): Promise<PaymentCard> {
+export async function updateCard(cardId: string, row: EncryptedCardRow): Promise<PaymentCard> {
   const { data, error } = await supabase
     .from("payment_cards")
-    .update(toCardRow(input, vaultKey))
+    .update(row)
+    .eq("user_id", row.user_id)
     .eq("id", cardId)
     .select(CARD_COLUMNS)
     .single<CardRow>();
@@ -169,8 +167,12 @@ export async function updateCard(
   return toCard(data);
 }
 
-export async function deleteCard(cardId: string): Promise<void> {
-  const { error } = await supabase.from("payment_cards").delete().eq("id", cardId);
+export async function deleteCard(cardId: string, userId: string): Promise<void> {
+  const { error } = await supabase
+    .from("payment_cards")
+    .delete()
+    .eq("user_id", userId)
+    .eq("id", cardId);
 
   if (error) {
     throw error;

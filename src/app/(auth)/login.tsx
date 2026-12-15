@@ -13,7 +13,7 @@ export default function LoginScreen() {
   const { control, setFocus, submit, submitError, isSubmitting } = useLoginForm();
 
   return (
-    <FormScreen action={{ title: "Log in", loading: isSubmitting, onPress: submit }}>
+    <FormScreen sensitive action={{ title: "Log in", loading: isSubmitting, onPress: submit }}>
       <BackButton fallback="/welcome" />
       <ScreenHeading
         className="my-7"

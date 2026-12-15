@@ -18,7 +18,10 @@ export default function SignUpScreen() {
 
   if (isConfirmationPending) {
     return (
-      <FormScreen action={{ title: "Back to Log in", onPress: () => router.replace("/login") }}>
+      <FormScreen
+        sensitive
+        action={{ title: "Back to Log in", onPress: () => router.replace("/login") }}
+      >
         <BackButton fallback="/welcome" />
         <ScreenHeading
           className="my-7"
@@ -35,7 +38,7 @@ export default function SignUpScreen() {
   }
 
   return (
-    <FormScreen action={{ title: "Continue", loading: isSubmitting, onPress: submit }}>
+    <FormScreen sensitive action={{ title: "Continue", loading: isSubmitting, onPress: submit }}>
       <BackButton fallback="/welcome" />
       <ScreenHeading
         className="my-7"

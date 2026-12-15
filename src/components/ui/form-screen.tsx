@@ -13,18 +13,26 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { cn } from "@/utils/cn";
 import { getFormScrollTarget } from "@/utils/form-scroll";
 import { Button, type ButtonProps } from "./button";
+import { ScreenCaptureGuard } from "./screen-capture-guard";
 
 type FormAction = Pick<ButtonProps, "title" | "loading" | "disabled"> & {
   onPress: () => void;
 };
 
 export type FormScreenProps = PropsWithChildren<{
+  sensitive?: boolean;
   contentClassName?: string;
   action?: FormAction;
   actionHint?: ReactNode;
 }>;
 
-export function FormScreen({ children, contentClassName, action, actionHint }: FormScreenProps) {
+export function FormScreen({
+  children,
+  sensitive = false,
+  contentClassName,
+  action,
+  actionHint,
+}: FormScreenProps) {
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const content = useRef<ComponentRef<typeof View>>(null);
   const viewport = useRef(0);
@@ -59,6 +67,7 @@ export function FormScreen({ children, contentClassName, action, actionHint }: F
 
   return (
     <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+      {sensitive ? <ScreenCaptureGuard /> : null}
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" || action ? "padding" : undefined}
         className="flex-1"

@@ -2,7 +2,7 @@ import { nativeApplicationVersion, nativeBuildVersion } from "expo-application";
 import * as Clipboard from "expo-clipboard";
 import * as Updates from "expo-updates";
 import { useEffect, useState } from "react";
-import { useAuth } from "@/features/auth/hooks/use-auth";
+import { useSignOut } from "@/features/auth/hooks/use-sign-out";
 import { useUserIdentity } from "@/features/auth/hooks/use-user-identity";
 import { PROFILE_MESSAGES } from "@/features/profile/profile.messages";
 import { formatAppVersion, getUpdateInfo } from "@/features/profile/utils/app-version";
@@ -12,7 +12,7 @@ const COPY_MESSAGE_MS = 2500;
 
 export function useProfile() {
   const identity = useUserIdentity();
-  const { signOut } = useAuth();
+  const { signOut, isSigningOut, signOutError } = useSignOut();
   const { lock } = useVault();
   const [isLogOutOpen, setIsLogOutOpen] = useState(false);
   const [copyMessage, setCopyMessage] = useState<string>();
@@ -46,6 +46,8 @@ export function useProfile() {
     openLogOut: () => setIsLogOutOpen(true),
     closeLogOut: () => setIsLogOutOpen(false),
     logOut,
+    isSigningOut,
+    signOutError,
     versionLabel: formatAppVersion(nativeApplicationVersion, nativeBuildVersion),
     updateLabel: copyMessage ?? label,
     copyUpdateId: id ? copyUpdateId : undefined,

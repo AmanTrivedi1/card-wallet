@@ -26,6 +26,7 @@ export default function VaultRecoverScreen() {
   if (step === "new-passphrase") {
     return (
       <FormScreen
+        sensitive
         action={{
           title: "Save passphrase · Unlock",
           loading: isResetting,
@@ -78,7 +79,7 @@ export default function VaultRecoverScreen() {
   }
 
   return (
-    <FormScreen action={{ title: "Continue", onPress: submitRecoveryKey }}>
+    <FormScreen sensitive action={{ title: "Continue", onPress: submitRecoveryKey }}>
       <BackButton fallback="/vault/unlock" />
       <ScreenHeading
         className="my-7"

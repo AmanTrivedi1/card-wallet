@@ -12,6 +12,9 @@ const BIOMETRIC_OPTIONS: SecureStore.SecureStoreOptions = {
   authenticationPrompt: "Unlock your vault",
 };
 
+// Sign-out must delete the key after any enrollment already in flight.
+let pendingWrite: Promise<void> = Promise.resolve();
+
 function storageKey(userId: string) {
   return `cardwallet.vault-key.${userId}`;
 }
@@ -22,7 +25,7 @@ export function canUseBiometricUnlock(): boolean {
 }
 
 /** Stores the vault key behind biometrics. Returns false if the user cancels or it fails. */
-export async function saveBiometricVaultKey(userId: string, encodedKey: string): Promise<boolean> {
+async function saveBiometricVaultKey(userId: string, encodedKey: string): Promise<boolean> {
   if (!canUseBiometricUnlock()) {
     return false;
   }
@@ -47,7 +50,7 @@ export async function readBiometricVaultKey(userId: string): Promise<string | nu
 }
 
 /** Removes the stored key (sign-out, or when it stops working, e.g. new fingerprint enrolled). */
-export async function deleteBiometricVaultKey(userId: string): Promise<void> {
+async function deleteBiometricVaultKey(userId: string): Promise<void> {
   if (Platform.OS === "web") {
     return;
   }
@@ -63,12 +66,13 @@ export async function hasBiometricVaultKey(userId: string): Promise<boolean> {
   if (!canUseBiometricUnlock()) {
     return false;
   }
+  await pendingWrite;
   // Reading without requireAuthentication fails for protected items, so track
   // the opt-in separately in a plain (non-secret) flag.
   return (await SecureStore.getItemAsync(`${storageKey(userId)}.enabled`)) === "true";
 }
 
-export async function setBiometricVaultKeyFlag(userId: string, enabled: boolean): Promise<void> {
+async function setBiometricVaultKeyFlag(userId: string, enabled: boolean): Promise<void> {
   if (Platform.OS === "web") {
     return;
   }
@@ -77,4 +81,26 @@ export async function setBiometricVaultKeyFlag(userId: string, enabled: boolean)
   } else {
     await SecureStore.deleteItemAsync(`${storageKey(userId)}.enabled`);
   }
+}
+
+export function storeBiometricKey(userId: string, encodedKey: string): Promise<boolean> {
+  const result = pendingWrite
+    .then(async () => {
+      if (!(await saveBiometricVaultKey(userId, encodedKey))) return false;
+      await setBiometricVaultKeyFlag(userId, true);
+      return true;
+    })
+    .catch(() => false);
+  pendingWrite = result.then(() => undefined);
+  return result;
+}
+
+export function forgetBiometricKey(userId: string): Promise<void> {
+  pendingWrite = pendingWrite
+    .then(async () => {
+      await deleteBiometricVaultKey(userId);
+      await setBiometricVaultKeyFlag(userId, false);
+    })
+    .catch(() => undefined);
+  return pendingWrite;
 }

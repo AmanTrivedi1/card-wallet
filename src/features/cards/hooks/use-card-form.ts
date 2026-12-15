@@ -1,6 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { router } from "expo-router";
-import { usePreventScreenCapture } from "expo-screen-capture";
 import { useCallback, useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import {
@@ -26,7 +25,7 @@ import {
   getFormattedCardNumberMaxLength,
 } from "@/features/cards/utils/card-number";
 import { useBinLookup } from "./use-bin-lookup";
-import { useCreateCard, useUpdateCard } from "./use-card-mutations";
+import { useSaveCard } from "./use-card-mutations";
 import { useCardSecrets } from "./use-card-secrets";
 import { useCards } from "./use-cards";
 
@@ -62,7 +61,6 @@ function useInitialValues(card: PaymentCard | undefined) {
 }
 
 export function useCardForm(card?: PaymentCard) {
-  usePreventScreenCapture();
   const isEditing = Boolean(card);
   const initial = useInitialValues(card);
   const [submitError, setSubmitError] = useState<string>();
@@ -87,8 +85,7 @@ export function useCardForm(card?: PaymentCard) {
   const reminderDaysBefore = useWatch({ control, name: "reminderDaysBefore" });
   const { data: savedCards } = useCards();
   const { binInfo, isLookingUp } = useBinLookup(number);
-  const createCard = useCreateCard();
-  const updateCard = useUpdateCard();
+  const saveCard = useSaveCard(card?.id);
   const { dirtyFields } = form.formState;
 
   useEffect(() => {
@@ -189,12 +186,11 @@ export function useCardForm(card?: PaymentCard) {
     setSubmitError(undefined);
     const input = toPaymentCardInput(values);
     try {
+      const saved = await saveCard(input);
       if (card) {
-        await updateCard.mutateAsync({ cardId: card.id, input });
         router.back();
       } else {
-        const created = await createCard.mutateAsync(input);
-        router.replace({ pathname: "/cards/saved", params: { cardId: created.id } });
+        router.replace({ pathname: "/cards/saved", params: { cardId: saved.id } });
       }
     } catch {
       setSubmitError(CARD_ERROR_MESSAGES.saveFailed);
