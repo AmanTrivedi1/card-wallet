@@ -69,19 +69,16 @@ export function CardFace({
                 </Text>
               ) : null}
             </View>
-            <View className="h-7 w-10 rounded-sm bg-accent" />
-          </View>
-
-          <View className="flex-row items-center justify-between gap-3">
-            <Text
-              adjustsFontSizeToFit
-              className="min-w-0 flex-1 font-body-medium text-base tracking-card-number text-foreground"
-              numberOfLines={1}
-            >
-              {numberText}
-            </Text>
             <NetworkMark network={network} />
           </View>
+
+          <Text
+            adjustsFontSizeToFit
+            className="font-body-medium text-base tracking-card-number text-foreground"
+            numberOfLines={1}
+          >
+            {numberText}
+          </Text>
 
           <View className="flex-row items-end justify-between gap-3">
             <View className="min-w-0 flex-1">
