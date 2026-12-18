@@ -40,6 +40,7 @@ export function CardForm({ form }: CardFormProps) {
     isReminderSelected,
     selectReminder,
     isLookingUp,
+    markManual,
   } = form;
 
   return (
@@ -136,7 +137,10 @@ export function CardForm({ form }: CardFormProps) {
                     className="flex-1"
                     label={CARD_TYPE_LABELS[type]}
                     selected={field.value === type}
-                    onPress={() => field.onChange(type)}
+                    onPress={() => {
+                      markManual("cardType");
+                      field.onChange(type);
+                    }}
                   />
                 ))}
               </View>
@@ -150,6 +154,10 @@ export function CardForm({ form }: CardFormProps) {
               <Input
                 {...input}
                 accessibilityLabel="Bank name"
+                onChangeText={(value) => {
+                  markManual("issuerName");
+                  input.onChangeText(value);
+                }}
                 autoCapitalize="words"
                 autoComplete="off"
                 onSubmitEditing={() => setFocus("cardName")}
@@ -171,6 +179,10 @@ export function CardForm({ form }: CardFormProps) {
             <Input
               {...input}
               accessibilityLabel="Card name"
+              onChangeText={(value) => {
+                markManual("cardName");
+                input.onChangeText(value);
+              }}
               autoCapitalize="words"
               placeholder="e.g. Platinum"
               returnKeyType="done"

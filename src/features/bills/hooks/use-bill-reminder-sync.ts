@@ -2,12 +2,16 @@ import { useEffect } from "react";
 import { planBillReminders } from "@/features/bills/bill-reminders";
 import { useCards } from "@/features/cards/hooks/use-cards";
 import { ensureNotificationPermission, replaceScheduledNotifications } from "@/lib/notifications";
+import { useBillDate } from "./use-bill-date";
+
+const RETRY_DELAY_MS = 30_000;
 
 /**
  * Keeps the phone's scheduled bill reminders in step with the saved cards.
- * Runs whenever the card list loads or changes (app open, add, edit, remove).
+ * Replenish the schedule daily and whenever the card list loads or changes.
  */
 export function useBillReminderSync() {
+  const day = useBillDate();
   const { data: cards } = useCards();
 
   useEffect(() => {
@@ -16,8 +20,9 @@ export function useBillReminderSync() {
     }
 
     let active = true;
-    const reminders = planBillReminders(cards);
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
     const sync = async () => {
+      const reminders = planBillReminders(cards);
       if (reminders.length > 0 && !(await ensureNotificationPermission())) {
         return;
       }
@@ -31,10 +36,16 @@ export function useBillReminderSync() {
       );
     };
     void sync().catch(() => {
-      console.warn("Could not sync bill reminders. The next card sync will retry.");
+      if (!active) return;
+      retryTimer = setTimeout(() => {
+        void sync().catch(() =>
+          console.warn("Could not sync bill reminders. The next sync will retry."),
+        );
+      }, RETRY_DELAY_MS);
     });
     return () => {
       active = false;
+      clearTimeout(retryTimer);
     };
-  }, [cards]);
+  }, [cards, day]);
 }

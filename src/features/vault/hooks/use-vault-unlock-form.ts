@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { VAULT_ERROR_MESSAGES } from "@/features/vault/vault.messages";
 import { vaultUnlockSchema, type VaultUnlockFormValues } from "@/features/vault/vault.schemas";
 import { useVault } from "./use-vault";
 
@@ -25,11 +26,13 @@ export function useVaultUnlockForm() {
   const unlockWithFingerprint = async () => {
     setIsBiometricPending(true);
     setSubmitError(undefined);
-    const result = await unlockWithBiometrics();
-    setIsBiometricPending(false);
-
-    if (!result.ok) {
-      setSubmitError(result.error);
+    try {
+      const result = await unlockWithBiometrics();
+      if (!result.ok) setSubmitError(result.error);
+    } catch {
+      setSubmitError(VAULT_ERROR_MESSAGES.biometricFailed);
+    } finally {
+      setIsBiometricPending(false);
     }
   };
 

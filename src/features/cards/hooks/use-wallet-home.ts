@@ -3,6 +3,7 @@ import { Alert } from "react-native";
 import { useUserIdentity } from "@/features/auth/hooks/use-user-identity";
 import { getUpcomingBill } from "@/features/bills/bill-schedule";
 import { CARD_REMINDER_MESSAGES } from "@/features/bills/bills.messages";
+import { useBillDate } from "@/features/bills/hooks/use-bill-date";
 import { CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
 import { ensureNotificationPermission, scheduleTestNotification } from "@/lib/notifications";
 import { formatDayMonth, formatDaysUntil } from "@/utils/date";
@@ -12,10 +13,11 @@ import { useCopyCardDetail } from "./use-copy-card-detail";
 
 export function useWalletHome() {
   const { firstName, initials } = useUserIdentity();
-  const { data: cards = [], isLoading, isError, refetch } = useCards();
+  const today = new Date(useBillDate());
+  const { data: cards = [], isLoading, isLoadingError, isRefetchError, refetch } = useCards();
   const { copyDetail, copied, copyError } = useCopyCardDetail();
 
-  const upcomingBill = getUpcomingBill(cards);
+  const upcomingBill = getUpcomingBill(cards, today);
 
   const sendTestNotification = async () => {
     if (!(await ensureNotificationPermission())) {
@@ -45,7 +47,8 @@ export function useWalletHome() {
     initials,
     cards,
     isLoading,
-    isError,
+    isLoadingError,
+    isRefetchError,
     retry: () => void refetch(),
     copyDetail: (...args: Parameters<typeof copyDetail>) => void copyDetail(...args),
     getCopiedField: (cardId: string) => (copied?.cardId === cardId ? copied.field : null),

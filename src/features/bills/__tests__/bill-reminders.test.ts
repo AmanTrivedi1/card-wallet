@@ -63,6 +63,15 @@ describe("planBillReminders", () => {
     );
   });
 
+  it("keeps three future reminders after next month's early alert has fired", () => {
+    const dates = fireDates([makeCard({ dueDay: 1 })], new Date(2026, 11, 31));
+    expect(dates).toEqual(
+      [new Date(2027, 0, 30), new Date(2027, 1, 27), new Date(2027, 2, 30)].map((date) =>
+        date.toDateString(),
+      ),
+    );
+  });
+
   it("uses the last day of short months for a bill day of 31", () => {
     const reminders = planBillReminders([makeCard({ dueDay: 31 })], new Date(2027, 1, 1));
     expect(reminders[0]?.dueDate).toEqual(new Date(2027, 1, 28));

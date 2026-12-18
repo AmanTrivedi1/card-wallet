@@ -675,8 +675,8 @@ flowchart TD
 Closing the sheet, leaving the screen or backgrounding during a scan cancels
 the active request. Returning from NFC settings starts a fresh check. A scan
 never saves a card. When a scan replaces a different nonempty number, the
-form clears the old CVV, issuer and card name, plus any missing expiry or
-cardholder name.
+form clears the old CVV and any missing expiry or cardholder name.
+Changing the BIN resets automatic suggestions and preserves manual edits.
 
 ### Lookup and save
 
@@ -743,7 +743,7 @@ sequenceDiagram
         C-->>S: Card secrets
         S-->>UI: Set temporary reveal state
         UI-->>U: Show number and CVV
-        Note over UI: Hide on tap, after 30 seconds or when the app becomes inactive
+        Note over UI: Hide on tap, after 30 seconds, on screen blur or app inactivity
         UI->>UI: Clear reveal state
     else Decryption or validation fails
         C-->>S: Error
@@ -886,7 +886,7 @@ date and reminder controls remain in the scrollable section.
 1. While typing, the app detects the network and validates the number offline.
 2. After 500 ms with a stable prefix, the app uses a cached result or calls `bin-lookup` with the first six or eight digits.
 3. The function requires a signed-in user, checks `bin_cache`, and otherwise calls binlist.net. No key is required; a future paid provider key belongs in a Supabase secret, never in the app.
-4. The form fills an empty, unedited bank or card name from the issuer and card level. It suggests a card type only if the user has not changed it. Lookup failure leaves the form as it was.
+4. The form suggests the bank, card name and type without overwriting saved values or manual edits. A missed lookup retries once after a minute while the prefix remains active.
 
 The lookup excludes the full card number. Only the Edge Function contacts the external provider.
 
@@ -1361,7 +1361,9 @@ single new EAS dev build covers this stage and reminders.
   due date (handles bills on the 1st and day 31 in short months).
 - `useBillReminderSync` (mounted in `(app)/_layout.tsx`) replaces the phone's
   scheduled reminders whenever the card list loads or changes (app open, add,
-  edit, remove). `lib/notifications.ts` runs schedule changes one at a time and
+  edit, remove) and when the local date changes while unlocked. On resume,
+  the app checks for a missed date change. A scheduling error triggers one
+  retry after 30 seconds. `lib/notifications.ts` runs schedule changes one at a time and
   skips unchanged lists.
 - Notification permission is asked when the first reminder needs scheduling;
   after a final "Don't allow" it is never asked again.

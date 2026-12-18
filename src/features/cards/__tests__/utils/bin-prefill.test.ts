@@ -42,9 +42,22 @@ describe("BIN prefill", () => {
     ).toEqual({});
   });
 
-  it("preserves string fields that already have values", () => {
+  it("preserves saved fields when editing", () => {
     expect(
-      getBinPrefill(binInfo, { ...currentValues, issuerName: "My Bank", cardName: "Gold" }, {}),
+      getBinPrefill(
+        binInfo,
+        { ...currentValues, issuerName: "My Bank", cardName: "Gold" },
+        { issuerName: true, cardName: true },
+      ),
     ).toEqual({ cardType: "debit" });
+  });
+  it("clears a stale suggestion while preserving a manually entered card name", () => {
+    expect(
+      getBinPrefill(
+        null,
+        { issuerName: "Old Bank", cardName: "My Card", cardType: "debit" },
+        { cardName: true },
+      ),
+    ).toEqual({ issuerName: "", cardType: "credit" });
   });
 });

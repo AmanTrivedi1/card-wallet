@@ -6,6 +6,7 @@ import { Screen } from "@/components/ui/screen";
 import { UpcomingBillBanner } from "@/features/bills/components/upcoming-bill-banner";
 import { CARD_ERROR_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
 import { CardListItem } from "@/features/cards/components/card-list-item";
+import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
 import { EmptyVault } from "@/features/cards/components/empty-vault";
 import { WalletHeader } from "@/features/cards/components/wallet-header";
 import { WalletStats } from "@/features/cards/components/wallet-stats";
@@ -18,7 +19,8 @@ export default function HomeScreen() {
     initials,
     cards,
     isLoading,
-    isError,
+    isLoadingError,
+    isRefetchError,
     retry,
     copyDetail,
     getCopiedField,
@@ -42,6 +44,7 @@ export default function HomeScreen() {
         onAvatarPress={openProfile}
       />
 
+      {isRefetchError ? <CardRefreshNotice onRetry={retry} /> : null}
       {isLoading ? (
         <View className="flex-1 items-center justify-center gap-3">
           <ActivityIndicator className="text-accent" />
@@ -49,7 +52,7 @@ export default function HomeScreen() {
             {CARD_HOME_MESSAGES.loading}
           </Text>
         </View>
-      ) : isError ? (
+      ) : isLoadingError ? (
         <View className="flex-1 justify-center gap-4">
           <Notice message={CARD_ERROR_MESSAGES.loadFailed} />
           <Button variant="secondary" title="Try again" onPress={retry} />

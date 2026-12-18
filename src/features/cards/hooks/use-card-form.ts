@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { router } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import {
   BILL_DAY_PRESETS,
@@ -87,6 +87,16 @@ export function useCardForm(card?: PaymentCard) {
   const { binInfo, isLookingUp } = useBinLookup(number);
   const saveCard = useSaveCard(card?.id);
   const { dirtyFields } = form.formState;
+  const protectedFields = useRef({
+    issuerName: Boolean(initial.values.issuerName),
+    cardName: Boolean(initial.values.cardName),
+    cardType: isEditing,
+  });
+
+  // A deliberate edit can match the default value, so dirtyFields alone is insufficient.
+  const markManual = (field: keyof typeof protectedFields.current) => {
+    protectedFields.current[field] = true;
+  };
 
   useEffect(() => {
     if (!isEditing && savedCards && !dirtyFields.color) {
@@ -97,23 +107,7 @@ export function useCardForm(card?: PaymentCard) {
   }, [isEditing, savedCards, dirtyFields.color, setValue]);
 
   useEffect(() => {
-    if (!binInfo) {
-      return;
-    }
-
-    const prefill = getBinPrefill(
-      binInfo,
-      {
-        issuerName: getValues("issuerName"),
-        cardName: getValues("cardName"),
-        cardType: getValues("cardType"),
-      },
-      {
-        issuerName: dirtyFields.issuerName,
-        cardName: dirtyFields.cardName,
-        cardType: dirtyFields.cardType,
-      },
-    );
+    const prefill = getBinPrefill(binInfo, getValues(), protectedFields.current);
 
     if (prefill.issuerName !== undefined) {
       setValue("issuerName", prefill.issuerName, { shouldDirty: false });
@@ -124,7 +118,7 @@ export function useCardForm(card?: PaymentCard) {
     if (prefill.cardType !== undefined) {
       setValue("cardType", prefill.cardType, { shouldDirty: false });
     }
-  }, [binInfo, dirtyFields, getValues, setValue]);
+  }, [binInfo, getValues, setValue]);
 
   const applyScan = useCallback(
     (scan: ScannedCard) => {
@@ -144,9 +138,6 @@ export function useCardForm(card?: PaymentCard) {
         if (!scan.nameOnCard) {
           setValue("nameOnCard", "", { shouldDirty: true });
         }
-
-        setValue("issuerName", "", { shouldDirty: true });
-        setValue("cardName", "", { shouldDirty: true });
       }
 
       if (scan.expiry) {
@@ -200,6 +191,7 @@ export function useCardForm(card?: PaymentCard) {
   return {
     isEditing,
     applyScan,
+    markManual,
     loadError: initial.hasError ? CARD_ERROR_MESSAGES.decryptFailed : undefined,
     control,
     setFocus: form.setFocus,

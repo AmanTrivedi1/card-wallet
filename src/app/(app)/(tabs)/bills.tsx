@@ -8,9 +8,19 @@ import { BillReminderNote } from "@/features/bills/components/bill-reminder-note
 import { BillRow } from "@/features/bills/components/bill-row";
 import { useBills } from "@/features/bills/hooks/use-bills";
 import { CARD_ERROR_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
+import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
 
 export default function BillsScreen() {
-  const { monthLabel, bills, reminderDays, isLoading, isError, retry, openCard } = useBills();
+  const {
+    monthLabel,
+    bills,
+    reminderDays,
+    isLoading,
+    isLoadingError,
+    isRefetchError,
+    retry,
+    openCard,
+  } = useBills();
 
   return (
     <Screen contentClassName="pt-6 pb-32">
@@ -20,6 +30,7 @@ export default function BillsScreen() {
         <Text className="font-display-italic text-accent">{CARD_BILLS_MESSAGES.titleAccent}</Text>
       </Text>
 
+      {isRefetchError ? <CardRefreshNotice onRetry={retry} /> : null}
       {isLoading ? (
         <View className="mt-10 items-center gap-3">
           <ActivityIndicator className="text-accent" />
@@ -27,7 +38,7 @@ export default function BillsScreen() {
             {CARD_HOME_MESSAGES.loading}
           </Text>
         </View>
-      ) : isError ? (
+      ) : isLoadingError ? (
         <View className="mt-8 gap-4">
           <Notice message={CARD_ERROR_MESSAGES.loadFailed} />
           <Button variant="secondary" title="Try again" onPress={retry} />

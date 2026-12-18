@@ -26,6 +26,7 @@ export const CARD_VALIDATION_MESSAGES = {
 } as const;
 
 export const CARD_ERROR_MESSAGES = {
+  refreshFailed: "Could not refresh. Showing your last saved data.",
   loadFailed: "We couldn't load your cards. Check your connection and try again.",
   saveFailed: "We couldn't save this card. Check your connection and try again.",
   deleteFailed: "We couldn't remove this card. Check your connection and try again.",

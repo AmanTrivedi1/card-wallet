@@ -1,33 +1,26 @@
 import type { BinInfo, CardType } from "@/features/cards/cards.types";
 
-type BinPrefillField = "issuerName" | "cardName" | "cardType";
-
 type BinPrefillValues = {
   issuerName: string;
   cardName: string;
   cardType: CardType;
 };
 
+/** Only fields owned by the lookup may be replaced or cleared on a BIN change. */
 export function getBinPrefill(
   binInfo: BinInfo | null,
-  currentValues: BinPrefillValues,
-  dirtyFields: Partial<Record<BinPrefillField, boolean>>,
+  current: BinPrefillValues,
+  protectedFields: Partial<Record<keyof BinPrefillValues, boolean>>,
 ): Partial<BinPrefillValues> {
-  if (!binInfo) {
-    return {};
-  }
-
   const prefill: Partial<BinPrefillValues> = {};
+  const issuerName = binInfo?.issuerName ? cleanIssuerName(binInfo.issuerName) : "";
+  const cardName = binInfo?.cardLevel ?? "";
+  const cardType = binInfo?.cardType ?? "credit";
 
-  if (!dirtyFields.issuerName && !currentValues.issuerName && binInfo.issuerName) {
-    prefill.issuerName = cleanIssuerName(binInfo.issuerName);
-  }
-  if (!dirtyFields.cardName && !currentValues.cardName && binInfo.cardLevel) {
-    prefill.cardName = binInfo.cardLevel;
-  }
-  if (!dirtyFields.cardType && binInfo.cardType) {
-    prefill.cardType = binInfo.cardType;
-  }
+  if (!protectedFields.issuerName && current.issuerName !== issuerName)
+    prefill.issuerName = issuerName;
+  if (!protectedFields.cardName && current.cardName !== cardName) prefill.cardName = cardName;
+  if (!protectedFields.cardType && current.cardType !== cardType) prefill.cardType = cardType;
 
   return prefill;
 }

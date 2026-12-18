@@ -1,5 +1,5 @@
-import { router } from "expo-router";
-import { useEffect, useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
 import { AppState } from "react-native";
 import { REVEAL_TIMEOUT_MS } from "@/features/cards/cards.constants";
 import { CARD_DETAILS_MESSAGES, CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
@@ -32,14 +32,19 @@ export function useCardDetails(cardId: string) {
     return () => clearTimeout(timeout);
   }, [revealed]);
 
-  useEffect(() => {
-    const subscription = AppState.addEventListener("change", (state) => {
-      if (state !== "active") {
+  useFocusEffect(
+    useCallback(() => {
+      const subscription = AppState.addEventListener("change", (state) => {
+        if (state !== "active") {
+          setRevealed(null);
+        }
+      });
+      return () => {
+        subscription.remove();
         setRevealed(null);
-      }
-    });
-    return () => subscription.remove();
-  }, []);
+      };
+    }, []),
+  );
 
   const toggleReveal = () => {
     if (revealed) {
