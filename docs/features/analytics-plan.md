@@ -36,7 +36,7 @@ order and do not start a step until the previous one passes lint, typecheck and 
 | Where PDFs are read  | On the phone                                                                | Keeps the end-to-end encryption promise. Statements are small.                     |
 | PDF engine           | Candidate local `pdfjs-dist` bundle in `react-native-webview`               | Verify password support and responsiveness in Phase 2 and row accuracy in Phase 3. |
 | Picking a file       | `expo-document-picker` + `expo-file-system`                                 | Official Expo modules.                                                             |
-| Parsing              | One pure parser per bank, starting with Axis Bank                           | Layouts differ. Pure functions are easy to test.                                   |
+| Parsing              | One generic parser with a shared list of label wording; no per-bank parsers | Most Indian statements share a layout. Totals checks catch misreads.               |
 | Money                | Integer paise (`amountPaise: 129900`) with `direction: "debit" \| "credit"` | No floating point errors. Refunds and payments stay separate.                      |
 | Storage              | Supabase tables with RLS. Sensitive fields AES-256-GCM encrypted            | Same vault boundary as card secrets. Survives reinstall.                           |
 | Duplicate protection | Keyed fingerprint of the PDF + unique `(card_id, period_end)`               | Same statement can never be saved twice.                                           |
@@ -112,7 +112,7 @@ src/
 │   │   ├── components/             # import sheet, preview list, statement row
 │   │   ├── hooks/                  # use-statement-import, use-statements
 │   │   ├── pdf/                    # WebView host + pdf.js bridge
-│   │   ├── parsers/                # parser registry + one file per bank
+│   │   ├── parsing/                # generic parser: labels, summary, rows
 │   │   ├── services/               # statements.service.ts (Supabase)
 │   │   ├── utils/                  # money, dates, fingerprint, validation
 │   │   ├── statements.types.ts
@@ -289,7 +289,7 @@ succeeded, reconcile with the server on the next authorized attempt.
 flowchart TD
     P1[Phase 1<br/>Pick a PDF]
     P1 --> P2[Phase 2<br/>Unlock and read text]
-    P2 --> P3[Phase 3<br/>Axis parser]
+    P2 --> P3[Phase 3<br/>Statement parser]
     P3 --> P4[Phase 4<br/>Save encrypted]
     P4 --> P5[Phase 5<br/>Statement history]
     P5 --> P6[Phase 6<br/>Categories]
@@ -333,18 +333,18 @@ Keep it outside the repository. Never copy real data into logs, screenshots or f
 | 2.7  | Show sensitive password sheet and optional Remember in my vault, mockup [15](../design/15%20Analytics%20%E2%80%94%20unlock%20statement.png) | `statements/components/statement-password-sheet.tsx`            | Default unchecked. Retry or cancel without logging the password. Skip for open PDFs. Show filename only until the card is known.                                         |
 | 2.8  | Bind import lifetime to the current vault session                                                                                           | `use-statement-import.ts`                                       | Cancel mid-read, lock, sign out and switch accounts. No retained plaintext, stale callbacks, leaked temp copies or cross-account saves.                                  |
 
-### Phase 3 — Axis parser
+### Phase 3 — Generic statement parser
 
-| Step | What                                                                               | Files                                            | Done when                                                                                                                                                                                                         |
-| ---- | ---------------------------------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 3.1  | Money and date helpers: `"1,299.00"` → `129900`, `"08/11/2026"` → `"2026-11-08"`   | `statements/utils/money.ts`, `statement-date.ts` | Edge cases tested (commas, zero, bad input)                                                                                                                                                                       |
-| 3.2  | Define `detect(pages)` and `parse(pages)` using the actual Phase 2 page layout     | `statements/parsers/parser.types.ts`             | Typed success or reason for failure. Preserve page and row references for review.                                                                                                                                 |
-| 3.3  | Axis summary: period, generation date, due date, last 4 digits, totals             | `statements/parsers/axis.parser.ts`              | Synthetic Axis text fixture passes                                                                                                                                                                                |
-| 3.4  | Identify transaction rows and debit or credit markers                              | `axis.parser.ts`                                 | Purchases, refunds and payments are distinct. Preserve legitimate repeated purchases.                                                                                                                             |
-| 3.5  | Parser registry picks the parser by `detect()`                                     | `statements/parsers/index.ts`                    | Unknown text returns `unsupported`                                                                                                                                                                                |
-| 3.6  | Reassemble wrapped descriptions and cross-page tables                              | `axis.parser.ts`                                 | Repeated headers, footers and carried balances never create or drop transactions. Compare each row to expected dates, descriptions, amounts and debit or credit columns across page breaks. Flag incomplete rows. |
-| 3.7  | Classify EMI instalments, conversions, reversals, cashback, interest, fees and GST | `axis.parser.ts`                                 | Synthetic examples distinguish purchases from financing and adjustments. Unknown entries remain visible.                                                                                                          |
-| 3.8  | Reconcile the full billing ledger                                                  | `statements/utils/reconcile-statement.ts`        | Opening balance plus debits minus credits matches closing balance in paise when supplied. Verify available counts and subtotals. Block unexplained gaps and unsupported currencies.                               |
+| Step | What                                                                                           | Files                                                 | Done when                                                                                                                                                                                                         |
+| ---- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3.1  | Money and date helpers: `"1,299.00"` → `129900`, `"08/11/2026"` → `"2026-11-08"`               | `statements/utils/money.ts`, `statement-date.ts`      | Edge cases tested (commas, zero, bad input)                                                                                                                                                                       |
+| 3.2  | Group positioned text into lines                                                               | `statements/parsing/text-lines.ts`                    | Reading order holds across pages.                                                                                                                                                                                 |
+| 3.3  | Read summary facts by shared label wording: card, statement and due dates, totals, balance row | `parsing/statement-labels.ts`, `statement-summary.ts` | Column-style and inline-style synthetic layouts pass.                                                                                                                                                             |
+| 3.4  | Read rows: a date at the start, an amount with optional Dr/Cr or minus at the end              | `parsing/statement-rows.ts`                           | Purchases, refunds and payments are distinct. Repeated purchases are kept.                                                                                                                                        |
+| 3.5  | One entry point that never throws                                                              | `parsing/parse-statement.ts`                          | Unexpected input returns `failed`; non-statements return `missingDetails`.                                                                                                                                        |
+| 3.6  | Reassemble wrapped descriptions and cross-page tables                                          | `statement-rows.ts`                                   | Repeated headers, footers and carried balances never create or drop transactions. Compare each row to expected dates, descriptions, amounts and debit or credit columns across page breaks. Flag incomplete rows. |
+| 3.7  | Classify EMI instalments, conversions, reversals, cashback, interest, fees and GST             | `utils/classify-transaction.ts`                       | Synthetic examples distinguish purchases from financing and adjustments. Unknown entries remain visible.                                                                                                          |
+| 3.8  | Reconcile the full billing ledger                                                              | `statements/utils/reconcile-statement.ts`             | Opening balance plus debits minus credits matches closing balance in paise when supplied. Verify available counts and subtotals. Block unexplained gaps and unsupported currencies.                               |
 
 ### Phase 4 — Review and save encrypted statements
 
@@ -416,16 +416,16 @@ agree. Keep the original bank totals separate from the app's net spend metric.
 | 7.10 | Check missing months, incomplete imports, refunds and zero spending                                                | Dashboard and detail screens                                              | Label partial data, show a retry or import action and keep unavailable months distinct from zero. No misleading comparisons or division by zero.                                |
 | 7.11 | Verify the analytics release                                                                                       | Mockups 14 through 20                                                     | Test light, dark, custom accent, accessible charts and large text. Confirm all entry points agree on totals after switching cards, months and accounts.                         |
 
-### Phase 8 — More banks
+### Phase 8 — Wider bank coverage
 
-Suggested order after Axis Bank: SBI Card, ICICI, RBL, IndusInd, American Express.
-Adjust to available synthetic layouts and user demand. Repeat the steps for each bank.
+No per-bank code. Test statements from more banks and add any label wording they use to `statement-labels.ts`.
+Suggested order: SBI Card, ICICI, HDFC, RBL, IndusInd, American Express.
 
-| Step | What                                   | Files                                 | Done when                                                                            |
-| ---- | -------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------ |
-| 8.1  | Build representative synthetic samples | Parser fixtures                       | Expected totals, row kinds, wrapped descriptions and variations are documented.      |
-| 8.2  | Add bank detection and parser          | `statements/parsers/<bank>.parser.ts` | Detect the layout without capturing other banks. Reject unsupported versions safely. |
-| 8.3  | Verify end to end                      | Import, history and analytics         | Totals match fixtures, duplicates are blocked and all earlier bank tests pass.       |
+| Step | What                                       | Files                         | Done when                                                                       |
+| ---- | ------------------------------------------ | ----------------------------- | ------------------------------------------------------------------------------- |
+| 8.1  | Build representative synthetic samples     | Parser fixtures               | Expected totals, row kinds, wrapped descriptions and variations are documented. |
+| 8.2  | Add missing label wording or a date format | `parsing/statement-labels.ts` | The bank's fixture reconciles and every earlier fixture still passes.           |
+| 8.3  | Verify end to end                          | Import, history and analytics | Totals match fixtures, duplicates are blocked and all earlier bank tests pass.  |
 
 ### Phase 9 — Optional Gmail discovery and reviewed import
 

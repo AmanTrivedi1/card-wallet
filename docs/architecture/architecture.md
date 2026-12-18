@@ -485,11 +485,12 @@ src/
 │   │   └── utils/                    # Card numbers, expiry, display and BIN prefill
 │   ├── profile/                      # Appearance sheet, hooks and messages
 │   ├── statements/
-│   │   ├── __tests__/                # Mirrors pdf/ and utils/, plus schemas
+│   │   ├── __tests__/                # Mirrors pdf/, parsing/ and utils/; fixtures/ holds synthetic statements
 │   │   ├── components/               # Import intro and status, file row, password sheet
 │   │   ├── hooks/                    # useStatementImport, useStatementFile, password form
+│   │   ├── parsing/                  # One generic parser: text lines, shared labels, summary and rows
 │   │   ├── pdf/                      # Hidden WebView host, bridge, extraction session
-│   │   └── utils/                    # statement-file.ts and validate-pdf.ts
+│   │   └── utils/                    # File checks, money, dates, classification, reconciliation
 │   └── vault/
 │       ├── __tests__/                # Schemas and security/
 │       ├── components/               # Recovery key display
@@ -560,7 +561,9 @@ passes them through `className` (e.g. `<Notice className="mt-4" />`).
 
 Each feature owns one `__tests__/` directory. Mirror the implementation's
 subfolders inside it. The shared `src/lib/` and `src/utils/` folders follow
-the same rule. Create a test folder when adding its first test.
+the same rule. Create a test folder when adding its first test. Jest runs only `*.test.ts(x)`
+files, so shared test data can live in `__tests__/fixtures/` and must be
+synthetic.
 
 | Implementation under `src/`                     | Test under `src/`                                              |
 | ----------------------------------------------- | -------------------------------------------------------------- |
@@ -810,7 +813,7 @@ not need to be open.
 
 ## 6.5 Importing a statement PDF
 
-Phases 1 and 2 of the [analytics plan](../features/analytics-plan.md). Credit
+Phases 1 to 3 of the [analytics plan](../features/analytics-plan.md). Credit
 card details open the import screen.
 
 ```mermaid
@@ -826,7 +829,9 @@ flowchart TD
     Sheet -->|Cancel| Wait["Show Enter password"]
     Locked -->|No| Read["Read positioned text page by page"]
     Read -->|Damaged, scanned, over 50 pages or 30 s| Failed["Show the reason"]
-    Read --> Done["Keep pages in memory and show the page count"]
+    Read --> Parse{"Known bank, details found and totals reconcile?"}
+    Parse -->|No| Reason["Show why the statement was not read"]
+    Parse -->|Yes| Done["Show period, card, transaction count and total due"]
 ```
 
 pdf.js runs in an invisible WebView built from `scripts/pdf-host/` by
@@ -841,6 +846,30 @@ now; storing the password comes in Phase 4. Leaving the screen, locking the
 vault or signing out unmounts it, which cancels the read, drops the extracted
 pages and deletes the cached copy. Only that app-cache copy is ever deleted.
 The screen and its password sheet block screenshots.
+
+Parsing is pure and runs on the extracted text in milliseconds. One generic
+parser reads every bank: there are no per-bank parsers.
+
+- `parsing/statement-labels.ts` lists the wording banks use for the same facts
+  (due date, total due, balance row columns). Supporting a bank that phrases
+  a label differently means adding one string there.
+- `statement-summary.ts` finds each label and reads its value inline, next to
+  it, or below it in the same column.
+- `statement-rows.ts` anchors a transaction on every line that starts with a
+  date. Other lines join the nearest anchor, so cells wrapped above or below
+  the date stay with their row. Column boundaries come from the table heading.
+- `parse-statement.ts` combines them, and any unexpected error becomes a
+  "failed" result instead of a crash.
+
+Amounts are whole paise and day-first dates are accepted in common formats.
+The balance summary is read either as one row of columns or as a list of
+labels with values. When the statement prints one, it must balance (opening + debits -
+credits = closing = total due) and the rows must add up to its debits and
+credits, so a dropped or misread row is caught. Without a balance row the
+statement is marked "unverified" and is checked by the person before saving,
+and any dated row that cannot be read stops the import instead of being skipped.
+The issuer name is for display only. Each row keeps its page and line, and the
+raw page text is dropped as soon as parsing finishes.
 
 ---
 

@@ -10,3 +10,18 @@ export const PDF_TRANSFER_CHUNK_LENGTH = 256 * 1024;
 export const PDF_EXTRACTION_TIMEOUT_MS = 30_000;
 export const PDF_HOST_ORIGIN = "https://pdf-host.invalid";
 export const MAX_STATEMENT_PASSWORD_LENGTH = 64;
+export const MAX_STATEMENT_TRANSACTIONS = 2_000;
+export const MAX_AMOUNT_PAISE = 100_000_000_000;
+export const TEXT_LINE_TOLERANCE = 2;
+export const TRANSACTION_KINDS = [
+  "purchase",
+  "refund",
+  "payment",
+  "fee",
+  "emi",
+  "cashback",
+  "interest",
+  "tax",
+  "reversal",
+  "unknown",
+] as const;

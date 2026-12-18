@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import type { PdfPage } from "@/features/statements/pdf/pdf.types";
+import { parseStatement } from "@/features/statements/parsing/parse-statement";
 import { usePdfExtractor } from "@/features/statements/pdf/use-pdf-extractor";
 import type { StatementPasswordValues } from "@/features/statements/statements.schemas";
-import type { StatementFile, StatementReadError } from "@/features/statements/statements.types";
+import type {
+  ParsedStatement,
+  StatementFile,
+  StatementImportError,
+} from "@/features/statements/statements.types";
 import { readStatementBase64 } from "@/features/statements/utils/statement-file";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { useStatementFile } from "./use-statement-file";
@@ -11,10 +15,15 @@ export type StatementImportState =
   | { step: "idle" }
   | { step: "reading"; file: StatementFile; page: number; pageCount: number }
   | { step: "locked"; file: StatementFile; isWrongPassword: boolean; isSheetOpen: boolean }
-  | { step: "extracted"; file: StatementFile; pages: PdfPage[]; shouldRememberPassword: boolean }
-  | { step: "failed"; file: StatementFile; error: StatementReadError };
+  | {
+      step: "parsed";
+      file: StatementFile;
+      statement: ParsedStatement;
+      shouldRememberPassword: boolean;
+    }
+  | { step: "failed"; file: StatementFile; error: StatementImportError };
 
-const RETRYABLE_ERRORS: readonly StatementReadError[] = [
+const RETRYABLE_ERRORS: readonly StatementImportError[] = [
   "unreadable",
   "timeout",
   "unavailable",
@@ -25,7 +34,7 @@ const RETRYABLE_ERRORS: readonly StatementReadError[] = [
  * Statement import screen: pick a PDF, unlock it and read its text on the device.
  * Passwords are passed straight to the PDF engine and never kept in state.
  * Leaving the screen, locking the vault or signing out unmounts it, which
- * cancels the read and drops every extracted page.
+ * cancels the read and drops the extracted text and parsed statement.
  */
 export function useStatementImport() {
   useSensitiveScreen();
@@ -73,14 +82,21 @@ export function useStatementImport() {
     }
 
     switch (result.status) {
-      case "done":
-        setState({
-          step: "extracted",
-          file,
-          pages: result.pages,
-          shouldRememberPassword: shouldRemember,
-        });
+      case "done": {
+        // Parsing is pure and takes milliseconds; the raw page text is dropped right after.
+        const parsed = parseStatement(result.pages);
+        setState(
+          parsed.ok
+            ? {
+                step: "parsed",
+                file,
+                statement: parsed.statement,
+                shouldRememberPassword: shouldRemember,
+              }
+            : { step: "failed", file, error: parsed.error },
+        );
         break;
+      }
       case "password":
         setState({
           step: "locked",

@@ -3,7 +3,7 @@ import {
   MAX_STATEMENT_PAGES,
   MAX_STATEMENT_PASSWORD_LENGTH,
 } from "./statements.constants";
-import type { StatementFileError, StatementReadError } from "./statements.types";
+import type { StatementFileError, StatementImportError } from "./statements.types";
 
 const MAX_FILE_MEGABYTES = MAX_STATEMENT_FILE_BYTES / (1024 * 1024);
 
@@ -20,9 +20,15 @@ export const STATEMENT_IMPORT_MESSAGES = {
   readingPage: (page: number, pageCount: number) => `Reading page ${page} of ${pageCount}…`,
   locked: "This PDF is password-protected.",
   enterPassword: "Enter password",
-  extracted: (pageCount: number) =>
-    `Unlocked and read ${pageCount} ${pageCount === 1 ? "page" : "pages"}.`,
-  nextHint: "Understanding transactions is coming next.",
+  parsed: (issuerName: string | null) =>
+    issuerName ? `${issuerName} statement read.` : "Statement read.",
+  parsedDetails: (period: string, lastFour: string, count: number) =>
+    `${period} · Card •• ${lastFour} · ${count} ${count === 1 ? "transaction" : "transactions"}`,
+  totalDue: (amount: string) => `Total due ${amount}`,
+  creditBalance: (amount: string) => `Credit balance ${amount}`,
+  statementDate: (date: string) => `Statement date ${date}`,
+  unverified: "This statement has no balance summary, so you'll check these numbers before saving.",
+  nextHint: "Reviewing and saving comes next.",
   tryAgain: "Try again",
   privacyNote: "PDFs are processed on this device.",
 } as const;
@@ -52,7 +58,7 @@ export const STATEMENT_FILE_ERROR_MESSAGES: Record<StatementFileError, string> =
   notPdf: "This file isn't a PDF. Choose the statement PDF from your bank.",
 };
 
-export const STATEMENT_READ_ERROR_MESSAGES: Record<StatementReadError, string> = {
+export const STATEMENT_IMPORT_ERROR_MESSAGES: Record<StatementImportError, string> = {
   unreadable: STATEMENT_FILE_ERROR_MESSAGES.unreadable,
   damaged: "This PDF looks damaged. Download it again from your email.",
   tooManyPages: `This PDF has more than ${MAX_STATEMENT_PAGES} pages. Choose a monthly statement.`,
@@ -61,4 +67,12 @@ export const STATEMENT_READ_ERROR_MESSAGES: Record<StatementReadError, string> =
   timeout: "Reading this PDF took too long. Try again.",
   unavailable: "The PDF reader couldn't start. Close this screen and try again.",
   failed: "We couldn't read this PDF. Try again or choose another file.",
+  missingDetails:
+    "This doesn't look like a credit card statement: we couldn't find its due date, total due or card number.",
+  invalidDetails: "Some dates or amounts in this statement don't look right, so we stopped here.",
+  unreconciled:
+    "The transactions don't add up to the statement totals, so we stopped to avoid wrong numbers.",
+  unreadableRows:
+    "Some transactions in this statement couldn't be read, so we stopped to avoid missing any.",
+  tooManyTransactions: "This statement has too many transactions to read here.",
 };

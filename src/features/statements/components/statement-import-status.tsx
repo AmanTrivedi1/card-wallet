@@ -3,9 +3,10 @@ import { Notice } from "@/components/ui/notice";
 import type { StatementImportState } from "@/features/statements/hooks/use-statement-import";
 import {
   STATEMENT_IMPORT_MESSAGES,
-  STATEMENT_READ_ERROR_MESSAGES,
+  STATEMENT_IMPORT_ERROR_MESSAGES,
 } from "@/features/statements/statements.messages";
 import { useTheme } from "@/theme/use-theme";
+import { StatementParsedSummary } from "./statement-parsed-summary";
 
 export type StatementImportStatusProps = {
   state: Exclude<StatementImportState, { step: "idle" }>;
@@ -32,19 +33,9 @@ export function StatementImportStatus({ state }: StatementImportStatusProps) {
           {STATEMENT_IMPORT_MESSAGES.locked}
         </Text>
       );
-    case "extracted":
-      return (
-        <View className="gap-2">
-          <Notice
-            variant="success"
-            message={STATEMENT_IMPORT_MESSAGES.extracted(state.pages.length)}
-          />
-          <Text className="font-body text-caption text-muted-foreground">
-            {STATEMENT_IMPORT_MESSAGES.nextHint}
-          </Text>
-        </View>
-      );
+    case "parsed":
+      return <StatementParsedSummary statement={state.statement} />;
     case "failed":
-      return <Notice message={STATEMENT_READ_ERROR_MESSAGES[state.error]} />;
+      return <Notice message={STATEMENT_IMPORT_ERROR_MESSAGES[state.error]} />;
   }
 }
