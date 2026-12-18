@@ -1,5 +1,12 @@
 This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 
+## Card Wallet coding standard
+
+Before writing, editing or reviewing any code in this repository, read and follow
+[best-practices.md](.agents/skills/card-wallet-coding/best-practices.md).
+Apply the relevant rules to the task and check the final diff against them.
+This includes tests, configuration, scripts, migrations and Edge Functions.
+
 ## Expo has changed — do not trust your training data
 
 Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
@@ -36,6 +43,6 @@ Docs: https://docs.expo.dev/eas/index.md
 
 ## Rules
 
-- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
+- Treat `ios/` and `android/` as generated even when present. Configure native behavior in `app.json` and config plugins.
+- Use EAS cloud builds for Android. Do not build locally on Windows. Test native modules in a compatible development build. Only start builds or publish OTA updates when requested.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
