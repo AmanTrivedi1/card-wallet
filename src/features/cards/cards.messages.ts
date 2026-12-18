@@ -117,6 +117,7 @@ export const CARD_DETAILS_MESSAGES = {
   reminderOn: (days: number) => `${days} ${days === 1 ? "day" : "days"} before`,
   dueDay: (ordinal: string) => `${ordinal} of every month`,
   editCard: "Edit card",
+  importStatement: "Import statement",
   removeCard: "Remove card",
   removeTitleStart: "remove this ",
   removeTitleAccent: "card",

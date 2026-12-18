@@ -430,11 +430,13 @@ src/
 │   │   │   ├── home.tsx              # Cards: greeting, stats, card list or empty state
 │   │   │   ├── bills.tsx             # Bill dates: upcoming bills, reminder note
 │   │   │   └── profile.tsx           # Name, email, lock vault, auto-lock, log out
-│   │   └── cards/
-│   │       ├── add.tsx               # Add a card and live preview
-│   │       ├── saved.tsx             # Saved-card confirmation
-│   │       ├── [cardId].tsx          # Card details: reveal, copy, edit, remove
-│   │       └── edit/[cardId].tsx     # Edit card (same form as Add card)
+│   │   ├── cards/
+│   │   │   ├── add.tsx               # Add a card and live preview
+│   │   │   ├── saved.tsx             # Saved-card confirmation
+│   │   │   ├── [cardId].tsx          # Card details: reveal, copy, edit, import statement, remove
+│   │   │   └── edit/[cardId].tsx     # Edit card (same form as Add card)
+│   │   └── statements/
+│   │       └── import.tsx            # Pick and check a statement PDF
 │   ├── (auth)/                       # Signed-out screens (guarded)
 │   ├── _layout.tsx                   # Fonts, splash, providers, route guards
 │   ├── callback.tsx                  # Email link landing (unguarded)
@@ -482,6 +484,11 @@ src/
 │   │   ├── services/                 # cards.service.ts and bin-lookup.service.ts
 │   │   └── utils/                    # Card numbers, expiry, display and BIN prefill
 │   ├── profile/                      # Appearance sheet, hooks and messages
+│   ├── statements/
+│   │   ├── __tests__/                # Mirrors utils/
+│   │   ├── components/               # Import intro, selected file row, privacy note
+│   │   ├── hooks/                    # useStatementFile: pick, check, clean up
+│   │   └── utils/                    # pick-statement-file.ts and validate-pdf.ts
 │   └── vault/
 │       ├── __tests__/                # Schemas and security/
 │       ├── components/               # Recovery key display
@@ -572,6 +579,8 @@ Routes compose feature components and hooks. Shared UI and utilities stay
 independent of features. The vault uses the authenticated session. Cards use
 the vault for encryption. Bills read saved cards and provide due dates to
 the wallet. Keep scheduling in bills and card persistence in cards.
+Statements import credit card statement PDFs on the device and may read
+cards, never the other way around.
 
 ---
 
@@ -797,6 +806,24 @@ Due days beyond the end of a short month fall on its last day. Alerts
 use 10:00 local time on the due date minus the selected lead time.
 `useBillReminderSync` runs in the signed-in layout, so the Bills tab does
 not need to be open.
+
+## 6.5 Importing a statement PDF
+
+Phase 1 of the [analytics plan](../features/analytics-plan.md). Credit card
+details open the import screen.
+
+```mermaid
+flowchart TD
+    Pick["Choose PDF"] --> Picker["System picker copies one PDF into the app cache"]
+    Picker -->|Cancelled| Keep["Keep current selection"]
+    Picker --> Check{"Real size 1 byte to 20 MB and %PDF- header in first 1 KB?"}
+    Check -->|No| Reject["Delete the copy and show the reason"]
+    Check -->|Yes| Ready["Show file name and size"]
+    Ready -->|Choose another, leave screen, lock or sign out| Clean["Delete the cached copy"]
+```
+
+Only the app-cache copy is ever deleted; the user's original file is never
+touched. The screen blocks screenshots. Unlocking and reading come in Phase 2.
 
 ---
 

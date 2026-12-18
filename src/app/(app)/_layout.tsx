@@ -45,6 +45,7 @@ export default function AppLayout() {
         <Stack.Screen name="cards/saved" />
         <Stack.Screen name="cards/[cardId]" />
         <Stack.Screen name="cards/edit/[cardId]" />
+        <Stack.Screen name="statements/import" />
       </Stack.Protected>
     </Stack>
   );

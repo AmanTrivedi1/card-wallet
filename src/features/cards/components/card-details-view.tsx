@@ -1,4 +1,4 @@
-import { Eye, EyeOff, Pencil, Trash2 } from "lucide-react-native";
+import { Eye, EyeOff, FileUp, Pencil, Trash2 } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
@@ -32,6 +32,7 @@ export function CardDetailsView({ card, details }: CardDetailsViewProps) {
     copiedField,
     error,
     openEdit,
+    openStatementImport,
     isRemoveOpen,
     openRemove,
     closeRemove,
@@ -148,6 +149,14 @@ export function CardDetailsView({ card, details }: CardDetailsViewProps) {
       </View>
 
       <View className="mt-6 gap-3 pb-2">
+        {card.cardType === "credit" ? (
+          <Button
+            variant="secondary"
+            icon={FileUp}
+            title={CARD_DETAILS_MESSAGES.importStatement}
+            onPress={openStatementImport}
+          />
+        ) : null}
         <Button
           variant="secondary"
           icon={Pencil}

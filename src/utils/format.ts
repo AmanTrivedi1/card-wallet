@@ -1,4 +1,3 @@
-/** "Good morning" / "Good afternoon" / "Good evening" for the given time. */
 export function getGreeting(now = new Date()): string {
   const hour = now.getHours();
   if (hour < 12) {
@@ -7,12 +6,24 @@ export function getGreeting(now = new Date()): string {
   return hour < 17 ? "Good afternoon" : "Good evening";
 }
 
-/** First word of a full name: "Aman Sharma" → "Aman". */
+const BYTES_PER_KILOBYTE = 1024;
+
+export function formatFileSize(bytes: number): string {
+  if (bytes < BYTES_PER_KILOBYTE) {
+    return `${bytes} B`;
+  }
+
+  const kilobytes = bytes / BYTES_PER_KILOBYTE;
+
+  return kilobytes < BYTES_PER_KILOBYTE
+    ? `${kilobytes.toFixed(1)} KB`
+    : `${(kilobytes / BYTES_PER_KILOBYTE).toFixed(1)} MB`;
+}
+
 export function getFirstName(fullName: string): string {
   return fullName.trim().split(/\s+/)[0] ?? "";
 }
 
-/** Up to two initials: "Aman Sharma" → "AS", "Aman" → "A". */
 export function getInitials(fullName: string): string {
   return fullName
     .trim()

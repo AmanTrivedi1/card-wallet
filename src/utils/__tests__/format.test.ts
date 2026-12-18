@@ -1,4 +1,4 @@
-import { getFirstName, getGreeting, getInitials } from "@/utils/format";
+import { formatFileSize, getFirstName, getGreeting, getInitials } from "@/utils/format";
 
 describe("getGreeting", () => {
   it.each([
@@ -23,5 +23,17 @@ describe("names", () => {
     expect(getInitials("Aman Kumar Sharma")).toBe("AK");
     expect(getInitials("Aman")).toBe("A");
     expect(getInitials("  ")).toBe("");
+  });
+});
+
+describe("formatFileSize", () => {
+  it.each([
+    [0, "0 B"],
+    [512, "512 B"],
+    [1024, "1.0 KB"],
+    [179_098, "174.9 KB"],
+    [2 * 1024 * 1024, "2.0 MB"],
+  ])("formats %i bytes as %s", (bytes, label) => {
+    expect(formatFileSize(bytes)).toBe(label);
   });
 });
