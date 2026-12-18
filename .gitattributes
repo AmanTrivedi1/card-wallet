@@ -4,3 +4,4 @@
 *.png binary
 *.jpg binary
 *.ttf binary
+src/features/statements/pdf/pdf-host.generated.ts linguist-generated=true -diff

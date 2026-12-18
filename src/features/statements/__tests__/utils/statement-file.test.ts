@@ -2,7 +2,8 @@ import { getDocumentAsync } from "expo-document-picker";
 import {
   discardStatementFile,
   pickStatementFile,
-} from "@/features/statements/utils/pick-statement-file";
+  readStatementBase64,
+} from "@/features/statements/utils/statement-file";
 
 const mockExisting = new Set<string>();
 const mockDelete = jest.fn();
@@ -23,6 +24,10 @@ jest.mock("expo-file-system", () => ({
 
     delete() {
       mockDelete(this.mockUri);
+    }
+
+    async base64() {
+      return `base64:${this.mockUri}`;
     }
   },
 }));
@@ -92,5 +97,13 @@ describe("discardStatementFile", () => {
       throw new Error("busy");
     });
     expect(() => discardStatementFile({ uri: cachedUri, name: "statement.pdf" })).not.toThrow();
+  });
+});
+
+describe("readStatementBase64", () => {
+  it("reads the cached copy as base64", async () => {
+    await expect(readStatementBase64({ uri: cachedUri, name: "statement.pdf" })).resolves.toBe(
+      `base64:${cachedUri}`,
+    );
   });
 });

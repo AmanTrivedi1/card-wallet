@@ -1,3 +1,5 @@
+import type { PdfExtractionError } from "./pdf/pdf.types";
+
 export type PickedStatementFile = {
   uri: string;
   name: string;
@@ -11,3 +13,5 @@ export type StatementFileError = "pickerFailed" | "unreadable" | "empty" | "tooL
 
 export type StatementFileCheck =
   { ok: true; file: StatementFile } | { ok: false; error: StatementFileError };
+
+export type StatementReadError = PdfExtractionError | "unreadable";

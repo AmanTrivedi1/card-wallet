@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from "react";
-import { Modal, Pressable, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export type BottomSheetProps = PropsWithChildren<{
@@ -20,7 +20,7 @@ export function BottomSheet({ isOpen, onClose, children }: BottomSheetProps) {
       navigationBarTranslucent
       onRequestClose={onClose}
     >
-      <View className="flex-1 justify-end">
+      <KeyboardAvoidingView behavior="padding" className="flex-1 justify-end">
         <Pressable
           accessibilityLabel="Close"
           accessibilityRole="button"
@@ -34,7 +34,7 @@ export function BottomSheet({ isOpen, onClose, children }: BottomSheetProps) {
           <View className="mb-6 h-1 w-10 self-center rounded-full bg-border-strong" />
           {children}
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

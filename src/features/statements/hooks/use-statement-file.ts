@@ -8,17 +8,16 @@ import type {
 import {
   discardStatementFile,
   pickStatementFile,
-} from "@/features/statements/utils/pick-statement-file";
+} from "@/features/statements/utils/statement-file";
 import { validatePdfFile } from "@/features/statements/utils/validate-pdf";
-import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 
 /**
  * Picks and checks one statement PDF. The cached copy lives only while the
  * screen is open: it is deleted when replaced, rejected or on unmount, which
  * also covers vault lock and sign-out because both unmount the screen.
+ * `chooseFile` resolves with the newly accepted file, or `null`.
  */
 export function useStatementFile() {
-  useSensitiveScreen();
   const [file, setFile] = useState<StatementFile | null>(null);
   const [error, setError] = useState<StatementFileError>();
   const [isBusy, setIsBusy] = useState(false);
@@ -47,7 +46,7 @@ export function useStatementFile() {
     setFile(next);
   };
 
-  const checkPicked = async (picked: PickedStatementFile) => {
+  const checkPicked = async (picked: PickedStatementFile): Promise<StatementFile | null> => {
     const check = await validatePdfFile(picked);
 
     if (!check.ok || !isMountedRef.current) {
@@ -55,19 +54,21 @@ export function useStatementFile() {
     }
 
     if (!isMountedRef.current) {
-      return;
+      return null;
     }
 
-    if (check.ok) {
-      keepFile(check.file);
-    } else {
+    if (!check.ok) {
       setError(check.error);
+      return null;
     }
+
+    keepFile(check.file);
+    return check.file;
   };
 
-  const chooseFile = async () => {
+  const chooseFile = async (): Promise<StatementFile | null> => {
     if (isBusyRef.current) {
-      return;
+      return null;
     }
 
     isBusyRef.current = true;
@@ -76,13 +77,12 @@ export function useStatementFile() {
 
     try {
       const picked = await pickStatementFile();
-      if (picked) {
-        await checkPicked(picked);
-      }
+      return picked ? await checkPicked(picked) : null;
     } catch {
       if (isMountedRef.current) {
         setError("pickerFailed");
       }
+      return null;
     } finally {
       isBusyRef.current = false;
       if (isMountedRef.current) {
@@ -95,7 +95,7 @@ export function useStatementFile() {
     file,
     error: error ? STATEMENT_FILE_ERROR_MESSAGES[error] : undefined,
     isBusy,
-    chooseFile: () => void chooseFile(),
+    chooseFile,
   };
 }
 

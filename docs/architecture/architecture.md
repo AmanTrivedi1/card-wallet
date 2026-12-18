@@ -485,10 +485,11 @@ src/
 │   │   └── utils/                    # Card numbers, expiry, display and BIN prefill
 │   ├── profile/                      # Appearance sheet, hooks and messages
 │   ├── statements/
-│   │   ├── __tests__/                # Mirrors utils/
-│   │   ├── components/               # Import intro, selected file row, privacy note
-│   │   ├── hooks/                    # useStatementFile: pick, check, clean up
-│   │   └── utils/                    # pick-statement-file.ts and validate-pdf.ts
+│   │   ├── __tests__/                # Mirrors pdf/ and utils/, plus schemas
+│   │   ├── components/               # Import intro and status, file row, password sheet
+│   │   ├── hooks/                    # useStatementImport, useStatementFile, password form
+│   │   ├── pdf/                      # Hidden WebView host, bridge, extraction session
+│   │   └── utils/                    # statement-file.ts and validate-pdf.ts
 │   └── vault/
 │       ├── __tests__/                # Schemas and security/
 │       ├── components/               # Recovery key display
@@ -809,8 +810,8 @@ not need to be open.
 
 ## 6.5 Importing a statement PDF
 
-Phase 1 of the [analytics plan](../features/analytics-plan.md). Credit card
-details open the import screen.
+Phases 1 and 2 of the [analytics plan](../features/analytics-plan.md). Credit
+card details open the import screen.
 
 ```mermaid
 flowchart TD
@@ -818,12 +819,28 @@ flowchart TD
     Picker -->|Cancelled| Keep["Keep current selection"]
     Picker --> Check{"Real size 1 byte to 20 MB and %PDF- header in first 1 KB?"}
     Check -->|No| Reject["Delete the copy and show the reason"]
-    Check -->|Yes| Ready["Show file name and size"]
-    Ready -->|Choose another, leave screen, lock or sign out| Clean["Delete the cached copy"]
+    Check -->|Yes| Send["Send the bytes to the hidden pdf.js page"]
+    Send --> Locked{"Password needed or wrong?"}
+    Locked -->|Yes| Sheet["Password sheet"]
+    Sheet -->|Unlock| Send
+    Sheet -->|Cancel| Wait["Show Enter password"]
+    Locked -->|No| Read["Read positioned text page by page"]
+    Read -->|Damaged, scanned, over 50 pages or 30 s| Failed["Show the reason"]
+    Read --> Done["Keep pages in memory and show the page count"]
 ```
 
-Only the app-cache copy is ever deleted; the user's original file is never
-touched. The screen blocks screenshots. Unlocking and reading come in Phase 2.
+pdf.js runs in an invisible WebView built from `scripts/pdf-host/` by
+`npm run build:pdf-host` into `pdf/pdf-host.generated.ts`. Its page policy
+blocks all network access, navigation is limited to the page itself, and
+storage, cookies and new windows are off. Messages in both directions are
+size-checked and validated, and replies from older jobs are ignored.
+
+The password goes straight to pdf.js and is cleared from the form at once; it
+is never kept in state or logged. "Remember in my vault" is only recorded for
+now; storing the password comes in Phase 4. Leaving the screen, locking the
+vault or signing out unmounts it, which cancels the read, drops the extracted
+pages and deletes the cached copy. Only that app-cache copy is ever deleted.
+The screen and its password sheet block screenshots.
 
 ---
 

@@ -19,6 +19,11 @@ export async function pickStatementFile(): Promise<PickedStatementFile | null> {
   return asset ? { uri: asset.uri, name: asset.name } : null;
 }
 
+/** Reads the checked file for the PDF engine. The copy stays local to the device. */
+export function readStatementBase64(file: PickedStatementFile): Promise<string> {
+  return new File(file.uri).base64();
+}
+
 /** Deletes the app's cached copy. Never touches files outside the app cache. */
 export function discardStatementFile(file: PickedStatementFile) {
   if (!file.uri.startsWith(Paths.cache.uri)) {

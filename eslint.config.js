@@ -8,7 +8,14 @@ module.exports = defineConfig([
   // Turns off style rules that Prettier handles.
   prettierConfig,
   {
-    ignores: ["dist/*", ".expo/*", "android/*", "ios/*", "supabase/functions/*"],
+    ignores: [
+      "dist/*",
+      ".expo/*",
+      "android/*",
+      "ios/*",
+      "supabase/functions/*",
+      "src/features/statements/pdf/pdf-host.generated.ts",
+    ],
   },
   {
     rules: {

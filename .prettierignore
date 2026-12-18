@@ -8,3 +8,6 @@ package-lock.json
 expo-env.d.ts
 nativewind-env.d.ts
 supabase/.temp/
+
+# Generated pdf.js host page (npm run build:pdf-host)
+src/features/statements/pdf/pdf-host.generated.ts
