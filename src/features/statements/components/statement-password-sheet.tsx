@@ -17,7 +17,7 @@ import { StatementFileRow } from "./statement-file-row";
 export type StatementPasswordSheetProps = {
   isOpen: boolean;
   file: StatementFile;
-  isWrongPassword: boolean;
+  errorMessage: string | null;
   onUnlock: (values: StatementPasswordValues) => void;
   onCancel: () => void;
 };
@@ -25,7 +25,7 @@ export type StatementPasswordSheetProps = {
 export function StatementPasswordSheet({
   isOpen,
   file,
-  isWrongPassword,
+  errorMessage,
   onUnlock,
   onCancel,
 }: StatementPasswordSheetProps) {
@@ -48,9 +48,7 @@ export function StatementPasswordSheet({
       </Text>
 
       <StatementFileRow className="mt-5" file={file} />
-      {isWrongPassword ? (
-        <Notice className="mt-4" message={STATEMENT_PASSWORD_MESSAGES.wrongPassword} />
-      ) : null}
+      {errorMessage ? <Notice className="mt-4" message={errorMessage} /> : null}
 
       <View className="mt-5">
         <FormField

@@ -1,0 +1,22 @@
+import {
+  decryptStatementPassword,
+  toStatementSettingsRow,
+} from "@/features/statements/services/statement-settings.service";
+import { generateVaultKey, VaultDecryptError } from "@/features/vault/security/vault-crypto";
+
+jest.mock("@/lib/supabase", () => ({}));
+
+describe("statement password settings", () => {
+  it("stores the password only encrypted and decrypts it with the same vault key", () => {
+    const vaultKey = generateVaultKey();
+    const row = toStatementSettingsRow(vaultKey, "user-1", "card-1", "SAMP1234");
+    const encrypted = { ciphertext: row.encrypted_payload, nonce: row.payload_nonce };
+
+    expect(JSON.stringify(row)).not.toContain("SAMP1234");
+    expect(row).toMatchObject({ user_id: "user-1", card_id: "card-1" });
+    expect(decryptStatementPassword(vaultKey, encrypted)).toBe("SAMP1234");
+    expect(() => decryptStatementPassword(generateVaultKey(), encrypted)).toThrow(
+      VaultDecryptError,
+    );
+  });
+});

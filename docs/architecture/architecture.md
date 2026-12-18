@@ -847,6 +847,23 @@ vault or signing out unmounts it, which cancels the read, drops the extracted
 pages and deletes the cached copy. Only that app-cache copy is ever deleted.
 The screen and its password sheet block screenshots.
 
+**Review and save (Phase 4).** A parsed statement opens the review in the same
+screen, so nothing sensitive travels through navigation. Credit cards whose
+last four digits match are offered; the card the import was opened from is
+pre-selected only if it matches. Warnings (another card, another bank, changed
+due day, unverified, unclassified credits) never block. Net spend is purchases
+minus refunds, from `utils/statement-spend.ts`, kept apart from the bank totals.
+
+Saving happens only on confirmation. Each attempt checks the server first: the
+same PDF on this card is "already saved", the same period asks to replace (one
+atomic update guarded by `revision`), and an overlapping period is refused.
+Network failures retry after 2, 10 and 30 seconds while the screen stays open,
+then offer Try again; permission and database errors are not retried. A
+password typed with "Remember in my vault" stays in memory until the statement
+is saved, then is stored for that card; if that fails, only the password write
+is retried. Imports opened from a card try only that card's saved password, and
+card details can forget it.
+
 Parsing is pure and runs on the extracted text in milliseconds. One generic
 parser reads every bank: there are no per-bank parsers.
 
@@ -940,6 +957,26 @@ Unencrypted columns hold only what the list, bill and reminder screens need with
 | fetched_at  | timestamptz | When the lookup was made                  |
 
 Readable by signed-in users, written only by the `bin-lookup` Edge Function. A BIN identifies a bank, not a person or card.
+
+### `statements`
+
+| Column                                | Type    | Purpose                                                         |
+| ------------------------------------- | ------- | --------------------------------------------------------------- |
+| id, user_id, card_id                  | uuid    | Owner and card; `(user_id, card_id)` references `payment_cards` |
+| period_start, period_end              | date    | Statement period (start is null when the PDF prints none)       |
+| statement_date, due_date              | date    | Readable dates for history and reminders                        |
+| fingerprint                           | text    | HMAC of the PDF under a key derived from the vault key          |
+| encrypted_payload, payload_nonce      | text    | AES-256-GCM: totals, balance row, verification, transactions    |
+| key_version, schema_version, revision | integer | Encryption versions; revision guards replacements               |
+
+Unique per `(user_id, fingerprint)` and `(card_id, period_end)`. Removing a card
+removes its statements. RLS limits every operation to the owner.
+
+### `card_statement_settings`
+
+One row per card with the statement password the person chose to remember,
+encrypted in `encrypted_payload`. Same ownership reference, cascade and RLS as
+`statements`.
 
 ### Card preview and editing
 

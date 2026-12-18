@@ -5,7 +5,6 @@ import {
   type StatementPasswordValues,
 } from "@/features/statements/statements.schemas";
 
-/** The typed password is cleared as soon as it is handed over or the sheet is cancelled. */
 export function useStatementPasswordForm(onUnlock: (values: StatementPasswordValues) => void) {
   const form = useForm<StatementPasswordValues>({
     resolver: zodResolver(statementPasswordSchema),

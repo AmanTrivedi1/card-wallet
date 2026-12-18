@@ -1,0 +1,45 @@
+import { Text, View } from "react-native";
+import { FieldLabel } from "@/components/ui/field-label";
+import { STATEMENT_REVIEW_MESSAGES } from "@/features/statements/statements.messages";
+import { formatPaise } from "@/features/statements/utils/money";
+import type { StatementSpend } from "@/features/statements/utils/statement-spend";
+import { cn } from "@/utils/cn";
+
+export type StatementSpendCardProps = {
+  spend: StatementSpend;
+  className?: string;
+};
+
+export function StatementSpendCard({ spend, className }: StatementSpendCardProps) {
+  return (
+    <View className={cn("rounded-xl border border-border bg-card p-5", className)}>
+      <FieldLabel label={STATEMENT_REVIEW_MESSAGES.netSpend} />
+      <Text className="mt-2 font-display text-display-md tracking-display text-foreground">
+        {formatPaise(spend.netSpendPaise)}
+      </Text>
+
+      <View className="mt-4 gap-2.5 border-t border-border pt-4">
+        <View className="flex-row justify-between">
+          <Text className="font-body text-md text-foreground">
+            {STATEMENT_REVIEW_MESSAGES.purchases}
+          </Text>
+          <Text className="font-body-medium text-md text-foreground">
+            {formatPaise(spend.purchasesPaise)}
+          </Text>
+        </View>
+        <View className="flex-row justify-between">
+          <Text className="font-body text-md text-foreground">
+            {STATEMENT_REVIEW_MESSAGES.refunds}
+          </Text>
+          <Text className="font-body-medium text-md text-foreground">
+            {spend.refundsPaise > 0 ? `−${formatPaise(spend.refundsPaise)}` : formatPaise(0)}
+          </Text>
+        </View>
+      </View>
+
+      <Text className="mt-4 border-t border-border pt-3 font-body text-caption text-muted-foreground">
+        {STATEMENT_REVIEW_MESSAGES.paymentsExcluded}
+      </Text>
+    </View>
+  );
+}

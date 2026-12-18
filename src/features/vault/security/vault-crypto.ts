@@ -1,17 +1,6 @@
 import QuickCrypto from "react-native-quick-crypto";
 import type { EncryptedData, KdfParams } from "@/features/vault/vault.types";
 
-/*
- * The vault's cryptography, built only on reviewed primitives from
- * react-native-quick-crypto (native OpenSSL; Node's crypto in tests):
- *
- * - Argon2id turns the user's passphrase into a key-encryption key (KEK).
- * - AES-256-GCM encrypts data and "wraps" (encrypts) the random vault key.
- * - HKDF-SHA256 turns the high-entropy recovery key into a second KEK.
- *
- * See docs/architecture/architecture.md §8.1. Never add homemade crypto here.
- */
-
 const { Buffer } = QuickCrypto;
 
 export const KDF_ID = "argon2id-v1";
@@ -149,6 +138,16 @@ export function unwrapKey(keyEncryptionKey: Uint8Array, wrapped: EncryptedData):
     throw new VaultDecryptError();
   }
   return vaultKey;
+}
+
+export function deriveSubkey(vaultKey: Uint8Array, purpose: string): Uint8Array {
+  return new Uint8Array(
+    QuickCrypto.hkdfSync("sha256", Buffer.from(vaultKey), Buffer.alloc(0), purpose, KEY_BYTES),
+  );
+}
+
+export function keyedHash(key: Uint8Array, text: string): string {
+  return QuickCrypto.createHmac("sha256", Buffer.from(key)).update(text, "utf8").digest("hex");
 }
 
 export const encodeKey = toBase64;

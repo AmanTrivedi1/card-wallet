@@ -3,7 +3,7 @@ import {
   MAX_STATEMENT_PAGES,
   MAX_STATEMENT_PASSWORD_LENGTH,
 } from "./statements.constants";
-import type { StatementFileError, StatementImportError } from "./statements.types";
+import type { StatementFileError, StatementImportError, TransactionKind } from "./statements.types";
 
 const MAX_FILE_MEGABYTES = MAX_STATEMENT_FILE_BYTES / (1024 * 1024);
 
@@ -20,15 +20,6 @@ export const STATEMENT_IMPORT_MESSAGES = {
   readingPage: (page: number, pageCount: number) => `Reading page ${page} of ${pageCount}…`,
   locked: "This PDF is password-protected.",
   enterPassword: "Enter password",
-  parsed: (issuerName: string | null) =>
-    issuerName ? `${issuerName} statement read.` : "Statement read.",
-  parsedDetails: (period: string, lastFour: string, count: number) =>
-    `${period} · Card •• ${lastFour} · ${count} ${count === 1 ? "transaction" : "transactions"}`,
-  totalDue: (amount: string) => `Total due ${amount}`,
-  creditBalance: (amount: string) => `Credit balance ${amount}`,
-  statementDate: (date: string) => `Statement date ${date}`,
-  unverified: "This statement has no balance summary, so you'll check these numbers before saving.",
-  nextHint: "Reviewing and saving comes next.",
   tryAgain: "Try again",
   privacyNote: "PDFs are processed on this device.",
 } as const;
@@ -39,6 +30,7 @@ export const STATEMENT_PASSWORD_MESSAGES = {
   passwordLabel: "PDF password",
   passwordPlaceholder: "Statement password",
   wrongPassword: "That password didn't work. Check it and try again.",
+  savedPasswordWrong: "Your saved password didn't open this PDF. Enter the current one.",
   remember: "Remember in my vault",
   rememberHint: "Use this password for future statements from this card.",
   unlock: "Unlock PDF",
@@ -76,3 +68,84 @@ export const STATEMENT_IMPORT_ERROR_MESSAGES: Record<StatementImportError, strin
     "Some transactions in this statement couldn't be read, so we stopped to avoid missing any.",
   tooManyTransactions: "This statement has too many transactions to read here.",
 };
+
+export const STATEMENT_REVIEW_MESSAGES = {
+  titleStart: "review ",
+  titleAccent: "statement",
+  chooseCard: "Choose a card",
+  chooseCardHint: (lastFour: string) => `Statement for a card ending •• ${lastFour}`,
+  changeCard: "Change card",
+  pickerTitleStart: "choose ",
+  pickerTitleAccent: "card",
+  pickerBody: (lastFour: string) => `Credit cards in your vault ending •• ${lastFour}.`,
+  noMatchingCard: (lastFour: string) =>
+    `No credit card in your vault ends in •• ${lastFour}. Add it first, then import again.`,
+  addCard: "Add card",
+  netSpend: "Net spend",
+  purchases: "Purchases",
+  refunds: "Refunds",
+  paymentsExcluded: "Card payments excluded",
+  transactions: "Transactions",
+  viewAll: (count: number) => `View all ${count}`,
+  showFewer: "Show fewer",
+  importTransactions: (count: number) =>
+    `Import ${count} ${count === 1 ? "transaction" : "transactions"}`,
+  saved: "Statement saved to your vault.",
+  replaced: "Saved statement replaced.",
+  alreadySaved: "This statement is already saved.",
+  passwordSaving: "Saving the password to your vault…",
+  passwordSaved: "Password saved for this card's future statements.",
+  passwordFailed: "The statement is saved, but the password couldn't be saved.",
+  retryPassword: "Save password again",
+  done: "Done",
+  tryAgain: "Try again",
+  replaceTitleStart: "replace saved ",
+  replaceTitleAccent: "statement",
+  replaceTitleEnd: "?",
+  replaceBody: (period: string) =>
+    `A statement for ${period} is already saved for this card. Replace it with this one?`,
+  replaceConfirm: "Replace",
+  replaceCancel: "Keep saved one",
+} as const;
+
+export const STATEMENT_WARNING_MESSAGES = {
+  cardMismatch: "This statement is for a different card than the one you opened.",
+  issuerMismatch: "The bank on this statement differs from the card's bank.",
+  dueDayChanged: "The due date differs from this card's bill day.",
+  unverified: "This statement has no balance summary, so check the numbers before saving.",
+  unclassified: "Some credits couldn't be classified and aren't counted as refunds.",
+} as const;
+
+export const STATEMENT_SAVE_ERROR_MESSAGES = {
+  network: "We couldn't reach your vault. Check your connection and try again.",
+  overlap: "Another saved statement for this card covers part of this period.",
+  savedOnAnotherCard: "This PDF is already saved for a different card.",
+  stale: "The saved statement changed meanwhile. Review it again before replacing.",
+  failed: "We couldn't save this statement. Try again.",
+} as const;
+
+export const TRANSACTION_KIND_LABELS: Record<TransactionKind, string> = {
+  purchase: "Purchase",
+  refund: "Refund",
+  payment: "Payment",
+  fee: "Fee",
+  emi: "EMI",
+  cashback: "Cashback",
+  interest: "Interest",
+  tax: "Tax",
+  reversal: "Reversal",
+  unknown: "Unclassified",
+};
+
+export const STATEMENT_PASSWORD_SETTING_MESSAGES = {
+  label: "Statement password",
+  saved: "Saved",
+  forget: "Forget",
+  forgetTitleStart: "forget statement ",
+  forgetTitleAccent: "password",
+  forgetTitleEnd: "?",
+  forgetBody: "You'll be asked for the PDF password next time you import a statement.",
+  forgetConfirm: "Forget",
+  cancel: "Cancel",
+  forgetFailed: "We couldn't forget the password. Check your connection and try again.",
+} as const;

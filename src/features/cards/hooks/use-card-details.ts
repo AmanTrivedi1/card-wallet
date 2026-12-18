@@ -87,7 +87,7 @@ export function useCardDetails(cardId: string) {
     copiedField: copied && copied.cardId === cardId ? copied.field : null,
     error: actionError ?? copyError,
     openEdit: () => router.push({ pathname: "/cards/edit/[cardId]", params: { cardId } }),
-    openStatementImport: () => router.push("/statements/import"),
+    openStatementImport: () => router.push({ pathname: "/statements/import", params: { cardId } }),
     isRemoveOpen,
     openRemove: () => setIsRemoveOpen(true),
     closeRemove: () => setIsRemoveOpen(false),

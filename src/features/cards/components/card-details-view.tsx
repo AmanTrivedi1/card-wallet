@@ -1,4 +1,5 @@
 import { Eye, EyeOff, FileUp, Pencil, Trash2 } from "lucide-react-native";
+import type { ReactNode } from "react";
 import { Text, View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
@@ -22,9 +23,10 @@ import { CardFace } from "./card-face";
 export type CardDetailsViewProps = {
   card: PaymentCard;
   details: CardDetailsState;
+  extraSettings?: ReactNode;
 };
 
-export function CardDetailsView({ card, details }: CardDetailsViewProps) {
+export function CardDetailsView({ card, details, extraSettings }: CardDetailsViewProps) {
   const {
     revealed,
     toggleReveal,
@@ -147,6 +149,8 @@ export function CardDetailsView({ card, details }: CardDetailsViewProps) {
           </>
         ) : null}
       </View>
+
+      {extraSettings}
 
       <View className="mt-6 gap-3 pb-2">
         {card.cardType === "credit" ? (

@@ -5,11 +5,13 @@ import {
   decryptText,
   deriveKeyFromPassphrase,
   deriveKeyFromRecoveryKey,
+  deriveSubkey,
   encrypt,
   encryptText,
   generateRecoveryKey,
   generateVaultKey,
   isRecoveryKeyFormat,
+  keyedHash,
   normalizeRecoveryKey,
   unwrapKey,
   VaultDecryptError,
@@ -157,5 +159,22 @@ describe("passphrase reset with the recovery key", () => {
     const before = encryptText(vaultKey, "card data");
     expect(decryptText(recovered, before)).toBe("card data");
     expect(oldWrapped.ciphertext).not.toBe(newWrapped.ciphertext);
+  });
+});
+
+describe("sub-keys and keyed hashes", () => {
+  it("derives distinct, repeatable keys per purpose", () => {
+    const vaultKey = generateVaultKey();
+
+    expect(deriveSubkey(vaultKey, "purpose a")).toEqual(deriveSubkey(vaultKey, "purpose a"));
+    expect(deriveSubkey(vaultKey, "purpose a")).not.toEqual(deriveSubkey(vaultKey, "purpose b"));
+    expect(deriveSubkey(vaultKey, "purpose a")).not.toEqual(vaultKey);
+  });
+
+  it("hashes text only reproducibly under the same key", () => {
+    const key = generateVaultKey();
+
+    expect(keyedHash(key, "text")).toBe(keyedHash(key, "text"));
+    expect(keyedHash(generateVaultKey(), "text")).not.toBe(keyedHash(key, "text"));
   });
 });

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { parseStatement } from "@/features/statements/parsing/parse-statement";
 import { usePdfExtractor } from "@/features/statements/pdf/use-pdf-extractor";
+import { decryptStatementPassword } from "@/features/statements/services/statement-settings.service";
 import type { StatementPasswordValues } from "@/features/statements/statements.schemas";
 import type {
   ParsedStatement,
@@ -8,19 +9,24 @@ import type {
   StatementImportError,
 } from "@/features/statements/statements.types";
 import { readStatementBase64 } from "@/features/statements/utils/statement-file";
+import { fingerprintStatement } from "@/features/statements/utils/statement-fingerprint";
+import { useVault } from "@/features/vault/hooks/use-vault";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import { useSavedStatementPassword } from "./use-saved-statement-password";
 import { useStatementFile } from "./use-statement-file";
+
+export type StatementPasswordError = "wrong" | "savedWrong";
 
 export type StatementImportState =
   | { step: "idle" }
   | { step: "reading"; file: StatementFile; page: number; pageCount: number }
-  | { step: "locked"; file: StatementFile; isWrongPassword: boolean; isSheetOpen: boolean }
   | {
-      step: "parsed";
+      step: "locked";
       file: StatementFile;
-      statement: ParsedStatement;
-      shouldRememberPassword: boolean;
+      passwordError: StatementPasswordError | null;
+      isSheetOpen: boolean;
     }
+  | { step: "parsed"; file: StatementFile; statement: ParsedStatement; fingerprint: string }
   | { step: "failed"; file: StatementFile; error: StatementImportError };
 
 const RETRYABLE_ERRORS: readonly StatementImportError[] = [
@@ -30,34 +36,45 @@ const RETRYABLE_ERRORS: readonly StatementImportError[] = [
   "failed",
 ];
 
-/**
- * Statement import screen: pick a PDF, unlock it and read its text on the device.
- * Passwords are passed straight to the PDF engine and never kept in state.
- * Leaving the screen, locking the vault or signing out unmounts it, which
- * cancels the read and drops the extracted text and parsed statement.
- */
-export function useStatementImport() {
+export function useStatementImport(cardId: string | null) {
   useSensitiveScreen();
   const files = useStatementFile();
   const extractor = usePdfExtractor();
+  const { getVaultKey } = useVault();
+  const { data: savedPassword } = useSavedStatementPassword(cardId);
   const [state, setState] = useState<StatementImportState>({ step: "idle" });
   const requestRef = useRef(0);
+  const rememberedPasswordRef = useRef<string | null>(null);
 
   useEffect(
     () => () => {
       requestRef.current += 1;
+      rememberedPasswordRef.current = null;
     },
     [],
   );
 
-  const read = async (file: StatementFile, password?: string, shouldRemember = false) => {
+  const decryptSavedPassword = () => {
+    try {
+      return savedPassword ? decryptStatementPassword(getVaultKey(), savedPassword) : undefined;
+    } catch {
+      return undefined;
+    }
+  };
+
+  const read = async (file: StatementFile, typed?: StatementPasswordValues) => {
     const request = ++requestRef.current;
     const isCurrent = () => request === requestRef.current;
+    rememberedPasswordRef.current = null;
     setState({ step: "reading", file, page: 0, pageCount: 0 });
 
+    const saved = typed ? undefined : decryptSavedPassword();
+    const password = typed?.password ?? saved;
     let data: string;
+    let fingerprint: string;
     try {
       data = await readStatementBase64(file);
+      fingerprint = fingerprintStatement(getVaultKey(), data);
     } catch {
       if (isCurrent()) {
         setState({ step: "failed", file, error: "unreadable" });
@@ -83,16 +100,13 @@ export function useStatementImport() {
 
     switch (result.status) {
       case "done": {
-        // Parsing is pure and takes milliseconds; the raw page text is dropped right after.
         const parsed = parseStatement(result.pages);
+        if (parsed.ok && typed?.shouldRemember) {
+          rememberedPasswordRef.current = typed.password;
+        }
         setState(
           parsed.ok
-            ? {
-                step: "parsed",
-                file,
-                statement: parsed.statement,
-                shouldRememberPassword: shouldRemember,
-              }
+            ? { step: "parsed", file, statement: parsed.statement, fingerprint }
             : { step: "failed", file, error: parsed.error },
         );
         break;
@@ -101,7 +115,8 @@ export function useStatementImport() {
         setState({
           step: "locked",
           file,
-          isWrongPassword: result.reason === "wrong",
+          passwordError:
+            result.reason === "needed" ? null : saved !== undefined ? "savedWrong" : "wrong",
           isSheetOpen: true,
         });
         break;
@@ -120,16 +135,22 @@ export function useStatementImport() {
     }
   };
 
-  const unlock = ({ password, shouldRemember }: StatementPasswordValues) => {
+  const unlock = (values: StatementPasswordValues) => {
     if (state.step === "locked") {
-      void read(state.file, password, shouldRemember);
+      void read(state.file, values);
     }
   };
 
   const setSheetOpen = (isSheetOpen: boolean) => {
     if (state.step === "locked") {
-      setState({ ...state, isSheetOpen, isWrongPassword: isSheetOpen && state.isWrongPassword });
+      setState({ ...state, isSheetOpen, passwordError: isSheetOpen ? state.passwordError : null });
     }
+  };
+
+  const takeRememberedPassword = () => {
+    const password = rememberedPasswordRef.current;
+    rememberedPasswordRef.current = null;
+    return password;
   };
 
   const retry = () => {
@@ -148,6 +169,9 @@ export function useStatementImport() {
     openPasswordSheet: () => setSheetOpen(true),
     closePasswordSheet: () => setSheetOpen(false),
     retry,
+    takeRememberedPassword,
     extractorHost: extractor.host,
   };
 }
+
+export type StatementImportController = ReturnType<typeof useStatementImport>;

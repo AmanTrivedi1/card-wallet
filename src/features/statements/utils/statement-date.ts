@@ -2,7 +2,6 @@ import { formatDayMonth } from "@/utils/date";
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 
-/** Day-first dates as Indian banks print them: 08/11/2026, 08-11-26, 08 Nov 2026, 8-Nov-26. */
 export const DATE_SOURCE = String.raw`\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2})|\d{1,2}[ -](?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*,?[ -](?:\d{4}|\d{2})`;
 
 const NUMERIC_DATE = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})$/;
@@ -22,7 +21,6 @@ const toIsoDate = (day: number, month: number, year: number): string | null => {
     : null;
 };
 
-/** Converts a printed day-first date to ISO "yyyy-mm-dd". Rejects impossible dates such as 31/02. */
 export function parseStatementDate(text: string): string | null {
   const trimmed = text.trim();
   const numeric = NUMERIC_DATE.exec(trimmed);
@@ -35,14 +33,12 @@ export function parseStatementDate(text: string): string | null {
   return named && month > 0 ? toIsoDate(Number(named[1]), month, toFullYear(named[3]!)) : null;
 }
 
-/** Every valid date in a line of text, left to right, as ISO dates. */
 export function findDates(text: string): string[] {
   return [...text.matchAll(DATES_IN_TEXT)]
     .map((match) => parseStatementDate(match[1]!))
     .filter((date): date is string => date !== null);
 }
 
-/** Local calendar date for display. Expects an ISO date produced by `parseStatementDate`. */
 export function toLocalDate(isoDate: string): Date {
   const [, year, month, day] = ISO_DATE.exec(isoDate) ?? [];
   return new Date(Number(year), Number(month) - 1, Number(day));
@@ -53,7 +49,6 @@ export function formatStatementDate(isoDate: string): string {
   return `${formatDayMonth(date)} ${date.getFullYear()}`;
 }
 
-/** "9 Nov – 7 Dec 2026", or "28 Dec 2026 – 27 Jan 2027" across years. */
 export function formatStatementPeriod(start: string, end: string): string {
   const startDate = toLocalDate(start);
   const endDate = toLocalDate(end);
@@ -63,4 +58,18 @@ export function formatStatementPeriod(start: string, end: string): string {
       : formatStatementDate(start);
 
   return `${startLabel} – ${formatStatementDate(end)}`;
+}
+
+export function formatStatementCoverage({
+  periodStart,
+  periodEnd,
+  statementDate,
+}: {
+  periodStart: string | null;
+  periodEnd: string;
+  statementDate: string;
+}): string {
+  return periodStart
+    ? formatStatementPeriod(periodStart, periodEnd)
+    : formatStatementDate(statementDate);
 }

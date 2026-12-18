@@ -25,3 +25,10 @@ export const TRANSACTION_KINDS = [
   "reversal",
   "unknown",
 ] as const;
+export const STATEMENT_PAYLOAD_VERSION = 1;
+export const STATEMENT_SETTINGS_PAYLOAD_VERSION = 1;
+export const STATEMENT_FINGERPRINT_PURPOSE = "card-wallet statement fingerprint v1";
+export const SAVE_RETRY_DELAYS_MS = [2_000, 10_000, 30_000] as const;
+export const REVIEW_PREVIEW_ROWS = 3;
+export const REVIEW_LIST_BATCH_SIZE = 10;
+export const REVIEW_LIST_WINDOW_SIZE = 5;
