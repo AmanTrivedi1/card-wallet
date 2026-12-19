@@ -25,6 +25,17 @@ export const TRANSACTION_KINDS = [
   "reversal",
   "unknown",
 ] as const;
+export const APP_CATEGORIES = [
+  "dining",
+  "shopping",
+  "travel",
+  "fuel",
+  "bills",
+  "entertainment",
+  "other",
+] as const;
+export const MERCHANT_KEY_WORDS = 3;
+export const MERCHANT_PREFERENCES_PAYLOAD_VERSION = 1;
 export const STATEMENT_PAYLOAD_VERSION = 1;
 export const STATEMENT_SETTINGS_PAYLOAD_VERSION = 1;
 export const STATEMENT_FINGERPRINT_PURPOSE = "card-wallet statement fingerprint v1";

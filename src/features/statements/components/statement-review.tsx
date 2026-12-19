@@ -7,6 +7,7 @@ import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { ScreenActions } from "@/components/ui/screen-actions";
+import { useMerchantPreferences } from "@/features/statements/hooks/use-merchant-preferences";
 import { useStatementReview } from "@/features/statements/hooks/use-statement-review";
 import { REVIEW_PREVIEW_ROWS } from "@/features/statements/statements.constants";
 import {
@@ -15,6 +16,7 @@ import {
   STATEMENT_SAVE_ERROR_MESSAGES,
 } from "@/features/statements/statements.messages";
 import type { ParsedStatement } from "@/features/statements/statements.types";
+import { resolveCategory } from "@/features/statements/utils/categories";
 import { formatStatementCoverage } from "@/features/statements/utils/statement-date";
 import { StatementCardPickerSheet } from "./statement-card-picker-sheet";
 import { StatementCardRow } from "./statement-card-row";
@@ -47,6 +49,7 @@ export function StatementReview({
     takeRememberedPassword,
   });
   const { state } = review;
+  const { preferences } = useMerchantPreferences();
   const isSaving = state.step === "saving";
   const period = formatStatementCoverage(statement);
 
@@ -118,6 +121,7 @@ export function StatementReview({
         header={summary}
         footer={actions}
         previewCount={REVIEW_PREVIEW_ROWS}
+        categoryOf={(transaction) => resolveCategory(transaction, preferences)}
       />
       <StatementCardPickerSheet
         isOpen={review.isPickerOpen}

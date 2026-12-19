@@ -6,7 +6,7 @@ import {
   TRANSACTION_LIST_WINDOW_SIZE,
 } from "@/features/statements/statements.constants";
 import { STATEMENT_REVIEW_MESSAGES } from "@/features/statements/statements.messages";
-import type { StatementTransaction } from "@/features/statements/statements.types";
+import type { AppCategory, StatementTransaction } from "@/features/statements/statements.types";
 import { StatementTransactionRow } from "./statement-transaction-row";
 
 export type StatementTransactionListProps = {
@@ -14,6 +14,8 @@ export type StatementTransactionListProps = {
   header: ReactElement;
   footer: ReactElement;
   previewCount?: number;
+  categoryOf: (transaction: StatementTransaction) => AppCategory | null;
+  onPressTransaction?: (transaction: StatementTransaction) => void;
 };
 
 export function StatementTransactionList({
@@ -21,6 +23,8 @@ export function StatementTransactionList({
   header,
   footer,
   previewCount,
+  categoryOf,
+  onPressTransaction,
 }: StatementTransactionListProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const hasMore = previewCount !== undefined && transactions.length > previewCount;
@@ -60,7 +64,17 @@ export function StatementTransactionList({
       ListFooterComponentStyle={{ flexGrow: 1 }}
       data={visible}
       keyExtractor={(transaction) => transaction.id}
-      renderItem={({ item }) => <StatementTransactionRow className="mt-3" transaction={item} />}
+      renderItem={({ item }) => {
+        const category = categoryOf(item);
+        return (
+          <StatementTransactionRow
+            className="mt-3"
+            transaction={item}
+            category={category}
+            onPress={category && onPressTransaction ? () => onPressTransaction(item) : undefined}
+          />
+        );
+      }}
       initialNumToRender={TRANSACTION_LIST_BATCH_SIZE}
       maxToRenderPerBatch={TRANSACTION_LIST_BATCH_SIZE}
       windowSize={TRANSACTION_LIST_WINDOW_SIZE}

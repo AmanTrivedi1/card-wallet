@@ -874,6 +874,17 @@ stay. Statement queries are keyed by user and cleared when the vault locks or
 the user signs out. Removing a credit card warns that its statements and saved
 password are removed with it.
 
+**Categories (Phase 6).** Purchases and refunds get one of seven app categories
+(Dining, Shopping, Travel, Fuel, Bills, Entertainment, Other); payments, fees
+and adjustments stay uncategorised. The category shown is, in order: the row's
+own correction (stored on the row inside the encrypted statement), the
+person's remembered choice for the merchant (`merchant_preferences`), merchant
+keywords, the bank's printed category, then Other. Keywords and bank wording
+live in `utils/category-rules.ts`. A merchant is identified by a stable name
+from its description without reference numbers, so a remembered choice applies
+on every statement. Tapping a row on a saved statement changes its category;
+the review only shows categories.
+
 Parsing is pure and runs on the extracted text in milliseconds. One generic
 parser reads every bank: there are no per-bank parsers.
 
@@ -981,6 +992,12 @@ Readable by signed-in users, written only by the `bin-lookup` Edge Function. A B
 
 Unique per `(user_id, fingerprint)` and `(card_id, period_end)`. Removing a card
 removes its statements. RLS limits every operation to the owner.
+
+### `merchant_preferences`
+
+One row per user holding the categories they chose to remember per merchant,
+encrypted in `encrypted_payload` so merchant names are never readable. Writes
+are guarded by `revision`; RLS limits every operation to the owner.
 
 ### `card_statement_settings`
 

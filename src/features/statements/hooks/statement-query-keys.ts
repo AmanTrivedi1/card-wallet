@@ -4,6 +4,7 @@ export const statementQueryKeys = {
     ["statements", userId, "card", cardId] as const,
   statement: (userId: string | null, statementId: string) =>
     ["statements", userId, "statement", statementId] as const,
+  merchantPreferences: (userId: string | null) => ["merchant-preferences", userId] as const,
   savedPassword: (userId: string | null, cardId: string | null) =>
     ["statement-settings", userId, cardId] as const,
 };

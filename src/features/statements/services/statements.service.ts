@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  APP_CATEGORIES,
   STATEMENT_PAYLOAD_VERSION,
   TRANSACTION_KINDS,
 } from "@/features/statements/statements.constants";
@@ -72,6 +73,7 @@ const transactionSchema = z.object({
   direction: z.enum(["debit", "credit"]),
   kind: z.enum(TRANSACTION_KINDS),
   source: z.object({ page: z.number().int(), line: z.number().int() }),
+  categoryOverride: z.enum(APP_CATEGORIES).optional(),
 });
 
 const payloadSchema = z.object({
@@ -102,23 +104,22 @@ function toSavedStatement(record: StatementRecord): SavedStatement {
   };
 }
 
+function encryptPayload(vaultKey: Uint8Array, payload: StatementPayload) {
+  const versioned: z.infer<typeof payloadSchema> = { v: STATEMENT_PAYLOAD_VERSION, ...payload };
+  const encrypted = encryptText(vaultKey, JSON.stringify(versioned));
+  return {
+    encrypted_payload: encrypted.ciphertext,
+    payload_nonce: encrypted.nonce,
+    key_version: CURRENT_KEY_VERSION,
+    schema_version: STATEMENT_PAYLOAD_VERSION,
+  };
+}
+
 export function toStatementRow(
   { statement, cardId, fingerprint }: StatementSaveInput,
   vaultKey: Uint8Array,
   userId: string,
 ) {
-  const payload: z.infer<typeof payloadSchema> = {
-    v: STATEMENT_PAYLOAD_VERSION,
-    issuerName: statement.issuerName,
-    cardLastFour: statement.cardLastFour,
-    totalDuePaise: statement.totalDuePaise,
-    minimumDuePaise: statement.minimumDuePaise,
-    ledger: statement.ledger,
-    verification: statement.verification,
-    transactions: statement.transactions,
-  };
-  const encrypted = encryptText(vaultKey, JSON.stringify(payload));
-
   return {
     user_id: userId,
     card_id: cardId,
@@ -127,14 +128,30 @@ export function toStatementRow(
     statement_date: statement.statementDate,
     due_date: statement.dueDate,
     fingerprint,
-    encrypted_payload: encrypted.ciphertext,
-    payload_nonce: encrypted.nonce,
-    key_version: CURRENT_KEY_VERSION,
-    schema_version: STATEMENT_PAYLOAD_VERSION,
+    ...encryptPayload(vaultKey, {
+      issuerName: statement.issuerName,
+      cardLastFour: statement.cardLastFour,
+      totalDuePaise: statement.totalDuePaise,
+      minimumDuePaise: statement.minimumDuePaise,
+      ledger: statement.ledger,
+      verification: statement.verification,
+      transactions: statement.transactions,
+    }),
   };
 }
 
 export type EncryptedStatementRow = ReturnType<typeof toStatementRow>;
+
+/** New encrypted contents for a saved statement, e.g. after a category correction. */
+export function toStatementPayloadUpdate(
+  vaultKey: Uint8Array,
+  userId: string,
+  payload: StatementPayload,
+) {
+  return { user_id: userId, ...encryptPayload(vaultKey, payload) };
+}
+
+export type StatementPayloadUpdate = ReturnType<typeof toStatementPayloadUpdate>;
 
 export function decryptStatementPayload(
   vaultKey: Uint8Array,
@@ -250,7 +267,7 @@ export async function insertStatement(
 
 export async function replaceStatement(
   existing: Pick<SavedStatement, "id" | "revision">,
-  row: EncryptedStatementRow,
+  row: EncryptedStatementRow | StatementPayloadUpdate,
 ): Promise<SavedStatement | "stale"> {
   const { data, error } = await supabase
     .from("statements")

@@ -3,7 +3,12 @@ import {
   MAX_STATEMENT_PAGES,
   MAX_STATEMENT_PASSWORD_LENGTH,
 } from "./statements.constants";
-import type { StatementFileError, StatementImportError, TransactionKind } from "./statements.types";
+import type {
+  AppCategory,
+  StatementFileError,
+  StatementImportError,
+  TransactionKind,
+} from "./statements.types";
 
 const MAX_FILE_MEGABYTES = MAX_STATEMENT_FILE_BYTES / (1024 * 1024);
 
@@ -182,4 +187,25 @@ export const STATEMENT_DETAILS_MESSAGES = {
   deleteConfirm: "Delete",
   cancel: "Cancel",
   deleteFailed: "We couldn't delete this statement. Check your connection and try again.",
+} as const;
+
+export const APP_CATEGORY_LABELS: Record<AppCategory, string> = {
+  dining: "Dining",
+  shopping: "Shopping",
+  travel: "Travel",
+  fuel: "Fuel",
+  bills: "Bills",
+  entertainment: "Entertainment",
+  other: "Other",
+};
+
+export const CATEGORY_MESSAGES = {
+  titleStart: "choose ",
+  titleAccent: "category",
+  remember: (merchant: string) => `Always use for ${merchant}`,
+  rememberHint: "Applies to this merchant on every statement.",
+  save: "Save category",
+  forgetRule: (merchant: string) => `Forget category for ${merchant}`,
+  saveFailed: "We couldn't save this category. Check your connection and try again.",
+  changeCategory: "Change category",
 } as const;

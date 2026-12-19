@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { Notice } from "@/components/ui/notice";
 import { ScreenActions } from "@/components/ui/screen-actions";
+import { useCategoryOverride } from "@/features/statements/hooks/use-category-override";
 import type {
   StatementDetailsContent,
   StatementDetailsState,
@@ -13,6 +14,7 @@ import type {
 import { STATEMENT_DETAILS_MESSAGES } from "@/features/statements/statements.messages";
 import { formatStatementCoverage } from "@/features/statements/utils/statement-date";
 import { StatementCardRow } from "./statement-card-row";
+import { StatementCategorySheet } from "./statement-category-sheet";
 import { StatementSpendCard } from "./statement-spend-card";
 import { StatementTransactionList } from "./statement-transaction-list";
 
@@ -23,6 +25,7 @@ export type StatementDetailsViewProps = {
 
 export function StatementDetailsView({ content, details }: StatementDetailsViewProps) {
   const { saved, payload, spend } = content;
+  const categories = useCategoryOverride(saved, payload);
   const period = formatStatementCoverage(saved);
 
   const header = (
@@ -68,7 +71,23 @@ export function StatementDetailsView({ content, details }: StatementDetailsViewP
         transactions={payload.transactions}
         header={header}
         footer={footer}
+        categoryOf={categories.categoryOf}
+        onPressTransaction={categories.open}
       />
+      {categories.editing && categories.currentCategory ? (
+        <StatementCategorySheet
+          key={categories.editing.id}
+          transaction={categories.editing}
+          merchant={categories.merchant}
+          currentCategory={categories.currentCategory}
+          hasMerchantRule={categories.hasMerchantRule}
+          isSaving={categories.isSaving}
+          error={categories.error}
+          onSave={categories.save}
+          onForgetMerchantRule={categories.forgetMerchantRule}
+          onClose={categories.close}
+        />
+      ) : null}
       <ConfirmSheet
         isOpen={details.isDeleteOpen}
         onClose={details.closeDelete}

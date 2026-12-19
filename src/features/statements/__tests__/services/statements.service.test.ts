@@ -7,6 +7,7 @@ import {
   insertStatement,
   isTransientSaveError,
   replaceStatement,
+  toStatementPayloadUpdate,
   toStatementRow,
 } from "@/features/statements/services/statements.service";
 import type { ParsedStatement } from "@/features/statements/statements.types";
@@ -80,6 +81,30 @@ describe("toStatementRow", () => {
       transactions: statement.transactions,
     });
     expect(() => decryptStatementPayload(generateVaultKey(), saved)).toThrow(VaultDecryptError);
+  });
+});
+
+describe("toStatementPayloadUpdate", () => {
+  it("re-encrypts the payload and keeps a row's category correction", () => {
+    const payload = decryptStatementPayload(vaultKey, {
+      encryptedPayload: (() => {
+        const row = toStatementRow(input, vaultKey, "user-1");
+        return { ciphertext: row.encrypted_payload, nonce: row.payload_nonce };
+      })(),
+    });
+    const [first, ...rest] = payload.transactions;
+    const update = toStatementPayloadUpdate(vaultKey, "user-1", {
+      ...payload,
+      transactions: [{ ...first!, categoryOverride: "travel" }, ...rest],
+    });
+
+    expect(update.user_id).toBe("user-1");
+    expect(JSON.stringify(update)).not.toContain("SAMPLE SPORTS STORE");
+    expect(
+      decryptStatementPayload(vaultKey, {
+        encryptedPayload: { ciphertext: update.encrypted_payload, nonce: update.payload_nonce },
+      }).transactions[0]!.categoryOverride,
+    ).toBe("travel");
   });
 });
 
