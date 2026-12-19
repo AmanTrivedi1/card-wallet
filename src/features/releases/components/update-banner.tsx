@@ -19,7 +19,7 @@ export function UpdateBanner() {
         <Download size={24} color={colors.accent} />
         <View className="min-w-0 flex-1 gap-1">
           <Text className="font-body-semibold text-base text-foreground">
-            {RELEASE_MESSAGES.ready(release.version)}
+            {RELEASE_MESSAGES.ready(release.versionLabel)}
           </Text>
           <Text className="font-body text-caption text-muted-foreground">
             {RELEASE_MESSAGES.seeChanges}

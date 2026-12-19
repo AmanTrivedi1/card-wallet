@@ -1,5 +1,5 @@
 import { skipToken, useQuery } from "@tanstack/react-query";
-import { nativeApplicationVersion } from "expo-application";
+import { nativeApplicationVersion, nativeBuildVersion } from "expo-application";
 import { Platform } from "react-native";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { fetchLatestRelease } from "@/features/releases/services/releases.service";
@@ -19,9 +19,22 @@ export function useAppUpdate() {
     staleTime: RELEASE_CHECK_MS,
   });
 
+  const release =
+    data && isNewerVersion(data, nativeApplicationVersion, nativeBuildVersion) ? data : null;
+  const sameVersion = release?.version === nativeApplicationVersion;
+
   return {
-    installed: nativeApplicationVersion,
-    release: data && isNewerVersion(data.version, nativeApplicationVersion) ? data : null,
+    installed: sameVersion
+      ? `${nativeApplicationVersion} (${nativeBuildVersion})`
+      : nativeApplicationVersion,
+    release: release
+      ? {
+          ...release,
+          versionLabel: sameVersion
+            ? `${release.version} (${release.buildNumber})`
+            : release.version,
+        }
+      : null,
     isLoading,
     isError: isError || !nativeApplicationVersion,
   };

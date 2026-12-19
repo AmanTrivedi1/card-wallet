@@ -1,11 +1,6 @@
+import type { ScannedCard } from "@/features/cards/cards.types";
 import { parseExpiry } from "@/features/cards/utils/card-expiry";
 import { isValidCardNumber } from "@/features/cards/utils/card-number";
-
-export type ScannedCard = {
-  number: string;
-  expiry?: string;
-  nameOnCard?: string;
-};
 
 type Exchange = (command: number[]) => Promise<number[]>;
 

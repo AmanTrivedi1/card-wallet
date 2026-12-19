@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase";
 
 const releaseSchema = z.object({
   version: z.string(),
+  build_number: z.number().int().positive(),
   download_url: z.string().refine((value) => isTrustedApkUrl(value, env.EXPO_PUBLIC_SUPABASE_URL)),
   release_notes: z.string(),
 });
@@ -14,7 +15,7 @@ const releaseSchema = z.object({
 export async function fetchLatestRelease(signal: AbortSignal) {
   const { data, error } = await supabase
     .from("app_releases")
-    .select("version, download_url, release_notes")
+    .select("version, build_number, download_url, release_notes")
     .order("released_at", { ascending: false })
     .limit(1)
     .abortSignal(signal)
@@ -25,6 +26,7 @@ export async function fetchLatestRelease(signal: AbortSignal) {
   const release = releaseSchema.parse(data);
   return {
     version: release.version,
+    buildNumber: release.build_number,
     downloadUrl: release.download_url,
     notes: release.release_notes
       .split("\n")

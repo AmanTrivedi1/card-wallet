@@ -1,7 +1,7 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, Keyboard } from "react-native";
-import type { ScannedCard } from "./emv-reader";
+import type { ScannedCard } from "@/features/cards/cards.types";
 import { getCardReader, type CardReader } from "./nfc-reader";
 
 type ScanState = "closed" | "scanning" | "disabled" | "failed";

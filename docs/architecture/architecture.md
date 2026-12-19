@@ -18,7 +18,7 @@ The application provides:
 - User registration and login.
 - A personal wallet containing saved cards.
 - Manual card entry.
-- Optional Android NFC autofill for supported cards.
+- Independent Android camera and NFC autofill for supported cards.
 - Card details with masked and protected reveal states.
 - One-tap copy of the card number, expiry and CVV while the vault is unlocked.
 - Due-date reminders for credit cards.
@@ -387,6 +387,7 @@ flowchart TD
     Bills --> Query["useCards / TanStack Query"]
     Bills --> Local["Local notifications"]
     Cards --> Query
+    Cards --> Camera["Android CameraX and bundled ML Kit"]
     Cards --> NFC["Android NFC and EMV reader"]
     Cards --> BIN["BIN lookup service"]
     BIN --> Edge["bin-lookup Edge Function"]
@@ -491,6 +492,7 @@ src/
 │   │   ├── __tests__/                # Feature tests, including nfc/, services/ and utils/
 │   │   ├── components/               # Card faces, forms, details and wallet UI
 │   │   ├── hooks/                    # Card queries, mutations and form state
+│   │   ├── camera/                   # Camera UI, lifecycle and OCR parsing
 │   │   ├── nfc/                      # NFC sheet, hook, nfc-reader.ts and emv-reader.ts
 │   │   ├── services/                 # cards.service.ts and bin-lookup.service.ts
 │   │   └── utils/                    # Card numbers, expiry, display and BIN prefill
@@ -675,15 +677,22 @@ and unlock show sign-out errors and allow retry if authentication remains active
 
 ## 6.2 Adding a card
 
-The plus button opens the editable form immediately. The scan action appears
-only when the Android reader initialises successfully. Manual entry always
-uses the same form.
+The plus button opens the editable form immediately. Scan opens the camera and NFC opens the contactless sheet. Each action appears
+only when its reader is available. Neither starts the other automatically.
 
 ```mermaid
 flowchart TD
     Add["Open Add Card"] --> Form["Editable card form"]
     Form -->|Type details| Review["Review fields and enter CVV"]
-    Form -->|Tap Scan via NFC if available| Check{"NFC enabled?"}
+    Form -->|Scan| Permission{"Camera permission?"}
+    Permission -->|Denied or cancelled| Form
+    Permission -->|Granted| Capture["Frame card and press shutter"]
+    Capture -->|Unique valid number| Fill
+    Capture -->|Unreadable or timed out| Retry["Retry camera or enter manually"]
+    Retry --> Form
+    Retry --> Permission
+    Capture -->|Close| Form
+    Form -->|NFC| Check{"NFC enabled?"}
     Check -->|No| Disabled["Turn on NFC sheet"]
     Disabled -->|Open settings and return| Check
     Check -->|Yes| Scan["Wait for a contactless card"]
@@ -702,6 +711,15 @@ the active request. Returning from NFC settings starts a fresh check. A scan
 never saves a card. When a scan replaces a different nonempty number, the
 form clears the old CVV and any missing expiry or cardholder name.
 Changing the BIN resets automatic suggestions and preserves manual edits.
+
+### Camera capture on Android
+
+The local Expo module in `modules/card-camera` uses CameraX and bundled ML Kit Latin text recognition.
+The shutter selects one frame for in-memory cropping and recognition. No photo is saved or uploaded.
+The parser accepts one valid number and optional expiry and name. It never fills CVV.
+Both readers call `applyScan`. The user reviews the result before saving. Camera startup and
+reading each time out after 15 seconds. Closing, losing focus or backgrounding discards pending results.
+A new native build is required for camera support. Older binaries keep their existing entry methods.
 
 ### Lookup and save
 
@@ -960,7 +978,7 @@ The protected `/release` route is available after vault unlock.
 flowchart TD
   A[Unlock Android vault] --> B[Read latest published app_releases row]
   A --> C[Upsert user_app_versions independently on installed builds]
-  B --> D{Higher APK major.minor.patch?}
+  B --> D{Higher APK version or same version with higher build?}
   D -->|Yes| E[Profile banner]
   D -->|No or offline without a cached result| F[Continue normally]
   E --> G[Release details]
@@ -972,8 +990,9 @@ flowchart TD
   and server timestamp per account and installation. A random per-account UUID lives in
   SecureStore. Reinstalling may leave a stale row. Reports are advisory and never authorize access.
 - The release query is scoped by account and refreshes on foreground after five minutes.
-  Tracking failures do not block checks. Only the native APK version controls the banner.
-  A higher build number or new OTA ID alone never triggers it.
+  Tracking failures do not block checks. Compare major, minor and patch first. For equal versions,
+  show the banner only when the published build exceeds the installed Android build number.
+  An unknown installed build cannot trigger a same-version update. OTA IDs never trigger it.
 - Apply `supabase/migrations/20261221080000_create_app_releases.sql` once. In the Supabase SQL editor,
   insert the latest signed APK after verifying the public download. Replace the example URL
   with a real one before running this example. Notes are optional, one change per line.
@@ -981,15 +1000,21 @@ flowchart TD
 ```sql
 insert into public.app_releases (version, build_number, download_url, release_notes)
 values ('1.0.2', 1, 'https://expo.dev/artifacts/eas/REPLACE_ME.apk',
-        E'Statement import support');
+        E'Statement import support')
+on conflict (version) do update set
+  build_number = excluded.build_number,
+  download_url = excluded.download_url,
+  release_notes = excluded.release_notes,
+  released_at = now()
+where excluded.build_number > app_releases.build_number;
 ```
 
 - The most recent `released_at` at or before server time wins. Edit that row to fix an expired
   URL. For durable links use the project's public Supabase Storage bucket `app-releases`
   with a root-level APK and admin-only uploads, or a public GitHub release under
   `AmanTrivedi1/card-wallet`. Expo artifact URLs can expire. Never embed credentials in URLs.
-- Keep the Android package and signing key unchanged. Increase the app version for each new
-  APK. EAS increments the preview build number. Publish compatible JS separately for each
+- Keep the Android package and signing key unchanged. Increase the app version when changing
+  native runtime compatibility. For a compatible rebuild, update the existing version row. EAS increments the preview build number. Publish compatible JS separately for each
   supported `preview` runtime using its own source and dependencies. Never change just the
   version of a bundle that needs newer native modules. No database row is needed for an OTA.
 

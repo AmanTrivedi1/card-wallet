@@ -15,8 +15,7 @@ import {
   type CardFormValues,
   type ParsedCardForm,
 } from "@/features/cards/cards.schemas";
-import type { PaymentCard } from "@/features/cards/cards.types";
-import type { ScannedCard } from "@/features/cards/nfc/emv-reader";
+import type { PaymentCard, ScannedCard } from "@/features/cards/cards.types";
 import { getBinPrefill } from "@/features/cards/utils/bin-prefill";
 import { pickNextCardColor } from "@/features/cards/utils/card-format";
 import {

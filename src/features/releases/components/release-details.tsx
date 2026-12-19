@@ -63,7 +63,7 @@ export function ReleaseDetails() {
           {RELEASE_MESSAGES.newVersion}
         </Text>
         <Text className="font-display text-display-md text-primary-foreground">
-          {release.version}
+          {release.versionLabel}
         </Text>
       </View>
       {release.notes.map((note, index) => (

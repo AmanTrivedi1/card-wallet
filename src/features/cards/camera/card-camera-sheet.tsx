@@ -1,0 +1,51 @@
+import { Camera, X } from "lucide-react-native";
+import { Pressable, Text, View } from "react-native";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
+import { Button } from "@/components/ui/button";
+import { useTheme } from "@/theme/use-theme";
+import { CAMERA_MESSAGES } from "./camera.messages";
+import type { CardCamera } from "./use-card-camera";
+
+export type CardCameraSheetProps = { camera: CardCamera };
+
+export function CardCameraSheet({ camera }: CardCameraSheetProps) {
+  const { colors } = useTheme();
+  const { state, close, proceed } = camera;
+  if (
+    state !== "permission" &&
+    state !== "blocked" &&
+    state !== "failed" &&
+    state !== "unavailable"
+  ) {
+    return null;
+  }
+
+  const { title, message } = CAMERA_MESSAGES[state];
+  const action =
+    state === "permission"
+      ? CAMERA_MESSAGES.continue
+      : state === "blocked"
+        ? CAMERA_MESSAGES.settings
+        : CAMERA_MESSAGES.retry;
+  return (
+    <BottomSheet isOpen onClose={close}>
+      <View className="flex-row items-center justify-between">
+        <View className="size-14 items-center justify-center rounded-lg bg-accent/10">
+          <Camera size={26} color={colors.primary} />
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={CAMERA_MESSAGES.close}
+          onPress={close}
+          className="size-12 items-center justify-center"
+        >
+          <X color={colors.foreground} size={24} />
+        </Pressable>
+      </View>
+      <Text className="mt-5 font-display text-display-sm text-foreground">{title}</Text>
+      <Text className="mt-3 mb-7 font-body text-md text-muted-foreground">{message}</Text>
+      <Button title={action} onPress={proceed} />
+      <Button className="mt-3" variant="secondary" title={CAMERA_MESSAGES.manual} onPress={close} />
+    </BottomSheet>
+  );
+}
