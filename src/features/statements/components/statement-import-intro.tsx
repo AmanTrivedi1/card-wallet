@@ -5,10 +5,16 @@ import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
 
 export type StatementImportIntroProps = {
+  title?: string;
+  body?: string;
   className?: string;
 };
 
-export function StatementImportIntro({ className }: StatementImportIntroProps) {
+export function StatementImportIntro({
+  title = STATEMENT_IMPORT_MESSAGES.introTitle,
+  body = STATEMENT_IMPORT_MESSAGES.introBody,
+  className,
+}: StatementImportIntroProps) {
   const { colors } = useTheme();
 
   return (
@@ -25,11 +31,9 @@ export function StatementImportIntro({ className }: StatementImportIntroProps) {
 
       <View className="items-center gap-2">
         <Text className="text-center font-display text-display-sm tracking-display text-foreground">
-          {STATEMENT_IMPORT_MESSAGES.introTitle}
+          {title}
         </Text>
-        <Text className="text-center font-body text-md text-muted-foreground">
-          {STATEMENT_IMPORT_MESSAGES.introBody}
-        </Text>
+        <Text className="text-center font-body text-md text-muted-foreground">{body}</Text>
       </View>
     </View>
   );

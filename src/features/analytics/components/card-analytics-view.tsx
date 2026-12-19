@@ -1,0 +1,163 @@
+import { ChevronRight, CreditCard } from "lucide-react-native";
+import { useState } from "react";
+import { Pressable, Text, View } from "react-native";
+import { BackButton } from "@/components/ui/back-button";
+import { FieldLabel } from "@/components/ui/field-label";
+import { Screen } from "@/components/ui/screen";
+import { SelectSheet } from "@/components/ui/select-sheet";
+import { StatusScreen } from "@/components/ui/status-screen";
+import {
+  ANALYTICS_MESSAGES,
+  CARD_ANALYTICS_MESSAGES,
+} from "@/features/analytics/analytics.messages";
+import type { CardAnalyticsState } from "@/features/analytics/hooks/use-card-analytics";
+import { periodId, periodLabel } from "@/features/analytics/utils/periods";
+import { NetworkMark } from "@/features/cards/components/network-mark";
+import { getCardTitle } from "@/features/cards/utils/card-format";
+import { StatementTransactionRow } from "@/features/statements/components/statement-transaction-row";
+import { formatPaise } from "@/features/statements/utils/money";
+import { useTheme } from "@/theme/use-theme";
+import { AnalyticsLoadState } from "./analytics-load-state";
+import { CategorySpendRow } from "./category-spend-row";
+import { PeriodButton } from "./period-button";
+
+const BACK_TO_ANALYTICS = { label: CARD_ANALYTICS_MESSAGES.back, href: "/analytics" } as const;
+
+export type CardAnalyticsViewProps = {
+  analytics: CardAnalyticsState;
+};
+
+export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
+  const { colors } = useTheme();
+  const [isPeriodSheetOpen, setIsPeriodSheetOpen] = useState(false);
+  const { card, period } = analytics;
+
+  if (analytics.isLoading || analytics.hasFailed) {
+    return (
+      <Screen contentClassName="pt-6">
+        <BackButton fallback="/analytics" />
+        <AnalyticsLoadState isLoading={analytics.isLoading} />
+      </Screen>
+    );
+  }
+  if (!card || !period) {
+    return (
+      <StatusScreen
+        title={CARD_ANALYTICS_MESSAGES.notFoundTitle}
+        message={CARD_ANALYTICS_MESSAGES.notFound}
+        action={BACK_TO_ANALYTICS}
+      />
+    );
+  }
+
+  const name = getCardTitle(card);
+  const maxCategory = analytics.byCategory[0]?.paise ?? 0;
+
+  return (
+    <Screen contentClassName="pt-6">
+      <View className="flex-row items-center justify-between gap-3">
+        <BackButton fallback="/analytics" />
+        <PeriodButton
+          isOutlined
+          label={periodLabel(period)}
+          accessibilityHint={CARD_ANALYTICS_MESSAGES.choosePeriod}
+          onPress={() => setIsPeriodSheetOpen(true)}
+        />
+      </View>
+      <Text className="mt-4 font-display text-display-md tracking-display text-foreground">
+        {CARD_ANALYTICS_MESSAGES.titleStart}
+        <Text className="font-display-italic text-accent">
+          {CARD_ANALYTICS_MESSAGES.titleAccent}
+        </Text>
+      </Text>
+
+      <View className="mt-5 rounded-2xl border border-border bg-card p-5">
+        <View className="flex-row items-center gap-4">
+          <View className="h-12 w-16 items-center justify-center rounded-lg border border-border bg-background">
+            {card.network !== "other" ? (
+              <NetworkMark network={card.network} width={34} />
+            ) : (
+              <CreditCard color={colors.accent} size={22} strokeWidth={1.8} />
+            )}
+          </View>
+          <View className="flex-1">
+            <Text numberOfLines={1} className="font-body-semibold text-base text-foreground">
+              {name}
+            </Text>
+            <Text className="mt-0.5 font-body text-caption text-muted-foreground">
+              •• {card.lastFour}
+            </Text>
+          </View>
+        </View>
+        <Text className="mt-5 font-display text-display-md tracking-display text-foreground">
+          {formatPaise(analytics.totalPaise)}
+        </Text>
+        <Text className="font-body text-sm text-muted-foreground">
+          {CARD_ANALYTICS_MESSAGES.transactionCount(analytics.spendingCount)}
+        </Text>
+      </View>
+
+      {analytics.byCategory.length > 0 ? (
+        <>
+          <FieldLabel className="mt-8 mb-3" label={CARD_ANALYTICS_MESSAGES.byCategory} />
+          <View className="gap-5 rounded-xl border border-border bg-card p-4">
+            {analytics.byCategory.map((spend) => (
+              <CategorySpendRow
+                key={spend.category}
+                category={spend.category}
+                paise={spend.paise}
+                maxPaise={maxCategory}
+              />
+            ))}
+          </View>
+        </>
+      ) : (
+        <Text className="mt-8 font-body text-caption text-muted-foreground">
+          {ANALYTICS_MESSAGES.noSpending}
+        </Text>
+      )}
+
+      {analytics.recent.length > 0 ? (
+        <>
+          <View className="mt-8 mb-3 flex-row items-center justify-between">
+            <FieldLabel label={CARD_ANALYTICS_MESSAGES.recentTransactions} />
+            <Pressable
+              accessibilityRole="button"
+              hitSlop={8}
+              onPress={analytics.openTransactions}
+              className="flex-row items-center gap-1 active:opacity-70"
+            >
+              <Text className="font-body-medium text-sm text-accent">
+                {CARD_ANALYTICS_MESSAGES.viewAll}
+              </Text>
+              <ChevronRight color={colors.accent} size={16} strokeWidth={2} />
+            </Pressable>
+          </View>
+          <View className="gap-3 pb-4">
+            {analytics.recent.map((transaction) => (
+              <StatementTransactionRow
+                key={transaction.key}
+                transaction={transaction}
+                category={transaction.appCategory}
+              />
+            ))}
+          </View>
+        </>
+      ) : null}
+
+      <SelectSheet
+        isOpen={isPeriodSheetOpen}
+        title={CARD_ANALYTICS_MESSAGES.choosePeriod}
+        options={analytics.options.map((option) => ({ id: option.id, label: option.label }))}
+        selectedId={periodId(period)}
+        onSelect={(id) => {
+          const option = analytics.options.find((candidate) => candidate.id === id);
+          if (option) {
+            analytics.selectPeriod(option.period);
+          }
+        }}
+        onClose={() => setIsPeriodSheetOpen(false)}
+      />
+    </Screen>
+  );
+}

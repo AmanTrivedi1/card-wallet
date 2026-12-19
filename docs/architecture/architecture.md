@@ -426,10 +426,15 @@ src/
 │   │   ├── vault/unlock.tsx          # Passphrase / fingerprint unlock
 │   │   ├── vault/recover.tsx         # Forgot passphrase: recovery key → new passphrase
 │   │   ├── (tabs)/                   # Bottom tabs (custom TabBar)
-│   │   │   ├── _layout.tsx           # Cards · Bills · Profile
+│   │   │   ├── _layout.tsx           # Cards · Bills · Analytics · Profile
 │   │   │   ├── home.tsx              # Cards: greeting, stats, card list or empty state
 │   │   │   ├── bills.tsx             # Bill dates: upcoming bills, reminder note
+│   │   │   ├── analytics.tsx         # Analytics: month total, trend, cards, top categories
 │   │   │   └── profile.tsx           # Name, email, lock vault, auto-lock, log out
+│   │   ├── analytics/
+│   │   │   ├── cards/[cardId].tsx    # One card: month or statement period, categories, recent
+│   │   │   ├── breakdown.tsx         # Category donut or top merchants for a month
+│   │   │   └── transactions.tsx      # Searchable history filtered by period, card and category
 │   │   ├── cards/
 │   │   │   ├── add.tsx               # Add a card and live preview
 │   │   │   ├── saved.tsx             # Saved-card confirmation
@@ -462,6 +467,11 @@ src/
 │       ├── screen.tsx                # Safe area + scroll layout for screens without a form
 │       └── status-screen.tsx         # Full-screen loading / message / error state
 ├── features/
+│   ├── analytics/
+│   │   ├── __tests__/                # Mirrors utils/; fixtures/ holds synthetic rows
+│   │   ├── components/               # Dashboard, card, breakdown and history views; bars and donut
+│   │   ├── hooks/                    # Shared data hook plus one hook per screen
+│   │   └── utils/                    # Months, coverage, aggregation, periods (all pure)
 │   ├── auth/
 │   │   ├── __tests__/                # Schemas and auth utilities
 │   │   ├── components/               # Authentication forms and password feedback
@@ -908,6 +918,28 @@ statement is marked "unverified" and is checked by the person before saving,
 and any dated row that cannot be read stops the import instead of being skipped.
 The issuer name is for display only. Each row keeps its page and line, and the
 raw page text is dropped as soon as parsing finishes.
+
+## 6.6 Analytics
+
+The Analytics tab and its screens calculate everything on the phone from the
+saved statements, decrypted in memory while the vault is unlocked. One data
+hook (`useAnalyticsData`) loads every statement, resolves categories and
+derives each statement's span; each screen's hook only filters and aggregates
+with the pure functions in `analytics/utils`.
+
+- **Net spend** is purchases minus merchant refunds. Payments, cashback,
+  charges, EMI entries and reversals are excluded, matching the review screen.
+- **Months** group transactions by their own date across cards. A card
+  screen can also show one statement's exact period.
+- **Coverage** is "complete" only when every card's statements cover every day
+  of the month. A month without statements is drawn without a bar, not as
+  zero, and the change from last month appears only between two complete
+  months with spending in the earlier one. Partial months say so.
+- **Charts** use a fixed, colour-blind-checked palette (`CHART_SERIES_COLORS`)
+  assigned by category, never by rank, always with names and amounts beside
+  them. Shares are hidden when refunds make a total zero or negative.
+- All analytics screens block screenshots; nothing is cached beyond the
+  encrypted statement queries, which clear when the vault locks.
 
 ---
 

@@ -1,0 +1,48 @@
+import { Text, View } from "react-native";
+import { useCategoryColors } from "@/features/analytics/hooks/use-category-colors";
+import { CATEGORY_ICONS } from "@/features/statements/components/transaction-icons";
+import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
+import type { AppCategory } from "@/features/statements/statements.types";
+import { formatPaise } from "@/features/statements/utils/money";
+import { useTheme } from "@/theme/use-theme";
+import { cn } from "@/utils/cn";
+
+export type CategorySpendRowProps = {
+  category: AppCategory;
+  paise: number;
+  maxPaise: number;
+  className?: string;
+};
+
+export function CategorySpendRow({ category, paise, maxPaise, className }: CategorySpendRowProps) {
+  const { colors } = useTheme();
+  const colorOf = useCategoryColors();
+  const Icon = CATEGORY_ICONS[category];
+  const label = APP_CATEGORY_LABELS[category];
+  const amount = formatPaise(paise);
+  const fill = maxPaise > 0 ? Math.max(0, Math.min(1, paise / maxPaise)) : 0;
+
+  return (
+    <View
+      accessible
+      accessibilityLabel={`${label}, ${amount}`}
+      className={cn("flex-row items-center gap-4", className)}
+    >
+      <View className="size-11 items-center justify-center rounded-lg border border-border bg-background">
+        <Icon color={colors.accent} size={20} strokeWidth={1.8} />
+      </View>
+      <View className="flex-1 gap-2">
+        <View className="flex-row justify-between gap-3">
+          <Text className="font-body-semibold text-base text-foreground">{label}</Text>
+          <Text className="font-body-semibold text-base text-foreground">{amount}</Text>
+        </View>
+        <View className="h-2 overflow-hidden rounded-full bg-track">
+          <View
+            className="h-full rounded-full"
+            style={{ width: `${fill * 100}%`, backgroundColor: colorOf(category) }}
+          />
+        </View>
+      </View>
+    </View>
+  );
+}

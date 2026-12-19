@@ -15,6 +15,8 @@ import { CATEGORY_ICONS, KIND_ICONS } from "./transaction-icons";
 export type StatementTransactionRowProps = {
   transaction: StatementTransaction;
   category: AppCategory | null;
+  /** Replaces the date at the start of the detail line, e.g. with the card in a dated list. */
+  leadingDetail?: string;
   onPress?: () => void;
   className?: string;
 };
@@ -22,6 +24,7 @@ export type StatementTransactionRowProps = {
 export function StatementTransactionRow({
   transaction,
   category,
+  leadingDetail,
   onPress,
   className,
 }: StatementTransactionRowProps) {
@@ -29,7 +32,7 @@ export function StatementTransactionRow({
   const Icon = category ? CATEGORY_ICONS[category] : KIND_ICONS[transaction.kind];
   const isCredit = transaction.direction === "credit";
   const detail = [
-    formatDayMonth(toLocalDate(transaction.date)),
+    leadingDetail ?? formatDayMonth(toLocalDate(transaction.date)),
     transaction.kind === "purchase" ? null : TRANSACTION_KIND_LABELS[transaction.kind],
     category ? APP_CATEGORY_LABELS[category] : null,
   ]

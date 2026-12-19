@@ -1,0 +1,70 @@
+import { Pressable, Text, View } from "react-native";
+import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
+import type { MonthCoverage, MonthKey } from "@/features/analytics/analytics.types";
+import { formatMonth, formatMonthShort } from "@/features/analytics/utils/months";
+import { formatPaise } from "@/features/statements/utils/money";
+import { cn } from "@/utils/cn";
+
+export type TrendPoint = { month: MonthKey; paise: number; coverage: MonthCoverage };
+
+export type SpendTrendBarsProps = {
+  points: TrendPoint[];
+  selected: MonthKey;
+  onSelect: (month: MonthKey) => void;
+};
+
+const CHART_HEIGHT = 112;
+const MIN_BAR_HEIGHT = 4;
+
+export function SpendTrendBars({ points, selected, onSelect }: SpendTrendBarsProps) {
+  const max = Math.max(...points.map((point) => point.paise), 1);
+
+  return (
+    <View className="mt-5 flex-row items-end gap-2">
+      {points.map((point) => {
+        const isMissing = point.coverage === "missing";
+        const isSelected = point.month === selected;
+        const height = isMissing
+          ? 0
+          : Math.max(MIN_BAR_HEIGHT, (Math.max(point.paise, 0) / max) * CHART_HEIGHT);
+        const label = isMissing
+          ? ANALYTICS_MESSAGES.trendMissing(formatMonth(point.month))
+          : ANALYTICS_MESSAGES.trendLabel(formatMonth(point.month), formatPaise(point.paise));
+
+        return (
+          <Pressable
+            key={point.month}
+            accessibilityRole="button"
+            accessibilityLabel={label}
+            accessibilityState={{ selected: isSelected, disabled: isMissing }}
+            disabled={isMissing}
+            onPress={() => onSelect(point.month)}
+            className="flex-1 items-center gap-2"
+          >
+            <View className="w-full justify-end" style={{ height: CHART_HEIGHT }}>
+              {isMissing ? (
+                <View className="h-px w-full bg-border-strong" />
+              ) : (
+                <View
+                  className={cn(
+                    "w-full rounded-t-md",
+                    isSelected ? "bg-accent" : "bg-track-strong",
+                  )}
+                  style={{ height }}
+                />
+              )}
+            </View>
+            <Text
+              className={cn(
+                "font-body text-xs",
+                isSelected ? "font-body-semibold text-foreground" : "text-muted-foreground",
+              )}
+            >
+              {formatMonthShort(point.month)}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}

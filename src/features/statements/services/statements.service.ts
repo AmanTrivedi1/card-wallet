@@ -186,6 +186,21 @@ export async function fetchStatements(userId: string, cardId: string): Promise<S
   return data.map(toSavedStatement);
 }
 
+/** Every saved statement of the user, newest first. */
+export async function fetchAllStatements(userId: string): Promise<SavedStatement[]> {
+  const { data, error } = await supabase
+    .from("statements")
+    .select(STATEMENT_COLUMNS)
+    .eq("user_id", userId)
+    .order("period_end", { ascending: false })
+    .returns<StatementRecord[]>();
+
+  if (error) {
+    throw error;
+  }
+  return data.map(toSavedStatement);
+}
+
 export async function fetchStatement(
   userId: string,
   statementId: string,

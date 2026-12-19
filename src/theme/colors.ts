@@ -108,3 +108,13 @@ export function getThemeVariables(colors: ThemeColors) {
   }
   return variables;
 }
+
+/**
+ * Categorical chart colors in a fixed, colour-blind-checked order (validated
+ * against the card surfaces of each mode). Assign by entity, never by rank, and
+ * always show names and values beside them: several light steps sit below 3:1.
+ */
+export const CHART_SERIES_COLORS = {
+  light: ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"],
+  dark: ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef"],
+} as const satisfies Record<ThemePreference["mode"], readonly string[]>;

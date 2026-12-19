@@ -7,7 +7,7 @@ import { cn } from "@/utils/cn";
 export const TAB_BAR_HEIGHT = 68;
 
 /**
- * Floating bottom tab bar (designs 11 and 12). Each screen gives its label
+ * Fixed bottom tab bar. Each screen gives its label
  * (`title`) and icon (`tabBarIcon`) in its Tabs.Screen options.
  */
 export function TabBar({ state, descriptors, navigateToTab }: BottomTabBarProps) {
@@ -16,8 +16,13 @@ export function TabBar({ state, descriptors, navigateToTab }: BottomTabBarProps)
 
   return (
     <View
-      className="absolute right-5 left-5 flex-row rounded-2xl border border-border-strong bg-card shadow-card"
-      style={{ bottom: Math.max(insets.bottom, 12) + 8, height: TAB_BAR_HEIGHT }}
+      className="absolute inset-x-0 bottom-0 flex-row border-t border-border bg-card"
+      style={{
+        height: TAB_BAR_HEIGHT + insets.bottom,
+        paddingBottom: insets.bottom,
+        paddingLeft: insets.left,
+        paddingRight: insets.right,
+      }}
     >
       {state.routes.map((route, index) => {
         const { options } = descriptors[route.key]!;

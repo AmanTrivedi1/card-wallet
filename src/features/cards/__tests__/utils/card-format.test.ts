@@ -3,6 +3,8 @@ import {
   getCardDetailValue,
   getCardSubtitle,
   pickNextCardColor,
+  getCardLabel,
+  getCardTitle,
 } from "@/features/cards/utils/card-format";
 
 describe("display helpers", () => {
@@ -42,5 +44,15 @@ describe("display helpers", () => {
     expect(getCardDetailValue(secrets, "number")).toBe("4111111111111111");
     expect(getCardDetailValue(secrets, "cvv")).toBe("123");
     expect(getCardDetailValue(secrets, "expiry")).toBe("08/29");
+  });
+});
+
+describe("card title and label", () => {
+  it("joins the bank and card name and adds the last four digits", () => {
+    const card = { issuerName: "Sample Bank", cardName: "Platinum", lastFour: "4321" };
+
+    expect(getCardTitle(card)).toBe("Sample Bank Platinum");
+    expect(getCardTitle({ ...card, cardName: null })).toBe("Sample Bank");
+    expect(getCardLabel(card)).toBe("Sample Bank Platinum •• 4321");
   });
 });

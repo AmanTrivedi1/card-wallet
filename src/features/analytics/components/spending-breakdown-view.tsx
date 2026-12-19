@@ -1,0 +1,146 @@
+import { useState } from "react";
+import { Text, View } from "react-native";
+import { BackButton } from "@/components/ui/back-button";
+import { Screen } from "@/components/ui/screen";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { SelectSheet } from "@/components/ui/select-sheet";
+import { ANALYTICS_MESSAGES, BREAKDOWN_MESSAGES } from "@/features/analytics/analytics.messages";
+import { useCategoryColors } from "@/features/analytics/hooks/use-category-colors";
+import type { SpendingBreakdownState } from "@/features/analytics/hooks/use-spending-breakdown";
+import { formatMonth } from "@/features/analytics/utils/months";
+import { getCardLabel } from "@/features/cards/utils/card-format";
+import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
+import { formatPaise } from "@/features/statements/utils/money";
+import { AnalyticsLoadState } from "./analytics-load-state";
+import { BreakdownRow } from "./breakdown-row";
+import { DonutChart } from "./donut-chart";
+import { PeriodButton } from "./period-button";
+
+const ALL_CARDS_ID = "all";
+
+export type SpendingBreakdownViewProps = {
+  breakdown: SpendingBreakdownState;
+};
+
+export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps) {
+  const colorOf = useCategoryColors();
+  const [isCardSheetOpen, setIsCardSheetOpen] = useState(false);
+  const { month } = breakdown;
+
+  if (breakdown.isLoading || breakdown.hasFailed || !month) {
+    return (
+      <Screen contentClassName="pt-6">
+        <BackButton fallback="/analytics" />
+        <AnalyticsLoadState isLoading={breakdown.isLoading} />
+      </Screen>
+    );
+  }
+
+  const selectedCard = breakdown.cards.find((card) => card.id === breakdown.cardId);
+  const cardOptions = [
+    { id: ALL_CARDS_ID, label: ANALYTICS_MESSAGES.allCards },
+    ...breakdown.cards.map((card) => ({ id: card.id, label: getCardLabel(card) })),
+  ];
+  const isCategories = breakdown.view === "categories";
+  const shares = isCategories ? breakdown.categoryShares : breakdown.merchantShares;
+  const isEmpty = isCategories
+    ? breakdown.categories.length === 0
+    : breakdown.merchants.length === 0;
+  const total = formatPaise(breakdown.totalPaise);
+
+  return (
+    <Screen contentClassName="pt-6">
+      <BackButton fallback="/analytics" />
+      <Text className="mt-4 font-body text-caption text-muted-foreground">
+        {formatMonth(month)}
+      </Text>
+      <Text className="mt-1 font-display text-display-md tracking-display text-foreground">
+        {BREAKDOWN_MESSAGES.titleStart}
+        <Text className="font-display-italic text-accent">{BREAKDOWN_MESSAGES.titleAccent}</Text>
+      </Text>
+
+      <PeriodButton
+        isOutlined
+        className="mt-5 justify-between"
+        label={selectedCard ? getCardLabel(selectedCard) : ANALYTICS_MESSAGES.allCards}
+        accessibilityHint={BREAKDOWN_MESSAGES.chooseCard}
+        onPress={() => setIsCardSheetOpen(true)}
+      />
+      <SegmentedControl
+        className="mt-3"
+        segments={[
+          { value: "categories", label: BREAKDOWN_MESSAGES.categories },
+          { value: "merchants", label: BREAKDOWN_MESSAGES.merchants },
+        ]}
+        value={breakdown.view}
+        onChange={breakdown.selectView}
+      />
+
+      {isEmpty ? (
+        <Text className="mt-8 font-body text-caption text-muted-foreground">
+          {ANALYTICS_MESSAGES.noSpending}
+        </Text>
+      ) : (
+        <>
+          {isCategories && breakdown.categoryShares ? (
+            <View className="mt-6">
+              <DonutChart
+                slices={breakdown.categoryShares.map((row) => ({
+                  id: row.category,
+                  share: row.share,
+                  color: colorOf(row.category),
+                }))}
+                centerValue={total}
+                centerLabel={BREAKDOWN_MESSAGES.netSpend}
+                accessibilityLabel={`${BREAKDOWN_MESSAGES.netSpend} ${total}`}
+              />
+            </View>
+          ) : (
+            <Text className="mt-6 font-display text-display-sm tracking-display text-foreground">
+              {total}
+            </Text>
+          )}
+          {shares === null ? (
+            <Text className="mt-2 font-body text-caption text-muted-foreground">
+              {BREAKDOWN_MESSAGES.sharesUnavailable}
+            </Text>
+          ) : null}
+
+          <View className="mt-6 mb-4 rounded-xl border border-border bg-card">
+            {isCategories
+              ? breakdown.categories.map((row, index) => (
+                  <BreakdownRow
+                    key={row.category}
+                    label={APP_CATEGORY_LABELS[row.category]}
+                    paise={row.paise}
+                    share={breakdown.categoryShares?.[index]?.share ?? null}
+                    color={colorOf(row.category)}
+                    hasDivider={index > 0}
+                    onPress={() => breakdown.openCategory(row.category)}
+                  />
+                ))
+              : breakdown.merchants.map((row, index) => (
+                  <BreakdownRow
+                    key={row.merchant}
+                    label={row.name}
+                    detail={BREAKDOWN_MESSAGES.merchantCount(row.count)}
+                    paise={row.paise}
+                    share={breakdown.merchantShares?.[index]?.share ?? null}
+                    hasDivider={index > 0}
+                  />
+                ))}
+          </View>
+        </>
+      )}
+
+      <SelectSheet
+        isOpen={isCardSheetOpen}
+        title={BREAKDOWN_MESSAGES.chooseCard}
+        options={cardOptions}
+        selectedId={breakdown.cardId ?? ALL_CARDS_ID}
+        onSelect={(id) => breakdown.selectCard(id === ALL_CARDS_ID ? null : id)}
+        onClose={() => setIsCardSheetOpen(false)}
+      />
+    </Screen>
+  );
+}

@@ -2,6 +2,7 @@ import { Check, ChevronRight, CreditCard } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import type { PaymentCard } from "@/features/cards/cards.types";
 import { NetworkMark } from "@/features/cards/components/network-mark";
+import { getCardTitle } from "@/features/cards/utils/card-format";
 import { STATEMENT_REVIEW_MESSAGES } from "@/features/statements/statements.messages";
 import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
@@ -10,7 +11,6 @@ export type StatementCardRowProps = {
   card: PaymentCard | null;
   statementLastFour: string;
   onPress?: () => void;
-  /** Set inside a list of choices: shows a check on the chosen card instead of an arrow. */
   isSelected?: boolean;
   disabled?: boolean;
   className?: string;
@@ -26,7 +26,7 @@ export function StatementCardRow({
 }: StatementCardRowProps) {
   const { colors } = useTheme();
   const title = card
-    ? [card.issuerName, card.cardName].filter(Boolean).join(" ")
+    ? getCardTitle(card)
     : onPress
       ? STATEMENT_REVIEW_MESSAGES.chooseCard
       : STATEMENT_REVIEW_MESSAGES.cardEnding(statementLastFour);

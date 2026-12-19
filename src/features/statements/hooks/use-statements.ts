@@ -2,6 +2,7 @@ import { skipToken, useMutation, useQuery, useQueryClient } from "@tanstack/reac
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import {
   deleteStatement,
+  fetchAllStatements,
   fetchStatement,
   fetchStatements,
 } from "@/features/statements/services/statements.service";
@@ -12,6 +13,15 @@ function useStatementOwner() {
   const { status } = useVault();
   const { user } = useAuth();
   return status === "unlocked" && user ? user.id : null;
+}
+
+/** Every saved statement of the user, newest first, still encrypted. */
+export function useAllStatements() {
+  const userId = useStatementOwner();
+  return useQuery({
+    queryKey: statementQueryKeys.allStatements(userId),
+    queryFn: userId ? () => fetchAllStatements(userId) : skipToken,
+  });
 }
 
 export function useCardStatements(cardId: string) {
