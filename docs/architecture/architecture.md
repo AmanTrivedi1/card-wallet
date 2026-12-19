@@ -495,6 +495,7 @@ src/
 │   │   ├── services/                 # cards.service.ts and bin-lookup.service.ts
 │   │   └── utils/                    # Card numbers, expiry, display and BIN prefill
 │   ├── profile/                      # Appearance sheet, hooks and messages
+│   ├── releases/                     # Android APK updates and installation reports
 │   ├── statements/
 │   │   ├── __tests__/                # Mirrors pdf/, parsing/ and utils/; fixtures/ holds synthetic statements
 │   │   ├── components/               # Import intro and status, file row, password sheet
@@ -947,7 +948,50 @@ with the pure functions in `analytics/utils`.
 
 ## 7.1 Supabase tables
 
-Every table has Row Level Security enabled; users can only read and write their own rows.
+All tables use Row Level Security. Personal data is scoped to its owner.
+Authenticated users can read published Android releases. Only administrators manage them.
+
+### Android preview updates
+
+`src/features/releases/` owns the release query, installation tracking and update UI.
+The protected `/release` route is available after vault unlock.
+
+```mermaid
+flowchart TD
+  A[Unlock Android vault] --> B[Read latest published app_releases row]
+  A --> C[Upsert user_app_versions independently on installed builds]
+  B --> D{Higher APK major.minor.patch?}
+  D -->|Yes| E[Profile banner]
+  D -->|No or offline without a cached result| F[Continue normally]
+  E --> G[Release details]
+  G -->|Download APK| H[Open trusted URL and confirm in Android]
+  G -->|Maybe later| E
+```
+
+- `user_app_versions` stores the last reported APK version, build number, optional OTA UUID
+  and server timestamp per account and installation. A random per-account UUID lives in
+  SecureStore. Reinstalling may leave a stale row. Reports are advisory and never authorize access.
+- The release query is scoped by account and refreshes on foreground after five minutes.
+  Tracking failures do not block checks. Only the native APK version controls the banner.
+  A higher build number or new OTA ID alone never triggers it.
+- Apply `supabase/migrations/20261221080000_create_app_releases.sql` once. In the Supabase SQL editor,
+  insert the latest signed APK after verifying the public download. Replace the example URL
+  with a real one before running this example. Notes are optional, one change per line.
+
+```sql
+insert into public.app_releases (version, build_number, download_url, release_notes)
+values ('1.0.2', 1, 'https://expo.dev/artifacts/eas/REPLACE_ME.apk',
+        E'Statement import support');
+```
+
+- The most recent `released_at` at or before server time wins. Edit that row to fix an expired
+  URL. For durable links use the project's public Supabase Storage bucket `app-releases`
+  with a root-level APK and admin-only uploads, or a public GitHub release under
+  `AmanTrivedi1/card-wallet`. Expo artifact URLs can expire. Never embed credentials in URLs.
+- Keep the Android package and signing key unchanged. Increase the app version for each new
+  APK. EAS increments the preview build number. Publish compatible JS separately for each
+  supported `preview` runtime using its own source and dependencies. Never change just the
+  version of a bundle that needs newer native modules. No database row is needed for an OTA.
 
 ### `profiles`
 

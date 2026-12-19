@@ -1,0 +1,16 @@
+export const RELEASE_MESSAGES = {
+  ready: (version: string) => `Version ${version} is ready`,
+  seeChanges: "See what’s new",
+  titleStart: "What’s ",
+  titleAccent: "new",
+  newVersion: "New version",
+  installed: (version: string) => `Installed version ${version}`,
+  download: "Download APK",
+  later: "Maybe later",
+  checking: "Checking for updates…",
+  current: "You’re up to date.",
+  unavailable: "Couldn’t check for updates. Please try again later.",
+  failed: "Couldn’t open the download link. Please try again.",
+  installHint: "Open the downloaded APK and confirm installation in Android.",
+  back: "Back to Profile",
+} as const;

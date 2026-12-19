@@ -10,6 +10,7 @@ import { AppearanceSheet } from "@/features/profile/components/appearance-sheet"
 import { useAppearance } from "@/features/profile/hooks/use-appearance";
 import { useProfile } from "@/features/profile/hooks/use-profile";
 import { PROFILE_MESSAGES } from "@/features/profile/profile.messages";
+import { UpdateBanner } from "@/features/releases/components/update-banner";
 
 export default function ProfileScreen() {
   const appearance = useAppearance();
@@ -48,7 +49,7 @@ export default function ProfileScreen() {
           </Text>
         </View>
       </View>
-
+      <UpdateBanner />
       <FieldLabel className="mt-7 mb-3" label={PROFILE_MESSAGES.preferences} />
       <View className="overflow-hidden rounded-xl border border-border bg-card">
         <SettingsRow
