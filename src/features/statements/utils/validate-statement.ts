@@ -25,6 +25,11 @@ export function matchStatementCards({ statement, cards, preferredCardId }: Match
   return { candidates, selectedCardId: preferred?.id ?? null };
 }
 
+/** False when the only matching card is already selected, so there is nothing to choose. */
+export function canChooseStatementCard(candidates: PaymentCard[], selected: PaymentCard | null) {
+  return !(candidates.length === 1 && selected !== null);
+}
+
 const firstWord = (name: string) => name.trim().split(/\s+/)[0]?.toLowerCase() ?? "";
 
 /** The card's due day as it falls in the statement's due month, e.g. 31 → 30 in November. */

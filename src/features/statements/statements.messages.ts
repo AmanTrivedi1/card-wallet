@@ -74,6 +74,7 @@ export const STATEMENT_REVIEW_MESSAGES = {
   titleAccent: "statement",
   chooseCard: "Choose a card",
   chooseCardHint: (lastFour: string) => `Statement for a card ending •• ${lastFour}`,
+  cardEnding: (lastFour: string) => `Card •• ${lastFour}`,
   changeCard: "Change card",
   pickerTitleStart: "choose ",
   pickerTitleAccent: "card",
@@ -148,4 +149,37 @@ export const STATEMENT_PASSWORD_SETTING_MESSAGES = {
   forgetConfirm: "Forget",
   cancel: "Cancel",
   forgetFailed: "We couldn't forget the password. Check your connection and try again.",
+} as const;
+
+export const STATEMENT_HISTORY_MESSAGES = {
+  title: "Statements",
+  loading: "Loading statements…",
+  empty: "No statements yet. Import one to see your spending.",
+  loadFailed: "We couldn't load your statements.",
+  retry: "Try again",
+  transactionCount: (count: number) => `${count} ${count === 1 ? "transaction" : "transactions"}`,
+  netSpend: (amount: string) => `${amount} net spend`,
+  unreadable: "This statement couldn't be opened.",
+} as const;
+
+export const STATEMENT_DETAILS_MESSAGES = {
+  titleStart: "statement ",
+  titleAccent: "details",
+  opening: "Opening statement…",
+  unavailableTitle: "Statement unavailable",
+  loadFailed: "We couldn't load this statement. Check your connection and try again.",
+  notFoundTitle: "Statement not found",
+  notFound: "This statement was deleted or isn't in your vault.",
+  unreadable: "This statement couldn't be opened. Lock and unlock your vault, then try again.",
+  back: "Back to cards",
+  unverified: "This statement had no balance summary, so its numbers weren't cross-checked.",
+  deleteStatement: "Delete statement",
+  deleteTitleStart: "delete this ",
+  deleteTitleAccent: "statement",
+  deleteTitleEnd: "?",
+  deleteBody: (period: string) =>
+    `The statement for ${period} will be deleted from your vault. The card and its saved password stay.`,
+  deleteConfirm: "Delete",
+  cancel: "Cancel",
+  deleteFailed: "We couldn't delete this statement. Check your connection and try again.",
 } as const;

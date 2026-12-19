@@ -1,4 +1,4 @@
-import { ChevronRight, CreditCard } from "lucide-react-native";
+import { Check, ChevronRight, CreditCard } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import type { PaymentCard } from "@/features/cards/cards.types";
 import { NetworkMark } from "@/features/cards/components/network-mark";
@@ -9,7 +9,9 @@ import { cn } from "@/utils/cn";
 export type StatementCardRowProps = {
   card: PaymentCard | null;
   statementLastFour: string;
-  onPress: () => void;
+  onPress?: () => void;
+  /** Set inside a list of choices: shows a check on the chosen card instead of an arrow. */
+  isSelected?: boolean;
   disabled?: boolean;
   className?: string;
 };
@@ -18,29 +20,28 @@ export function StatementCardRow({
   card,
   statementLastFour,
   onPress,
+  isSelected,
   disabled = false,
   className,
 }: StatementCardRowProps) {
   const { colors } = useTheme();
   const title = card
     ? [card.issuerName, card.cardName].filter(Boolean).join(" ")
-    : STATEMENT_REVIEW_MESSAGES.chooseCard;
+    : onPress
+      ? STATEMENT_REVIEW_MESSAGES.chooseCard
+      : STATEMENT_REVIEW_MESSAGES.cardEnding(statementLastFour);
   const subtitle = card
     ? `•• ${card.lastFour}`
-    : STATEMENT_REVIEW_MESSAGES.chooseCardHint(statementLastFour);
+    : onPress
+      ? STATEMENT_REVIEW_MESSAGES.chooseCardHint(statementLastFour)
+      : null;
+  const rowClassName = cn(
+    "flex-row items-center gap-4 rounded-xl border border-border bg-card p-4",
+    className,
+  );
 
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${title}, ${subtitle}. ${STATEMENT_REVIEW_MESSAGES.changeCard}`}
-      disabled={disabled}
-      onPress={onPress}
-      className={cn(
-        "flex-row items-center gap-4 rounded-xl border border-border bg-card p-4",
-        disabled ? "opacity-60" : "active:opacity-70",
-        className,
-      )}
-    >
+  const content = (
+    <>
       <View className="h-12 w-16 items-center justify-center rounded-lg border border-border bg-background">
         {card && card.network !== "other" ? (
           <NetworkMark network={card.network} width={34} />
@@ -52,9 +53,43 @@ export function StatementCardRow({
         <Text numberOfLines={1} className="font-body-semibold text-base text-foreground">
           {title}
         </Text>
-        <Text className="mt-0.5 font-body text-caption text-muted-foreground">{subtitle}</Text>
+        {subtitle ? (
+          <Text className="mt-0.5 font-body text-caption text-muted-foreground">{subtitle}</Text>
+        ) : null}
       </View>
-      <ChevronRight color={colors.mutedForeground} size={20} strokeWidth={2} />
+      {isSelected ? (
+        <Check color={colors.accent} size={20} strokeWidth={2.4} />
+      ) : onPress && isSelected === undefined ? (
+        <ChevronRight color={colors.mutedForeground} size={20} strokeWidth={2} />
+      ) : null}
+    </>
+  );
+
+  if (!onPress) {
+    return (
+      <View
+        accessible
+        accessibilityLabel={[title, subtitle].filter(Boolean).join(", ")}
+        className={rowClassName}
+      >
+        {content}
+      </View>
+    );
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={[title, subtitle].filter(Boolean).join(", ")}
+      accessibilityHint={
+        isSelected === undefined ? STATEMENT_REVIEW_MESSAGES.changeCard : undefined
+      }
+      accessibilityState={{ disabled, selected: isSelected }}
+      disabled={disabled}
+      onPress={onPress}
+      className={cn(rowClassName, disabled ? "opacity-60" : "active:opacity-70")}
+    >
+      {content}
     </Pressable>
   );
 }

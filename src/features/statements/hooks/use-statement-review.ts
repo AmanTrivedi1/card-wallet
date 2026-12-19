@@ -20,6 +20,7 @@ import type { ParsedStatement } from "@/features/statements/statements.types";
 import { retrySave, SaveCancelledError } from "@/features/statements/utils/retry-save";
 import { summarizeSpend } from "@/features/statements/utils/statement-spend";
 import {
+  canChooseStatementCard,
   matchStatementCards,
   statementWarnings,
 } from "@/features/statements/utils/validate-statement";
@@ -89,6 +90,7 @@ export function useStatementReview({
     ? chosenCardId
     : matchedCardId;
   const card = candidates.find((candidate) => candidate.id === selectedCardId) ?? null;
+  const canChooseCard = canChooseStatementCard(candidates, card);
   const preferredCard = cards.find((candidate) => candidate.id === preferredCardId) ?? null;
   const spend = summarizeSpend(statement.transactions);
   const warnings = statementWarnings({ statement, spend, card, preferredCard });
@@ -218,6 +220,7 @@ export function useStatementReview({
     state,
     card,
     candidates,
+    canChooseCard,
     spend,
     warnings,
     passwordStatus,

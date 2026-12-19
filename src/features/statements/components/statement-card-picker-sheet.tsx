@@ -10,6 +10,7 @@ import { StatementCardRow } from "./statement-card-row";
 export type StatementCardPickerSheetProps = {
   isOpen: boolean;
   candidates: PaymentCard[];
+  selectedCardId: string | null;
   statementLastFour: string;
   onSelect: (card: PaymentCard) => void;
   onClose: () => void;
@@ -18,6 +19,7 @@ export type StatementCardPickerSheetProps = {
 export function StatementCardPickerSheet({
   isOpen,
   candidates,
+  selectedCardId,
   statementLastFour,
   onSelect,
   onClose,
@@ -47,6 +49,7 @@ export function StatementCardPickerSheet({
                 key={card.id}
                 card={card}
                 statementLastFour={statementLastFour}
+                isSelected={card.id === selectedCardId}
                 onPress={() => onSelect(card)}
               />
             ))}

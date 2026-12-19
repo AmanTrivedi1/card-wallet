@@ -10,10 +10,6 @@ import { useCardSecrets } from "./use-card-secrets";
 import { useCard } from "./use-cards";
 import { useCopyCardDetail } from "./use-copy-card-detail";
 
-/**
- * Card details: reveal the number and CVV for a short time, quick copy,
- * edit and remove. Screenshots are blocked while the screen is open.
- */
 export function useCardDetails(cardId: string) {
   useSensitiveScreen();
   const { data: card, isLoading, isError } = useCard(cardId);
@@ -94,7 +90,9 @@ export function useCardDetails(cardId: string) {
     removeCard: () => void removeCard(),
     isRemoving: deleteCard.isPending,
     removeMessage: card
-      ? CARD_DETAILS_MESSAGES.removeBody(
+      ? (card.cardType === "credit"
+          ? CARD_DETAILS_MESSAGES.removeCreditBody
+          : CARD_DETAILS_MESSAGES.removeBody)(
           [card.issuerName, card.cardName].filter(Boolean).join(" "),
           card.lastFour,
         )

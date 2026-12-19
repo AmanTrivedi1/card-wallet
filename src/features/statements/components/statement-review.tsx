@@ -8,6 +8,7 @@ import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { useStatementReview } from "@/features/statements/hooks/use-statement-review";
+import { REVIEW_PREVIEW_ROWS } from "@/features/statements/statements.constants";
 import {
   STATEMENT_IMPORT_MESSAGES,
   STATEMENT_REVIEW_MESSAGES,
@@ -69,7 +70,7 @@ export function StatementReview({
         card={review.card}
         statementLastFour={statement.cardLastFour}
         disabled={isSaving}
-        onPress={review.openPicker}
+        onPress={review.canChooseCard ? review.openPicker : undefined}
       />
       <StatementWarnings className="mt-4" warnings={review.warnings} />
       <StatementSpendCard className="mt-4" spend={review.spend} />
@@ -116,10 +117,12 @@ export function StatementReview({
         transactions={statement.transactions}
         header={summary}
         footer={actions}
+        previewCount={REVIEW_PREVIEW_ROWS}
       />
       <StatementCardPickerSheet
         isOpen={review.isPickerOpen}
         candidates={review.candidates}
+        selectedCardId={review.card?.id ?? null}
         statementLastFour={statement.cardLastFour}
         onSelect={review.selectCard}
         onClose={review.closePicker}

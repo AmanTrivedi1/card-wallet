@@ -1,0 +1,39 @@
+import { ChevronRight, FileText } from "lucide-react-native";
+import { Pressable, Text, View } from "react-native";
+import { STATEMENT_HISTORY_MESSAGES } from "@/features/statements/statements.messages";
+import { formatPaise } from "@/features/statements/utils/money";
+import { formatStatementCoverage } from "@/features/statements/utils/statement-date";
+import type { StatementHistoryItem } from "@/features/statements/utils/statement-history";
+import { useTheme } from "@/theme/use-theme";
+import { cn } from "@/utils/cn";
+
+export type StatementHistoryRowProps = {
+  item: Extract<StatementHistoryItem, { isReadable: true }>;
+  onPress: () => void;
+  hasDivider: boolean;
+};
+
+export function StatementHistoryRow({ item, onPress, hasDivider }: StatementHistoryRowProps) {
+  const { colors } = useTheme();
+  const period = formatStatementCoverage(item);
+  const detail = `${STATEMENT_HISTORY_MESSAGES.transactionCount(item.transactionCount)} · ${STATEMENT_HISTORY_MESSAGES.netSpend(formatPaise(item.netSpendPaise))}`;
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${period}, ${detail}`}
+      onPress={onPress}
+      className={cn(
+        "min-h-16 flex-row items-center gap-3.5 px-5 py-3.5 active:opacity-70",
+        hasDivider && "border-t border-border",
+      )}
+    >
+      <FileText color={colors.accent} size={20} strokeWidth={1.8} />
+      <View className="flex-1">
+        <Text className="font-body-semibold text-md text-foreground">{period}</Text>
+        <Text className="mt-0.5 font-body text-caption text-muted-foreground">{detail}</Text>
+      </View>
+      <ChevronRight color={colors.mutedForeground} size={18} strokeWidth={2} />
+    </Pressable>
+  );
+}

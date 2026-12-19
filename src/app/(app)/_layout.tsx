@@ -4,10 +4,6 @@ import { StatusScreen } from "@/components/ui/status-screen";
 import { useBillReminderSync } from "@/features/bills/hooks/use-bill-reminder-sync";
 import { useVault } from "@/features/vault/hooks/use-vault";
 
-/**
- * Signed-in area. The vault decides which screens are reachable:
- * no vault → setup, locked → unlock, unlocked → the app itself.
- */
 export default function AppLayout() {
   const { status, retry } = useVault();
   useBillReminderSync();
@@ -46,6 +42,7 @@ export default function AppLayout() {
         <Stack.Screen name="cards/[cardId]" />
         <Stack.Screen name="cards/edit/[cardId]" />
         <Stack.Screen name="statements/import" />
+        <Stack.Screen name="statements/[statementId]" />
       </Stack.Protected>
     </Stack>
   );

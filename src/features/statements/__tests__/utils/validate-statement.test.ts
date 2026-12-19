@@ -2,6 +2,7 @@ import type { PaymentCard } from "@/features/cards/cards.types";
 import type { ParsedStatement } from "@/features/statements/statements.types";
 import { summarizeSpend } from "@/features/statements/utils/statement-spend";
 import {
+  canChooseStatementCard,
   matchStatementCards,
   statementWarnings,
 } from "@/features/statements/utils/validate-statement";
@@ -70,6 +71,21 @@ describe("matchStatementCards", () => {
     expect(
       matchStatementCards({ statement, cards: single, preferredCardId: null }).selectedCardId,
     ).toBeNull();
+  });
+});
+
+describe("canChooseStatementCard", () => {
+  const first = card({});
+  const second = card({ id: "card-2" });
+
+  it("hides the choice when the only matching card is already selected", () => {
+    expect(canChooseStatementCard([first], first)).toBe(false);
+  });
+
+  it("offers a choice when a card still needs choosing or another one matches", () => {
+    expect(canChooseStatementCard([first], null)).toBe(true);
+    expect(canChooseStatementCard([first, second], first)).toBe(true);
+    expect(canChooseStatementCard([], null)).toBe(true);
   });
 });
 

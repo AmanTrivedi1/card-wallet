@@ -436,7 +436,8 @@ src/
 │   │   │   ├── [cardId].tsx          # Card details: reveal, copy, edit, import statement, remove
 │   │   │   └── edit/[cardId].tsx     # Edit card (same form as Add card)
 │   │   └── statements/
-│   │       └── import.tsx            # Pick and check a statement PDF
+│   │       ├── import.tsx            # Pick, unlock, read, review and save a statement PDF
+│   │       └── [statementId].tsx     # One saved statement: spend, transactions, delete
 │   ├── (auth)/                       # Signed-out screens (guarded)
 │   ├── _layout.tsx                   # Fonts, splash, providers, route guards
 │   ├── callback.tsx                  # Email link landing (unguarded)
@@ -863,6 +864,15 @@ password typed with "Remember in my vault" stays in memory until the statement
 is saved, then is stored for that card; if that fails, only the password write
 is retried. Imports opened from a card try only that card's saved password, and
 card details can forget it.
+
+**History (Phase 5).** Credit card details list the card's saved statements,
+newest first, with transaction count and net spend decrypted in memory. A
+statement that cannot be decrypted shows as unreadable instead of failing the
+list. Opening one shows its spend and every transaction, with screenshots
+blocked, and can delete it after confirmation; the card and its saved password
+stay. Statement queries are keyed by user and cleared when the vault locks or
+the user signs out. Removing a credit card warns that its statements and saved
+password are removed with it.
 
 Parsing is pure and runs on the extracted text in milliseconds. One generic
 parser reads every bank: there are no per-bank parsers.

@@ -2,9 +2,8 @@ import { useState, type ReactElement } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
 import {
-  REVIEW_LIST_BATCH_SIZE,
-  REVIEW_LIST_WINDOW_SIZE,
-  REVIEW_PREVIEW_ROWS,
+  TRANSACTION_LIST_BATCH_SIZE,
+  TRANSACTION_LIST_WINDOW_SIZE,
 } from "@/features/statements/statements.constants";
 import { STATEMENT_REVIEW_MESSAGES } from "@/features/statements/statements.messages";
 import type { StatementTransaction } from "@/features/statements/statements.types";
@@ -14,16 +13,18 @@ export type StatementTransactionListProps = {
   transactions: StatementTransaction[];
   header: ReactElement;
   footer: ReactElement;
+  previewCount?: number;
 };
 
 export function StatementTransactionList({
   transactions,
   header,
   footer,
+  previewCount,
 }: StatementTransactionListProps) {
   const [isExpanded, setIsExpanded] = useState(false);
-  const hasMore = transactions.length > REVIEW_PREVIEW_ROWS;
-  const visible = isExpanded ? transactions : transactions.slice(0, REVIEW_PREVIEW_ROWS);
+  const hasMore = previewCount !== undefined && transactions.length > previewCount;
+  const visible = hasMore && !isExpanded ? transactions.slice(0, previewCount) : transactions;
 
   const listHeader = (
     <>
@@ -60,11 +61,9 @@ export function StatementTransactionList({
       data={visible}
       keyExtractor={(transaction) => transaction.id}
       renderItem={({ item }) => <StatementTransactionRow className="mt-3" transaction={item} />}
-      // Expanding jumps from a few rows to hundreds: keep only nearby screens
-      // rendered and add rows in small batches so the tap stays responsive.
-      initialNumToRender={REVIEW_LIST_BATCH_SIZE}
-      maxToRenderPerBatch={REVIEW_LIST_BATCH_SIZE}
-      windowSize={REVIEW_LIST_WINDOW_SIZE}
+      initialNumToRender={TRANSACTION_LIST_BATCH_SIZE}
+      maxToRenderPerBatch={TRANSACTION_LIST_BATCH_SIZE}
+      windowSize={TRANSACTION_LIST_WINDOW_SIZE}
       removeClippedSubviews
     />
   );

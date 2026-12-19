@@ -23,10 +23,10 @@ import { CardFace } from "./card-face";
 export type CardDetailsViewProps = {
   card: PaymentCard;
   details: CardDetailsState;
-  extraSettings?: ReactNode;
+  extraSections?: ReactNode;
 };
 
-export function CardDetailsView({ card, details, extraSettings }: CardDetailsViewProps) {
+export function CardDetailsView({ card, details, extraSections }: CardDetailsViewProps) {
   const {
     revealed,
     toggleReveal,
@@ -150,7 +150,7 @@ export function CardDetailsView({ card, details, extraSettings }: CardDetailsVie
         ) : null}
       </View>
 
-      {extraSettings}
+      {extraSections}
 
       <View className="mt-6 gap-3 pb-2">
         {card.cardType === "credit" ? (

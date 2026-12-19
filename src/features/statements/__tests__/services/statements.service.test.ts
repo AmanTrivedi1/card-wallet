@@ -2,6 +2,7 @@ import { buildColumnPages } from "@/features/statements/__tests__/fixtures/colum
 import { parseStatement } from "@/features/statements/parsing/parse-statement";
 import {
   decryptStatementPayload,
+  fetchStatement,
   findStatementConflict,
   insertStatement,
   isTransientSaveError,
@@ -116,6 +117,19 @@ describe("findStatementConflict", () => {
     mockResult = { data: null, error: { message: "offline" } };
 
     await expect(findStatementConflict("user-1", query)).rejects.toEqual({ message: "offline" });
+  });
+});
+
+describe("fetchStatement", () => {
+  it("returns the saved statement, or null when it is missing or someone else's", async () => {
+    mockResult = { data: record({}), error: null };
+    await expect(fetchStatement("user-1", "statement-1")).resolves.toMatchObject({
+      id: "statement-1",
+      cardId: "card-1",
+    });
+
+    mockResult = { data: null, error: null };
+    await expect(fetchStatement("user-1", "statement-1")).resolves.toBeNull();
   });
 });
 

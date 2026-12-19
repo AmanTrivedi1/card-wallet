@@ -124,6 +124,8 @@ export const CARD_DETAILS_MESSAGES = {
   removeTitleEnd: "?",
   removeBody: (cardTitle: string, lastFour: string) =>
     `${cardTitle} •• ${lastFour} will be deleted from your vault. This can't be undone.`,
+  removeCreditBody: (cardTitle: string, lastFour: string) =>
+    `${cardTitle} •• ${lastFour} will be deleted from your vault, along with its saved statements and statement password. This can't be undone.`,
   removeConfirm: "Remove",
   cancel: "Cancel",
   hidden: "••••",
