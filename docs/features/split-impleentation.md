@@ -353,7 +353,7 @@ Check formatting on touched files, including untracked files. Validate SQL and s
 
 ## Screen map
 
-Use the existing design folder `Card-Wallet-Split-Review` beside the repository. Open `Split.html` for individual screens and `Flow.html` for journeys, or use `Flow.pdf` and `Flow-light.pdf`. These local files are outside Git. The numbered inventory below keeps the plan readable without them. Screen numbers reference the original prototype, not implementation order. Reuse controls and parameterized routes across equivalent states. A journey may span several chunks.
+Browse the 108 numbered screens in [dark](../design/split/dark/) or [light](../design/split/light/) mode. Follow the 50 journeys in the [dark flow guide](../design/split/reference/Flow.pdf) or [light flow guide](../design/split/reference/Flow-light.pdf). The interactive originals remain in `Card-Wallet-Split-Review` beside the repository. Screen numbers follow the prototype. Use the chunk list for implementation order. Reuse controls and parameterized routes across equivalent states. A journey may span several chunks.
 
 | Flow | Journey                 | Screen sequence or alternatives                                          | Chunks     |
 | ---- | ----------------------- | ------------------------------------------------------------------------ | ---------- |
