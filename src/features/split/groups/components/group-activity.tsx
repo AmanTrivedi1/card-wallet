@@ -3,6 +3,7 @@ import { ActivityIndicator, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
+import { useAuth } from "@/features/auth/hooks/use-auth";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
 
@@ -10,6 +11,7 @@ export type GroupActivityProps = { groupId?: string; empty?: ReactNode };
 
 export function GroupActivity({ groupId, empty }: GroupActivityProps) {
   const query = useGroupActivity(groupId);
+  const { user } = useAuth();
   if (query.isPending)
     return <ActivityIndicator className="my-8 text-accent" accessibilityLabel={messages.history} />;
   const events = query.data?.pages.flat();
@@ -38,6 +40,10 @@ export function GroupActivity({ groupId, empty }: GroupActivityProps) {
             </Text>
           )}
           <Text className="font-body text-sm text-foreground">
+            {event.event_type !== "declined" &&
+              (event.actor_id === user?.id
+                ? messages.you
+                : (event.actor_alias ?? messages.formerMember)) + " "}
             {messages.events[event.event_type]}
           </Text>
           <Text className="font-body text-xs text-muted-foreground">

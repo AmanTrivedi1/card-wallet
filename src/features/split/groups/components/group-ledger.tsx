@@ -3,16 +3,21 @@ import { Pencil } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
-import { FieldLabel } from "@/components/ui/field-label";
 import { Screen } from "@/components/ui/screen";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
+import { InviteButton } from "@/features/split/invitations/components/invite-button";
+import { MemberList } from "@/features/split/invitations/components/member-list";
+import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { GroupActivity } from "./group-activity";
 import { GroupCover } from "./group-cover";
 
 export type GroupLedgerProps = { group: Group };
 
 export function GroupLedger({ group }: GroupLedgerProps) {
+  const user = useSplitUser();
+  const isOwner = group.creatorId === user?.id;
   return (
     <Screen contentClassName="gap-5">
       <View className="flex-row items-center gap-3">
@@ -27,8 +32,6 @@ export function GroupLedger({ group }: GroupLedgerProps) {
       </View>
       <GroupCover name={group.name} type={group.type} />
       <View className="gap-3 rounded-xl border border-border bg-card p-4">
-        <FieldLabel label={messages.owner} />
-        <Text className="font-body-semibold text-md text-foreground">{messages.you}</Text>
         <Text className="font-body text-sm text-muted-foreground">
           {messages.types[group.type]} · {messages.rupee}
         </Text>
@@ -37,15 +40,25 @@ export function GroupLedger({ group }: GroupLedgerProps) {
             {group.start} – {group.end}
           </Text>
         ) : null}
-        <Button
-          title={messages.editGroup}
-          variant="secondary"
-          icon={Pencil}
-          onPress={() =>
-            router.push({ pathname: "/split/groups/edit/[groupId]", params: { groupId: group.id } })
-          }
-        />
+        {isOwner && (
+          <Button
+            title={messages.editGroup}
+            variant="secondary"
+            icon={Pencil}
+            onPress={() =>
+              router.push({
+                pathname: "/split/groups/edit/[groupId]",
+                params: { groupId: group.id },
+              })
+            }
+          />
+        )}
+        {!group.creatorId && (
+          <Text className="font-body text-sm text-muted-foreground">{INVITE_MESSAGES.noOwner}</Text>
+        )}
       </View>
+      {isOwner && <InviteButton groupId={group.id} />}
+      <MemberList groupId={group.id} />
       <Text className="text-center font-body text-sm text-muted-foreground">
         {messages.emptyHistory}
       </Text>

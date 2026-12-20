@@ -2,9 +2,29 @@
 
 [Implementation plan](./split-impleentation.md) · [Build sequence](./split-impleentation.md#build-sequence) · [Verification requirements](./split-impleentation.md#verification)
 
-**Phase 2 is implemented locally.** The migration has only run in a disposable database. Live Supabase and device verification are pending.
+**Phase 3 is implemented locally.** The Phase 3 migration has only run in a disposable database. Live Supabase and device verification are pending.
 
-**Next step** — Apply the [group migration](../../supabase/migrations/20261222080000_create_split_groups.sql) in the intended Supabase environment before testing the app. Complete the Phase 1 device checks and the Phase 2 walkthrough below.
+**Next step** — Apply the [duplicate invitation fix](../../supabase/migrations/20261224080000_deduplicate_split_invitations.sql) once after the [invitation migration](../../supabase/migrations/20261223080000_split_invitations.sql). Run the walkthrough below before Phase 4.
+
+## Phase 3 — Invitations, friends and access
+
+- [x] **3.1** Group owners and prospective friends can issue single-use invitations bound to a verified email. They expire after seven days and the sender can revoke them under Sent. Only the recipient address digest and token digest are stored alongside the sender's private label. The form never searches accounts.
+- [ ] **3.2** Implemented the system share sheet, received invitations, pasted links and an in-memory link handoff through login and unlock. The recipient sees the inviter, their own profile name and history disclosure before acceptance. Device checks are still pending.
+- [x] **3.3** Friends supports pending requests, acceptance, decline, blocking and unblocking. Each accepted pair has one direct ledger. Blocking stops invitations while preserving shared history.
+- [x] **3.4** Active members see the member list and earlier group activity. Only owners edit and invite. Invitation, revocation, decline and join events are recorded. Declines omit the recipient identity. Contact picking and a separate approval queue are deferred.
+
+### Privacy and retention
+
+Only the verified recipient may use either the inbox or the link. The system share sheet sends the link through an app the sender chooses. No automatic email is sent. A group member can see participants' display names and group events. No personal vault data is shared. With account deletion, private groups are deleted and remaining members retain shared history with the deleted actor anonymized. If the owner is deleted, owner actions are unavailable until a future ownership policy is implemented.
+
+### Verification log
+
+- Reviewed designs 09–11, 13, 15, 23 and 102. All 537 Jest tests passed across 72 suites. Lint and TypeScript passed. The Android JavaScript export passed before the duplicate invitation fix.
+- Each sender can have one pending friend invitation and one pending invitation per group for the same email. The migration keeps the newest active link and revokes older duplicates. On device, repeat each send from a fresh form. Expect an email field warning, no share sheet and no extra inbox entry. Revoke and resend to verify a new link works.
+- [SQL tests](../../supabase/tests/split_invitations.sql) passed on disposable PostgreSQL 18 with simulated Supabase auth and three synthetic accounts. Covered owner permissions, member reads, anonymous and outsider denial, expiry, revocation, decline, blocking, unverified addresses, retries, reversed friend requests and owner deletion.
+- Two concurrent PostgreSQL sessions accepted the same invitation. Exactly one new member and one join event were recorded.
+- Pending device checks. With account A, open a group → Invite people. Enter B's name and verified email. Open the shared link while signed out as B, sign in, unlock, review and accept. Check both accounts see the same group, roles and activity. Confirm C cannot use the link. Repeat with a revoked invite. Try Friends → Add friend, decline, accept a fresh invite, block and unblock. Check the paste fallback and the signed-in link flow.
+- No live database change or OTA publication.
 
 ## Phase 2 — First private group
 
@@ -23,10 +43,9 @@ Before enabling invitations, replace private-owner deletion with retention rules
 ### Verification log
 
 - 523 tests passed across 70 suites including calendar date handling. Lint, TypeScript, formatting and Git whitespace checks passed.
-- Native calendar verification requires a new binary. Test selecting, cancelling, clearing, saving and reopening dates in both forms. Include a same-day trip.
+- The user reported successful end-to-end testing after installing the calendar development build.
 - A temporary form test with a mocked service verified double-submit protection, retained input and original revision, reuse of the request ID after failure, and one back navigation on success.
-- [Database checks](../../supabase/tests/split_groups.sql) passed on disposable PostgreSQL 18 with simulated Supabase auth roles and synthetic users. Covered creation, owner membership, retry, invalid dates, conflicts, activity protection, access denial and deletion. The SQL test is for a disposable database only.
-- Device walkthrough pending. Create a trip with no saved cards, restart and reopen it. Edit its name and check both activity views. Test failed saves, Android Back and vault locking. Sign in as another account and check the list and the original group URL.
+- Phase 2 database checks passed on disposable PostgreSQL 18 with simulated Supabase auth roles and synthetic users. Covered creation, owner membership, retry, invalid dates, conflicts, activity protection, access denial and deletion.
 - No live migration, APK build or OTA update.
 
 ## Phase 1 — Navigation and dashboard
@@ -52,8 +71,8 @@ Before enabling invitations, replace private-owner deletion with retention rules
 | Chunk | Deliverable                                             | State       |
 | ----- | ------------------------------------------------------- | ----------- |
 | 01    | Navigation and real empty states                        | In progress |
-| 02    | Create, list and reopen a private group                 | In progress |
-| 03    | Members, invitations and direct friendships             | Planned     |
+| 02    | Create, list and reopen a private group                 | Done        |
+| 03    | Members, invitations and direct friendships             | In progress |
 | 04    | Draft an expense and review participants                | Planned     |
 | 05    | Allocate and save an equal split, then advanced methods | Planned     |
 | 06    | Balances, group totals and optional simplification      | Planned     |

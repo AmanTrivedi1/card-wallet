@@ -4,8 +4,10 @@ import { Text, View } from "react-native";
 import { Screen } from "@/components/ui/screen";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SPLIT_DASHBOARD_MESSAGES as messages } from "@/features/split/dashboard/dashboard.messages";
+import { FriendsList } from "@/features/split/friends/components/friends-list";
 import { GroupActivity } from "@/features/split/groups/components/group-activity";
 import { GroupList } from "@/features/split/groups/components/group-list";
+import { InvitationList } from "@/features/split/invitations/components/invitation-list";
 import { useTheme } from "@/theme/use-theme";
 
 const segments = [
@@ -58,7 +60,8 @@ export function SplitDashboard() {
 
       {segment === "groups" && <GroupList empty={emptyState} />}
       {segment === "activity" && <GroupActivity empty={emptyState} />}
-      {segment === "friends" && emptyState}
+      {segment === "friends" && <FriendsList empty={emptyState} />}
+      {segment !== "activity" && <InvitationList groups={segment === "groups"} />}
       <View className="mt-4 flex-row items-center gap-3 rounded-lg bg-accent/10 p-4">
         <LockKeyhole color={colors.accent} size={16} />
         <Text className="flex-1 font-body text-sm text-foreground">{messages.privacy}</Text>

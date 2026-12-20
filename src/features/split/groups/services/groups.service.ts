@@ -5,30 +5,17 @@ import {
   type Group,
   type GroupFormValues,
 } from "@/features/split/groups/groups.schemas";
+import { request } from "@/features/split/shared/request";
 import { supabase } from "@/lib/supabase";
 
-const GROUP_FIELDS = "id, name, group_type, default_currency, start_date, end_date, revision";
-const REQUEST_TIMEOUT_MS = 20_000;
+const GROUP_FIELDS =
+  "id, creator_id, name, group_type, default_currency, start_date, end_date, revision, split_members!inner(user_id)";
 
-async function request<T>(signal: AbortSignal, run: (signal: AbortSignal) => PromiseLike<T>) {
-  if (signal.aborted) throw new Error("Cancelled");
-  const controller = new AbortController();
-  const abort = () => controller.abort();
-  const timeout = setTimeout(abort, REQUEST_TIMEOUT_MS);
-  signal.addEventListener("abort", abort);
-  try {
-    return await run(controller.signal);
-  } finally {
-    clearTimeout(timeout);
-    signal.removeEventListener("abort", abort);
-  }
-}
-
-function ownedGroups(userId: string) {
+function visibleGroups(userId: string) {
   return supabase
     .from("split_ledgers")
     .select(GROUP_FIELDS)
-    .eq("creator_id", userId)
+    .eq("split_members.user_id", userId)
     .eq("kind", "group")
     .is("archived_at", null);
 }
@@ -39,7 +26,7 @@ export async function fetchGroups(
   limit: number,
   signal: AbortSignal,
 ) {
-  const query = ownedGroups(userId).order("id").limit(limit);
+  const query = visibleGroups(userId).order("id").limit(limit);
   if (cursor) query.gt("id", cursor);
   const { data, error } = await request(signal, (s) => query.abortSignal(s));
   if (error) throw new Error("Group list unavailable");
@@ -49,7 +36,7 @@ export async function fetchGroups(
 export async function fetchGroup(userId: string, id: string, signal: AbortSignal) {
   if (!z.uuid().safeParse(id).success) return null;
   const { data, error } = await request(signal, (s) =>
-    ownedGroups(userId).eq("id", id).abortSignal(s).maybeSingle(),
+    visibleGroups(userId).eq("id", id).abortSignal(s).maybeSingle(),
   );
   if (error) throw new Error("Group unavailable");
   return groupRowSchema.nullable().parse(data);
@@ -64,8 +51,10 @@ export async function fetchActivity(
 ) {
   const query = supabase
     .from("split_activity")
-    .select("id, event_type, created_at, revision, split_ledgers!inner(name)")
-    .eq("actor_id", userId)
+    .select(
+      "id, actor_id, actor_alias, event_type, created_at, revision, split_ledgers!inner(name,split_members!inner(user_id))",
+    )
+    .eq("split_ledgers.split_members.user_id", userId)
     .limit(limit);
   if (groupId) {
     query.eq("ledger_id", groupId).order("revision", { ascending: false });

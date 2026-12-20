@@ -1,0 +1,61 @@
+import type { ReactNode } from "react";
+import { ActivityIndicator, Text, View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { FieldLabel } from "@/components/ui/field-label";
+import { Notice } from "@/components/ui/notice";
+import { InviteButton } from "@/features/split/invitations/components/invite-button";
+import {
+  useConnections,
+  useInviteAction,
+} from "@/features/split/invitations/hooks/use-invitations";
+import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
+import { setBlock } from "@/features/split/invitations/services/invitations.service";
+
+export type FriendsListProps = { empty: ReactNode };
+export function FriendsList({ empty }: FriendsListProps) {
+  const query = useConnections();
+  const { busy, failed, run } = useInviteAction();
+  const { friends = [], blocked = [] } = query.data ?? {};
+  const active = friends.filter((friend) => !blocked.some((item) => item.id === friend.id));
+  return (
+    <View className="mt-4 gap-3">
+      {query.isPending && <ActivityIndicator className="text-accent" />}
+      {failed && <Notice message={messages.failed} />}
+      {query.data && !friends.length && !blocked.length ? empty : null}
+      <InviteButton />
+      {active.length > 0 && <FieldLabel label={messages.friends} />}
+      {active.map((friend) => (
+        <View
+          key={friend.id}
+          className="flex-row items-center gap-2 rounded-xl border border-border bg-card p-3"
+        >
+          <Text className="flex-1 font-body-semibold text-md text-foreground">{friend.name}</Text>
+          <Button
+            variant="link"
+            disabled={busy}
+            title={messages.block}
+            onPress={() => void run((user, signal) => setBlock(user, signal, friend.id, true))}
+          />
+        </View>
+      ))}
+      {blocked.length > 0 && <FieldLabel label={messages.blocked} />}
+      {blocked.map((person) => (
+        <View
+          key={person.id}
+          className="flex-row items-center gap-2 rounded-xl border border-border bg-card p-3"
+        >
+          <Text className="flex-1 font-body-semibold text-md text-foreground">{person.name}</Text>
+          <Button
+            variant="link"
+            disabled={busy}
+            title={messages.unblock}
+            onPress={() => void run((user, signal) => setBlock(user, signal, person.id, false))}
+          />
+        </View>
+      ))}
+      {(friends.length > 0 || blocked.length > 0) && (
+        <Text className="font-body text-sm text-muted-foreground">{messages.blockNote}</Text>
+      )}
+    </View>
+  );
+}

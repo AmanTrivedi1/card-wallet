@@ -4,6 +4,7 @@ import { StatusScreen } from "@/components/ui/status-screen";
 import { useBillReminderSync } from "@/features/bills/hooks/use-bill-reminder-sync";
 import { useAppUpdate } from "@/features/releases/hooks/use-app-update";
 import { useVersionTracking } from "@/features/releases/hooks/use-version-tracking";
+import { InvitationHost } from "@/features/split/invitations/components/invitation-host";
 import { useVault } from "@/features/vault/hooks/use-vault";
 
 export default function AppLayout() {
@@ -31,30 +32,33 @@ export default function AppLayout() {
     status === "needs-setup" ? "vault/setup" : status === "locked" ? "vault/unlock" : "(tabs)";
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Protected guard={status === "needs-setup"} redirectTo={target}>
-        <Stack.Screen name="vault/setup" />
-      </Stack.Protected>
-      <Stack.Protected guard={status === "locked"} redirectTo={target}>
-        <Stack.Screen name="vault/unlock" />
-        <Stack.Screen name="vault/recover" />
-      </Stack.Protected>
-      <Stack.Protected guard={status === "unlocked"} redirectTo={target}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="release" />
-        <Stack.Screen name="split/groups/new" />
-        <Stack.Screen name="split/groups/[groupId]" />
-        <Stack.Screen name="split/groups/edit/[groupId]" />
-        <Stack.Screen name="cards/add" />
-        <Stack.Screen name="cards/saved" />
-        <Stack.Screen name="cards/[cardId]" />
-        <Stack.Screen name="cards/edit/[cardId]" />
-        <Stack.Screen name="statements/import" />
-        <Stack.Screen name="statements/[statementId]" />
-        <Stack.Screen name="analytics/cards/[cardId]" />
-        <Stack.Screen name="analytics/breakdown" />
-        <Stack.Screen name="analytics/transactions" />
-      </Stack.Protected>
-    </Stack>
+    <>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Protected guard={status === "needs-setup"} redirectTo={target}>
+          <Stack.Screen name="vault/setup" />
+        </Stack.Protected>
+        <Stack.Protected guard={status === "locked"} redirectTo={target}>
+          <Stack.Screen name="vault/unlock" />
+          <Stack.Screen name="vault/recover" />
+        </Stack.Protected>
+        <Stack.Protected guard={status === "unlocked"} redirectTo={target}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="release" />
+          <Stack.Screen name="split/groups/new" />
+          <Stack.Screen name="split/groups/[groupId]" />
+          <Stack.Screen name="split/groups/edit/[groupId]" />
+          <Stack.Screen name="cards/add" />
+          <Stack.Screen name="cards/saved" />
+          <Stack.Screen name="cards/[cardId]" />
+          <Stack.Screen name="cards/edit/[cardId]" />
+          <Stack.Screen name="statements/import" />
+          <Stack.Screen name="statements/[statementId]" />
+          <Stack.Screen name="analytics/cards/[cardId]" />
+          <Stack.Screen name="analytics/breakdown" />
+          <Stack.Screen name="analytics/transactions" />
+        </Stack.Protected>
+      </Stack>
+      {status === "unlocked" && <InvitationHost />}
+    </>
   );
 }

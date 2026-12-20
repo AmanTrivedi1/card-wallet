@@ -1,26 +1,19 @@
 import { skipToken, useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { useAuth } from "@/features/auth/hooks/use-auth";
 import {
   fetchActivity,
   fetchGroup,
   fetchGroups,
 } from "@/features/split/groups/services/groups.service";
-import { useVault } from "@/features/vault/hooks/use-vault";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
 
 export function splitGroupsKey(userId: string | null) {
   return ["split", userId, "groups"] as const;
 }
 
-function useOwnerId() {
-  const { user } = useAuth();
-  const { status } = useVault();
-  return status === "unlocked" && user ? user.id : null;
-}
-
 const PAGE_SIZE = 30;
 
 export function useGroupActivity(groupId?: string) {
-  const userId = useOwnerId();
+  const userId = useSplitUser()?.id ?? null;
   return useInfiniteQuery({
     queryKey: [...splitGroupsKey(userId), "activity", groupId ?? "recent"],
     initialPageParam: null as number | null,
@@ -29,12 +22,12 @@ export function useGroupActivity(groupId?: string) {
       : skipToken,
     getNextPageParam: (page) =>
       groupId && page.length === PAGE_SIZE ? page.at(-1)?.revision : undefined,
-    retry: 1,
+    staleTime: 0,
   });
 }
 
 export function useGroups() {
-  const userId = useOwnerId();
+  const userId = useSplitUser()?.id ?? null;
   return useInfiniteQuery({
     queryKey: splitGroupsKey(userId),
     initialPageParam: null as string | null,
@@ -47,9 +40,10 @@ export function useGroups() {
 }
 
 export function useGroup(groupId: string) {
-  const userId = useOwnerId();
+  const userId = useSplitUser()?.id ?? null;
   return useQuery({
     queryKey: [...splitGroupsKey(userId), groupId],
+    staleTime: 0,
     queryFn: userId ? ({ signal }) => fetchGroup(userId, groupId, signal) : skipToken,
     retry: 1,
   });

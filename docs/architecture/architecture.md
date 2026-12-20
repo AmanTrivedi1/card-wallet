@@ -430,7 +430,7 @@ src/
 │   │   │   ├── _layout.tsx           # Cards · Bills · Split · Analytics · Profile
 │   │   │   ├── home.tsx              # Cards: greeting, stats, card list or empty state
 │   │   │   ├── bills.tsx             # Bill dates: upcoming bills, reminder note
-│   │   │   ├── split.tsx             # Private groups, Friends preview and recent activity
+│   │   │   ├── split.tsx             # Groups, friends, invitations and recent activity
 │   │   │   ├── analytics.tsx         # Analytics: month total, trend, cards, top categories
 │   │   │   └── profile.tsx           # Name, email, lock vault, auto-lock, log out
 │   │   ├── split/groups/             # New group, ledger and edit routes behind vault unlock
@@ -448,6 +448,7 @@ src/
 │   │       └── [statementId].tsx     # One saved statement: spend, transactions, delete
 │   ├── (auth)/                       # Signed-out screens (guarded)
 │   ├── _layout.tsx                   # Fonts, splash, providers, route guards
+│   ├── +native-intent.ts             # Capture Split links before route matching
 │   ├── callback.tsx                  # Email link landing (unguarded)
 │   ├── index.tsx                     # Startup redirect
 │   └── reset-password.tsx            # Password recovery (unguarded)
@@ -501,7 +502,10 @@ src/
 │   ├── profile/                      # Appearance sheet, hooks and messages
 │   ├── releases/                     # Android APK updates and installation reports
 │   ├── split/dashboard/              # Local selection of Groups, Friends and Activity
-│   ├── split/groups/                 # Forms, owner-scoped queries, ledger and event history
+│   ├── split/groups/                 # Owner edits, member reads, ledger and event history
+│   ├── split/invitations/            # Scoped inbox, sharing, review and membership
+│   ├── split/friends/                # Accepted friends and invitation blocking
+│   ├── split/shared/                 # Unlocked user and cancellable requests
 │   ├── statements/
 │   │   ├── __tests__/                # Mirrors pdf/, parsing/ and utils/; fixtures/ holds synthetic statements
 │   │   ├── components/               # Import intro and status, file row, password sheet
@@ -660,9 +664,19 @@ flowchart TD
     State -->|Unlocked| Open
     Open --> Pages["Cards, Bills, Split, Analytics, Profile and card screens"]
     Pages --> Split["Split groups and recent activity"]
-    Split --> Ledger["Private group ledger and history"]
+    Split --> Ledger["Group ledger, members and history"]
+    Ledger -->|Owner| Invite["Invite by verified email and share link"]
+    Split -->|Add friend| Invite
+    Invite --> Pending{"Already pending for this sender, email and purpose?"}
+    Pending -->|Yes| ExistingInvite["Keep the active link and show a warning for a new request"]
+    Pending -->|No| Inbox["Recipient inbox or link after sign-in and unlock"]
+    Inbox --> Review["Verify recipient, expiry and status. Show identity and history scope"]
+    Review -->|Accept| Join["Recheck and lock invitation in PostgreSQL"]
+    Join -->|Group| Ledger
+    Join -->|Friend| Pair["One direct ledger per pair"]
+    Review -->|Decline or block| Closed["No new access"]
     Split --> NewGroup["Create group"]
-    Ledger --> EditGroup["Edit group with expected revision"]
+    Ledger -->|Owner| EditGroup["Edit group with expected revision"]
     NewGroup --> SaveGroup["save_split_group checks identity and writes group + event atomically"]
     EditGroup --> SaveGroup
     SaveGroup --> Ledger
