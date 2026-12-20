@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "@/components/ui/button";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { useTheme } from "@/theme/use-theme";
 import { CAMERA_MESSAGES } from "./camera.messages";
@@ -11,12 +12,23 @@ import type { CardCamera } from "./use-card-camera";
 
 export type CardCameraScreenProps = { camera: CardCamera };
 
+const CARD_ASPECT_RATIO = 1.586;
+const SCAN_MODES = [
+  { value: "horizontal", label: CAMERA_MESSAGES.horizontal },
+  { value: "vertical", label: CAMERA_MESSAGES.vertical },
+] as const;
+
 export function CardCameraScreen({ camera }: CardCameraScreenProps) {
   useSensitiveScreen();
   const { colors } = useTheme();
   const view = useRef<CameraHandle>(null);
   const [hasFlash, setHasFlash] = useState(false);
   const [torch, setTorch] = useState(false);
+  const [supportsLayout, setSupportsLayout] = useState(false);
+  const [space, setSpace] = useState({ width: 0, height: 0 });
+  const vertical = camera.scanMode === "vertical";
+  const aspectRatio = vertical ? 1 / CARD_ASPECT_RATIO : CARD_ASPECT_RATIO;
+  const frameWidth = Math.min(space.width, space.height * aspectRatio);
   const busy = camera.state !== "ready";
   if (!CardCameraView) return null;
 
@@ -43,30 +55,47 @@ export function CardCameraScreen({ camera }: CardCameraScreenProps) {
           </Pressable>
         )}
       </View>
-      <View className="flex-1 items-center justify-evenly">
-        <View className="gap-3">
+      <View className="my-3 flex-1 items-center gap-3">
+        <View className="gap-2">
           <Text className="text-center font-display text-display-md text-foreground">
             {CAMERA_MESSAGES.title}
             <Text className="font-display-italic text-accent">{CAMERA_MESSAGES.accent}</Text>
           </Text>
           <Text className="text-center font-body text-md text-muted-foreground">
-            {CAMERA_MESSAGES.help}
+            {vertical ? CAMERA_MESSAGES.verticalHelp : CAMERA_MESSAGES.help}
           </Text>
         </View>
-        <View
-          className="w-full max-w-md overflow-hidden rounded-xl border-2 border-accent"
-          style={{ aspectRatio: 1.586 }}
-        >
-          <CardCameraView
-            ref={view}
-            style={{ flex: 1 }}
-            torch={torch}
-            onUnavailable={camera.unavailable}
-            onReady={({ nativeEvent }) => {
-              setHasFlash(nativeEvent.hasFlash);
-              camera.ready();
-            }}
+        {supportsLayout && (
+          <SegmentedControl
+            className="w-full max-w-md"
+            segments={SCAN_MODES}
+            value={camera.scanMode}
+            onChange={camera.selectMode}
           />
+        )}
+        <View
+          className="w-full max-w-md flex-1 items-center justify-center"
+          onLayout={({ nativeEvent }) => setSpace(nativeEvent.layout)}
+        >
+          {frameWidth > 0 && (
+            <View
+              className="overflow-hidden rounded-xl border-2 border-accent"
+              style={{ aspectRatio, width: frameWidth }}
+            >
+              <CardCameraView
+                key={camera.scanMode}
+                ref={view}
+                style={{ flex: 1 }}
+                torch={torch}
+                onUnavailable={camera.unavailable}
+                onReady={({ nativeEvent }) => {
+                  setHasFlash(nativeEvent.hasFlash);
+                  setSupportsLayout(typeof view.current?.readWithLayout === "function");
+                  camera.ready();
+                }}
+              />
+            </View>
+          )}
         </View>
         <Text
           accessibilityLiveRegion="polite"

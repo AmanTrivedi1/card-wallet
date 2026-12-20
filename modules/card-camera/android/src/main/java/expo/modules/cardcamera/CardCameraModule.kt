@@ -23,6 +23,10 @@ class CardCameraModule : Module() {
       AsyncFunction("read") { view: CardCameraView, promise: Promise ->
         view.read(promise)
       }
+
+      AsyncFunction("readWithLayout") { view: CardCameraView, promise: Promise ->
+        view.read(promise, includeLayout = true)
+      }
     }
   }
 }

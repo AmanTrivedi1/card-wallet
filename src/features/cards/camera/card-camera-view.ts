@@ -1,8 +1,12 @@
 import { requireNativeView, requireOptionalNativeModule } from "expo";
 import type { Ref } from "react";
 import type { NativeSyntheticEvent, ViewProps } from "react-native";
+import type { CameraLine } from "./camera.types";
 
-export type CameraHandle = { read: () => Promise<string[]> };
+export type CameraHandle = {
+  read: () => Promise<string[]>;
+  readWithLayout?: () => Promise<CameraLine[]>;
+};
 
 type CameraViewProps = ViewProps & {
   ref: Ref<CameraHandle>;

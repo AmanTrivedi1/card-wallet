@@ -2,6 +2,7 @@ package expo.modules.cardcamera
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Rect
 import android.util.Size
 import android.widget.LinearLayout.LayoutParams
 import androidx.camera.core.ImageProxy
@@ -30,7 +31,9 @@ class CardCameraView(context: Context, appContext: AppContext) : ExpoView(contex
     implementationMode = PreviewView.ImplementationMode.COMPATIBLE
   }
   @Volatile private var attached = false
-  private val pending = AtomicReference<Promise?>(null)
+  private data class Capture(val promise: Promise, val includeLayout: Boolean)
+
+  private val pending = AtomicReference<Capture?>(null)
   private var controller: LifecycleCameraController? = null
   private val streamObserver = Observer<PreviewView.StreamState> { state ->
     if (state == PreviewView.StreamState.STREAMING) {
@@ -75,14 +78,15 @@ class CardCameraView(context: Context, appContext: AppContext) : ExpoView(contex
     controller?.enableTorch(enabled)
   }
 
-  fun read(promise: Promise) {
-    if (controller == null || !pending.compareAndSet(null, promise)) {
+  fun read(promise: Promise, includeLayout: Boolean = false) {
+    if (controller == null || !pending.compareAndSet(null, Capture(promise, includeLayout))) {
       promise.resolve(emptyList<String>())
     }
   }
 
   // Only the shutter-selected frame is converted. CameraX supplies the preview crop.
-  private fun recognize(frame: ImageProxy, promise: Promise) {
+  private fun recognize(frame: ImageProxy, request: Capture) {
+    val promise = request.promise
     try {
       val rect = frame.cropRect
       val source = frame.toBitmap()
@@ -92,12 +96,24 @@ class CardCameraView(context: Context, appContext: AppContext) : ExpoView(contex
       val reader = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
       reader.process(input).addOnCompleteListener(executor) { task ->
         try {
-          val lines = if (attached && task.isSuccessful) {
-            task.result.textBlocks.flatMap { block -> block.lines.map { it.text } }
-          } else {
-            emptyList()
+          if (!attached || !task.isSuccessful) {
+            promise.resolve(emptyList<String>())
+            return@addOnCompleteListener
           }
-          promise.resolve(lines)
+          val lines = task.result.textBlocks.flatMap { it.lines }
+          if (request.includeLayout) {
+            promise.resolve(lines.map { line ->
+              mapOf(
+                "text" to line.text,
+                "bounds" to line.boundingBox?.coordinates(),
+                "elements" to line.elements.map { element ->
+                  mapOf("text" to element.text, "bounds" to element.boundingBox?.coordinates())
+                }
+              )
+            })
+          } else {
+            promise.resolve(lines.map { it.text })
+          }
         } finally {
           reader.close()
           card.recycle()
@@ -115,9 +131,13 @@ class CardCameraView(context: Context, appContext: AppContext) : ExpoView(contex
     preview.controller = null
     controller?.unbind()
     controller = null
-    pending.getAndSet(null)?.resolve(emptyList<String>())
+    pending.getAndSet(null)?.promise?.resolve(emptyList<String>())
     super.onDetachedFromWindow()
   }
+
+  private fun Rect.coordinates() = mapOf(
+    "x" to centerX(), "y" to centerY(), "width" to width(), "height" to height()
+  )
 
   private companion object {
     val executor = Executors.newSingleThreadExecutor()

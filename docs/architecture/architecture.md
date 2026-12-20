@@ -686,7 +686,8 @@ flowchart TD
     Form -->|Type details| Review["Review fields and enter CVV"]
     Form -->|Scan| Permission{"Camera permission?"}
     Permission -->|Denied or cancelled| Form
-    Permission -->|Granted| Capture["Frame card and press shutter"]
+    Permission -->|Granted| Frame["Horizontal by default or Vertical with positional OCR"]
+    Frame --> Capture["Frame card and press shutter"]
     Capture -->|Unique valid number| Fill
     Capture -->|Unreadable or timed out| Retry["Retry camera or enter manually"]
     Retry --> Form
@@ -716,6 +717,10 @@ Changing the BIN resets automatic suggestions and preserves manual edits.
 
 The local Expo module in `modules/card-camera` uses CameraX and bundled ML Kit Latin text recognition.
 The shutter selects one frame for in-memory cropping and recognition. No photo is saved or uploaded.
+Horizontal keeps the landscape frame and automatic reading order. With positional OCR,
+the user can switch to a portrait frame. Vertical requires a single stack of four aligned
+four-digit rows, read top to bottom. A retry keeps the selected mode.
+It keeps the original text for name and expiry detection. Earlier APKs still use the text-only reader.
 The parser accepts one valid number and optional expiry and name. It never fills CVV.
 Both readers call `applyScan`. The user reviews the result before saving. Camera startup and
 reading each time out after 15 seconds. Closing, losing focus or backgrounding discards pending results.

@@ -8,8 +8,13 @@ for context. Keep the rules here aligned with the code when a convention changes
 
 - Check the working tree, local instructions, callers, existing tests and nearby implementations first. Preserve unrelated work. For a diagnosis, distinguish verified causes from hypotheses. For a review or proposal, wait for an implementation request.
 - Define the expected behavior, failure case and verification before editing. Keep changes focused. Preserve the UI, stored data, public contracts and navigation unless the task calls for a change.
-- Give each module a clear job. Reuse an existing solution when it fits. Extract shared behavior when the same rule must change together. Avoid speculative folders, wrappers, base classes and dependencies for a single simple operation.
-- Prefer readable, typed functions and explicit data flow. Leave a short comment for a non-obvious constraint or trade-off. Remove obsolete branches and unused imports in touched code.
+
+## Simplicity and readability
+
+- Choose the simplest design that meets the current requirements, including security, error handling and expected data volume. Prefer a few clear steps over a clever one-liner or deeply nested conditions.
+- Make the execution path easy to trace. Give functions one clear job, name inputs and results by purpose, and make side effects such as saving data obvious at the call site. Name meaningful thresholds and explain non-obvious constraints briefly.
+- Keep related logic together and reuse existing solutions when they fit. Extract a typed helper when its name clarifies a decision or several callers must share the same rule. Avoid chains of pass-through functions, speculative wrappers and dependencies added only for hypothetical future features.
+- During review, check whether another developer can trace the normal and failure paths and see where to change a rule. Simplify any unnecessary steps and remove obsolete branches and unused imports in touched code.
 
 ## Ownership and naming
 
