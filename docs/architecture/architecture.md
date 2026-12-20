@@ -427,9 +427,10 @@ src/
 │   │   ├── vault/unlock.tsx          # Passphrase / fingerprint unlock
 │   │   ├── vault/recover.tsx         # Forgot passphrase: recovery key → new passphrase
 │   │   ├── (tabs)/                   # Bottom tabs (custom TabBar)
-│   │   │   ├── _layout.tsx           # Cards · Bills · Analytics · Profile
+│   │   │   ├── _layout.tsx           # Cards · Bills · Split · Analytics · Profile
 │   │   │   ├── home.tsx              # Cards: greeting, stats, card list or empty state
 │   │   │   ├── bills.tsx             # Bill dates: upcoming bills, reminder note
+│   │   │   ├── split.tsx             # Groups, Friends and Activity preview after vault unlock
 │   │   │   ├── analytics.tsx         # Analytics: month total, trend, cards, top categories
 │   │   │   └── profile.tsx           # Name, email, lock vault, auto-lock, log out
 │   │   ├── analytics/
@@ -464,7 +465,7 @@ src/
 │       ├── bottom-sheet.tsx          # Slide-up panel over a dimmed screen
 │       ├── confirm-sheet.tsx         # Confirm a final action (log out, remove card)
 │       ├── settings-row.tsx          # Row in a grouped settings list
-│       ├── tab-bar.tsx               # Floating bottom tab bar
+│       ├── tab-bar.tsx               # Fixed bottom tab bar
 │       ├── screen.tsx                # Safe area + scroll layout for screens without a form
 │       └── status-screen.tsx         # Full-screen loading / message / error state
 ├── features/
@@ -498,6 +499,7 @@ src/
 │   │   └── utils/                    # Card numbers, expiry, display and BIN prefill
 │   ├── profile/                      # Appearance sheet, hooks and messages
 │   ├── releases/                     # Android APK updates and installation reports
+│   ├── split/dashboard/              # Local segment selection and empty states, no shared data
 │   ├── statements/
 │   │   ├── __tests__/                # Mirrors pdf/, parsing/ and utils/; fixtures/ holds synthetic statements
 │   │   ├── components/               # Import intro and status, file row, password sheet
@@ -654,7 +656,7 @@ flowchart TD
     Read -->|Success| Open
     Rewrap -->|Success| Open
     State -->|Unlocked| Open
-    Open --> Pages["Cards, Bills, Profile and card screens"]
+    Open --> Pages["Cards, Bills, Split, Analytics, Profile and card screens"]
     Pages -->|Manual lock or background timeout| Lock["Clear active key and query cache"]
     Lock --> Unlock
     Pages --> Logout{"Sign-out successful?"}

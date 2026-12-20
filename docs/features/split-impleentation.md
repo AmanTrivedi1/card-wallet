@@ -1,47 +1,35 @@
 # Split implementation plan
 
-**Current state: design review.** The prototype has 108 screen states across 50 journeys. There are no Split routes, tables or production features yet. A mockup is evidence of a design, not a completed implementation.
+[Implementation tracker](./split-tracker.md) · [Roadmap](#roadmap) · [Architecture](#architecture) · [Data contracts](#data-contracts) · [Build sequence](#build-sequence) · [Verification](#verification) · [Screen map](#screen-map)
 
-**Next action: 1.1.** Agree on the empty dashboard and tab placement. Then implement just the first navigation change. Keep the current login → vault setup or unlock → application flow. A saved card is optional.
-
-[Progress](#progress) · [Architecture](#architecture) · [Data contracts](#data-contracts) · [Build sequence](#build-sequence) · [Verification](#verification) · [Screen map](#screen-map)
-
-## Progress
+## Roadmap
 
 The roadmap below is a proposal. Decide the details for one chunk at a time. Preserve invariants that future chunks depend on. Never create empty modules, tables or dependencies for future work.
 
-| Chunk | Deliverable                                             | Depends on                           | State    |
-| ----- | ------------------------------------------------------- | ------------------------------------ | -------- |
-| 01    | Navigation and real empty states                        | Existing unlocked app                | Next     |
-| 02    | Create, list and reopen a private group                 | 01, shared data decision             | Planned  |
-| 03    | Members, invitations and direct friendships             | 02                                   | Planned  |
-| 04    | Draft an expense and review participants                | 03                                   | Planned  |
-| 05    | Allocate and save an equal split, then advanced methods | 04                                   | Planned  |
-| 06    | Balances, group totals and optional simplification      | 05                                   | Planned  |
-| 07    | Record and verify settlements                           | 06                                   | Planned  |
-| 08    | Edit, refund, restore, discuss and archive              | 07                                   | Planned  |
-| 09    | Share a purchase from a private statement               | 05, 08                               | Planned  |
-| 10    | Receipt capture and itemization                         | 05, attachment decision              | Planned  |
-| 11    | Recurring expenses and reminders                        | 05, 08                               | Planned  |
-| 12    | Foreign currency display and conversion                 | 06, 08                               | Planned  |
-| 13    | Search, reports, charts and exports                     | 06, 08                               | Planned  |
-| 14    | Preferences, permissions and notifications              | 03, 07, 08                           | Planned  |
-| 15    | Durable offline writes and conflict review              | 05–08, storage decision              | Planned  |
-| 16    | Direct bank connections, external payment apps and CSV  | 07, 09, provider decisions           | Optional |
-| 17    | Membership and early access                             | Product decision                     | Deferred |
-| 18    | Cross-feature release review                            | All chunks selected for that release | Planned  |
+| Chunk | Deliverable                                             | Depends on                           |
+| ----- | ------------------------------------------------------- | ------------------------------------ |
+| 01    | Navigation and real empty states                        | Existing unlocked app                |
+| 02    | Create, list and reopen a private group                 | 01, shared data decision             |
+| 03    | Members, invitations and direct friendships             | 02                                   |
+| 04    | Draft an expense and review participants                | 03                                   |
+| 05    | Allocate and save an equal split, then advanced methods | 04                                   |
+| 06    | Balances, group totals and optional simplification      | 05                                   |
+| 07    | Record and verify settlements                           | 06                                   |
+| 08    | Edit, refund, restore, discuss and archive              | 07                                   |
+| 09    | Share a purchase from a private statement               | 05, 08                               |
+| 10    | Receipt capture and itemization                         | 05, attachment decision              |
+| 11    | Recurring expenses and reminders                        | 05, 08                               |
+| 12    | Foreign currency display and conversion                 | 06, 08                               |
+| 13    | Search, reports, charts and exports                     | 06, 08                               |
+| 14    | Preferences, permissions and notifications              | 03, 07, 08                           |
+| 15    | Durable offline writes and conflict review              | 05–08, storage decision              |
+| 16    | Direct bank connections, external payment apps and CSV  | 07, 09, provider decisions           |
+| 17    | Membership and early access                             | Product decision                     |
+| 18    | Cross-feature release review                            | All chunks selected for that release |
 
 **First useful end-to-end milestone:** two accounts join a group, split a meal, see opposite balances, record one repayment and both return to zero. Deliver through 7.3 before starting advanced integrations. Advanced split modes can follow that milestone. Navigation alone is an internal preview.
 
-### Updating this plan
-
-1. Before a chunk, read [AGENTS.md](../../AGENTS.md), [coding practices](../../.agents/skills/card-wallet-coding/best-practices.md) and [architecture](../architecture/architecture.md). Inspect the current tree, existing tests and the screen map below. Record any decisions that change scope.
-2. Mark the active chunk In progress. Check off a step only when its stated outcome is verified. If a check is blocked, record the reason and the next action. Do not mark an entire chunk done based on a happy path.
-3. After each chunk, update the table, next action, verification log and affected architecture diagrams. Record remaining device checks and migration status separately from implementation. Keep the user in control of commits and deployments.
-
-| Step   | Evidence or result                                                           | Remaining work                                                 | Next |
-| ------ | ---------------------------------------------------------------------------- | -------------------------------------------------------------- | ---- |
-| Design | Local interactive screens and numbered flow guide exist. Scope mapped below. | Product review per chunk, all implementation and device checks | 1.1  |
+Before each chunk, read [AGENTS.md](../../AGENTS.md), [coding practices](../../.agents/skills/card-wallet-coding/best-practices.md) and [architecture](../architecture/architecture.md). Review the relevant screens, existing code and tests. Record progress in the [tracker](./split-tracker.md).
 
 ## Architecture
 
@@ -175,160 +163,160 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 
 **Scope:** Internal UI preview. No migration, new package, simulated production balances or changes to login and vault guards.
 
-- [ ] **1.1 Check the shell.** Review screens 01, 07, 13 and 14. Confirm the five-tab order Cards, Bills, Split, Analytics, Profile. Inspect `src/components/ui/tab-bar.tsx` and the existing tabs. Keep the shared tab bar unless a measured layout issue requires a change.
-- [ ] **1.2 Register the route.** Add the Split label in `src/lib/navigation.messages.ts`, create `src/app/(app)/(tabs)/split.tsx` and register it in the sibling `_layout.tsx` with a Lucide people icon. Verify all tabs switch, including Android Back and reopening after lock.
-- [ ] **1.3 Compose the view.** Create `src/features/split/dashboard/components/split-dashboard.tsx` and `dashboard/dashboard.messages.ts`. Use `Screen`, `SegmentedControl` and current theme tokens. Default to Groups. Keep Groups, Friends and Activity selection local. Define the segment union alongside its owner until shared.
-- [ ] **1.4 Empty states.** Groups explains shared expenses, Friends explains direct splits and Activity explains future events. Show Create group and Add friend only when their destinations work, or clearly disable them in the internal preview. Never show a fake ₹0 while data is unavailable.
-- [ ] **1.5 Verify.** Check small and large phones, text scaling, light, dark, custom accents, bottom inset, tab accessibility, lock, unlock and logout. Confirm Cards, Bills, Analytics and Profile still work. No financial or contacts permissions requested.
+- **1.1 Check the shell.** Review screens 01, 07, 13 and 14. Confirm the five-tab order Cards, Bills, Split, Analytics, Profile. Inspect `src/components/ui/tab-bar.tsx` and the existing tabs. Keep the shared tab bar unless a measured layout issue requires a change.
+- **1.2 Register the route.** Add the Split label in `src/lib/navigation.messages.ts`, create `src/app/(app)/(tabs)/split.tsx` and register it in the sibling `_layout.tsx` with a Lucide people icon. Verify all tabs switch, including Android Back and reopening after lock.
+- **1.3 Compose the view.** Create `src/features/split/dashboard/components/split-dashboard.tsx` and `dashboard/dashboard.messages.ts`. Use `Screen`, `SegmentedControl` and current theme tokens. Default to Groups. Keep Groups, Friends and Activity selection local. Define the segment union alongside its owner until shared.
+- **1.4 Empty states.** Groups explains shared expenses, Friends explains direct splits and Activity explains future events. Show Create group and Add friend only when their destinations work, or clearly disable them in the internal preview. Never show a fake ₹0 while data is unavailable.
+- **1.5 Verify.** Check small and large phones, text scaling, light, dark, custom accents, bottom inset, tab accessibility, lock, unlock and logout. Confirm Cards, Bills, Analytics and Profile still work. No financial or contacts permissions requested.
 
 **Exit:** The user can open Split after unlocking with zero saved cards and switch all three empty views. Next, replace only Groups with live results.
 
 ### 02 — First private group
 
-- [ ] **2.1 Resolve shared privacy.** Record approved visibility, encryption, invitation history and account deletion rules. Decide what a server operator may see. Do this before persisting real information.
-- [ ] **2.2 Persistence.** Add a migration for ledgers, members and the minimal retry contract. Create the group and its owner membership atomically. Exercise owner, outsider and anonymous access in a disposable database.
-- [ ] **2.3 Read path.** Add `groups/services/groups.service.ts`, response schema, query keys and a user-scoped groups hook. Render loading, error with retry, empty and populated lists separately.
-- [ ] **2.4 Write path.** Build Create group with `FormScreen`, name, type, currency and optional trip dates. Prevent double submit and invalid ranges. Open the new group after a successful response. Preserve input on failure.
-- [ ] **2.5 Ledger shell.** Show owner, empty history, editable group details and safe back navigation. No payment buttons until settlement exists.
+- **2.1 Resolve shared privacy.** Record approved visibility, encryption, invitation history and account deletion rules. Decide what a server operator may see. Do this before persisting real information.
+- **2.2 Persistence.** Add a migration for ledgers, members and the minimal retry contract. Create the group and its owner membership atomically. Exercise owner, outsider and anonymous access in a disposable database.
+- **2.3 Read path.** Add `groups/services/groups.service.ts`, response schema, query keys and a user-scoped groups hook. Render loading, error with retry, empty and populated lists separately.
+- **2.4 Write path.** Build Create group with `FormScreen`, name, type, currency and optional trip dates. Prevent double submit and invalid ranges. Open the new group after a successful response. Preserve input on failure.
+- **2.5 Ledger shell.** Show owner, empty history, editable group details and safe back navigation. No payment buttons until settlement exists.
 
 **Exit:** Create a group, restart, edit and sign in as another account. The second account sees nothing from the first.
 
 ### 03 — Invitations, friends and access
 
-- [ ] **3.1** Issue expiring, revocable, single-use invitations. Store only token digests. Handle invalid, expired, already joined, declined and wrong-recipient states.
-- [ ] **3.2** Share through the system sheet. Show the group, identity and history disclosure before accepting. Revalidate after login or unlock. Test concurrent acceptance and remove reusable tokens from navigation history.
-- [ ] **3.3** Add friends by invitation. Support one direct ledger per canonical pair. Handle outgoing, incoming, blocked and accepted states. Avoid exposing account existence through search.
-- [ ] **3.4** Add the member list and role checks. Decide whether to allow link approval or contact picking later. Keep manual invitations available if contacts are denied. Avoid uploading the address book.
+- **3.1** Issue expiring, revocable, single-use invitations. Store only token digests. Handle invalid, expired, already joined, declined and wrong-recipient states.
+- **3.2** Share through the system sheet. Show the group, identity and history disclosure before accepting. Revalidate after login or unlock. Test concurrent acceptance and remove reusable tokens from navigation history.
+- **3.3** Add friends by invitation. Support one direct ledger per canonical pair. Handle outgoing, incoming, blocked and accepted states. Avoid exposing account existence through search.
+- **3.4** Add the member list and role checks. Decide whether to allow link approval or contact picking later. Keep manual invitations available if contacts are denied. Avoid uploading the address book.
 
 **Exit:** Two test accounts can join the same ledger. A third cannot read it by guessing an ID. A revoked invite cannot restore access.
 
 ### 04 — Expense draft
 
-- [ ] **4.1** Define the draft with ledger ID, title, amount input, currency, local date, category, payer IDs, participant IDs and optional note. Separate input strings from validated minor units.
-- [ ] **4.2** Build the form, participant picker and single-payer selection. Default to today, current user and active members. No card is required.
-- [ ] **4.3** Add multiple payers. Show remaining amount and block continuation on mismatch. Keep form data when navigating between pickers.
-- [ ] **4.4** Add draft review and discard confirmation. Clear on lock and account switch. Do not simulate a successful save.
+- **4.1** Define the draft with ledger ID, title, amount input, currency, local date, category, payer IDs, participant IDs and optional note. Separate input strings from validated minor units.
+- **4.2** Build the form, participant picker and single-payer selection. Default to today, current user and active members. No card is required.
+- **4.3** Add multiple payers. Show remaining amount and block continuation on mismatch. Keep form data when navigating between pickers.
+- **4.4** Add draft review and discard confirmation. Clear on lock and account switch. Do not simulate a successful save.
 
 **Exit:** A valid draft reaches review. Invalid amounts, missing participants and stale members produce actionable corrections.
 
 ### 05 — Allocation and saving
 
-- [ ] **5.1** Implement the pure equal allocation helper and exact money parsing. Run the rounding fixtures above and verify reordered participants keep the same remainder recipient.
-- [ ] **5.2** Add expense, payer, share and activity migrations plus the atomic save operation. Reject malformed allocations and unauthorized ledger IDs even when called directly.
-- [ ] **5.3** Connect review → save → success → detail. Invalidate scoped queries. Test a timeout after commit, retry and duplicate taps. All paths must leave one expense.
-- [ ] **5.4** Add exact amounts, percentages, shares and adjustments one at a time. Show remaining amount or percentage before saving. Test zero shares, invalid totals, precision limits and multiple payers.
-- [ ] **5.5** Save group defaults with permissions. Snapshot allocations on save. If membership changes, require review before applying a stale default. Direct IOUs use an explicit lender and borrower.
+- **5.1** Implement the pure equal allocation helper and exact money parsing. Run the rounding fixtures above and verify reordered participants keep the same remainder recipient.
+- **5.2** Add expense, payer, share and activity migrations plus the atomic save operation. Reject malformed allocations and unauthorized ledger IDs even when called directly.
+- **5.3** Connect review → save → success → detail. Invalidate scoped queries. Test a timeout after commit, retry and duplicate taps. All paths must leave one expense.
+- **5.4** Add exact amounts, percentages, shares and adjustments one at a time. Show remaining amount or percentage before saving. Test zero shares, invalid totals, precision limits and multiple payers.
+- **5.5** Save group defaults with permissions. Snapshot allocations on save. If membership changes, require review before applying a stale default. Direct IOUs use an explicit lender and borrower.
 
 **Exit:** Client preview and persisted allocation agree for each enabled method. Existing entries stay unchanged when a default changes.
 
 ### 06 — Balances
 
-- [ ] **6.1** Derive member net totals per ledger and currency. Return only authorized aggregates. Verify zero sum after every mutation.
-- [ ] **6.2** Populate group balances, direct balances, dashboard receivables and payables. Distinguish empty, settled and unavailable. Count each entry once across group and friend views.
-- [ ] **6.3** Add optional simplified suggestions. Show before and after amounts and keep the underlying history intact. Test cycles, equal balances, disconnected groups and partially settled debts.
+- **6.1** Derive member net totals per ledger and currency. Return only authorized aggregates. Verify zero sum after every mutation.
+- **6.2** Populate group balances, direct balances, dashboard receivables and payables. Distinguish empty, settled and unavailable. Count each entry once across group and friend views.
+- **6.3** Add optional simplified suggestions. Show before and after amounts and keep the underlying history intact. Test cycles, equal balances, disconnected groups and partially settled debts.
 
 **Exit:** Both participants see equal and opposite amounts for a direct split. The dashboard agrees with ledger totals.
 
 ### 07 — Settlement
 
-- [ ] **7.1** Add settlement storage and authorization. Define pending, confirmed, rejected and reversed states as needed by the confirmation policy. Validate direction, remaining debt and currency against current balances in one transaction.
-- [ ] **7.2** Build amount, participant and method review. Support partial and full cash or externally completed payments. Reject self-payment, duplicate records and overpayment unless the product explicitly supports advances.
-- [ ] **7.3** Show confirmation, history and details. Verify duplicate retries and concurrent payment attempts. Reconcile a full two-user scenario back to zero without changing expense totals.
-- [ ] **7.4** Offer a user-reviewed reminder via a share sheet. Never send messages automatically from a preview.
+- **7.1** Add settlement storage and authorization. Define pending, confirmed, rejected and reversed states as needed by the confirmation policy. Validate direction, remaining debt and currency against current balances in one transaction.
+- **7.2** Build amount, participant and method review. Support partial and full cash or externally completed payments. Reject self-payment, duplicate records and overpayment unless the product explicitly supports advances.
+- **7.3** Show confirmation, history and details. Verify duplicate retries and concurrent payment attempts. Reconcile a full two-user scenario back to zero without changing expense totals.
+- **7.4** Offer a user-reviewed reminder via a share sheet. Never send messages automatically from a preview.
 
 **Exit:** One payment changes only the appropriate balances. Reversing its record never claims to reverse a bank transfer.
 
 ### 08 — History and group lifecycle
 
-- [ ] **8.1** Implement revision-checked editing. Show stale and latest versions for conflicts. Record actor, changed fields and time. Never silently overwrite another edit.
-- [ ] **8.2** Link refunds to the original expense. Support partial refunds, cap cumulative refunds and define who received the funds. Handle already settled expenses explicitly.
-- [ ] **8.3** Soft-delete and restore with authorization, revision checks and balance recalculation. Block invalid restoration when participants or related entries have changed.
-- [ ] **8.4** Add comments and paginated activity. Validate content length, visibility and deleted-entry behavior.
-- [ ] **8.5** Separate hide, archive, leave, remove member and transfer ownership. Preserve history, block stranded debts and ensure the last owner cannot leave an active group unmanaged.
+- **8.1** Implement revision-checked editing. Show stale and latest versions for conflicts. Record actor, changed fields and time. Never silently overwrite another edit.
+- **8.2** Link refunds to the original expense. Support partial refunds, cap cumulative refunds and define who received the funds. Handle already settled expenses explicitly.
+- **8.3** Soft-delete and restore with authorization, revision checks and balance recalculation. Block invalid restoration when participants or related entries have changed.
+- **8.4** Add comments and paginated activity. Validate content length, visibility and deleted-entry behavior.
+- **8.5** Separate hide, archive, leave, remove member and transfer ownership. Preserve history, block stranded debts and ensure the last owner cannot leave an active group unmanaged.
 
 **Exit:** Participants can reconstruct how a balance changed. Removed users cannot read new entries or cached ledger data.
 
 ### 09 — Card purchase integration
 
-- [ ] **9.1** Launch from an existing statement transaction or the Split import picker. Use the Statements feature’s existing access checks. Provide manual fallback.
-- [ ] **9.2** Show an explicit sharing preview. Copy only reviewed description, amount, currency, date and category into the draft. Never share the PDF, account identifiers, card numbers, CVV, password, private notes or vault key.
-- [ ] **9.3** Save an owner-only source link atomically. Define stable deduplication across reimports and statement replacement. A duplicate opens the existing entry. Deleting a statement must not erase a group debt.
-- [ ] **9.4** Preserve full card spend in statement analytics. Provide personal share as a separate view. Exclude card repayments and transfers from suggested purchases.
+- **9.1** Launch from an existing statement transaction or the Split import picker. Use the Statements feature’s existing access checks. Provide manual fallback.
+- **9.2** Show an explicit sharing preview. Copy only reviewed description, amount, currency, date and category into the draft. Never share the PDF, account identifiers, card numbers, CVV, password, private notes or vault key.
+- **9.3** Save an owner-only source link atomically. Define stable deduplication across reimports and statement replacement. A duplicate opens the existing entry. Deleting a statement must not erase a group debt.
+- **9.4** Preserve full card spend in statement analytics. Provide personal share as a separate view. Exclude card repayments and transfers from suggested purchases.
 
 **Exit:** A ₹3,600 card purchase split equally by three remains ₹3,600 in card spend and ₹1,200 in personal shared spend. Another participant cannot open the original statement.
 
 ### 10 — Receipts
 
-- [ ] **10.1** Review on-device capture and text recognition options, native support, retention and permissions. Keep manual item entry. Do not send receipts to an external processing service.
-- [ ] **10.2** Review merchant, quantities, prices and totals before assigning items. Flag missing lines and require correction of mismatches.
-- [ ] **10.3** Assign quantities, shared items, fees, tax, discounts and tip. Allocate residual minor units deterministically. Reconcile assigned items with the receipt and expense total.
-- [ ] **10.4** Keep photos private by default. Decide whether to support explicit attachment sharing. If approved, restrict storage access and clean temporary files after cancel, error, timeout and lock.
+- **10.1** Review on-device capture and text recognition options, native support, retention and permissions. Keep manual item entry. Do not send receipts to an external processing service.
+- **10.2** Review merchant, quantities, prices and totals before assigning items. Flag missing lines and require correction of mismatches.
+- **10.3** Assign quantities, shared items, fees, tax, discounts and tip. Allocate residual minor units deterministically. Reconcile assigned items with the receipt and expense total.
+- **10.4** Keep photos private by default. Decide whether to support explicit attachment sharing. If approved, restrict storage access and clean temporary files after cancel, error, timeout and lock.
 
 **Exit:** A permission denial or unreadable receipt still allows a manual split. Unallocated items cannot be saved as a complete bill.
 
 ### 11 — Recurring bills
 
-- [ ] **11.1** Model templates, recurrence, next due date, end date, timezone, pause and skip. Define end-of-month behavior and test leap years.
-- [ ] **11.2** Choose one authoritative scheduler. Deduplicate by template and occurrence. Recheck membership before generation. Editing future occurrences must not rewrite history.
-- [ ] **11.3** Add a separate Shared bills section to Bills with independent reminder IDs. Preserve existing card reminders. Respect permission denial.
+- **11.1** Model templates, recurrence, next due date, end date, timezone, pause and skip. Define end-of-month behavior and test leap years.
+- **11.2** Choose one authoritative scheduler. Deduplicate by template and occurrence. Recheck membership before generation. Editing future occurrences must not rewrite history.
+- **11.3** Add a separate Shared bills section to Bills with independent reminder IDs. Preserve existing card reminders. Respect permission denial.
 
 **Exit:** Two devices reopening after a missed interval cannot create the same occurrence twice. Future entries do not affect today’s balance.
 
 ### 12 — Multiple currencies
 
-- [ ] **12.1** Add a currency picker, minor-unit metadata and locale-aware formatting. Test zero-, two- and three-decimal currencies.
-- [ ] **12.2** Preview original and target amounts, rate, source, date and rounding. Support manual rates when offline. Do not invent a live rate.
-- [ ] **12.3** Start with display-only conversion. Treat rewriting a shared ledger as a separate approval, with permission checks, explicit confirmation, original values and a reversible audit trail.
+- **12.1** Add a currency picker, minor-unit metadata and locale-aware formatting. Test zero-, two- and three-decimal currencies.
+- **12.2** Preview original and target amounts, rate, source, date and rounding. Support manual rates when offline. Do not invent a live rate.
+- **12.3** Start with display-only conversion. Treat rewriting a shared ledger as a separate approval, with permission checks, explicit confirmation, original values and a reversible audit trail.
 
 **Exit:** Mixed currencies never appear as one unlabeled total. Missing or stale rates remain visible.
 
 ### 13 — Search, reporting and export
 
-- [ ] **13.1** Add scoped search with date, category, group, payer and amount filters. Decide local versus server search from the encryption model. Cancel stale requests and provide clear-filter and no-result states.
-- [ ] **13.2** Reuse monthly trends and category presentation where appropriate. Separate group total, paid amount, personal share and outstanding balance. Handle zero and negative category totals.
-- [ ] **13.3** Preview the export scope and sensitive fields. Escape CSV formulas and delimiters, exclude private source references and clean temporary files. Add printable summaries separately.
-- [ ] **13.4** Profile large ledgers on device. Use stable IDs and virtualized lists with cursor pagination. Check search, filters and refresh without loading all history at once.
+- **13.1** Add scoped search with date, category, group, payer and amount filters. Decide local versus server search from the encryption model. Cancel stale requests and provide clear-filter and no-result states.
+- **13.2** Reuse monthly trends and category presentation where appropriate. Separate group total, paid amount, personal share and outstanding balance. Handle zero and negative category totals.
+- **13.3** Preview the export scope and sensitive fields. Escape CSV formulas and delimiters, exclude private source references and clean temporary files. Add printable summaries separately.
+- **13.4** Profile large ledgers on device. Use stable IDs and virtualized lists with cursor pagination. Check search, filters and refresh without loading all history at once.
 
 **Exit:** The same filters yield reconcilable ledger, report and export totals, including refunds.
 
 ### 14 — Preferences and notifications
 
-- [ ] **14.1** Add Split preferences to Profile. Keep app appearance and vault settings shared. Scope preferences to the signed-in account.
-- [ ] **14.2** Define event preferences, mute, block, group permissions and quiet notification content. Never include private amounts or member names on the lock screen by default.
-- [ ] **14.3** Add language selection only with translated messages, locale-aware currency and date tests. Gate remote push or email on explicit consent and available infrastructure.
+- **14.1** Add Split preferences to Profile. Keep app appearance and vault settings shared. Scope preferences to the signed-in account.
+- **14.2** Define event preferences, mute, block, group permissions and quiet notification content. Never include private amounts or member names on the lock screen by default.
+- **14.3** Add language selection only with translated messages, locale-aware currency and date tests. Gate remote push or email on explicit consent and available infrastructure.
 
 **Exit:** Opt-outs survive restart. A signed-out or removed member receives no new private content.
 
 ### 15 — Durable offline changes
 
-- [ ] **15.1** Until this chunk, show connectivity failures and retry without claiming a save. Decide encrypted storage, retention and revoked-member behavior before caching shared data on disk.
-- [ ] **15.2** Queue validated operations per account with stable request IDs, base revisions and dependencies. Show pending, syncing, failed and conflict states. Suspend work on lock or sign-out.
-- [ ] **15.3** Replay in dependency order after reauthorization. Back off transient failures, quarantine conflicts and remove rejected private data according to policy. Never replay another account’s queue.
-- [ ] **15.4** Exercise airplane mode, restart, simultaneous edits, revoked access, retry after commit and account switching on two devices.
+- **15.1** Until this chunk, show connectivity failures and retry without claiming a save. Decide encrypted storage, retention and revoked-member behavior before caching shared data on disk.
+- **15.2** Queue validated operations per account with stable request IDs, base revisions and dependencies. Show pending, syncing, failed and conflict states. Suspend work on lock or sign-out.
+- **15.3** Replay in dependency order after reauthorization. Back off transient failures, quarantine conflicts and remove rejected private data according to policy. Never replay another account’s queue.
+- **15.4** Exercise airplane mode, restart, simultaneous edits, revoked access, retry after commit and account switching on two devices.
 
 **Exit:** Reconnection produces one confirmed effect per accepted operation. Pending amounts remain distinguishable from confirmed balances.
 
 ### 16 — Optional integrations
 
-- [ ] **16.1** CSV import with column mapping, amount direction, limits, duplicate checks and review before save.
-- [ ] **16.2** Assess bank connection availability, consent, revocation and data minimization per region. Keep statement import independent.
-- [ ] **16.3** Assess external payment handoff separately. Verify recipient and amount before opening a supported provider. Cancellation or returning to the app cannot confirm payment.
+- **16.1** CSV import with column mapping, amount direction, limits, duplicate checks and review before save.
+- **16.2** Assess bank connection availability, consent, revocation and data minimization per region. Keep statement import independent.
+- **16.3** Assess external payment handoff separately. Verify recipient and amount before opening a supported provider. Cancellation or returning to the app cannot confirm payment.
 
 **Exit:** Unavailable providers leave the manual paths usable. No live payment or bank integration is approved by this plan.
 
 ### 17 — Optional membership
 
-- [ ] **17.1** Decide whether any subscription is wanted. The recommended personal-app default is access to all implemented tools without ads, quotas or paywalls.
-- [ ] **17.2** Only if approved, design entitlement verification, individual and Duo access, Trip Pass expiry, restore purchases and cancellation. Keep account data isolated. Treat early access as a separate preference.
+- **17.1** Decide whether any subscription is wanted. The recommended personal-app default is access to all implemented tools without ads, quotas or paywalls.
+- **17.2** Only if approved, design entitlement verification, individual and Duo access, Trip Pass expiry, restore purchases and cancellation. Keep account data isolated. Treat early access as a separate preference.
 
 **Exit:** If deferred, hide purchase controls entirely. The prototype does not establish prices, billing or entitlements.
 
 ### 18 — Release review
 
-- [ ] **18.1** Select completed chunks. Remove dead actions, review accessibility, privacy, failure states and regressions across existing tabs.
-- [ ] **18.2** Test migrations on a disposable database with at least two members, an outsider and an anonymous session. Verify rollback or forward repair. Apply compatible backend additions before clients depend on them.
-- [ ] **18.3** Check each target APK’s native modules, runtime and channel. A new native dependency needs a compatible EAS build. Prepare a recovery plan for partially upgraded clients.
-- [ ] **18.4** Record the verified build, test evidence, migration status and known limitations. Do not publish an OTA, start a build or change the live database without an explicit request.
+- **18.1** Select completed chunks. Remove dead actions, review accessibility, privacy, failure states and regressions across existing tabs.
+- **18.2** Test migrations on a disposable database with at least two members, an outsider and an anonymous session. Verify rollback or forward repair. Apply compatible backend additions before clients depend on them.
+- **18.3** Check each target APK’s native modules, runtime and channel. A new native dependency needs a compatible EAS build. Prepare a recovery plan for partially upgraded clients.
+- **18.4** Record the verified build, test evidence, migration status and known limitations. Do not publish an OTA, start a build or change the live database without an explicit request.
 
 ## Verification
 
