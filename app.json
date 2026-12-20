@@ -39,7 +39,8 @@
         {
           "color": "#D4B483"
         }
-      ]
+      ],
+      "./plugins/with-preview-apk"
     ],
     "experiments": {
       "typedRoutes": true,

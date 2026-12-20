@@ -971,6 +971,13 @@ Authenticated users can read published Android releases. Only administrators man
 
 ### Android preview updates
 
+The EAS `preview` profile targets ARM64 Android phones. During prebuild,
+`plugins/with-preview-apk.js` applies `expo-build-properties` to compress native
+libraries and the JavaScript bundle, enable R8 and shrink unused resources.
+Use the `development` profile for x86 and x86_64 emulators. Packaging changes
+require a new APK. Test the signed preview on an ARM64 phone before publishing
+its link, including offline startup, vault unlock, camera, NFC and PDF import.
+
 `src/features/releases/` owns the release query, installation tracking and update UI.
 The protected `/release` route is available after vault unlock.
 
