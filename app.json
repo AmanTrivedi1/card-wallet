@@ -40,7 +40,8 @@
           "color": "#D4B483"
         }
       ],
-      "./plugins/with-preview-apk"
+      "./plugins/with-preview-apk",
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true,

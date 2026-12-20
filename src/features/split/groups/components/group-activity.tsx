@@ -1,0 +1,58 @@
+import type { ReactNode } from "react";
+import { ActivityIndicator, Text, View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { FieldLabel } from "@/components/ui/field-label";
+import { Notice } from "@/components/ui/notice";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
+import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
+
+export type GroupActivityProps = { groupId?: string; empty?: ReactNode };
+
+export function GroupActivity({ groupId, empty }: GroupActivityProps) {
+  const query = useGroupActivity(groupId);
+  if (query.isPending)
+    return <ActivityIndicator className="my-8 text-accent" accessibilityLabel={messages.history} />;
+  const events = query.data?.pages.flat();
+  if (!query.isError && !events?.length) return empty ?? null;
+  return (
+    <View className="mt-4 gap-3">
+      <FieldLabel label={groupId ? messages.history : messages.recent} />
+      {query.isError && (
+        <>
+          <Notice message={messages.activityError} />
+          <Button
+            title={messages.retry}
+            loading={query.isFetching}
+            variant="secondary"
+            onPress={() =>
+              void (query.isFetchNextPageError ? query.fetchNextPage() : query.refetch())
+            }
+          />
+        </>
+      )}
+      {events?.map((event) => (
+        <View key={event.id} className="gap-1 rounded-xl border border-border bg-card p-4">
+          {!groupId && (
+            <Text className="font-body-semibold text-md text-foreground">
+              {event.split_ledgers.name}
+            </Text>
+          )}
+          <Text className="font-body text-sm text-foreground">
+            {messages.events[event.event_type]}
+          </Text>
+          <Text className="font-body text-xs text-muted-foreground">
+            {new Date(event.created_at).toLocaleString()}
+          </Text>
+        </View>
+      ))}
+      {query.hasNextPage && !query.isFetchNextPageError && (
+        <Button
+          title={messages.moreActivity}
+          loading={query.isFetchingNextPage}
+          variant="link"
+          onPress={() => void query.fetchNextPage()}
+        />
+      )}
+    </View>
+  );
+}

@@ -19,9 +19,5 @@ export const SPLIT_DASHBOARD_MESSAGES = {
     accent: "yet",
     description: "New expenses, repayments and group invitations will appear here.",
   },
-  comingSoon: "Coming soon",
-  createGroup: { title: "Create a group", description: "Keep shared expenses together" },
-  addFriend: { title: "Add a friend", description: "Split without a group" },
-  joinGroup: { title: "Join with a link", description: "Accept a group invitation" },
   privacy: "Your saved cards and statements stay private.",
 } as const;

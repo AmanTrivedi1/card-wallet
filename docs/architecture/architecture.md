@@ -430,9 +430,10 @@ src/
 │   │   │   ├── _layout.tsx           # Cards · Bills · Split · Analytics · Profile
 │   │   │   ├── home.tsx              # Cards: greeting, stats, card list or empty state
 │   │   │   ├── bills.tsx             # Bill dates: upcoming bills, reminder note
-│   │   │   ├── split.tsx             # Groups, Friends and Activity preview after vault unlock
+│   │   │   ├── split.tsx             # Private groups, Friends preview and recent activity
 │   │   │   ├── analytics.tsx         # Analytics: month total, trend, cards, top categories
 │   │   │   └── profile.tsx           # Name, email, lock vault, auto-lock, log out
+│   │   ├── split/groups/             # New group, ledger and edit routes behind vault unlock
 │   │   ├── analytics/
 │   │   │   ├── cards/[cardId].tsx    # One card: month or statement period, categories, recent
 │   │   │   ├── breakdown.tsx         # Category donut or top merchants for a month
@@ -499,7 +500,8 @@ src/
 │   │   └── utils/                    # Card numbers, expiry, display and BIN prefill
 │   ├── profile/                      # Appearance sheet, hooks and messages
 │   ├── releases/                     # Android APK updates and installation reports
-│   ├── split/dashboard/              # Local segment selection and empty states, no shared data
+│   ├── split/dashboard/              # Local selection of Groups, Friends and Activity
+│   ├── split/groups/                 # Forms, owner-scoped queries, ledger and event history
 │   ├── statements/
 │   │   ├── __tests__/                # Mirrors pdf/, parsing/ and utils/; fixtures/ holds synthetic statements
 │   │   ├── components/               # Import intro and status, file row, password sheet
@@ -657,6 +659,13 @@ flowchart TD
     Rewrap -->|Success| Open
     State -->|Unlocked| Open
     Open --> Pages["Cards, Bills, Split, Analytics, Profile and card screens"]
+    Pages --> Split["Split groups and recent activity"]
+    Split --> Ledger["Private group ledger and history"]
+    Split --> NewGroup["Create group"]
+    Ledger --> EditGroup["Edit group with expected revision"]
+    NewGroup --> SaveGroup["save_split_group checks identity and writes group + event atomically"]
+    EditGroup --> SaveGroup
+    SaveGroup --> Ledger
     Pages -->|Manual lock or background timeout| Lock["Clear active key and query cache"]
     Lock --> Unlock
     Pages --> Logout{"Sign-out successful?"}

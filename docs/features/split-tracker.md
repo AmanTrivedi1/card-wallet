@@ -2,9 +2,32 @@
 
 [Implementation plan](./split-impleentation.md) · [Build sequence](./split-impleentation.md#build-sequence) · [Verification requirements](./split-impleentation.md#verification)
 
-**Phase 1 is implemented and awaiting device verification.** The emulator was locked at the vault screen.
+**Phase 2 is implemented locally.** The migration has only run in a disposable database. Live Supabase and device verification are pending.
 
-**Next step** — Unlock the app and finish checks 1.2 and 1.5 with an account that has no saved cards. Then review the private group designs for step 2.1.
+**Next step** — Apply the [group migration](../../supabase/migrations/20261222080000_create_split_groups.sql) in the intended Supabase environment before testing the app. Complete the Phase 1 device checks and the Phase 2 walkthrough below.
+
+## Phase 2 — First private group
+
+- [x] **2.1** Reviewed designs 01, 02, 08 and 103–105. Adopted the shared ledger model described below.
+- [x] **2.2** Added ledgers, owner membership and an activity log. The same database transaction records each successful creation or edit once. A request ID and fingerprint on the event prevent duplicate retries.
+- [x] **2.3** Added account-scoped queries with loading, retry, empty and populated states. The Activity tab shows the latest 30 group events. Each group has its own paged history.
+- [x] **2.4** Added create and edit forms for Trip, Home, Couple and Other. Currency is INR. Trip dates are optional. Start and end use native calendars with range limits and a Clear dates action. Only target builds that include the native date picker.
+- [x] **2.5** Added the group ledger with owner, details, empty expenses and event history. Invitations, payments and expenses remain outside this phase.
+
+### Privacy and retention
+
+Group details and activity are server-readable in Supabase. Database administrators can access them. The app only permits the authenticated active owner to read or edit a group. Personal vault keys, cards and statements stay separate. There are no invitations or history sharing in Phase 2. Deleting an account removes its private groups and events.
+
+Before enabling invitations, replace private-owner deletion with retention rules for remaining members. Disclose history visibility before acceptance. Record every future group change with its actor and server time. Replace owner-only activity labels with member identities when multiple actors are possible.
+
+### Verification log
+
+- 523 tests passed across 70 suites including calendar date handling. Lint, TypeScript, formatting and Git whitespace checks passed.
+- Native calendar verification requires a new binary. Test selecting, cancelling, clearing, saving and reopening dates in both forms. Include a same-day trip.
+- A temporary form test with a mocked service verified double-submit protection, retained input and original revision, reuse of the request ID after failure, and one back navigation on success.
+- [Database checks](../../supabase/tests/split_groups.sql) passed on disposable PostgreSQL 18 with simulated Supabase auth roles and synthetic users. Covered creation, owner membership, retry, invalid dates, conflicts, activity protection, access denial and deletion. The SQL test is for a disposable database only.
+- Device walkthrough pending. Create a trip with no saved cards, restart and reopen it. Edit its name and check both activity views. Test failed saves, Android Back and vault locking. Sign in as another account and check the list and the original group URL.
+- No live migration, APK build or OTA update.
 
 ## Phase 1 — Navigation and dashboard
 
@@ -29,7 +52,7 @@
 | Chunk | Deliverable                                             | State       |
 | ----- | ------------------------------------------------------- | ----------- |
 | 01    | Navigation and real empty states                        | In progress |
-| 02    | Create, list and reopen a private group                 | Planned     |
+| 02    | Create, list and reopen a private group                 | In progress |
 | 03    | Members, invitations and direct friendships             | Planned     |
 | 04    | Draft an expense and review participants                | Planned     |
 | 05    | Allocate and save an equal split, then advanced methods | Planned     |

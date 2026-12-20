@@ -1,0 +1,59 @@
+import { router } from "expo-router";
+import { Plus } from "lucide-react-native";
+import type { ReactNode } from "react";
+import { ActivityIndicator, View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { FieldLabel } from "@/components/ui/field-label";
+import { Notice } from "@/components/ui/notice";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
+import { useGroups } from "@/features/split/groups/hooks/use-groups";
+import { GroupRow } from "./group-row";
+
+export type GroupListProps = { empty: ReactNode };
+
+export function GroupList({ empty }: GroupListProps) {
+  const query = useGroups();
+  if (query.isPending)
+    return <ActivityIndicator accessibilityLabel={messages.loading} className="my-8 text-accent" />;
+  const groups = query.data?.pages.flat();
+  const hasGroups = !!groups?.length;
+  return (
+    <View className="mt-4 gap-3">
+      {query.isError && (
+        <>
+          <Notice message={groups ? messages.refreshError : messages.loadError} />
+          <Button
+            variant="secondary"
+            title={messages.retry}
+            loading={query.isFetching}
+            onPress={() =>
+              void (query.isFetchNextPageError ? query.fetchNextPage() : query.refetch())
+            }
+          />
+        </>
+      )}
+      {groups && (
+        <>
+          {hasGroups ? <FieldLabel label={messages.list} /> : empty}
+          <Button
+            title={messages.create}
+            icon={Plus}
+            variant={hasGroups ? "secondary" : "primary"}
+            onPress={() => router.push("/split/groups/new")}
+          />
+          {groups.map((group) => (
+            <GroupRow key={group.id} group={group} />
+          ))}
+          {query.hasNextPage && !query.isFetchNextPageError && (
+            <Button
+              variant="link"
+              title={messages.more}
+              loading={query.isFetchingNextPage}
+              onPress={() => void query.fetchNextPage()}
+            />
+          )}
+        </>
+      )}
+    </View>
+  );
+}
