@@ -2,11 +2,27 @@
 
 [Implementation plan](./split-impleentation.md) · [Build sequence](./split-impleentation.md#build-sequence) · [Verification requirements](./split-impleentation.md#verification)
 
-**Phase 3 is implemented locally.** The Phase 3 migration has only run in a disposable database. Live Supabase and device verification are pending.
+**Phase 4 is implemented locally.** Expense drafts reach review. Saving and allocating shares start in Phase 5.
 
-**Next step** — Apply the [duplicate invitation fix](../../supabase/migrations/20261224080000_deduplicate_split_invitations.sql) once after the [invitation migration](../../supabase/migrations/20261223080000_split_invitations.sql). Run the walkthrough below before Phase 4.
+**Next step** — Verify the draft flow on a device using an existing group and an accepted friend. No new migration is needed for Phase 4.
+
+## Phase 4 — Expense draft
+
+- [x] **4.1** Keep the ledger ID, title, INR amount, local date, category, optional note, participants and payers in memory. Convert decimal input to whole paise for validation and review.
+- [x] **4.2** Open Split → + to choose a group or friend, or use Add expense directly. Default to today, active members and the signed-in payer. A card is optional.
+- [x] **4.3** Select one payer or enter multiple contributions. Show the remaining amount or excess and require the total to match. Keep the draft when returning from pickers.
+- [x] **4.4** Refresh membership before review, allow editing, and confirm discarding a changed draft. The protected route and account key clear local form state on lock or account change. No expense is saved, shared or added to activity.
+
+### Phase 4 verification
+
+- [x] All 553 Jest tests passed across 74 suites. Expo lint, TypeScript and the Android JavaScript export passed. Coverage includes exact paise, mismatched totals, invalid dates, stale participants and loss of membership access.
+- Design references 02, 03, 25–30 and 36. Reuse the native calendar for the local date. Receipt capture, statement imports, allocation, balances and saving stay in later phases.
+- [ ] Device checks in light and dark mode. Enter ₹3,600, select participants, change the category and date, and add a note. Check ₹2,400 + ₹1,199.99 leaves ₹0.01. Increase the second payment to ₹1,200 and review. Edit, change the total, and verify the old payments cannot pass review.
+- [ ] Check single-payer review with a friend, keyboard scrolling, Android Back from pickers, discard confirmation, retry after a connection failure, lock and account switching.
 
 ## Phase 3 — Invitations, friends and access
+
+Database prerequisites are the [invitation migration](../../supabase/migrations/20261223080000_split_invitations.sql) followed by the [duplicate invitation fix](../../supabase/migrations/20261224080000_deduplicate_split_invitations.sql).
 
 - [x] **3.1** Group owners and prospective friends can issue single-use invitations bound to a verified email. They expire after seven days and the sender can revoke them under Sent. Only the recipient address digest and token digest are stored alongside the sender's private label. The form never searches accounts.
 - [ ] **3.2** Implemented the system share sheet, received invitations, pasted links and an in-memory link handoff through login and unlock. The recipient sees the inviter, their own profile name and history disclosure before acceptance. Device checks are still pending.
@@ -73,7 +89,7 @@ Before enabling invitations, replace private-owner deletion with retention rules
 | 01    | Navigation and real empty states                        | In progress |
 | 02    | Create, list and reopen a private group                 | Done        |
 | 03    | Members, invitations and direct friendships             | In progress |
-| 04    | Draft an expense and review participants                | Planned     |
+| 04    | Draft an expense and review participants                | In progress |
 | 05    | Allocate and save an equal split, then advanced methods | Planned     |
 | 06    | Balances, group totals and optional simplification      | Planned     |
 | 07    | Record and verify settlements                           | Planned     |

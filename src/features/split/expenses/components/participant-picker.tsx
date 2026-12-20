@@ -1,0 +1,44 @@
+import { useState } from "react";
+import { View } from "react-native";
+import { FormScreen } from "@/components/ui/form-screen";
+import { Notice } from "@/components/ui/notice";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
+import type { Member } from "@/features/split/expenses/expenses.types";
+import { ExpenseHeading } from "./expense-heading";
+import { ExpenseRow } from "./expense-row";
+
+export type ParticipantPickerProps = {
+  members: Member[];
+  selected: string[];
+  onApply: (ids: string[]) => void;
+};
+export function ParticipantPicker({ members, selected, onApply }: ParticipantPickerProps) {
+  const [ids, setIds] = useState(() =>
+    members.filter((member) => selected.includes(member.id)).map((member) => member.id),
+  );
+  function toggle(id: string) {
+    setIds((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+    );
+  }
+  return (
+    <FormScreen
+      sensitive
+      contentClassName="gap-5"
+      action={{ title: messages.usePeople, disabled: !ids.length, onPress: () => onApply(ids) }}
+    >
+      <ExpenseHeading title={messages.split} accent={messages.with} />
+      <View className="rounded-xl border border-border bg-card px-4">
+        {members.map((member) => (
+          <ExpenseRow
+            key={member.id}
+            title={member.name}
+            selected={ids.includes(member.id)}
+            onPress={() => toggle(member.id)}
+          />
+        ))}
+      </View>
+      {!ids.length && <Notice message={messages.invalidParticipants} />}
+    </FormScreen>
+  );
+}

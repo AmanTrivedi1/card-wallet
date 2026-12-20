@@ -1,6 +1,7 @@
 import {
   respondToInvite,
   fetchConnections,
+  fetchMembers,
   issueInvite,
 } from "@/features/split/invitations/services/invitations.service";
 import { supabase } from "@/lib/supabase";
@@ -39,6 +40,12 @@ it("discards unexpected private fields in a denied response", async () => {
   await expect(
     respondToInvite(actor, signal, { token: "ab".repeat(32) }, "review"),
   ).resolves.toEqual({ status: "wrong_recipient" });
+});
+it("clears inaccessible members but distinguishes a temporary request failure", async () => {
+  respond(null, { code: "42501" });
+  await expect(fetchMembers(actor, signal, id)).resolves.toEqual([]);
+  respond(null, { code: "503" });
+  await expect(fetchMembers(actor, signal, id)).rejects.toThrow("Split request failed");
 });
 it("keeps backend errors out of the inbox", async () => {
   respond(null, { message: "sensitive" });

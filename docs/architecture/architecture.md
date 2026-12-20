@@ -434,6 +434,7 @@ src/
 │   │   │   ├── analytics.tsx         # Analytics: month total, trend, cards, top categories
 │   │   │   └── profile.tsx           # Name, email, lock vault, auto-lock, log out
 │   │   ├── split/groups/             # New group, ledger and edit routes behind vault unlock
+│   │   ├── split/expenses/           # Choose a ledger, draft and review an expense
 │   │   ├── analytics/
 │   │   │   ├── cards/[cardId].tsx    # One card: month or statement period, categories, recent
 │   │   │   ├── breakdown.tsx         # Category donut or top merchants for a month
@@ -505,6 +506,7 @@ src/
 │   ├── split/groups/                 # Owner edits, member reads, ledger and event history
 │   ├── split/invitations/            # Scoped inbox, sharing, review and membership
 │   ├── split/friends/                # Accepted friends and invitation blocking
+│   ├── split/expenses/               # Local INR drafts, participant selection and payer validation
 │   ├── split/shared/                 # Unlocked user and cancellable requests
 │   ├── statements/
 │   │   ├── __tests__/                # Mirrors pdf/, parsing/ and utils/; fixtures/ holds synthetic statements
@@ -665,6 +667,15 @@ flowchart TD
     Open --> Pages["Cards, Bills, Split, Analytics, Profile and card screens"]
     Pages --> Split["Split groups and recent activity"]
     Split --> Ledger["Group ledger, members and history"]
+    Split --> ChooseLedger["Choose a group or friend"]
+    ChooseLedger --> DraftExpense["Draft expense in memory"]
+    Ledger --> DraftExpense
+    Split -->|Friend row| DraftExpense
+    DraftExpense --> CheckExpense{"Active participants and payments match the total?"}
+    CheckExpense -->|Correct selections or retry| DraftExpense
+    CheckExpense -->|Yes| ReviewExpense["Review only, no expense written"]
+    ReviewExpense -->|Edit| DraftExpense
+    DraftExpense -->|Discard, lock or account switch| ClearExpense["Clear draft"]
     Ledger -->|Owner| Invite["Invite by verified email and share link"]
     Split -->|Add friend| Invite
     Invite --> Pending{"Already pending for this sender, email and purpose?"}

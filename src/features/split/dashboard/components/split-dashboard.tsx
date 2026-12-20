@@ -1,9 +1,11 @@
-import { History, LockKeyhole, UserPlus, UsersRound } from "lucide-react-native";
+import { router } from "expo-router";
+import { History, LockKeyhole, Plus, UserPlus, UsersRound } from "lucide-react-native";
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { Screen } from "@/components/ui/screen";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SPLIT_DASHBOARD_MESSAGES as messages } from "@/features/split/dashboard/dashboard.messages";
+import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { FriendsList } from "@/features/split/friends/components/friends-list";
 import { GroupActivity } from "@/features/split/groups/components/group-activity";
 import { GroupList } from "@/features/split/groups/components/group-list";
@@ -44,13 +46,23 @@ export function SplitDashboard() {
   );
   return (
     <Screen contentClassName="pt-6 pb-32">
-      <Text
-        accessibilityRole="header"
-        className="font-display text-display-md tracking-display text-foreground"
-      >
-        {messages.title}
-        <Text className="font-display-italic text-accent">{messages.titleAccent}</Text>
-      </Text>
+      <View className="flex-row items-center justify-between">
+        <Text
+          accessibilityRole="header"
+          className="flex-1 font-display text-display-md tracking-display text-foreground"
+        >
+          {messages.title}
+          <Text className="font-display-italic text-accent">{messages.titleAccent}</Text>
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={EXPENSE_MESSAGES.add}
+          className="size-12 items-center justify-center rounded-full bg-primary active:opacity-70"
+          onPress={() => router.push("/split/expenses/choose")}
+        >
+          <Plus color={colors.primaryForeground} size={24} />
+        </Pressable>
+      </View>
       <SegmentedControl<Segment>
         className="mt-5"
         segments={segments}

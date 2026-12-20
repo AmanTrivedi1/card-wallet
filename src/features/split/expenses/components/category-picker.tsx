@@ -1,0 +1,33 @@
+import { useState } from "react";
+import { View } from "react-native";
+import { FormScreen } from "@/components/ui/form-screen";
+import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
+import type { Category } from "@/features/split/expenses/expenses.types";
+import { ExpenseHeading } from "./expense-heading";
+import { ExpenseRow } from "./expense-row";
+
+export type CategoryPickerProps = { category: Category; onApply: (category: Category) => void };
+export function CategoryPicker({ category, onApply }: CategoryPickerProps) {
+  const [selected, setSelected] = useState(category);
+  return (
+    <FormScreen
+      sensitive
+      contentClassName="gap-5"
+      action={{ title: messages.useCategory, onPress: () => onApply(selected) }}
+    >
+      <ExpenseHeading title={messages.choose} accent={messages.category} />
+      <View className="rounded-xl border border-border bg-card px-4">
+        {CATEGORIES.map(({ key, icon }) => (
+          <ExpenseRow
+            key={key}
+            icon={icon}
+            title={messages.categories[key]}
+            selected={selected === key}
+            onPress={() => setSelected(key)}
+          />
+        ))}
+      </View>
+    </FormScreen>
+  );
+}

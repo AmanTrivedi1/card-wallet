@@ -1,8 +1,11 @@
+import { router } from "expo-router";
+import { Plus } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
+import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { InviteButton } from "@/features/split/invitations/components/invite-button";
 import {
   useConnections,
@@ -29,7 +32,22 @@ export function FriendsList({ empty }: FriendsListProps) {
           key={friend.id}
           className="flex-row items-center gap-2 rounded-xl border border-border bg-card p-3"
         >
-          <Text className="flex-1 font-body-semibold text-md text-foreground">{friend.name}</Text>
+          <View className="flex-1">
+            <Text className="font-body-semibold text-md text-foreground">{friend.name}</Text>
+            <Button
+              variant="link"
+              className="self-start"
+              icon={Plus}
+              title={EXPENSE_MESSAGES.add}
+              accessibilityLabel={EXPENSE_MESSAGES.add + " · " + friend.name}
+              onPress={() =>
+                router.push({
+                  pathname: "/split/expenses/new",
+                  params: { friendLedgerId: friend.ledger_id },
+                })
+              }
+            />
+          </View>
           <Button
             variant="link"
             disabled={busy}

@@ -1,9 +1,10 @@
 import { router } from "expo-router";
-import { Pencil } from "lucide-react-native";
+import { Pencil, Plus } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
+import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { InviteButton } from "@/features/split/invitations/components/invite-button";
@@ -31,6 +32,15 @@ export function GroupLedger({ group }: GroupLedgerProps) {
         </Text>
       </View>
       <GroupCover name={group.name} type={group.type} />
+      {group.creatorId && (
+        <Button
+          title={EXPENSE_MESSAGES.add}
+          icon={Plus}
+          onPress={() =>
+            router.push({ pathname: "/split/expenses/new", params: { groupId: group.id } })
+          }
+        />
+      )}
       <View className="gap-3 rounded-xl border border-border bg-card p-4">
         <Text className="font-body text-sm text-muted-foreground">
           {messages.types[group.type]} · {messages.rupee}

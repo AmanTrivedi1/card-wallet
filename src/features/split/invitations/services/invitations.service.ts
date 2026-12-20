@@ -19,6 +19,8 @@ async function call(
   const { data, error } = await request(signal, (s) =>
     supabase.rpc(operation, { ...params, p_user: userId }).abortSignal(s),
   );
+  // Replace cached members on denied access. Network failures still allow a retry.
+  if (operation === "split_members_for" && error?.code === "42501") return [];
   if (error) throw new Error("Split request failed");
   return data;
 }
