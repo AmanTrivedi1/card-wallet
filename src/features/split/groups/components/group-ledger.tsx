@@ -39,7 +39,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
           title={EXPENSE_MESSAGES.add}
           icon={Plus}
           onPress={() =>
-            router.push({ pathname: "/split/expenses/new", params: { groupId: group.id } })
+            router.navigate({ pathname: "/split/expenses/new", params: { groupId: group.id } })
           }
         />
       )}
@@ -58,7 +58,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
             variant="secondary"
             icon={Pencil}
             onPress={() =>
-              router.push({
+              router.navigate({
                 pathname: "/split/groups/edit/[groupId]",
                 params: { groupId: group.id },
               })
@@ -74,7 +74,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
           title={EXPENSE_MESSAGES.defaultAction}
           variant="secondary"
           onPress={() =>
-            router.push({
+            router.navigate({
               pathname: "/split/expenses/new",
               params: { groupId: group.id, defaults: "1" },
             })

@@ -17,7 +17,7 @@ export function useStatementHistory(cardId: string) {
     hasFailed: isError && !data,
     retry: () => void refetch(),
     openStatement: (statementId: string) =>
-      router.push({ pathname: "/statements/[statementId]", params: { statementId } }),
+      router.navigate({ pathname: "/statements/[statementId]", params: { statementId } }),
   };
 }
 

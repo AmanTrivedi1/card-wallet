@@ -46,7 +46,7 @@ export function useCardAnalytics(cardId: string, monthParam: unknown) {
       if (!period) {
         return;
       }
-      router.push({
+      router.navigate({
         pathname: "/analytics/transactions",
         params:
           period.kind === "month"

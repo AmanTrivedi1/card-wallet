@@ -29,7 +29,7 @@ export default function IntroScreen() {
       </View>
 
       <View className="gap-4 pb-4">
-        <Button title={INTRO_MESSAGES.getStarted} onPress={() => router.push("/welcome")} />
+        <Button title={INTRO_MESSAGES.getStarted} onPress={() => router.navigate("/welcome")} />
         <View className="flex-row items-center justify-center gap-2">
           <ShieldCheck color={colors.success} size={14} strokeWidth={2} />
           <Text className="font-body text-caption text-muted-foreground">

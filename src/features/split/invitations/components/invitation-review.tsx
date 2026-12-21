@@ -44,7 +44,10 @@ export function InvitationReview({ target }: InvitationReviewProps) {
     if (!response || currentInvite() !== target) return;
     if (response.status === "accepted" && response.group_id) {
       close();
-      router.push({ pathname: "/split/groups/[groupId]", params: { groupId: response.group_id } });
+      router.navigate({
+        pathname: "/split/groups/[groupId]",
+        params: { groupId: response.group_id },
+      });
     } else if (
       response.status === "accepted" ||
       response.status === "declined" ||

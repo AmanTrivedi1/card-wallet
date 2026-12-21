@@ -40,7 +40,7 @@ export function GroupList({ empty, balances }: GroupListProps) {
             title={messages.create}
             icon={Plus}
             variant={hasGroups ? "secondary" : "primary"}
-            onPress={() => router.push("/split/groups/new")}
+            onPress={() => router.navigate("/split/groups/new")}
           />
           {groups.map((group) => (
             <GroupRow key={group.id} group={group} balances={balances?.get(group.id)} />

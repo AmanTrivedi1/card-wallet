@@ -65,7 +65,7 @@ export function GroupActivity({ groupId, empty }: GroupActivityProps) {
               }
               variant="link"
               onPress={() =>
-                router.push({
+                router.navigate({
                   pathname: "/split/expenses/[expenseId]",
                   params: { expenseId },
                 })

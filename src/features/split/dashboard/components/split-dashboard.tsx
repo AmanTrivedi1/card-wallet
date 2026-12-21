@@ -61,7 +61,7 @@ export function SplitDashboard() {
           accessibilityRole="button"
           accessibilityLabel={EXPENSE_MESSAGES.add}
           className="size-12 items-center justify-center rounded-full bg-primary active:opacity-70"
-          onPress={() => router.push("/split/expenses/choose")}
+          onPress={() => router.navigate("/split/expenses/choose")}
         >
           <Plus color={colors.primaryForeground} size={24} />
         </Pressable>

@@ -55,8 +55,9 @@ export function useWalletHome() {
     copyError,
     upcomingBill,
     nextBillLabel: upcomingBill ? formatDaysUntil(upcomingBill.daysUntil) : null,
-    openAddCard: () => router.push("/cards/add"),
-    openCard: (cardId: string) => router.push({ pathname: "/cards/[cardId]", params: { cardId } }),
+    openAddCard: () => router.navigate("/cards/add"),
+    openCard: (cardId: string) =>
+      router.navigate({ pathname: "/cards/[cardId]", params: { cardId } }),
     openProfile: () => router.navigate("/profile"),
     sendTestNotification: () => void sendTestNotification().catch(() => undefined),
   };

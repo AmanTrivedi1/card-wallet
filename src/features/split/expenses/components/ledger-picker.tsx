@@ -64,7 +64,10 @@ export function LedgerPicker() {
                 title={group.name}
                 icon={GROUP_ICONS[group.type]}
                 onPress={() =>
-                  router.push({ pathname: "/split/expenses/new", params: { groupId: group.id } })
+                  router.navigate({
+                    pathname: "/split/expenses/new",
+                    params: { groupId: group.id },
+                  })
                 }
               />
             ))}
@@ -88,7 +91,7 @@ export function LedgerPicker() {
                 key={friend.id}
                 title={friend.name}
                 onPress={() =>
-                  router.push({
+                  router.navigate({
                     pathname: "/split/expenses/new",
                     params: { friendLedgerId: friend.ledger_id },
                   })

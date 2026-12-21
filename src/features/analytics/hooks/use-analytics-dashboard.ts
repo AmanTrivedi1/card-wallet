@@ -35,15 +35,15 @@ export function useAnalyticsDashboard() {
     }),
     topCategories: (summary?.byCategory ?? []).slice(0, TOP_CATEGORY_COUNT),
     selectMonth: setChosenMonth,
-    openImport: () => router.push("/statements/import"),
+    openImport: () => router.navigate("/statements/import"),
     openCard: (cardId: string) => {
       if (month) {
-        router.push({ pathname: "/analytics/cards/[cardId]", params: { cardId, month } });
+        router.navigate({ pathname: "/analytics/cards/[cardId]", params: { cardId, month } });
       }
     },
     openBreakdown: () => {
       if (month) {
-        router.push({ pathname: "/analytics/breakdown", params: { month } });
+        router.navigate({ pathname: "/analytics/breakdown", params: { month } });
       }
     },
   };

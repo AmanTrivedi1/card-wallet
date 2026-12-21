@@ -26,7 +26,7 @@ export function StatementCardPickerSheet({
 }: StatementCardPickerSheetProps) {
   const addCard = () => {
     onClose();
-    router.push("/cards/add");
+    router.navigate("/cards/add");
   };
 
   return (

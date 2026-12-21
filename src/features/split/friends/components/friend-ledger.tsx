@@ -59,7 +59,7 @@ export function FriendLedger({ friendId }: FriendLedgerProps) {
               onPress={
                 row.ledger.kind === "group"
                   ? () =>
-                      router.push({
+                      router.navigate({
                         pathname: "/split/groups/[groupId]",
                         params: { groupId: row.ledger.id },
                       })
@@ -73,7 +73,7 @@ export function FriendLedger({ friendId }: FriendLedgerProps) {
         icon={Plus}
         title={EXPENSE_MESSAGES.add}
         onPress={() =>
-          router.push({
+          router.navigate({
             pathname: "/split/expenses/new",
             params: { friendLedgerId: friend.ledger_id },
           })

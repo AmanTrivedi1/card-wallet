@@ -44,7 +44,7 @@ export function FriendHistory({ friendId }: FriendHistoryProps) {
                 messages.expenseTotal + " " + money(expense.total_minor, expense.currency),
               ].join(" · ")}
               onPress={() =>
-                router.push({
+                router.navigate({
                   pathname: "/split/expenses/[expenseId]",
                   params: { expenseId: expense.id },
                 })

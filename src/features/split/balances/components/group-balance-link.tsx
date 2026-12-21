@@ -36,7 +36,7 @@ export function GroupBalanceLink({ groupId }: GroupBalanceLinkProps) {
         variant="link"
         title={messages.view}
         onPress={() =>
-          router.push({ pathname: "/split/groups/balances/[groupId]", params: { groupId } })
+          router.navigate({ pathname: "/split/groups/balances/[groupId]", params: { groupId } })
         }
       />
     </View>

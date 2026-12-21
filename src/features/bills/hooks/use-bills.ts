@@ -16,6 +16,7 @@ export function useBills() {
     isLoadingError,
     isRefetchError,
     retry: () => void refetch(),
-    openCard: (cardId: string) => router.push({ pathname: "/cards/[cardId]", params: { cardId } }),
+    openCard: (cardId: string) =>
+      router.navigate({ pathname: "/cards/[cardId]", params: { cardId } }),
   };
 }

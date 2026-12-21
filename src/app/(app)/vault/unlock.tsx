@@ -65,7 +65,7 @@ export default function VaultUnlockScreen() {
         <Button
           variant="link"
           title="Forgot passphrase?"
-          onPress={() => router.push("/vault/recover")}
+          onPress={() => router.navigate("/vault/recover")}
         />
         {signOutError ? <Notice message={signOutError} /> : null}
         <Button

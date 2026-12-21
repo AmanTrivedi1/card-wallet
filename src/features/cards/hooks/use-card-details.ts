@@ -82,8 +82,9 @@ export function useCardDetails(cardId: string) {
     copyDetail: (...args: Parameters<typeof copyDetail>) => void copyDetail(...args),
     copiedField: copied && copied.cardId === cardId ? copied.field : null,
     error: actionError ?? copyError,
-    openEdit: () => router.push({ pathname: "/cards/edit/[cardId]", params: { cardId } }),
-    openStatementImport: () => router.push({ pathname: "/statements/import", params: { cardId } }),
+    openEdit: () => router.navigate({ pathname: "/cards/edit/[cardId]", params: { cardId } }),
+    openStatementImport: () =>
+      router.navigate({ pathname: "/statements/import", params: { cardId } }),
     isRemoveOpen,
     openRemove: () => setIsRemoveOpen(true),
     closeRemove: () => setIsRemoveOpen(false),

@@ -18,7 +18,7 @@ export function GroupRow({ group, balances }: GroupRowProps) {
       accessibilityRole="button"
       className="flex-row items-center gap-3 rounded-xl border border-border bg-card p-4 active:opacity-70"
       onPress={() =>
-        router.push({ pathname: "/split/groups/[groupId]", params: { groupId: group.id } })
+        router.navigate({ pathname: "/split/groups/[groupId]", params: { groupId: group.id } })
       }
     >
       <View className="size-10 items-center justify-center rounded-lg bg-secondary">

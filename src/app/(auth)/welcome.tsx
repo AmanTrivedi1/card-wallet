@@ -51,11 +51,11 @@ export default function WelcomeScreen() {
           Store every credit card securely, see bill dates at a glance and get nudged before a due
           date slips.
         </Text>
-        <Button title="Create account" onPress={() => router.push("/signup")} />
+        <Button title="Create account" onPress={() => router.navigate("/signup")} />
         <Button
           title="I already have an account"
           variant="secondary"
-          onPress={() => router.push("/login")}
+          onPress={() => router.navigate("/login")}
         />
       </View>
     </FormScreen>

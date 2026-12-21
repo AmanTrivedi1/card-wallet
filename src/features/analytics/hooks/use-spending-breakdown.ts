@@ -46,7 +46,7 @@ export function useSpendingBreakdown(monthParam: unknown, cardParam: unknown) {
     merchantShares: sharesOf(merchants),
     openCategory: (category: AppCategory) => {
       if (month) {
-        router.push({
+        router.navigate({
           pathname: "/analytics/transactions",
           params: { month, category, ...(cardId ? { cardId } : {}) },
         });

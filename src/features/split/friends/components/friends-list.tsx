@@ -41,7 +41,7 @@ export function FriendsList({ empty, balances }: FriendsListProps) {
                 accessibilityRole="button"
                 className="min-h-12 justify-center active:opacity-70"
                 onPress={() =>
-                  router.push({
+                  router.navigate({
                     pathname: "/split/friends/[friendId]",
                     params: { friendId: friend.id },
                   })
@@ -80,7 +80,7 @@ export function FriendsList({ empty, balances }: FriendsListProps) {
                 title={EXPENSE_MESSAGES.add}
                 accessibilityLabel={EXPENSE_MESSAGES.add + " · " + friend.name}
                 onPress={() =>
-                  router.push({
+                  router.navigate({
                     pathname: "/split/expenses/new",
                     params: { friendLedgerId: friend.ledger_id },
                   })

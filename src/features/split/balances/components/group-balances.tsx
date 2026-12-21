@@ -94,10 +94,16 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
           <Button
             title={messages.review}
             onPress={() =>
-              router.push({
-                pathname: "/split/groups/balances/[groupId]",
-                params: { groupId: group.id, review: "1" },
-              })
+              router.navigate(
+                {
+                  pathname: "/split/groups/balances/[groupId]",
+                  params: { groupId: group.id, review: "1" },
+                },
+                {
+                  // Keep the balances screen underneath a single review for this group.
+                  dangerouslySingular: (_, params) => `${params.groupId}:${params.review ?? "0"}`,
+                },
+              )
             }
           />
         )}
