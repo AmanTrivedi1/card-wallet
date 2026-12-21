@@ -19,5 +19,4 @@ export const SPLIT_DASHBOARD_MESSAGES = {
     accent: "yet",
     description: "New expenses, repayments and group invitations will appear here.",
   },
-  privacy: "Your saved cards and statements stay private.",
 } as const;

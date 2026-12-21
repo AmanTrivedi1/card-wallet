@@ -2,6 +2,8 @@ import { z } from "zod";
 import {
   eventSchema,
   groupRowSchema,
+  ledgerExpenseSchema,
+  type LedgerCursor,
   type Group,
   type GroupFormValues,
 } from "@/features/split/groups/groups.schemas";
@@ -40,6 +42,31 @@ export async function fetchGroup(userId: string, id: string, signal: AbortSignal
   );
   if (error) throw new Error("Group unavailable");
   return groupRowSchema.nullable().parse(data);
+}
+
+export async function fetchGroupExpenses(
+  groupId: string,
+  before: LedgerCursor | null,
+  limit: number,
+  signal: AbortSignal,
+) {
+  const query = supabase
+    .from("split_expenses")
+    .select(
+      "id,title,occurred_on,category,total_minor,split_expense_payers(id,member_id,amount_minor),split_expense_shares(id,member_id,amount_minor)",
+    )
+    .eq("ledger_id", groupId)
+    .order("occurred_on", { ascending: false })
+    .order("id", { ascending: false })
+    .limit(limit);
+  // Tie-break on ID so expenses on the same day can span pages.
+  if (before)
+    query.or(
+      `occurred_on.lt.${before.occurred_on},and(occurred_on.eq.${before.occurred_on},id.lt.${before.id})`,
+    );
+  const { data, error } = await request(signal, (s) => query.abortSignal(s));
+  if (error) throw new Error("Group expenses unavailable");
+  return ledgerExpenseSchema.array().parse(data);
 }
 
 export async function fetchActivity(

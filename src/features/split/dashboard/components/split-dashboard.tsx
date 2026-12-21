@@ -1,9 +1,12 @@
 import { router } from "expo-router";
-import { History, LockKeyhole, Plus, UserPlus, UsersRound } from "lucide-react-native";
+import { History, Link2, Plus, UserPlus, UsersRound } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
 import { SegmentedControl } from "@/components/ui/segmented-control";
+import { TAB_BAR_HEIGHT } from "@/components/ui/tab-bar";
 import { BalanceSummary } from "@/features/split/balances/components/balance-summary";
 import { useBalances } from "@/features/split/balances/hooks/use-balances";
 import { SPLIT_DASHBOARD_MESSAGES as messages } from "@/features/split/dashboard/dashboard.messages";
@@ -11,7 +14,11 @@ import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { FriendsList } from "@/features/split/friends/components/friends-list";
 import { GroupActivity } from "@/features/split/groups/components/group-activity";
 import { GroupList } from "@/features/split/groups/components/group-list";
+import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { InvitationList } from "@/features/split/invitations/components/invitation-list";
+import { InviteButton } from "@/features/split/invitations/components/invite-button";
+import { OpenInvite } from "@/features/split/invitations/components/open-invite";
+import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
 import { useTheme } from "@/theme/use-theme";
 
 const segments = [
@@ -23,13 +30,17 @@ const segments = [
 type Segment = (typeof segments)[number]["value"];
 
 const ICONS = { groups: UsersRound, friends: UserPlus, activity: History };
+const FLOATING_BUTTON_CLASS = "h-12 rounded-full px-5 shadow-md";
 
 export function SplitDashboard() {
   const [segment, setSegment] = useState<Segment>("groups");
+  const [inviteOpen, setInviteOpen] = useState(false);
   const balances = useBalances();
+  const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const Icon = ICONS[segment];
   const empty = messages[segment];
+  const hasFloatingAction = segment !== "activity";
 
   const emptyState = (
     <View className="items-center py-8">
@@ -48,42 +59,71 @@ export function SplitDashboard() {
     </View>
   );
   return (
-    <Screen contentClassName="pt-6 pb-32">
-      <View className="flex-row items-center justify-between">
-        <Text
-          accessibilityRole="header"
-          className="flex-1 font-display text-display-md tracking-display text-foreground"
-        >
-          {messages.title}
-          <Text className="font-display-italic text-accent">{messages.titleAccent}</Text>
-        </Text>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={EXPENSE_MESSAGES.add}
-          className="size-12 items-center justify-center rounded-full bg-primary active:opacity-70"
-          onPress={() => router.navigate("/split/expenses/choose")}
-        >
-          <Plus color={colors.primaryForeground} size={24} />
-        </Pressable>
-      </View>
-      <BalanceSummary query={balances} />
-      <SegmentedControl<Segment>
-        className="mt-5"
-        segments={segments}
-        value={segment}
-        onChange={setSegment}
-      />
+    <>
+      <Screen contentClassName={hasFloatingAction ? "pt-6 pb-40" : "pt-6 pb-32"}>
+        <View className="flex-row items-center justify-between gap-2">
+          <Text
+            accessibilityRole="header"
+            className="flex-1 font-display text-display-md tracking-display text-foreground"
+          >
+            {messages.title}
+            <Text className="font-display-italic text-accent">{messages.titleAccent}</Text>
+          </Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={INVITE_MESSAGES.paste}
+            className="size-12 items-center justify-center rounded-full border border-border-strong bg-card active:opacity-70"
+            onPress={() => setInviteOpen(true)}
+          >
+            <Link2 color={colors.accent} size={24} />
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={EXPENSE_MESSAGES.add}
+            className="size-12 items-center justify-center rounded-full bg-primary active:opacity-70"
+            onPress={() => router.navigate("/split/expenses/choose")}
+          >
+            <Plus color={colors.primaryForeground} size={24} />
+          </Pressable>
+        </View>
+        <BalanceSummary query={balances} />
+        <SegmentedControl<Segment>
+          className="mt-5"
+          segments={segments}
+          value={segment}
+          onChange={setSegment}
+        />
 
-      {segment === "groups" && <GroupList empty={emptyState} balances={balances.data?.groups} />}
-      {segment === "activity" && <GroupActivity empty={emptyState} />}
-      {segment === "friends" && (
-        <FriendsList empty={emptyState} balances={balances.data?.friends} />
+        {segment === "activity" ? (
+          <GroupActivity empty={emptyState} />
+        ) : (
+          <InvitationList groups={segment === "groups"}>
+            {segment === "groups" ? (
+              <GroupList empty={emptyState} balances={balances.data?.groups} />
+            ) : (
+              <FriendsList empty={emptyState} balances={balances.data?.friends} />
+            )}
+          </InvitationList>
+        )}
+      </Screen>
+      {inviteOpen && <OpenInvite onClose={() => setInviteOpen(false)} />}
+      {hasFloatingAction && (
+        <View
+          className="absolute"
+          style={{ bottom: TAB_BAR_HEIGHT + insets.bottom + 16, right: insets.right + 16 }}
+        >
+          {segment === "friends" ? (
+            <InviteButton className={FLOATING_BUTTON_CLASS} />
+          ) : (
+            <Button
+              className={FLOATING_BUTTON_CLASS}
+              icon={Plus}
+              title={GROUP_MESSAGES.create}
+              onPress={() => router.navigate("/split/groups/new")}
+            />
+          )}
+        </View>
       )}
-      {segment !== "activity" && <InvitationList groups={segment === "groups"} />}
-      <View className="mt-4 flex-row items-center gap-3 rounded-lg bg-accent/10 p-4">
-        <LockKeyhole color={colors.accent} size={16} />
-        <Text className="flex-1 font-body text-sm text-foreground">{messages.privacy}</Text>
-      </View>
-    </Screen>
+    </>
   );
 }

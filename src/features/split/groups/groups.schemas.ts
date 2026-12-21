@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { expense } from "@/features/split/expenses/expenses.schemas";
 import { GROUP_MESSAGES as messages } from "./groups.messages";
 
 export const groupType = z.enum(["trip", "home", "couple", "other"]);
@@ -63,6 +64,18 @@ export const groupRowSchema = z
       end,
     };
   });
+
+export const ledgerExpenseSchema = expense.pick({
+  id: true,
+  title: true,
+  occurred_on: true,
+  category: true,
+  total_minor: true,
+  split_expense_payers: true,
+  split_expense_shares: true,
+});
+export type LedgerExpense = z.infer<typeof ledgerExpenseSchema>;
+export type LedgerCursor = Pick<LedgerExpense, "id" | "occurred_on">;
 
 export const eventSchema = z.object({
   id: z.uuid(),

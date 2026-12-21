@@ -1,5 +1,3 @@
-import { router } from "expo-router";
-import { Plus } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { Button } from "@/components/ui/button";
@@ -35,16 +33,23 @@ export function GroupList({ empty, balances }: GroupListProps) {
       )}
       {groups && (
         <>
-          {hasGroups ? <FieldLabel label={messages.list} /> : empty}
-          <Button
-            title={messages.create}
-            icon={Plus}
-            variant={hasGroups ? "secondary" : "primary"}
-            onPress={() => router.navigate("/split/groups/new")}
-          />
-          {groups.map((group) => (
-            <GroupRow key={group.id} group={group} balances={balances?.get(group.id)} />
-          ))}
+          {hasGroups ? (
+            <>
+              <FieldLabel label={messages.list} />
+              <View className="overflow-hidden rounded-xl border border-border bg-card px-3">
+                {groups.map((group, index) => (
+                  <GroupRow
+                    key={group.id}
+                    group={group}
+                    balances={balances?.get(group.id)}
+                    hasDivider={index > 0}
+                  />
+                ))}
+              </View>
+            </>
+          ) : (
+            empty
+          )}
           {query.hasNextPage && !query.isFetchNextPageError && (
             <Button
               variant="link"

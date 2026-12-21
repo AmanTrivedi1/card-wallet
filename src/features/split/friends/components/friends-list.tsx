@@ -11,7 +11,6 @@ import { formatTotal } from "@/features/split/balances/utils/format-balance";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { GroupActivity } from "@/features/split/groups/components/group-activity";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import { InviteButton } from "@/features/split/invitations/components/invite-button";
 import {
   useConnections,
   useInviteAction,
@@ -31,7 +30,6 @@ export function FriendsList({ empty, balances }: FriendsListProps) {
       {query.isPending && <ActivityIndicator className="text-accent" />}
       {failed && <Notice message={messages.failed} />}
       {query.data && !friends.length && !blocked.length ? empty : null}
-      <InviteButton />
       {active.length > 0 && <FieldLabel label={messages.friends} />}
       {active.map((friend) => (
         <View key={friend.id}>

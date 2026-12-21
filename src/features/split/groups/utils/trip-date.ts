@@ -11,6 +11,21 @@ export function toTripDate(date: Date) {
   return [year, month, day].join("-");
 }
 
+export function formatTripRange(start: string, end: string) {
+  const from = parseTripDate(start);
+  const to = parseTripDate(end);
+  if (!from || !to) return "";
+  const sameYear = from.getFullYear() === to.getFullYear();
+  const sameMonth = sameYear && from.getMonth() === to.getMonth();
+  const format = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: sameYear ? undefined : "numeric",
+  });
+  if (start === end) return format.format(from);
+  return (sameMonth ? from.getDate() : format.format(from)) + "–" + format.format(to);
+}
+
 export function initialTripDate(value?: Date, minimum?: Date, maximum?: Date) {
   const date = value ?? new Date();
   if (minimum && date < minimum) return minimum;

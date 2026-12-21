@@ -1,57 +1,114 @@
-import { Link2 } from "lucide-react-native";
+import * as Clipboard from "expo-clipboard";
+import { Clipboard as ClipboardIcon, X } from "lucide-react-native";
 import { useState } from "react";
-import { View } from "react-native";
+import { Keyboard, Pressable, ScrollView, Text, View } from "react-native";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { Button } from "@/components/ui/button";
+import { FieldLabel } from "@/components/ui/field-label";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 import { parseInviteLink, showInvite } from "@/features/split/invitations/utils/invite-link";
+import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import { useTheme } from "@/theme/use-theme";
 
-export function OpenInvite() {
-  const [open, setOpen] = useState(false);
+export type OpenInviteProps = { onClose: () => void };
+
+export function OpenInvite({ onClose }: OpenInviteProps) {
+  useSensitiveScreen();
+  const { colors } = useTheme();
   const [link, setLink] = useState("");
-  const [invalid, setInvalid] = useState(false);
+  const [error, setError] = useState("");
+  const [pasting, setPasting] = useState(false);
+
+  async function paste() {
+    setPasting(true);
+    setError("");
+    try {
+      const value = (await Clipboard.getStringAsync()).trim();
+      if (!parseInviteLink(value)) {
+        setError(messages.statuses.invalid);
+        return;
+      }
+      setLink(value);
+    } catch {
+      setError(messages.pasteError);
+    } finally {
+      setPasting(false);
+    }
+  }
+
   function review() {
     const token = parseInviteLink(link);
     if (!token) {
-      setInvalid(true);
+      setError(messages.statuses.invalid);
       return;
     }
-    setOpen(false);
-    setLink("");
+    Keyboard.dismiss();
+    onClose();
     showInvite({ token });
   }
-  if (!open)
-    return (
-      <Button icon={Link2} variant="link" title={messages.paste} onPress={() => setOpen(true)} />
-    );
+
   return (
-    <View className="gap-2">
-      <Input
-        accessibilityLabel={messages.link}
-        value={link}
-        placeholder={messages.linkHint}
-        autoCapitalize="none"
-        autoCorrect={false}
-        type="password"
-        autoComplete="off"
-        importantForAutofill="no"
-        onChangeText={(value) => {
-          setInvalid(false);
-          setLink(value);
-        }}
-      />
-      {invalid && <Notice message={messages.statuses.invalid} />}
-      <Button variant="secondary" title={messages.review} onPress={review} />
-      <Button
-        variant="link"
-        title={messages.cancel}
-        onPress={() => {
-          setOpen(false);
-          setLink("");
-          setInvalid(false);
-        }}
-      />
-    </View>
+    <BottomSheet isOpen onClose={onClose}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="gap-4">
+        <View className="flex-row items-center justify-between">
+          <Text
+            accessibilityRole="header"
+            className="flex-1 font-display text-display-sm text-foreground"
+          >
+            {messages.open}
+            <Text className="font-display-italic text-accent">{messages.linkAccent}</Text>
+          </Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={messages.cancel}
+            className="size-12 items-center justify-center active:opacity-70"
+            onPress={onClose}
+          >
+            <X color={colors.mutedForeground} size={22} />
+          </Pressable>
+        </View>
+        <Text className="font-body text-md text-muted-foreground">{messages.pasteHint}</Text>
+        <View className="gap-2">
+          <FieldLabel label={messages.link} />
+          <View className="flex-row items-center rounded-md border border-border-strong">
+            <View className="flex-1">
+              <Input
+                className="border-0"
+                accessibilityLabel={messages.link}
+                value={link}
+                placeholder={messages.linkHint}
+                autoCapitalize="none"
+                autoCorrect={false}
+                type="password"
+                autoComplete="off"
+                importantForAutofill="no"
+                editable={!pasting}
+                onChangeText={(value) => {
+                  setError("");
+                  setLink(value);
+                }}
+              />
+            </View>
+            {!link && (
+              <Button
+                className="min-h-12 px-3"
+                icon={ClipboardIcon}
+                variant="link"
+                title={messages.pasteAction}
+                loading={pasting}
+                onPress={paste}
+              />
+            )}
+          </View>
+        </View>
+        {error && <Notice message={error} />}
+        <Button title={messages.reviewLink} disabled={pasting} onPress={review} />
+        <Text className="text-center font-body text-sm text-muted-foreground">
+          {messages.reviewHint}
+        </Text>
+      </ScrollView>
+    </BottomSheet>
   );
 }

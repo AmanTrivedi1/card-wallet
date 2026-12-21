@@ -1,6 +1,8 @@
 import { skipToken, useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import type { LedgerCursor } from "@/features/split/groups/groups.schemas";
 import {
   fetchActivity,
+  fetchGroupExpenses,
   fetchGroup,
   fetchGroups,
 } from "@/features/split/groups/services/groups.service";
@@ -11,6 +13,19 @@ export function splitGroupsKey(userId: string | null) {
 }
 
 const PAGE_SIZE = 30;
+
+export function useGroupExpenses(groupId: string) {
+  const userId = useSplitUser()?.id ?? null;
+  return useInfiniteQuery({
+    queryKey: [...splitGroupsKey(userId), "expenses", groupId],
+    initialPageParam: null as LedgerCursor | null,
+    queryFn: userId
+      ? ({ pageParam, signal }) => fetchGroupExpenses(groupId, pageParam, PAGE_SIZE, signal)
+      : skipToken,
+    getNextPageParam: (page) => (page.length === PAGE_SIZE ? page.at(-1) : undefined),
+    staleTime: 0,
+  });
+}
 
 export function useGroupActivity(groupId?: string) {
   const userId = useSplitUser()?.id ?? null;
