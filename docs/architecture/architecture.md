@@ -703,6 +703,17 @@ flowchart TD
     NewGroup --> SaveGroup["save_split_group checks identity and writes group + event atomically"]
     EditGroup --> SaveGroup
     SaveGroup --> Ledger
+    SaveGroup --> Live["Private Split refresh signal per affected account"]
+    WriteExpense --> Live
+    Inbox --> Live
+    Join --> Live
+    Live -->|Unlocked, on change or reconnect| RefreshSplit["Refresh active Split queries through existing permissions"]
+    RefreshSplit --> Balances["split_balances aggregates active ledgers by currency"]
+    Balances --> DashboardTotals["Dashboard, group and friend balances"]
+    DashboardTotals --> FriendDetail["Direct and shared groups plus paginated split_friend_history"]
+    DashboardTotals --> Suggestions["Compare original and simplified payments"]
+    Suggestions -->|Owner, expected revision| Preference["Save group preference and activity only"]
+    Preference --> Live
     Pages -->|Manual lock or background timeout| Lock["Clear active key and query cache"]
     Lock --> Unlock
     Pages --> Logout{"Sign-out successful?"}

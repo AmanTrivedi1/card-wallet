@@ -1,14 +1,16 @@
 import { router } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
+import type { Breakdown } from "@/features/split/balances/utils/balances";
+import { balanceLabel } from "@/features/split/balances/utils/format-balance";
 import { GROUP_ICONS } from "@/features/split/groups/groups.constants";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { useTheme } from "@/theme/use-theme";
 
-export type GroupRowProps = { group: Group };
+export type GroupRowProps = { group: Group; balances?: Breakdown[] };
 
-export function GroupRow({ group }: GroupRowProps) {
+export function GroupRow({ group, balances }: GroupRowProps) {
   const { colors } = useTheme();
   const Icon = GROUP_ICONS[group.type];
   return (
@@ -29,6 +31,18 @@ export function GroupRow({ group }: GroupRowProps) {
         <Text className="font-body text-sm text-muted-foreground">
           {messages.types[group.type]} · {messages.rupee}
         </Text>
+        {balances?.map((row) => (
+          <Text
+            key={row.ledger.currency}
+            className={
+              row.amount < 0
+                ? "font-body-semibold text-sm text-destructive"
+                : "font-body-semibold text-sm text-accent"
+            }
+          >
+            {balanceLabel(row)}
+          </Text>
+        ))}
       </View>
       <ChevronRight color={colors.mutedForeground} size={18} />
     </Pressable>

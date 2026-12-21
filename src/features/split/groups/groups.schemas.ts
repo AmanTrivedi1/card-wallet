@@ -81,6 +81,8 @@ export const eventSchema = z.object({
     "declined",
     "expense_added",
     "default_changed",
+    "simplified",
+    "restored",
   ]),
   created_at: z.iso.datetime({ offset: true }),
   revision: z.number().int().positive(),

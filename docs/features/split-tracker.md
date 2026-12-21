@@ -2,9 +2,25 @@
 
 [Implementation plan](./split-impleentation.md) · [Build sequence](./split-impleentation.md#build-sequence) · [Verification requirements](./split-impleentation.md#verification)
 
-**Phase 5 is implemented locally.** The live database and device walkthrough are pending.
+**Phase 6 is implemented locally.** Database rollout and device checks are pending.
 
-**Next step** — Apply [the expense migration](../../supabase/migrations/20261225080000_split_expenses.sql) once after the Phase 3 migrations. Test with synthetic data on two accounts before rolling out the app. No OTA or live migration was run during implementation.
+**Next step** — After [expenses](../../supabase/migrations/20261225080000_split_expenses.sql) and [Realtime](../../supabase/migrations/20261226080000_split_realtime.sql), apply [balances](../../supabase/migrations/20261227080000_split_balances.sql) once. Phase 7 covers recording repayments.
+
+## Phase 6 — Balances
+
+- [x] **6.1** Derive member and pair balances from saved expenses. Check paid and owed totals per expense and reconcile each member against the suggested payments.
+- [x] **6.2** Show net, receivable and payable amounts per currency, with separate empty, settled and unavailable states. Expense entry still supports INR only.
+- [x] **6.3** Preview original and simplified payments. Owners can enable or restore suggestions for everyone. Activity records the change without editing expenses.
+- [x] **6.4** Tap a friend’s name for the combined balance, direct and shared group details, links to groups and paginated expense history.
+- [x] Disposable PostgreSQL with simulated Auth and Realtime checked a shared expense, friend history, owner-only changes and denied access for outsiders, spoofed identities and anonymous callers.
+- [ ] On two devices verify opposite amounts. Have a friend owe you ₹500 in Goa, owe them ₹300 in Home and ₹200 directly. Check that Show details retains all three even at zero net.
+- [ ] With three members, compare a chain of debts before and after simplification. Verify the same net per member, unchanged expenses and restoration on both devices.
+
+## Live refresh
+
+- [x] Refresh Split on private change notifications and reconnect. Cancel pending refreshes and leave the channel on lock or sign-out.
+- [x] Local PostgreSQL with simulated Auth and Realtime verified invitation delivery, active member updates, private blocks and denial for unrelated and anonymous users.
+- [ ] On two signed-in devices, keep Split open. Send and accept an invite, rename a group and save a shared expense. Verify both screens update without reopening. Disconnect one phone, make another change and verify it catches up on reconnect.
 
 ## Phase 5 — Allocation and saving
 

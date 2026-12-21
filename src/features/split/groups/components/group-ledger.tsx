@@ -4,6 +4,7 @@ import { Text, View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
+import { GroupBalanceLink } from "@/features/split/balances/components/group-balance-link";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
@@ -32,6 +33,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
         </Text>
       </View>
       <GroupCover name={group.name} type={group.type} />
+      <GroupBalanceLink groupId={group.id} />
       {group.creatorId && (
         <Button
           title={EXPENSE_MESSAGES.add}

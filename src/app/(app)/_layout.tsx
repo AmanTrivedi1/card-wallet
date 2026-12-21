@@ -5,6 +5,7 @@ import { useBillReminderSync } from "@/features/bills/hooks/use-bill-reminder-sy
 import { useAppUpdate } from "@/features/releases/hooks/use-app-update";
 import { useVersionTracking } from "@/features/releases/hooks/use-version-tracking";
 import { InvitationHost } from "@/features/split/invitations/components/invitation-host";
+import { useSplitRealtime } from "@/features/split/shared/use-split-realtime";
 import { useVault } from "@/features/vault/hooks/use-vault";
 
 export default function AppLayout() {
@@ -12,6 +13,7 @@ export default function AppLayout() {
   useBillReminderSync();
   useVersionTracking();
   useAppUpdate();
+  useSplitRealtime();
 
   if (status === "loading") {
     return <StatusScreen loading message="Opening your vault…" />;
@@ -47,6 +49,8 @@ export default function AppLayout() {
           <Stack.Screen name="split/expenses/choose" />
           <Stack.Screen name="split/expenses/new" />
           <Stack.Screen name="split/expenses/[expenseId]" />
+          <Stack.Screen name="split/friends/[friendId]" />
+          <Stack.Screen name="split/groups/balances/[groupId]" />
           <Stack.Screen name="split/groups/new" />
           <Stack.Screen name="split/groups/[groupId]" />
           <Stack.Screen name="split/groups/edit/[groupId]" />

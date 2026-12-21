@@ -1,10 +1,13 @@
 import { router } from "expo-router";
 import { Plus } from "lucide-react-native";
 import { useState, type ReactNode } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
+import type { Breakdown } from "@/features/split/balances/utils/balances";
+import { summarize } from "@/features/split/balances/utils/balances";
+import { formatTotal } from "@/features/split/balances/utils/format-balance";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { GroupActivity } from "@/features/split/groups/components/group-activity";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
@@ -16,8 +19,8 @@ import {
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 import { setBlock } from "@/features/split/invitations/services/invitations.service";
 
-export type FriendsListProps = { empty: ReactNode };
-export function FriendsList({ empty }: FriendsListProps) {
+export type FriendsListProps = { empty: ReactNode; balances?: Map<string, Breakdown[]> };
+export function FriendsList({ empty, balances }: FriendsListProps) {
   const query = useConnections();
   const [historyId, setHistoryId] = useState<string | null>(null);
   const { busy, failed, run } = useInviteAction();
@@ -34,7 +37,30 @@ export function FriendsList({ empty }: FriendsListProps) {
         <View key={friend.id}>
           <View className="flex-row items-center gap-2 rounded-xl border border-border bg-card p-3">
             <View className="flex-1">
-              <Text className="font-body-semibold text-md text-foreground">{friend.name}</Text>
+              <Pressable
+                accessibilityRole="button"
+                className="min-h-12 justify-center active:opacity-70"
+                onPress={() =>
+                  router.push({
+                    pathname: "/split/friends/[friendId]",
+                    params: { friendId: friend.id },
+                  })
+                }
+              >
+                <Text className="font-body-semibold text-md text-foreground">{friend.name}</Text>
+                {summarize(balances?.get(friend.id) ?? []).map((total) => (
+                  <Text
+                    key={total.currency}
+                    className={
+                      total.owe > total.receive
+                        ? "font-body text-sm text-destructive"
+                        : "font-body text-sm text-accent"
+                    }
+                  >
+                    {formatTotal(total)}
+                  </Text>
+                ))}
+              </Pressable>
               <Button
                 variant="link"
                 className="self-start"

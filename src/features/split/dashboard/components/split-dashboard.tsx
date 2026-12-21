@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Screen } from "@/components/ui/screen";
 import { SegmentedControl } from "@/components/ui/segmented-control";
+import { BalanceSummary } from "@/features/split/balances/components/balance-summary";
+import { useBalances } from "@/features/split/balances/hooks/use-balances";
 import { SPLIT_DASHBOARD_MESSAGES as messages } from "@/features/split/dashboard/dashboard.messages";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { FriendsList } from "@/features/split/friends/components/friends-list";
@@ -24,6 +26,7 @@ const ICONS = { groups: UsersRound, friends: UserPlus, activity: History };
 
 export function SplitDashboard() {
   const [segment, setSegment] = useState<Segment>("groups");
+  const balances = useBalances();
   const { colors } = useTheme();
   const Icon = ICONS[segment];
   const empty = messages[segment];
@@ -63,6 +66,7 @@ export function SplitDashboard() {
           <Plus color={colors.primaryForeground} size={24} />
         </Pressable>
       </View>
+      <BalanceSummary query={balances} />
       <SegmentedControl<Segment>
         className="mt-5"
         segments={segments}
@@ -70,9 +74,11 @@ export function SplitDashboard() {
         onChange={setSegment}
       />
 
-      {segment === "groups" && <GroupList empty={emptyState} />}
+      {segment === "groups" && <GroupList empty={emptyState} balances={balances.data?.groups} />}
       {segment === "activity" && <GroupActivity empty={emptyState} />}
-      {segment === "friends" && <FriendsList empty={emptyState} />}
+      {segment === "friends" && (
+        <FriendsList empty={emptyState} balances={balances.data?.friends} />
+      )}
       {segment !== "activity" && <InvitationList groups={segment === "groups"} />}
       <View className="mt-4 flex-row items-center gap-3 rounded-lg bg-accent/10 p-4">
         <LockKeyhole color={colors.accent} size={16} />

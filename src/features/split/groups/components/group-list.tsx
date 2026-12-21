@@ -5,13 +5,14 @@ import { ActivityIndicator, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
+import type { Breakdown } from "@/features/split/balances/utils/balances";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import { useGroups } from "@/features/split/groups/hooks/use-groups";
 import { GroupRow } from "./group-row";
 
-export type GroupListProps = { empty: ReactNode };
+export type GroupListProps = { empty: ReactNode; balances?: Map<string, Breakdown[]> };
 
-export function GroupList({ empty }: GroupListProps) {
+export function GroupList({ empty, balances }: GroupListProps) {
   const query = useGroups();
   if (query.isPending)
     return <ActivityIndicator accessibilityLabel={messages.loading} className="my-8 text-accent" />;
@@ -42,7 +43,7 @@ export function GroupList({ empty }: GroupListProps) {
             onPress={() => router.push("/split/groups/new")}
           />
           {groups.map((group) => (
-            <GroupRow key={group.id} group={group} />
+            <GroupRow key={group.id} group={group} balances={balances?.get(group.id)} />
           ))}
           {query.hasNextPage && !query.isFetchNextPageError && (
             <Button
