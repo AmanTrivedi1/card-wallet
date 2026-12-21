@@ -434,7 +434,7 @@ src/
 │   │   │   ├── analytics.tsx         # Analytics: month total, trend, cards, top categories
 │   │   │   └── profile.tsx           # Name, email, lock vault, auto-lock, log out
 │   │   ├── split/groups/             # New group, ledger and edit routes behind vault unlock
-│   │   ├── split/expenses/           # Choose a ledger, draft and review an expense
+│   │   ├── split/expenses/           # Choose a ledger, review, save and reopen an expense
 │   │   ├── analytics/
 │   │   │   ├── cards/[cardId].tsx    # One card: month or statement period, categories, recent
 │   │   │   ├── breakdown.tsx         # Category donut or top merchants for a month
@@ -506,7 +506,7 @@ src/
 │   ├── split/groups/                 # Owner edits, member reads, ledger and event history
 │   ├── split/invitations/            # Scoped inbox, sharing, review and membership
 │   ├── split/friends/                # Accepted friends and invitation blocking
-│   ├── split/expenses/               # Local INR drafts, participant selection and payer validation
+│   ├── split/expenses/               # INR allocations, group defaults, direct IOUs and saved entries
 │   ├── split/shared/                 # Unlocked user and cancellable requests
 │   ├── statements/
 │   │   ├── __tests__/                # Mirrors pdf/, parsing/ and utils/; fixtures/ holds synthetic statements
@@ -673,8 +673,20 @@ flowchart TD
     Split -->|Friend row| DraftExpense
     DraftExpense --> CheckExpense{"Active participants and payments match the total?"}
     CheckExpense -->|Correct selections or retry| DraftExpense
-    CheckExpense -->|Yes| ReviewExpense["Review only, no expense written"]
+    CheckExpense -->|Yes| ReviewExpense["Review payments, allocations and visibility"]
     ReviewExpense -->|Edit| DraftExpense
+    Ledger -->|Owner| Defaults["Equal, percentage or weighted group default"]
+    Defaults -->|New drafts only| DraftExpense
+    ReviewExpense -->|Save| WriteExpense["save_split_expense checks access, request ID, revision and amounts"]
+    Defaults -->|Save rule| WriteExpense
+    WriteExpense -->|Conflict| DraftExpense
+    WriteExpense -->|Unconfirmed| RetryExpense["Retry the same request and payload"]
+    RetryExpense --> WriteExpense
+    WriteExpense -->|Default and event| Ledger
+    WriteExpense -->|Expense, payments, shares and event| SavedExpense["Save confirmation"]
+    SavedExpense --> ExpenseDetail["Read member-visible expense details"]
+    Ledger -->|History| ExpenseDetail
+    Split -->|Activity or friend history| ExpenseDetail
     DraftExpense -->|Discard, lock or account switch| ClearExpense["Clear draft"]
     Ledger -->|Owner| Invite["Invite by verified email and share link"]
     Split -->|Add friend| Invite

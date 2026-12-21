@@ -1,10 +1,11 @@
-import { UsersRound, Wallet } from "lucide-react-native";
+import { Split, UsersRound, Wallet } from "lucide-react-native";
 import { Text, View } from "react-native";
-import { FormField } from "@/components/ui/form-field";
 import { FieldLabel } from "@/components/ui/field-label";
+import { FormField } from "@/components/ui/form-field";
 import { FormScreen } from "@/components/ui/form-screen";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import {
@@ -18,6 +19,12 @@ import { ExpenseReview } from "./expense-review";
 import { ExpenseRow } from "./expense-row";
 import { ParticipantPicker } from "./participant-picker";
 import { PayerPicker } from "./payer-picker";
+import { SplitPicker } from "./split-picker";
+
+const entryTypes = [
+  { value: "purchase", label: messages.purchase },
+  { value: "iou", label: messages.iou },
+] as const;
 
 export type ExpenseFormProps = DraftOptions & { ledgerName: string };
 
@@ -25,6 +32,17 @@ export function ExpenseForm(props: ExpenseFormProps) {
   const { members, userId, ledgerName } = props;
   const draft = useExpenseDraft(props);
   const { control, picker, participantIds, payers, category, isSubmitting } = draft;
+  const participants = members.filter((member) => participantIds.includes(member.id));
+  if (picker === "split")
+    return (
+      <SplitPicker
+        members={participants}
+        total={draft.total}
+        rule={draft.rule}
+        stale={draft.requiresReview}
+        onApply={draft.chooseRule}
+      />
+    );
   if (picker === "category")
     return <CategoryPicker category={category} onApply={draft.chooseCategory} />;
   if (picker === "participants")
@@ -48,13 +66,18 @@ export function ExpenseForm(props: ExpenseFormProps) {
   if (draft.review)
     return (
       <ExpenseReview
+        userId={userId}
+        saving={draft.saving}
+        savedId={draft.savedId}
+        error={draft.saveError}
+        uncertain={draft.uncertain}
+        onSave={draft.save}
         draft={draft.review}
         members={members}
         ledgerName={ledgerName}
         onEdit={draft.edit}
       />
     );
-  const participants = members.filter((member) => participantIds.includes(member.id));
   const payerLabel =
     payers.mode === "multiple"
       ? messages.multiple
@@ -72,6 +95,15 @@ export function ExpenseForm(props: ExpenseFormProps) {
       actionHint={draft.error ? <Notice message={draft.error} /> : null}
     >
       <ExpenseHeading title={messages.new} accent={messages.expense} />
+      {props.direct && (
+        <SegmentedControl
+          segments={entryTypes}
+          value={draft.type}
+          onChange={(value) => {
+            if (!isSubmitting) draft.changeType(value);
+          }}
+        />
+      )}
       <FormField control={control} name="amount" label={messages.amount}>
         {(input) => (
           <View className="flex-row items-center justify-center">
@@ -98,24 +130,46 @@ export function ExpenseForm(props: ExpenseFormProps) {
           />
         )}
       </FormField>
-      <FieldLabel label={messages.participants} />
+      <FieldLabel label={draft.type === "iou" ? messages.lender : messages.participants} />
+      {draft.type === "purchase" && draft.requiresReview && <Notice message={messages.staleRule} />}
       <View className="rounded-xl border border-border bg-card px-4">
-        <ExpenseRow
-          title={ledgerName}
-          detail={
-            participants.length === participantIds.length
-              ? participants.map((member) => member.name).join(", ")
-              : messages.stale
-          }
-          icon={UsersRound}
-          onPress={() => draft.open("participants")}
-        />
-        <ExpenseRow
-          title={messages.payers}
-          detail={payerLabel ?? messages.stale}
-          icon={Wallet}
-          onPress={() => draft.open("payers")}
-        />
+        {draft.type === "iou" ? (
+          members.map((member) => (
+            <ExpenseRow
+              key={member.id}
+              title={member.name}
+              detail={member.id === draft.lender ? messages.lender : messages.borrower}
+              selected={member.id === draft.lender}
+              onPress={() => {
+                if (!isSubmitting) draft.chooseLender(member.id);
+              }}
+            />
+          ))
+        ) : (
+          <>
+            <ExpenseRow
+              title={ledgerName}
+              detail={
+                participants.length === participantIds.length
+                  ? participants.map((member) => member.name).join(", ")
+                  : messages.stale
+              }
+              icon={UsersRound}
+              onPress={() => draft.open("participants")}
+            />
+            <ExpenseRow
+              title={messages.payers}
+              detail={payerLabel ?? messages.stale}
+              icon={Wallet}
+              onPress={() => draft.open("payers")}
+            />
+            <ExpenseRow
+              title={messages.labels[draft.rule.method]}
+              icon={Split}
+              onPress={() => draft.open("split")}
+            />
+          </>
+        )}
         <ExpenseRow
           title={messages.categories[category]}
           icon={categoryIcon}

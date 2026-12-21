@@ -1,11 +1,13 @@
 import { router } from "expo-router";
 import { Plus } from "lucide-react-native";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
+import { GroupActivity } from "@/features/split/groups/components/group-activity";
+import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { InviteButton } from "@/features/split/invitations/components/invite-button";
 import {
   useConnections,
@@ -17,6 +19,7 @@ import { setBlock } from "@/features/split/invitations/services/invitations.serv
 export type FriendsListProps = { empty: ReactNode };
 export function FriendsList({ empty }: FriendsListProps) {
   const query = useConnections();
+  const [historyId, setHistoryId] = useState<string | null>(null);
   const { busy, failed, run } = useInviteAction();
   const { friends = [], blocked = [] } = query.data ?? {};
   const active = friends.filter((friend) => !blocked.some((item) => item.id === friend.id));
@@ -28,32 +31,53 @@ export function FriendsList({ empty }: FriendsListProps) {
       <InviteButton />
       {active.length > 0 && <FieldLabel label={messages.friends} />}
       {active.map((friend) => (
-        <View
-          key={friend.id}
-          className="flex-row items-center gap-2 rounded-xl border border-border bg-card p-3"
-        >
-          <View className="flex-1">
-            <Text className="font-body-semibold text-md text-foreground">{friend.name}</Text>
+        <View key={friend.id}>
+          <View className="flex-row items-center gap-2 rounded-xl border border-border bg-card p-3">
+            <View className="flex-1">
+              <Text className="font-body-semibold text-md text-foreground">{friend.name}</Text>
+              <Button
+                variant="link"
+                className="self-start"
+                title={
+                  historyId === friend.ledger_id
+                    ? EXPENSE_MESSAGES.hideHistory
+                    : EXPENSE_MESSAGES.history
+                }
+                onPress={() =>
+                  setHistoryId(historyId === friend.ledger_id ? null : friend.ledger_id)
+                }
+              />
+              <Button
+                variant="link"
+                className="self-start"
+                icon={Plus}
+                title={EXPENSE_MESSAGES.add}
+                accessibilityLabel={EXPENSE_MESSAGES.add + " · " + friend.name}
+                onPress={() =>
+                  router.push({
+                    pathname: "/split/expenses/new",
+                    params: { friendLedgerId: friend.ledger_id },
+                  })
+                }
+              />
+            </View>
             <Button
               variant="link"
-              className="self-start"
-              icon={Plus}
-              title={EXPENSE_MESSAGES.add}
-              accessibilityLabel={EXPENSE_MESSAGES.add + " · " + friend.name}
-              onPress={() =>
-                router.push({
-                  pathname: "/split/expenses/new",
-                  params: { friendLedgerId: friend.ledger_id },
-                })
-              }
+              disabled={busy}
+              title={messages.block}
+              onPress={() => void run((user, signal) => setBlock(user, signal, friend.id, true))}
             />
           </View>
-          <Button
-            variant="link"
-            disabled={busy}
-            title={messages.block}
-            onPress={() => void run((user, signal) => setBlock(user, signal, friend.id, true))}
-          />
+          {historyId === friend.ledger_id && (
+            <GroupActivity
+              groupId={friend.ledger_id}
+              empty={
+                <Text className="mt-3 font-body text-sm text-muted-foreground">
+                  {GROUP_MESSAGES.emptyHistory}
+                </Text>
+              }
+            />
+          )}
         </View>
       ))}
       {blocked.length > 0 && <FieldLabel label={messages.blocked} />}

@@ -8,7 +8,7 @@ import { useSplitUser } from "@/features/split/shared/use-split-user";
 
 export default function NewExpenseScreen() {
   const user = useSplitUser();
-  const { groupId, friendLedgerId } = useLocalSearchParams();
+  const { groupId, friendLedgerId, defaults } = useLocalSearchParams();
   const id = z.uuid().safeParse(groupId ?? friendLedgerId);
   if (!user) return null;
   if (!id.success)
@@ -24,7 +24,13 @@ export default function NewExpenseScreen() {
       <GroupLoader groupId={id.data}>
         {(group) =>
           group.creatorId ? (
-            <ExpenseLoader key={key} userId={user.id} ledgerId={group.id} groupName={group.name} />
+            <ExpenseLoader
+              key={key}
+              userId={user.id}
+              ledgerId={group.id}
+              groupName={group.name}
+              defaults={defaults === "1"}
+            />
           ) : (
             <StatusScreen
               message={messages.unavailable}

@@ -1,45 +1,98 @@
+import { router } from "expo-router";
+import { Check } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
+import { Notice } from "@/components/ui/notice";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import type { Member, ExpenseDraft } from "@/features/split/expenses/expenses.types";
+import type { ExpenseDraft, Member } from "@/features/split/expenses/expenses.types";
 import { formatAmount } from "@/features/split/expenses/utils/payments";
+import { useTheme } from "@/theme/use-theme";
 import { ExpenseHeading } from "./expense-heading";
 import { ExpenseRow } from "./expense-row";
+import { ExpenseSummary } from "./expense-summary";
 
 export type ExpenseReviewProps = {
   draft: ExpenseDraft;
   members: Member[];
+  userId: string;
   ledgerName: string;
   onEdit: () => void;
+  onSave: () => void;
+  saving: boolean;
+  error: string;
+  savedId: string;
+  uncertain: boolean;
 };
-export function ExpenseReview({ draft, members, ledgerName, onEdit }: ExpenseReviewProps) {
+export function ExpenseReview({
+  draft,
+  members,
+  userId,
+  ledgerName,
+  onEdit,
+  onSave,
+  saving,
+  error,
+  savedId,
+  uncertain,
+}: ExpenseReviewProps) {
+  const { colors } = useTheme();
   const names = new Map(members.map((member) => [member.id, member.name]));
+  const iou = draft.type === "iou";
+  const summary = (
+    <ExpenseSummary
+      title={draft.title}
+      total={draft.totalPaise}
+      date={draft.date}
+      paid={draft.payments.find((p) => p.id === userId)?.paise ?? 0}
+      owed={draft.shares.find((s) => s.id === userId)?.paise ?? 0}
+    />
+  );
+  if (savedId)
+    return (
+      <FormScreen
+        sensitive
+        contentClassName="gap-5"
+        action={{
+          title: messages.view,
+          onPress: () =>
+            router.replace({
+              pathname: "/split/expenses/[expenseId]",
+              params: { expenseId: savedId },
+            }),
+        }}
+      >
+        <ExpenseHeading title={messages.expense + " "} accent={messages.saved} />
+        <View className="items-center gap-4 py-4">
+          <View className="size-20 items-center justify-center rounded-full border border-accent bg-accent/10">
+            <Check color={colors.accent} size={34} />
+          </View>
+          <Text className="font-display text-display-md text-foreground">
+            {messages.all}
+            <Text className="font-display-italic text-accent">{messages.set}</Text>
+          </Text>
+          <Text className="font-body text-md text-muted-foreground">{ledgerName}</Text>
+        </View>
+        {summary}
+        <Button variant="link" title={messages.back} onPress={() => router.dismissTo("/split")} />
+      </FormScreen>
+    );
   return (
     <FormScreen
       sensitive
       contentClassName="gap-4"
-      action={{ title: messages.edit, onPress: onEdit }}
+      action={{ title: iou ? messages.saveIou : messages.save, onPress: onSave, loading: saving }}
+      actionHint={error ? <Notice message={error} /> : null}
     >
-      <ExpenseHeading title={messages.review} accent={messages.splitTitle} />
-      <View className="gap-2 rounded-xl border border-border bg-card p-4">
-        <FieldLabel label={messages.total} />
-        <Text
-          adjustsFontSizeToFit
-          numberOfLines={1}
-          className="font-display text-display-md text-foreground"
-        >
-          {formatAmount(draft.totalPaise)}
-        </Text>
-        <Text className="font-body-semibold text-md text-foreground">{draft.title}</Text>
-        <Text className="font-body text-sm text-muted-foreground">
-          {messages.categories[draft.category]} · {draft.date} · {draft.currency}
-        </Text>
-        {draft.note ? (
-          <Text className="font-body text-sm text-foreground">{draft.note}</Text>
-        ) : null}
-      </View>
-      <FieldLabel label={messages.payers} />
+      <ExpenseHeading title={messages.review} accent={iou ? messages.iou : messages.splitTitle} />
+      {summary}
+      <Text className="font-body text-sm text-muted-foreground">
+        {ledgerName} · {messages.categories[draft.category]} ·{" "}
+        {iou ? messages.iou : messages.labels[draft.method]}
+      </Text>
+      {draft.note ? <Text className="font-body text-md text-foreground">{draft.note}</Text> : null}
+      <FieldLabel label={iou ? messages.lender : messages.payers} />
       <View className="rounded-xl border border-border bg-card px-4">
         {draft.payments.map((payment) => (
           <ExpenseRow
@@ -49,15 +102,20 @@ export function ExpenseReview({ draft, members, ledgerName, onEdit }: ExpenseRev
           />
         ))}
       </View>
-      <FieldLabel label={messages.participants + " · " + ledgerName} />
+      <FieldLabel label={iou ? messages.borrower : messages.participants} />
       <View className="rounded-xl border border-border bg-card px-4">
-        {members
-          .filter((member) => draft.participantIds.includes(member.id))
-          .map((member) => (
-            <ExpenseRow key={member.id} title={member.name} />
-          ))}
+        {draft.shares.map((share) => (
+          <ExpenseRow
+            key={share.id}
+            title={names.get(share.id) ?? messages.stale}
+            detail={formatAmount(share.paise)}
+          />
+        ))}
       </View>
-      <Text className="font-body text-sm text-muted-foreground">{messages.draft}</Text>
+      <Text className="font-body text-sm text-muted-foreground">{messages.disclosure}</Text>
+      {!uncertain && (
+        <Button variant="link" disabled={saving} title={messages.edit} onPress={onEdit} />
+      )}
     </FormScreen>
   );
 }

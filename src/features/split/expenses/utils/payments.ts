@@ -1,7 +1,7 @@
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import type { Payers, Payment } from "@/features/split/expenses/expenses.types";
 
-const MAX_PAISE = 100_000_000_000;
+export const MAX_PAISE = 100_000_000_000;
 const rupees = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "INR",

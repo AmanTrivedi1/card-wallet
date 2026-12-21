@@ -46,6 +46,7 @@ export default function AppLayout() {
           <Stack.Screen name="release" />
           <Stack.Screen name="split/expenses/choose" />
           <Stack.Screen name="split/expenses/new" />
+          <Stack.Screen name="split/expenses/[expenseId]" />
           <Stack.Screen name="split/groups/new" />
           <Stack.Screen name="split/groups/[groupId]" />
           <Stack.Screen name="split/groups/edit/[groupId]" />

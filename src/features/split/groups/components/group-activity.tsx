@@ -1,9 +1,13 @@
+import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
+import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
+import { formatAmount } from "@/features/split/expenses/utils/payments";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
 
@@ -18,6 +22,7 @@ export function GroupActivity({ groupId, empty }: GroupActivityProps) {
   if (!query.isError && !events?.length) return empty ?? null;
   return (
     <View className="mt-4 gap-3">
+      {events?.some((event) => event.expense_id) && <ScreenCaptureGuard />}
       <FieldLabel label={groupId ? messages.history : messages.recent} />
       {query.isError && (
         <>
@@ -32,7 +37,7 @@ export function GroupActivity({ groupId, empty }: GroupActivityProps) {
           />
         </>
       )}
-      {events?.map((event) => (
+      {events?.map(({ expense_id: expenseId, ...event }) => (
         <View key={event.id} className="gap-1 rounded-xl border border-border bg-card p-4">
           {!groupId && (
             <Text className="font-body-semibold text-md text-foreground">
@@ -49,6 +54,24 @@ export function GroupActivity({ groupId, empty }: GroupActivityProps) {
           <Text className="font-body text-xs text-muted-foreground">
             {new Date(event.created_at).toLocaleString()}
           </Text>
+          {expenseId && (
+            <Button
+              title={
+                event.split_expenses
+                  ? event.split_expenses.title +
+                    " · " +
+                    formatAmount(event.split_expenses.total_minor)
+                  : EXPENSE_MESSAGES.view
+              }
+              variant="link"
+              onPress={() =>
+                router.push({
+                  pathname: "/split/expenses/[expenseId]",
+                  params: { expenseId },
+                })
+              }
+            />
+          )}
         </View>
       ))}
       {query.hasNextPage && !query.isFetchNextPageError && (

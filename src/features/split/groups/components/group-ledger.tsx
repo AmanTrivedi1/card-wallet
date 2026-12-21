@@ -67,11 +67,21 @@ export function GroupLedger({ group }: GroupLedgerProps) {
           <Text className="font-body text-sm text-muted-foreground">{INVITE_MESSAGES.noOwner}</Text>
         )}
       </View>
+      {isOwner && (
+        <Button
+          title={EXPENSE_MESSAGES.defaultAction}
+          variant="secondary"
+          onPress={() =>
+            router.push({
+              pathname: "/split/expenses/new",
+              params: { groupId: group.id, defaults: "1" },
+            })
+          }
+        />
+      )}
       {isOwner && <InviteButton groupId={group.id} />}
       <MemberList groupId={group.id} />
-      <Text className="text-center font-body text-sm text-muted-foreground">
-        {messages.emptyHistory}
-      </Text>
+
       <GroupActivity groupId={group.id} />
     </Screen>
   );

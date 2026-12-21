@@ -5,14 +5,20 @@ export type Member = { id: string; name: string };
 export type Payers =
   { mode: "single"; id: string } | { mode: "multiple"; amounts: Record<string, string> };
 export type Payment = { id: string; paise: number };
+export type Method = "equal" | "exact" | "percent" | "shares" | "adjust";
+export type SplitRule = { method: Method; values: Record<string, string> };
+export type Share = Payment & { input: number };
 export type ExpenseDraft = {
   ledgerId: string;
+  revision: number;
+  type: "purchase" | "iou";
+  method: Method;
+  shares: Share[];
   title: string;
   totalPaise: number;
   currency: "INR";
   date: string;
   category: Category;
   note: string;
-  participantIds: string[];
   payments: Payment[];
 };

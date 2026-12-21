@@ -68,7 +68,20 @@ export const eventSchema = z.object({
   id: z.uuid(),
   actor_id: z.uuid().nullable(),
   actor_alias: z.string().nullable(),
-  event_type: z.enum(["created", "edited", "invited", "revoked", "joined", "declined"]),
+  expense_id: z.uuid().nullish(),
+  split_expenses: z
+    .object({ title: z.string(), total_minor: z.number().int().positive() })
+    .nullish(),
+  event_type: z.enum([
+    "created",
+    "edited",
+    "invited",
+    "revoked",
+    "joined",
+    "declined",
+    "expense_added",
+    "default_changed",
+  ]),
   created_at: z.iso.datetime({ offset: true }),
   revision: z.number().int().positive(),
   split_ledgers: z.object({ name }),

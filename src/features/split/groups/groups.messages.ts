@@ -24,7 +24,7 @@ export const GROUP_MESSAGES = {
   owner: "Owner",
   you: "You",
   history: "History",
-  recent: "Recent group activity",
+  recent: "Recent activity",
   events: {
     created: "created the group",
     edited: "edited the group",
@@ -32,6 +32,8 @@ export const GROUP_MESSAGES = {
     revoked: "revoked an invitation",
     joined: "joined the group",
     declined: "Invitation declined",
+    expense_added: "added an expense",
+    default_changed: "changed the default split",
   },
   formerMember: "Former member",
   moreActivity: "Show earlier activity",

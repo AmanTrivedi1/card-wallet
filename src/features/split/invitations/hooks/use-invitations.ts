@@ -15,11 +15,11 @@ export function useConnections() {
   });
 }
 
-export function useMembers(groupId: string) {
+export function useMembers(groupId?: string) {
   const user = useSplitUser();
   return useQuery({
     queryKey: ["split", user?.id, "members", groupId],
-    queryFn: user ? ({ signal }) => fetchMembers(user.id, signal, groupId) : skipToken,
+    queryFn: user && groupId ? ({ signal }) => fetchMembers(user.id, signal, groupId) : skipToken,
     staleTime: 0,
   });
 }
