@@ -12,6 +12,7 @@ import { ExpenseHeading } from "@/features/split/expenses/components/expense-hea
 import { GroupCover } from "@/features/split/groups/components/group-cover";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
+import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { PaymentList } from "./payment-list";
@@ -40,6 +41,17 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
     <Screen contentClassName="gap-5">
       <ExpenseHeading title={messages.group} accent={messages.balances} />
       <GroupCover type={group.type} name={group.name} />
+      {rows.some(({ ledger }) => ledger.expense_count > 0) && (
+        <Button
+          title={SETTLEMENT_MESSAGES.settle}
+          onPress={() =>
+            router.navigate({
+              pathname: "/split/settlements/choose",
+              params: { groupId: group.id },
+            })
+          }
+        />
+      )}
       {query.isError && (
         <>
           <Notice message={messages.refresh} />

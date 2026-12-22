@@ -39,6 +39,8 @@ export function AuthProvider({ children }: PropsWithChildren) {
         case "USER_UPDATED":
           setIsRecoveryPending(false);
           break;
+        default:
+          break;
       }
     });
 

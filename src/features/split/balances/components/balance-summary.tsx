@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { ActivityIndicator, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
@@ -7,6 +8,7 @@ import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances
 import type { useBalances } from "@/features/split/balances/hooks/use-balances";
 import { summarize } from "@/features/split/balances/utils/balances";
 import { money } from "@/features/split/balances/utils/format-balance";
+import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
 
 export type BalanceSummaryProps = { query: ReturnType<typeof useBalances>; friendId?: string };
 export function BalanceSummary({ query, friendId }: BalanceSummaryProps) {
@@ -37,7 +39,21 @@ export function BalanceSummary({ query, friendId }: BalanceSummaryProps) {
         const status = net ? direction : receive ? messages.even : messages.settled;
         return (
           <View key={currency} className="gap-2 rounded-xl border border-border bg-card p-4">
-            <FieldLabel label={messages.net} hint={currency} />
+            <View className="flex-row flex-wrap items-center justify-between">
+              <FieldLabel label={messages.net} hint={currency} />
+              {hasExpenses && currency === "INR" && (
+                <Button
+                  variant="link"
+                  title={SETTLEMENT_MESSAGES.settle}
+                  onPress={() =>
+                    router.navigate({
+                      pathname: "/split/settlements/choose",
+                      params: friendId ? { friendId } : {},
+                    })
+                  }
+                />
+              )}
+            </View>
             {!available || !hasExpenses ? (
               <Text className="font-body text-muted-foreground">
                 {available ? messages.empty : messages.unavailable}

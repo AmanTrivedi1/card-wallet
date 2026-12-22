@@ -13,12 +13,17 @@ export function formatAmount(paise: number) {
   return rupees.format(paise / 100);
 }
 
-export function parsePaise(input: string) {
+/** Plain decimal text for an amount field. Reverses `parsePaise`. */
+export function toAmountInput(paise: number) {
+  return Math.floor(paise / 100) + "." + String(paise % 100).padStart(2, "0");
+}
+
+export function parsePaise(input: string, limit = MAX_PAISE) {
   const text = input.trim();
   if (!/^\d+(?:\.\d{1,2})?$/.test(text)) return null;
   const [whole, fraction = ""] = text.split(".");
   const paise = Number(whole + fraction.padEnd(2, "0"));
-  return paise <= MAX_PAISE ? paise : null;
+  return Number.isSafeInteger(paise) && paise <= limit ? paise : null;
 }
 
 export function checkPayments(total: number, payers: Payers, activeIds: string[]) {

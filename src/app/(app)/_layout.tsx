@@ -50,6 +50,10 @@ export default function AppLayout() {
           <Stack.Screen name="split/expenses/new" />
           <Stack.Screen name="split/expenses/[expenseId]" />
           <Stack.Screen name="split/friends/[friendId]" />
+          <Stack.Screen name="split/settlements/choose" />
+          <Stack.Screen name="split/settlements/new" />
+          <Stack.Screen name="split/settlements/history" />
+          <Stack.Screen name="split/settlements/[paymentId]" />
           <Stack.Screen name="split/groups/balances/[groupId]" />
           <Stack.Screen name="split/groups/new" />
           <Stack.Screen name="split/groups/[groupId]" />

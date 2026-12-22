@@ -20,7 +20,7 @@ export function planBillReminders(cards: PaymentCard[], now = new Date()): BillR
     }
 
     let planned = 0;
-    
+
     for (
       let offset = 0;
       planned < REMINDERS_PER_CARD && offset <= REMINDERS_PER_CARD + 1;

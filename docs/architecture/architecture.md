@@ -435,6 +435,7 @@ src/
 │   │   │   └── profile.tsx           # Name, email, lock vault, auto-lock, log out
 │   │   ├── split/groups/             # New group, ledger and edit routes behind vault unlock
 │   │   ├── split/expenses/           # Choose a ledger, review, save and reopen an expense
+│   │   ├── split/settlements/        # Choose a debt, record, payment history and one receipt
 │   │   ├── analytics/
 │   │   │   ├── cards/[cardId].tsx    # One card: month or statement period, categories, recent
 │   │   │   ├── breakdown.tsx         # Category donut or top merchants for a month
@@ -507,6 +508,7 @@ src/
 │   ├── split/invitations/            # Scoped inbox, sharing, review and membership
 │   ├── split/friends/                # Accepted friends and invitation blocking
 │   ├── split/expenses/               # INR allocations, group defaults, direct IOUs and saved entries
+│   ├── split/settlements/            # Repayment review, reminders, receipts and reversals
 │   ├── split/shared/                 # Unlocked user and cancellable requests
 │   ├── statements/
 │   │   ├── __tests__/                # Mirrors pdf/, parsing/ and utils/; fixtures/ holds synthetic statements
@@ -712,6 +714,17 @@ flowchart TD
     Balances --> DashboardTotals["Dashboard, group and friend balances"]
     DashboardTotals --> FriendDetail["Direct and shared groups plus paginated split_friend_history"]
     DashboardTotals --> Suggestions["Compare original and simplified payments"]
+    DashboardTotals --> Settle["Choose a debt by ledger, participant and currency"]
+    Settle -->|Receivable only| Reminder["Preview reminder and share manually"]
+    Settle -->|Either participant reviews| Record["record_settlement locks the ledger and checks revision and debt"]
+    Record -->|Refused: changed, invalid or no access| Settle
+    Record -->|No answer| RetryPayment["Retry the same request ID, confirm before leaving"]
+    RetryPayment --> Record
+    Record --> Receipt["Confirmed payment and activity, no funds moved"]
+    Receipt --> Live
+    Receipt --> History["split_payment_history with membership checks"]
+    History -->|Either participant| Reverse["reverse_settlement retains the original record"]
+    Reverse --> Live
     Suggestions -->|Owner, expected revision| Preference["Save group preference and activity only"]
     Preference --> Live
     Pages -->|Manual lock or background timeout| Lock["Clear active key and query cache"]

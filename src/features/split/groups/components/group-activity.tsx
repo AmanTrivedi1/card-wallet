@@ -10,6 +10,7 @@ import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { formatAmount } from "@/features/split/expenses/utils/payments";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
+import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
 
 export type GroupActivityProps = { groupId?: string; empty?: ReactNode };
 
@@ -37,7 +38,7 @@ export function GroupActivity({ groupId, empty }: GroupActivityProps) {
           />
         </>
       )}
-      {events?.map(({ expense_id: expenseId, ...event }) => (
+      {events?.map(({ expense_id: expenseId, settlement_id: paymentId, ...event }) => (
         <View key={event.id} className="gap-1 rounded-xl border border-border bg-card p-4">
           {!groupId && (
             <Text className="font-body-semibold text-md text-foreground">
@@ -54,6 +55,18 @@ export function GroupActivity({ groupId, empty }: GroupActivityProps) {
           <Text className="font-body text-xs text-muted-foreground">
             {new Date(event.created_at).toLocaleString()}
           </Text>
+          {paymentId && (
+            <Button
+              variant="link"
+              title={SETTLEMENT_MESSAGES.view}
+              onPress={() =>
+                router.navigate({
+                  pathname: "/split/settlements/[paymentId]",
+                  params: { paymentId },
+                })
+              }
+            />
+          )}
           {expenseId && (
             <Button
               title={

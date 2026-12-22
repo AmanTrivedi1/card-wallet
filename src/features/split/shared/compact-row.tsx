@@ -1,0 +1,48 @@
+import { ChevronRight } from "lucide-react-native";
+import type { PropsWithChildren, ReactNode } from "react";
+import { Pressable, Text, View } from "react-native";
+import { useTheme } from "@/theme/use-theme";
+import { cn } from "@/utils/cn";
+
+export type CompactRowProps = PropsWithChildren<{
+  badge: ReactNode;
+  title: string;
+  detail?: string;
+  hasDivider: boolean;
+  onPress: () => void;
+}>;
+
+export function CompactRow({
+  badge,
+  title,
+  detail,
+  hasDivider,
+  onPress,
+  children,
+}: CompactRowProps) {
+  const { colors } = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      className={cn(
+        "min-h-15 flex-row items-center gap-2 py-2 active:opacity-70",
+        hasDivider && "border-t border-border",
+      )}
+      onPress={onPress}
+    >
+      <View className="size-9 items-center justify-center rounded-full bg-secondary">{badge}</View>
+      <View className="flex-1">
+        <Text numberOfLines={2} className="font-body-semibold text-md text-foreground">
+          {title}
+        </Text>
+        {detail ? (
+          <Text numberOfLines={1} className="font-body text-sm text-muted-foreground">
+            {detail}
+          </Text>
+        ) : null}
+      </View>
+      <View className="max-w-[42%] items-end">{children}</View>
+      <ChevronRight color={colors.mutedForeground} size={18} />
+    </Pressable>
+  );
+}

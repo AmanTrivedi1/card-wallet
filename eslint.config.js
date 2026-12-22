@@ -56,6 +56,28 @@ module.exports = defineConfig([
           ],
         },
       ],
+      "react/no-multi-comp": "error",
     },
+  },
+  {
+    files: ["**/*.{ts,tsx}"],
+    // Needed by the rules that read types, such as no-floating-promises.
+    languageOptions: { parserOptions: { projectService: true } },
+    rules: {
+      "@typescript-eslint/no-explicit-any": "error",
+      "@typescript-eslint/no-floating-promises": "error",
+      // Async press and submit handlers are fine; they handle their own errors.
+      "@typescript-eslint/no-misused-promises": ["error", { checksVoidReturn: false }],
+      // Existing uses are listed in eslint-suppressions.json. New ones fail.
+      "@typescript-eslint/no-non-null-assertion": "error",
+      "@typescript-eslint/switch-exhaustiveness-check": [
+        "error",
+        { considerDefaultExhaustiveForUnions: true },
+      ],
+    },
+  },
+  {
+    files: ["**/__tests__/**"],
+    rules: { "@typescript-eslint/no-non-null-assertion": "off" },
   },
 ]);

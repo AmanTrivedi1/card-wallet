@@ -345,7 +345,7 @@ Check formatting on touched files, including untracked files. Validate SQL and s
 
 ## Screen map
 
-Browse the 108 numbered screens in [dark](../design/split/dark/) or [light](../design/split/light/) mode. Follow the 50 journeys in the [dark flow guide](../design/split/reference/Flow.pdf) or [light flow guide](../design/split/reference/Flow-light.pdf). The interactive originals remain in `Card-Wallet-Split-Review` beside the repository. Screen numbers follow the prototype. Use the chunk list for implementation order. Reuse controls and parameterized routes across equivalent states. A journey may span several chunks.
+Browse the 108 numbered screens in [dark](../design/split/dark/) or [light](../design/split/light/) mode. Follow the 50 journeys in the [dark flow guide](../design/split/reference/Flow.pdf) or [light flow guide](../design/split/reference/Flow-light.pdf). The interactive originals remain in `Card-Wallet-Split-Review` beside the repository. Screen numbers follow the prototype. Use the chunk list for implementation order. Screens 013 and 017 were updated for the compact friend rows, and 017a shows the block confirmation. Their earlier versions are in the reference folder. Reuse controls and parameterized routes across equivalent states. A journey may span several chunks.
 
 | Flow | Journey                 | Screen sequence or alternatives                                          | Chunks     |
 | ---- | ----------------------- | ------------------------------------------------------------------------ | ---------- |

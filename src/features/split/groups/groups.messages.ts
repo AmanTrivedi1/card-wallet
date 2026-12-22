@@ -44,6 +44,8 @@ export const GROUP_MESSAGES = {
     joined: "joined the group",
     declined: "Invitation declined",
     expense_added: "added an expense",
+    payment_recorded: "recorded a payment",
+    payment_reversed: "reversed a payment record",
     simplified: "enabled simplified payments",
     restored: "restored original payments",
     default_changed: "changed the default split",

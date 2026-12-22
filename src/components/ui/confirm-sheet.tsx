@@ -4,6 +4,7 @@ import { Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
 import { BottomSheet } from "./bottom-sheet";
 import { Button } from "./button";
+import { Notice } from "./notice";
 
 export type ConfirmSheetProps = {
   isOpen: boolean;
@@ -15,6 +16,8 @@ export type ConfirmSheetProps = {
   confirmLabel: string;
   cancelLabel: string;
   isConfirming?: boolean;
+  /** Shown above the buttons when the action failed and can be tried again. */
+  error?: string;
 };
 
 /**
@@ -31,6 +34,7 @@ export function ConfirmSheet({
   confirmLabel,
   cancelLabel,
   isConfirming = false,
+  error,
 }: ConfirmSheetProps) {
   const { colors } = useTheme();
   return (
@@ -46,6 +50,7 @@ export function ConfirmSheet({
       </View>
 
       <View className="mt-7 gap-3">
+        {error ? <Notice message={error} /> : null}
         <Button variant="danger" title={confirmLabel} loading={isConfirming} onPress={onConfirm} />
         <Button variant="secondary" title={cancelLabel} disabled={isConfirming} onPress={onClose} />
       </View>

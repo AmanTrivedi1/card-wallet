@@ -82,6 +82,7 @@ export const eventSchema = z.object({
   actor_id: z.uuid().nullable(),
   actor_alias: z.string().nullable(),
   expense_id: z.uuid().nullish(),
+  settlement_id: z.uuid().nullish(),
   split_expenses: z
     .object({ title: z.string(), total_minor: z.number().int().positive() })
     .nullish(),
@@ -93,6 +94,8 @@ export const eventSchema = z.object({
     "joined",
     "declined",
     "expense_added",
+    "payment_recorded",
+    "payment_reversed",
     "default_changed",
     "simplified",
     "restored",

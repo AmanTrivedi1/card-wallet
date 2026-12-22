@@ -1,8 +1,9 @@
+import type { ReactNode } from "react";
 import { Text, View } from "react-native";
 import { BackButton } from "@/components/ui/back-button";
 
-export type ExpenseHeadingProps = { title: string; accent: string };
-export function ExpenseHeading({ title, accent }: ExpenseHeadingProps) {
+export type ExpenseHeadingProps = { title: string; accent: string; action?: ReactNode };
+export function ExpenseHeading({ title, accent, action }: ExpenseHeadingProps) {
   return (
     <View className="flex-row items-center gap-3">
       <BackButton fallback="/split" />
@@ -13,6 +14,7 @@ export function ExpenseHeading({ title, accent }: ExpenseHeadingProps) {
         {title}
         <Text className="font-display-italic text-accent">{accent}</Text>
       </Text>
+      {action}
     </View>
   );
 }

@@ -2,9 +2,26 @@
 
 [Implementation plan](./split-impleentation.md) · [Build sequence](./split-impleentation.md#build-sequence) · [Verification requirements](./split-impleentation.md#verification)
 
-**Phase 6 is implemented locally.** Database rollout and device checks are pending.
+**Phase 7 is implemented locally.** Database rollout, automated tests and device checks are pending.
 
-**Next step** — After [expenses](../../supabase/migrations/20261225080000_split_expenses.sql) and [Realtime](../../supabase/migrations/20261226080000_split_realtime.sql), apply [balances](../../supabase/migrations/20261227080000_split_balances.sql) once. Phase 7 covers recording repayments.
+**Next step** — Apply [settlements](../../supabase/migrations/20261228080000_split_settlements.sql) once after the Phase 6 balances migration and before opening the updated Activity screen. Run `npm test -- --runInBand` and complete the checks below.
+
+## Phase 7 — Settlements
+
+- [x] **7.1** Store repayments separately from expenses. Either participant can confirm an already completed payment or reverse its record. No second approval is required. Each action updates the ledger revision and activity. Only confirmed payments affect balances.
+- [x] **7.2** Open Settle up from Split, friend details or group balances. Choose an outstanding amount, review the participants, ledger, amount and method, then record a partial or full INR payment. The app never transfers funds.
+- [x] **7.3** Open Payment history or an Activity entry to view a receipt. Reversals retain both events and the original receipt.
+- [x] **7.4** Preview a reminder on a receivable and open the system share sheet explicitly. Cancel without sending.
+- [x] Reviewed against the coding practices. Back closes one step at a time and asks before leaving an unconfirmed payment. Refused payments show their reason instead of a retry. The list and the receipt are separate screens.
+- [x] Friends, Groups and a friend’s recent activity use the same compact row. Tap a row for the balance, shared expenses and Add expense. The block icon on the friend screen opens a confirmation sheet, and Unblock stays in the list. Designs 013, 017 and 017a are updated. Earlier versions are in the reference folder.
+- [ ] On a device, block a friend and check they move to Blocked. Repeat offline and check the sheet stays open with an error. Cancel, tap outside and press Back, then check nothing changed. Unblock.
+- [ ] On a device, press Back from the reminder and the review. Go offline while recording, then check Back asks first and a retry saves one payment.
+- [ ] Verify on two accounts that paying ₹300 against ₹800 leaves ₹500, paying the rest clears both balances, and reversing the last payment restores ₹500. Check that expenses stay unchanged and both screens refresh.
+- [ ] Repeat for a direct debt, a shared group and a simplified three-person chain. Check that unrelated ledgers and currencies stay unchanged.
+- [ ] Verify simultaneous submissions against one revision save only once, identical retries return the same receipt and a changed payload cannot reuse the request. Reject outsiders, self-payments, incorrect direction or currency and overpayments.
+- [ ] Verify payment history pagination, participant-only reversal, and reminder preview and cancellation on a device.
+
+Phase 8 covers changes to existing entries, refunds and recovery.
 
 ## Phase 6 — Balances
 
@@ -26,7 +43,7 @@
 
 - [x] **5.1** Allocate whole paise by largest remainder. Stable member IDs break ties even if the picker order changes.
 - [x] **5.2** Check access, revision, active members, payer totals and allocation on the server. Save the expense, contributions, shares and one activity event together. Only active ledger members can read them. As agreed for Split, these shared records are server-readable and separate from the private vault.
-- [x] **5.3** Review → Save → confirmation → expense details. Reopen saved entries through Activity, group history or Friends → Expenses. A retry after a lost response uses the original request ID and payload while the review is open. If the app closes, check history before starting a new draft.
+- [x] **5.3** Review → Save → confirmation → expense details. Reopen saved entries through Activity, group history or the friend’s screen. A retry after a lost response uses the original request ID and payload while the review is open. If the app closes, check history before starting a new draft.
 - [x] **5.4** Equal, exact INR, percentages to two decimals, whole shares and extra costs with the remainder divided equally. The picker shows each allocation and flags shortages or excesses.
 - [x] **5.5** Group owners can save equal, percentage or weighted defaults for all members. Changed membership requires review. Existing expenses retain their original allocations. Friends can record direct IOUs with a named lender and borrower.
 
@@ -34,9 +51,9 @@
 
 - [x] All 572 Jest tests passed across 76 suites, including double taps and a lost save response. Expo lint, TypeScript, formatting, diff checks and the Android JavaScript export passed.
 - Reviewed designs 03, 22, 31–38 and 66. Balances across expenses and settlements are later phases.
-- [x] [Database tests](../../supabase/tests/split_expenses.sql) passed on disposable PostgreSQL 18 with simulated Supabase authentication. Verified all five methods, IOUs, roles, rejected allocations, stale revisions, duplicate requests and deletion. Two concurrent saves using the same request produced one expense and one event.
+- [x] Database tests passed on disposable PostgreSQL 18 with simulated Supabase authentication. Verified all five methods, IOUs, roles, rejected allocations, stale revisions, duplicate requests and deletion. Two concurrent saves using the same request produced one expense and one event.
 - [ ] Device and live Supabase checks. Save ₹100 equally for three people and check ₹33.34 + ₹33.33 + ₹33.33. Compare review and details on both accounts. Repeat with multiple payers and other methods. Verify invalid totals block submission, double taps create one entry and a retry after lost connectivity reopens the same expense.
-- [ ] Set an owner default, add a member, and check the warning on a new draft. Confirm existing allocations stay unchanged. Record an IOU in each direction, then check Friends → Expenses and Activity. Check both themes, small screens, Back, vault lock and account switching.
+- [ ] Set an owner default, add a member, and check the warning on a new draft. Confirm existing allocations stay unchanged. Record an IOU in each direction, then check the friend’s screen and Activity. Check both themes, small screens, Back, vault lock and account switching.
 
 ## Phase 4 — Expense draft
 
@@ -70,7 +87,7 @@ Only the verified recipient may use either the inbox or the link. The system sha
 
 - Reviewed designs 09–11, 13, 15, 23 and 102. All 537 Jest tests passed across 72 suites. Lint and TypeScript passed. The Android JavaScript export passed before the duplicate invitation fix.
 - Each sender can have one pending friend invitation and one pending invitation per group for the same email. The migration keeps the newest active link and revokes older duplicates. On device, repeat each send from a fresh form. Expect an email field warning, no share sheet and no extra inbox entry. Revoke and resend to verify a new link works.
-- [SQL tests](../../supabase/tests/split_invitations.sql) passed on disposable PostgreSQL 18 with simulated Supabase auth and three synthetic accounts. Covered owner permissions, member reads, anonymous and outsider denial, expiry, revocation, decline, blocking, unverified addresses, retries, reversed friend requests and owner deletion.
+- SQL tests passed on disposable PostgreSQL 18 with simulated Supabase auth and three synthetic accounts. Covered owner permissions, member reads, anonymous and outsider denial, expiry, revocation, decline, blocking, unverified addresses, retries, reversed friend requests and owner deletion.
 - Two concurrent PostgreSQL sessions accepted the same invitation. Exactly one new member and one join event were recorded.
 - Pending device checks. With account A, open a group → Invite people. Enter B's name and verified email. Open the shared link while signed out as B, sign in, unlock, review and accept. Check both accounts see the same group, roles and activity. Confirm C cannot use the link. Repeat with a revoked invite. Try Friends → Add friend, decline, accept a fresh invite, block and unblock. Check the paste fallback and the signed-in link flow.
 - No live database change or OTA publication.
@@ -124,8 +141,8 @@ Before enabling invitations, replace private-owner deletion with retention rules
 | 03    | Members, invitations and direct friendships             | In progress |
 | 04    | Draft an expense and review participants                | Done        |
 | 05    | Allocate and save an equal split, then advanced methods | In progress |
-| 06    | Balances, group totals and optional simplification      | Planned     |
-| 07    | Record and verify settlements                           | Planned     |
+| 06    | Balances, group totals and optional simplification      | In progress |
+| 07    | Record and verify settlements                           | In progress |
 | 08    | Edit, refund, restore, discuss and archive              | Planned     |
 | 09    | Share a purchase from a private statement               | Planned     |
 | 10    | Receipt capture and itemization                         | Planned     |

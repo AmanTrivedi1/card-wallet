@@ -1,0 +1,44 @@
+import { z } from "zod";
+import { parsePaise } from "@/features/split/expenses/utils/payments";
+import { SETTLEMENT_MESSAGES as messages } from "./settlements.messages";
+
+export const scopeSchema = z.object({
+  groupId: z.uuid().optional(),
+  friendId: z.uuid().optional(),
+});
+export type Scope = z.infer<typeof scopeSchema>;
+export const targetSchema = z.object({
+  ledgerId: z.uuid(),
+  friendId: z.uuid(),
+  currency: z.literal("INR"),
+});
+export const methodSchema = z.enum(["cash", "bank", "app"]);
+export type Method = z.infer<typeof methodSchema>;
+
+export function paymentForm(max: number) {
+  return z.object({
+    amount: z
+      .string()
+      .transform((value) => parsePaise(value, max) ?? 0)
+      .pipe(z.int().positive(messages.invalid)),
+    method: methodSchema,
+  });
+}
+export type PaymentForm = z.input<ReturnType<typeof paymentForm>>;
+export type ReviewedPayment = z.output<ReturnType<typeof paymentForm>>;
+export const receiptSchema = z.object({
+  id: z.uuid(),
+  group_name: z.string().nullable(),
+  sender_id: z.uuid().nullable(),
+  recipient_id: z.uuid().nullable(),
+  sender: z.string().nullable(),
+  recipient: z.string().nullable(),
+  amount_minor: z.int().positive(),
+  currency: z.literal("INR"),
+  method: methodSchema,
+  status: z.enum(["confirmed", "reversed"]),
+  created_at: z.iso.datetime({ offset: true }),
+});
+export type Receipt = z.infer<typeof receiptSchema>;
+export type Target = z.infer<typeof targetSchema>;
+export type Cursor = Pick<Receipt, "id" | "created_at">;

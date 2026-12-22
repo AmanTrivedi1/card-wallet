@@ -172,9 +172,10 @@ Go for the full experience: `npx expo run:android` locally, or
 | `npm test`             | Run unit tests with Jest (`test:watch`)   |
 | `npm run format`       | Format every file with Prettier           |
 | `npm run format:check` | Check formatting without changing files   |
+| `npm run check`        | Run all of the checks above               |
 
-Before opening a pull request, run `npm run lint`, `npm run typecheck`,
-`npm test` and `npm run format:check`.
+Before pushing, run `npm run check`. GitHub Actions runs the same command on
+every push and pull request.
 
 ## Project structure
 

@@ -71,7 +71,6 @@ export const EXPENSE_MESSAGES = {
   receive: "You get back",
   owe: "You owe",
   history: "Expenses",
-  hideHistory: "Hide expenses",
   purchase: "Expense",
   iou: "IOU",
   lender: "Lender",

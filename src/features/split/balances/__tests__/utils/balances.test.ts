@@ -1,5 +1,6 @@
 import type { Ledger } from "@/features/split/balances/balances.schemas";
 import { buildBalances, summarize } from "@/features/split/balances/utils/balances";
+import { sharedGroupsLabel } from "@/features/split/balances/utils/format-balance";
 import { simplifyDebts } from "@/features/split/balances/utils/simplify-debts";
 
 function ledger(id: string, amount: number, currency = "INR"): Ledger {
@@ -62,4 +63,12 @@ it("cancels cycles and simplifies remaining debts within connected sets only", (
     other,
   ]);
   expect(debts[0].amount).toBe(40);
+});
+
+it("names one shared group, counts several once each and falls back to outside groups", () => {
+  const rows = (...ledgers: Ledger[]) => ledgers.map((item) => ({ ledger: item, amount: 0 }));
+  expect(sharedGroupsLabel(rows(ledger("direct", 0)))).toBe("Outside groups");
+  expect(sharedGroupsLabel(rows(ledger("direct", 0), ledger("Goa", 0)))).toBe("Goa");
+  expect(sharedGroupsLabel(rows(ledger("Goa", 0), ledger("Goa", 0, "USD")))).toBe("Goa");
+  expect(sharedGroupsLabel(rows(ledger("Goa", 0), ledger("Home", 0)))).toBe("2 groups");
 });

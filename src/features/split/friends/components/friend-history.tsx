@@ -6,7 +6,8 @@ import { Notice } from "@/components/ui/notice";
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 import { useFriendHistory } from "@/features/split/balances/hooks/use-balances";
 import { money } from "@/features/split/balances/utils/format-balance";
-import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
+import { CompactRow } from "@/features/split/shared/compact-row";
+import { formatDayMonth } from "@/utils/date";
 
 export type FriendHistoryProps = { friendId: string };
 export function FriendHistory({ friendId }: FriendHistoryProps) {
@@ -33,23 +34,38 @@ export function FriendHistory({ friendId }: FriendHistoryProps) {
         <Text className="font-body text-muted-foreground">{messages.empty}</Text>
       )}
       {!!expenses?.length && (
-        <View className="rounded-xl border border-border bg-card px-4">
-          {expenses.map((expense) => (
-            <ExpenseRow
+        <View className="overflow-hidden rounded-xl border border-border bg-card px-3">
+          {expenses.map((expense, index) => (
+            <CompactRow
               key={expense.id}
+              badge={
+                <Text className="font-body-semibold text-xs text-accent">
+                  {expense.title.slice(0, 1).toUpperCase()}
+                </Text>
+              }
               title={expense.title}
-              detail={[
-                expense.group_name ?? messages.direct,
-                expense.occurred_on,
-                messages.expenseTotal + " " + money(expense.total_minor, expense.currency),
-              ].join(" · ")}
+              detail={
+                formatDayMonth(new Date(expense.occurred_on + "T12:00:00")) +
+                " · " +
+                (expense.group_name ?? messages.direct)
+              }
+              hasDivider={index > 0}
               onPress={() =>
                 router.navigate({
                   pathname: "/split/expenses/[expenseId]",
                   params: { expenseId: expense.id },
                 })
               }
-            />
+            >
+              <Text
+                accessibilityLabel={
+                  messages.expenseTotal + " " + money(expense.total_minor, expense.currency)
+                }
+                className="text-right font-body-semibold text-sm text-foreground"
+              >
+                {money(expense.total_minor, expense.currency)}
+              </Text>
+            </CompactRow>
           ))}
         </View>
       )}

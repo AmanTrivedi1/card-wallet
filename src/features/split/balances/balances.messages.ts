@@ -29,6 +29,7 @@ export const BALANCE_MESSAGES = {
   details: "Show details",
   hide: "Hide details",
   direct: "Outside groups",
+  groups: "groups",
   history: "Recent activity",
   earlier: "Show earlier expenses",
   historyError: "Couldn’t load shared expenses.",

@@ -52,7 +52,9 @@ export const INVITE_MESSAGES = {
   reviewHint: "You’ll decide whether to join after reviewing.",
   linkHint: "cardwallet://join/…",
   expires: "Expires",
-  blockNote: "Blocking stops new invitations. Existing shared history stays available.",
+  blockTitle: (name: string) => `Block ${name}?`,
+  blockHint: "This stops new invitations. Your shared groups, expenses and balances stay.",
+  blockConfirm: "Block",
   statuses: {
     invalid: "This invitation is invalid.",
     expired: "This invitation expired. Ask for a new one.",

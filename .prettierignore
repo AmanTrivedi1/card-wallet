@@ -7,6 +7,9 @@ docs/design/
 package-lock.json
 expo-env.d.ts
 nativewind-env.d.ts
+
+# Written by ESLint (existing non-null assertions)
+eslint-suppressions.json
 supabase/.temp/
 
 # Generated pdf.js host page (npm run build:pdf-host)

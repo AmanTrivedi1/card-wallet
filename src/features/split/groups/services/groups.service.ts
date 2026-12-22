@@ -79,7 +79,7 @@ export async function fetchActivity(
   const query = supabase
     .from("split_activity")
     .select(
-      "id, actor_id, actor_alias, expense_id, event_type, created_at, revision, split_expenses(title,total_minor), split_ledgers!inner(name,split_members!inner(user_id))",
+      "id, actor_id, actor_alias, expense_id, settlement_id, event_type, created_at, revision, split_expenses(title,total_minor), split_ledgers!inner(name,split_members!inner(user_id))",
     )
     .eq("split_ledgers.split_members.user_id", userId)
     .limit(limit);
