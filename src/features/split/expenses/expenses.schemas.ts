@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { parsePaise } from "@/features/split/expenses/utils/payments";
+import { FREQUENCIES } from "@/features/split/recurring/recurring.constants";
 import { EXPENSE_MESSAGES as messages } from "./expenses.messages";
 
 export const expenseFormSchema = z.object({
@@ -45,6 +46,8 @@ export const contribution = z.object({
   member_id: z.uuid().nullable(),
   amount_minor: z.number().int().nonnegative(),
 });
+const frequency = z.enum(FREQUENCIES);
+export const repeat = z.object({ frequency, next_on: z.iso.date() });
 export const entryType = z.enum(["purchase", "iou", "refund"]);
 export const expense = z.object({
   id: z.uuid(),
@@ -60,6 +63,8 @@ export const expense = z.object({
   revision: z.number().int().positive(),
   deleted_at: z.string().nullable(),
   original_expense_id: z.uuid().nullable(),
+  /** Only the latest bill of a repeating series has one. */
+  split_recurring: repeat.nullable(),
   split_expense_payers: contribution.array(),
   split_expense_shares: contribution
     .extend({ allocation_input: z.number().int().nonnegative() })
@@ -86,6 +91,9 @@ export const historyEvent = z.object({
     "expense_deleted",
     "expense_restored",
     "refund_added",
+    "repeat_set",
+    "repeat_stopped",
+    "bill_added",
   ]),
   revision: z.number().int().positive(),
   created_at: z.iso.datetime({ offset: true }),
@@ -118,6 +126,7 @@ export const commentFormSchema = z.object({
 export type Comment = z.infer<typeof comment>;
 export type CommentCursor = Pick<Comment, "id" | "created_at">;
 export type CommentFormValues = z.infer<typeof commentFormSchema>;
+export type Frequency = z.infer<typeof frequency>;
 export type Expense = z.infer<typeof expense>;
 export type Refund = z.infer<typeof refund>;
 export type EntryType = z.infer<typeof entryType>;

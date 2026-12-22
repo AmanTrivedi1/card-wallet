@@ -11,6 +11,8 @@ export function describeEvent(event: EventText, userId?: string) {
   const action = messages.events[event.event_type];
   // A declined invitation never reveals who declined it.
   if (event.event_type === "declined") return action;
+  // The server adds repeating expenses by itself.
+  if (event.event_type === "bill_added") return action;
   const actor =
     event.actor_id && event.actor_id === userId
       ? messages.you

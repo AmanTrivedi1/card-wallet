@@ -8,6 +8,7 @@ import {
   expenseFormSchema,
   type Expense,
   type ExpenseFormValues,
+  type Frequency,
 } from "@/features/split/expenses/expenses.schemas";
 import type {
   Category,
@@ -34,9 +35,7 @@ export type DraftOptions = {
   members: Member[];
   direct: boolean;
   defaultRule: SplitRule | null;
-  /** The saved expense to edit. Leave out for a new one. */
   original?: Expense;
-  /** The card purchase a new expense starts from. */
   purchase?: PurchaseDraft;
   refreshMembers: () => Promise<{ ids: string[]; revision: number } | null>;
 };
@@ -55,7 +54,7 @@ export function useExpenseDraft({
       ? startEditDraft(original, members, userId)
       : startNewDraft(members, userId, defaultRule, purchase),
   );
-  // Live updates must not move the version this edit is based on.
+
   const [baseRevision, setBaseRevision] = useState(original?.revision);
   const {
     control,
@@ -79,6 +78,7 @@ export function useExpenseDraft({
   const write = useSaveEntry(saveExpense);
   const [payers, setPayers] = useState(start.payers);
   const [category, setCategory] = useState(start.category);
+  const [repeat, setRepeat] = useState(start.repeat);
   const [picker, setPicker] = useState<Picker | null>(null);
   const [review, setReview] = useState<ExpenseDraft | null>(null);
   const [error, setIssue] = useState("");
@@ -138,6 +138,7 @@ export function useExpenseDraft({
     if (!current) return setIssue(messages.failed);
     const { ids: activeIds, revision } = current;
     const edited = original && { expenseId: original.id, expenseRevision: baseRevision };
+    const repeatChoice = repeat ?? (start.repeat ? null : undefined);
     if (type === "iou") {
       if (
         !borrower ||
@@ -160,6 +161,7 @@ export function useExpenseDraft({
         payments: [{ id: lender, paise: totalPaise }],
         shares: [{ id: borrower.id, input: 1, paise: totalPaise }],
         source: start.source,
+        repeat: repeatChoice,
         ...edited,
       });
       return;
@@ -192,6 +194,7 @@ export function useExpenseDraft({
       shares: allocation.shares,
       payments: result.payments,
       source: start.source,
+      repeat: repeatChoice,
       ...edited,
     });
   });
@@ -234,6 +237,7 @@ export function useExpenseDraft({
     participantIds,
     payers,
     category,
+    repeat,
     picker,
     review,
     error,
@@ -244,6 +248,10 @@ export function useExpenseDraft({
     discard: () => {
       setLeaving(true);
       allowLeaving();
+    },
+    chooseRepeat: (value: Frequency | null) => {
+      setRepeat(value);
+      setChanged(true);
     },
     chooseCategory: (value: Category) => {
       setCategory(value);

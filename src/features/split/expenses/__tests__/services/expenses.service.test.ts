@@ -26,6 +26,7 @@ it.each([
   ["PT422", "duplicate"],
   ["PT423", "locked"],
   ["PT424", "departed"],
+  ["PT425", "superseded"],
   ["42501", "unavailable"],
   ["22023", "invalid"],
 ])("reports refusal %s as %s", async (code, error) => {
@@ -51,7 +52,7 @@ it("sends the wanted state with the version the user saw", async () => {
   });
 });
 
-it("links a card purchase and keeps its source out of the shared details", async () => {
+it("keeps the card source and repeat choice out of the shared details", async () => {
   const draft = {
     ledgerId: id,
     revision: 4,
@@ -85,4 +86,13 @@ it("links a card purchase and keeps its source out of the shared details", async
   respond(id);
   await saveExpense(actor, id, entry, signal);
   expect(supabase.rpc).toHaveBeenLastCalledWith("save_split_expense", values);
+  respond(id);
+  await saveExpense(actor, id, { ...entry, repeat: "monthly" }, signal);
+  expect(supabase.rpc).toHaveBeenLastCalledWith("save_split_bill", {
+    ...values,
+    p_repeat: "monthly",
+  });
+  respond(id);
+  await saveExpense(actor, id, { ...entry, repeat: null }, signal);
+  expect(supabase.rpc).toHaveBeenLastCalledWith("save_split_bill", { ...values, p_repeat: null });
 });

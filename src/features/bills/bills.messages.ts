@@ -18,5 +18,5 @@ export const CARD_BILLS_MESSAGES = {
   reminderMixed: "Reminders go out before each bill date, as set on each card.",
   reminderNone: "No reminders are on. Turn them on from a card's Edit screen.",
   emptyTitle: "No bill dates yet",
-  emptyBody: "Give a credit card a bill date from its Edit screen and it will show up here.",
+  emptyBody: "Give a credit card a bill date from its Edit screen, or repeat an expense in Split.",
 } as const;

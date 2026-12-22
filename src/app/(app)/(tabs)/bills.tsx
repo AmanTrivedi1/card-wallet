@@ -9,6 +9,8 @@ import { BillRow } from "@/features/bills/components/bill-row";
 import { useBills } from "@/features/bills/hooks/use-bills";
 import { CARD_ERROR_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
+import { RecurringBills } from "@/features/split/recurring/components/recurring-bills";
+import { useRecurringBills } from "@/features/split/recurring/hooks/use-recurring-bills";
 
 export default function BillsScreen() {
   const {
@@ -21,6 +23,7 @@ export default function BillsScreen() {
     retry,
     openCard,
   } = useBills();
+  const { data: sharedBills } = useRecurringBills();
 
   return (
     <Screen contentClassName="pt-6 pb-32">
@@ -44,14 +47,16 @@ export default function BillsScreen() {
           <Button variant="secondary" title="Try again" onPress={retry} />
         </View>
       ) : bills.length === 0 ? (
-        <View className="mt-10 items-center gap-2 px-4">
-          <Text className="text-center font-display text-display-sm text-foreground">
-            {CARD_BILLS_MESSAGES.emptyTitle}
-          </Text>
-          <Text className="text-center font-body text-sm text-muted-foreground">
-            {CARD_BILLS_MESSAGES.emptyBody}
-          </Text>
-        </View>
+        sharedBills?.length === 0 && (
+          <View className="mt-10 items-center gap-2 px-4">
+            <Text className="text-center font-display text-display-sm text-foreground">
+              {CARD_BILLS_MESSAGES.emptyTitle}
+            </Text>
+            <Text className="text-center font-body text-sm text-muted-foreground">
+              {CARD_BILLS_MESSAGES.emptyBody}
+            </Text>
+          </View>
+        )
       ) : (
         <>
           <FieldLabel className="mt-7 mb-3" label={CARD_BILLS_MESSAGES.comingUp} />
@@ -68,6 +73,7 @@ export default function BillsScreen() {
           <BillReminderNote className="mt-4" reminderDays={reminderDays} />
         </>
       )}
+      <RecurringBills className="mt-7" />
     </Screen>
   );
 }

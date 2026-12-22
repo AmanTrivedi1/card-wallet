@@ -1,4 +1,5 @@
 import type { EXPENSE_MESSAGES } from "./expenses.messages";
+import type { Frequency } from "./expenses.schemas";
 
 export type Category = keyof typeof EXPENSE_MESSAGES.categories;
 export type Member = { id: string; name: string };
@@ -21,8 +22,8 @@ export type ExpenseDraft = {
   category: Category;
   note: string;
   payments: Payment[];
-  /** Private identity of the card purchase this came from. */
   source?: string;
+  repeat?: Frequency | null;
   expenseId?: string;
   expenseRevision?: number;
 };

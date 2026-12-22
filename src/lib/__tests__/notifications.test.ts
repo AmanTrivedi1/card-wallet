@@ -1,5 +1,9 @@
 import * as Notifications from "expo-notifications";
-import { configureNotifications, replaceScheduledNotifications } from "@/lib/notifications";
+import {
+  configureNotifications,
+  ensureNotificationPermission,
+  replaceScheduledNotifications,
+} from "@/lib/notifications";
 
 const mockDate = Date.now() + 86400000;
 const mockPrevious = [
@@ -17,6 +21,8 @@ const mockPrevious = [
 ];
 jest.mock("expo-notifications", () => ({
   setNotificationHandler: jest.fn(),
+  getPermissionsAsync: jest.fn(async () => ({ granted: false, canAskAgain: true })),
+  requestPermissionsAsync: jest.fn(async () => ({ granted: true })),
   getAllScheduledNotificationsAsync: jest.fn(async () => mockPrevious),
   cancelScheduledNotificationAsync: jest.fn(),
   cancelAllScheduledNotificationsAsync: jest.fn(),
@@ -40,13 +46,13 @@ it("migrates legacy alerts at the original time before cancelling identifying co
     .mocked(Notifications.getAllScheduledNotificationsAsync)
     .mockResolvedValueOnce(mockPrevious as unknown as Notifications.NotificationRequest[])
     .mockResolvedValueOnce([]);
-  await replaceScheduledNotifications([]);
+  await replaceScheduledNotifications("card", []);
   expect(cancel).toHaveBeenCalledTimes(2);
   expect(cancel).toHaveBeenCalledWith("masked");
   expect(cancel).toHaveBeenCalledWith("old");
   expect(schedule).toHaveBeenCalledTimes(2);
   expect(schedule).toHaveBeenNthCalledWith(1, {
-    content: { title: message.title, body: message.body },
+    content: { title: message.title, body: message.body, data: { kind: "card" } },
     trigger: expect.objectContaining({ date: message.date }),
   });
   expect(cancel.mock.invocationCallOrder[0]).toBeGreaterThan(schedule.mock.invocationCallOrder[1]);
@@ -54,11 +60,32 @@ it("migrates legacy alerts at the original time before cancelling identifying co
 
 it("rolls back partial schedules without deleting existing reminders and permits a retry", async () => {
   schedule.mockResolvedValueOnce("partial").mockRejectedValueOnce(new Error("unavailable"));
-  await expect(replaceScheduledNotifications([message, message])).rejects.toThrow("unavailable");
+  await expect(replaceScheduledNotifications("card", [message, message])).rejects.toThrow(
+    "unavailable",
+  );
   expect(cancel.mock.calls).toEqual([["partial"]]);
   expect(Notifications.cancelAllScheduledNotificationsAsync).not.toHaveBeenCalled();
-  await replaceScheduledNotifications([message, message]);
+  await replaceScheduledNotifications("card", [message, message]);
   expect(schedule).toHaveBeenCalledTimes(4);
   expect(cancel).toHaveBeenCalledWith("old");
   expect(cancel.mock.invocationCallOrder[1]).toBeGreaterThan(schedule.mock.invocationCallOrder[3]);
+});
+
+it("replaces shared bill reminders without removing card reminders", async () => {
+  jest.mocked(Notifications.getAllScheduledNotificationsAsync).mockResolvedValueOnce([
+    { identifier: "card", content: { data: { kind: "card" } } },
+    { identifier: "shared", content: { data: { kind: "shared" } } },
+    { identifier: "untagged", content: {} },
+  ] as unknown as Notifications.NotificationRequest[]);
+  await replaceScheduledNotifications("shared", []);
+  expect(cancel.mock.calls).toEqual([["shared"]]);
+});
+
+it("shows one permission prompt to callers that ask together", async () => {
+  const answers = await Promise.all([
+    ensureNotificationPermission(),
+    ensureNotificationPermission(),
+  ]);
+  expect(answers).toEqual([true, true]);
+  expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
 });

@@ -5,6 +5,7 @@ import { Notice } from "@/components/ui/notice";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import { useSaveEntry } from "@/features/split/expenses/hooks/use-save-entry";
 import { setExpenseDeleted } from "@/features/split/expenses/services/expenses.service";
+import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
 import { ExpenseHeading } from "./expense-heading";
 import type { SavedExpenseView } from "./saved-expense";
 import { SavedExpenseSummary } from "./saved-expense-summary";
@@ -40,7 +41,11 @@ export function ExpenseDelete({ entry, userId }: ExpenseDeleteProps) {
       <TrashBadge
         title={messages.removeTitle}
         accent={messages.removeAccent}
-        hint={messages.deleteHint}
+        hint={
+          entry.split_recurring
+            ? messages.deleteHint + " " + RECURRING_MESSAGES.deleteHint
+            : messages.deleteHint
+        }
       />
       <SavedExpenseSummary entry={entry} userId={userId} />
       <Button

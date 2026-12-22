@@ -22,8 +22,14 @@ export type LocalNotification = {
   date: Date;
 };
 
+/** Each kind is replaced on its own, so one list never removes the other's reminders. */
+export type ReminderKind = "card" | "shared";
+
 /** What is scheduled right now, so unchanged lists aren't rescheduled. */
-let scheduledKey: string | null = null;
+const scheduledKeys = new Map<ReminderKind, string>();
+
+/** Lets two callers share one permission prompt. */
+let permissionRequest: Promise<boolean> | null = null;
 
 /** Runs schedule changes one at a time, so two syncs can't interleave and duplicate. */
 let queue: Promise<void> = Promise.resolve();
@@ -62,7 +68,14 @@ async function ensureReminderChannel(): Promise<void> {
  * True when notifications are allowed. Asks the user only while Android still
  * lets us ask; never nags after a final "Don't allow".
  */
-export async function ensureNotificationPermission(): Promise<boolean> {
+export function ensureNotificationPermission(): Promise<boolean> {
+  permissionRequest ??= requestPermission().finally(() => {
+    permissionRequest = null;
+  });
+  return permissionRequest;
+}
+
+async function requestPermission(): Promise<boolean> {
   // Android 13+ needs a channel before it shows the permission prompt.
   await ensureReminderChannel();
   const current = await getPermissionsAsync();
@@ -75,23 +88,35 @@ export async function ensureNotificationPermission(): Promise<boolean> {
   return (await requestPermissionsAsync()).granted;
 }
 
-/** Replaces every scheduled notification with `notifications` (no-op if unchanged). */
-export function replaceScheduledNotifications(notifications: LocalNotification[]): Promise<void> {
-  return enqueue(() => replaceNow(notifications));
+/** Replaces every scheduled notification of this kind (no-op if unchanged). */
+export function replaceScheduledNotifications(
+  kind: ReminderKind,
+  notifications: LocalNotification[],
+): Promise<void> {
+  return enqueue(() => replaceNow(kind, notifications));
 }
 
-async function replaceNow(notifications: LocalNotification[]): Promise<void> {
+async function replaceNow(kind: ReminderKind, notifications: LocalNotification[]): Promise<void> {
   const key = JSON.stringify(
     notifications.map((item) => [item.date.getTime(), item.title, item.body]),
   );
-  if (key === scheduledKey) {
+  if (key === scheduledKeys.get(kind)) {
     return;
   }
 
-  const previous = await getAllScheduledNotificationsAsync();
-  scheduledKey = null;
-  await swapReminders(previous, notifications);
-  scheduledKey = key;
+  const scheduled = await getAllScheduledNotificationsAsync();
+  scheduledKeys.delete(kind);
+  await swapReminders(
+    scheduled.filter((request) => reminderKind(request) === kind),
+    kind,
+    notifications,
+  );
+  scheduledKeys.set(kind, key);
+}
+
+// Reminders from before shared bills have no kind and belong to cards.
+function reminderKind({ content }: NotificationRequest): ReminderKind {
+  return content.data?.kind === "shared" ? "shared" : "card";
 }
 
 // Expo's Android scheduler returns an absolute date as "value" in the native bundle.
@@ -117,16 +142,20 @@ async function migrateReminders(title: string) {
     legacy.push(request);
     replacements.push({ date, title, body: content.body ?? "" });
   }
-  if (legacy.length) await swapReminders(legacy, replacements);
+  if (legacy.length) await swapReminders(legacy, "card", replacements);
 }
 
-async function swapReminders(previous: NotificationRequest[], notifications: LocalNotification[]) {
+async function swapReminders(
+  previous: NotificationRequest[],
+  kind: ReminderKind,
+  notifications: LocalNotification[],
+) {
   const added: string[] = [];
   try {
     if (notifications.length) await ensureReminderChannel();
     for (const item of notifications) {
       const id = await scheduleNotificationAsync({
-        content: { title: item.title, body: item.body },
+        content: { title: item.title, body: item.body, data: { kind } },
         trigger: {
           type: SchedulableTriggerInputTypes.DATE,
           date: item.date,
@@ -161,7 +190,7 @@ export async function scheduleTestNotification(
 /** Cancels every scheduled notification (e.g. on sign-out). */
 export function cancelScheduledNotifications(): Promise<void> {
   return enqueue(async () => {
-    scheduledKey = null;
+    scheduledKeys.clear();
     await cancelAllScheduledNotificationsAsync();
   });
 }

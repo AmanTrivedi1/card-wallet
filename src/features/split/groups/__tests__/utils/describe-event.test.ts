@@ -25,6 +25,12 @@ it("does not mistake deleted accounts for the current user", () => {
   expect(describeEvent(anonymous)).toBe("Former member removed Former member");
 });
 
+it("names nobody for a bill the server added", () => {
+  expect(describeEvent({ ...event, event_type: "bill_added", actor_id: null }, "a")).toBe(
+    "Repeating expense added",
+  );
+});
+
 it("never reveals who declined an invitation", () => {
   expect(describeEvent({ ...event, event_type: "declined" }, "c")).not.toContain("Asha");
 });

@@ -58,6 +58,9 @@ export const GROUP_MESSAGES = {
     member_removed: "removed",
     group_deleted: "deleted the group",
     group_restored: "restored the group",
+    repeat_set: "set an expense to repeat",
+    repeat_stopped: "stopped a repeating expense",
+    bill_added: "Repeating expense added",
   },
   rejections: {
     changed: "This group changed. Check the latest balances and try again.",

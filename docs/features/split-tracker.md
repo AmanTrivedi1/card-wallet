@@ -2,11 +2,24 @@
 
 [Implementation plan](./split-impleentation.md) · [Splitwise rules](./split-impleentation.md#splitwise-rules) · [Build sequence](./split-impleentation.md#build-sequence) · [Verification requirements](./split-impleentation.md#verification)
 
-**Phase 9 is implemented and its migration is live.** The main flows passed on an emulator with one account. Its two-account check and those of Phase 8 are pending.
+**Phase 11 is implemented and its migration is live.** The app flows passed on an emulator with one account. The two-account checks of Phases 8, 9 and 11 are pending.
 
 **Product rule** — Split follows Splitwise. Check the [Splitwise rules](./split-impleentation.md#splitwise-rules) before starting any phase.
 
-**Next step** — Run the open checks of Phases 8 and 9.
+**Next step** — Run the open checks of Phases 8, 9 and 11.
+
+## Phase 11 — Recurring bills
+
+- [x] **11.1** Choose Repeat when adding or editing an expense or IOU: every week, 2 weeks, month or year. Expense details show how often it repeats and the next date. A purchase started from a card statement can repeat only after it is saved, from Edit.
+- [x] **11.2** An hourly database job copies the latest expense on its date and shows it in Activity as “Repeating expense added”. Upcoming bills never change today’s balance. An expense dated in the past starts from its next date after today.
+- [x] Editing the latest expense changes the later ones. Earlier ones stay as they were, and their repeat cannot be changed. Setting it to not repeat, or deleting the latest expense, stops it.
+- [x] The repeat stops when someone on the bill leaves or deletes their account. A deleted group adds nothing, and restoring it does not add the missed bills.
+- [x] **11.3** The Bills tab lists shared bills with the next date and amount. People on a bill get a notification at 10:00 the day before, without its name or amount. Card reminders are kept apart.
+- [x] Reviewed designs 05, 76, 77 and 78. Daily, custom intervals, pause, skip and end date are left out to match Splitwise.
+- [x] The migration ran on a disposable in-memory PostgreSQL with a stand-in for the scheduler. Verified short months, leap years, retries, repeated and late runs, edits, stopping, deletion, leaving, account deletion and denied access.
+- [x] Emulator checks with one account on the live database. Verified adding a monthly bill, its next date, changing it to weekly, stopping it, turning it on again, deleting, restoring, the Bills list and reminders set for 10:00 the day before.
+- [ ] On the live database, check the job adds a bill on its date.
+- [ ] On two accounts, check both see the new bill and get the reminder.
 
 ## Phase 9 — Card purchases
 
@@ -189,7 +202,7 @@ Before enabling invitations, replace private-owner deletion with retention rules
 | 07    | Record and verify settlements                           | In progress |
 | 08    | Edit, refund, restore, comment and manage groups        | In progress |
 | 09    | Share a purchase from a private statement               | In progress |
-| 11    | Recurring expenses and reminders                        | Planned     |
+| 11    | Recurring expenses and reminders                        | In progress |
 | 12    | Foreign currency display and conversion                 | Planned     |
 | 13    | Search and charts                                       | Planned     |
 | 14    | Preferences, permissions and notifications              | Planned     |

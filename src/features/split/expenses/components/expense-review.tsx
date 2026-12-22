@@ -8,6 +8,7 @@ import { Notice } from "@/components/ui/notice";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import type { ExpenseDraft, Member } from "@/features/split/expenses/expenses.types";
 import { formatAmount } from "@/features/split/expenses/utils/payments";
+import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
 import { useTheme } from "@/theme/use-theme";
 import { ExpenseHeading } from "./expense-heading";
 import { ExpenseRow } from "./expense-row";
@@ -98,6 +99,7 @@ export function ExpenseReview({
       <Text className="font-body text-sm text-muted-foreground">
         {ledgerName} · {messages.categories[draft.category]} ·{" "}
         {iou ? messages.iou : messages.labels[draft.method]}
+        {draft.repeat ? " · " + RECURRING_MESSAGES.frequencies[draft.repeat] : null}
       </Text>
       {draft.note ? <Text className="font-body text-md text-foreground">{draft.note}</Text> : null}
       <FieldLabel label={iou ? messages.lender : messages.payers} />

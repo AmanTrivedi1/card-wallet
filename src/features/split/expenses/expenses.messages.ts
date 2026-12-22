@@ -83,6 +83,7 @@ export const EXPENSE_MESSAGES = {
     outdated: "This expense changed. Check the latest version and try again.",
     duplicate: "You already shared this purchase. Open it from your card purchases.",
     locked: "This expense has a refund. Delete the refund first.",
+    superseded: "A newer bill repeats this expense. Change the repeat there.",
     departed: "Someone on this expense left the group. Invite them back to change it.",
     invalid: "Check the date, payments and split amounts.",
     unavailable: "This group or friendship is unavailable.",
@@ -121,6 +122,9 @@ export const EXPENSE_MESSAGES = {
     expense_deleted: "deleted this",
     expense_restored: "restored this",
     refund_added: "recorded this refund",
+    repeat_set: "set this to repeat",
+    repeat_stopped: "stopped the repeat",
+    bill_added: "Added automatically",
   },
   changed: {
     title: "Description",

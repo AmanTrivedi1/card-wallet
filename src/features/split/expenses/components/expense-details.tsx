@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Undo2 } from "lucide-react-native";
+import { Repeat, Undo2 } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
@@ -9,6 +9,8 @@ import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses
 import { useRefunds } from "@/features/split/expenses/hooks/use-expenses";
 import { formatAmount } from "@/features/split/expenses/utils/payments";
 import { refundableShares } from "@/features/split/expenses/utils/refunds";
+import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
+import { formatBillDate } from "@/features/split/recurring/utils/bill-dates";
 import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
 import { ExpenseHeading } from "./expense-heading";
 import { ExpenseLinks } from "./expense-links";
@@ -34,7 +36,11 @@ export function ExpenseDetails({
 }: ExpenseDetailsProps) {
   const isRefund = entry.type === "refund";
   const refunds = useRefunds(entry.type === "purchase" ? entry.id : undefined);
-  const { split_expense_payers: payments, split_expense_shares: shares } = entry;
+  const {
+    split_expense_payers: payments,
+    split_expense_shares: shares,
+    split_recurring: repeat,
+  } = entry;
   const { kind, archived_at: deletedGroupAt } = entry.split_ledgers;
   const isOpen = !deletedGroupAt && (kind === "group" || members.length === 2);
   const canChange = isOpen && !hasDeparted;
@@ -92,6 +98,15 @@ export function ExpenseDetails({
         {messages.categories[entry.category]} · {entry.type === "iou" ? messages.iou : method}
       </Text>
       {entry.note ? <Text className="font-body text-md text-foreground">{entry.note}</Text> : null}
+      {repeat && (
+        <View className="rounded-xl border border-border bg-card px-4">
+          <ExpenseRow
+            icon={Repeat}
+            title={RECURRING_MESSAGES.frequencies[repeat.frequency]}
+            detail={RECURRING_MESSAGES.nextOn(formatBillDate(repeat.next_on))}
+          />
+        </View>
+      )}
       <FieldLabel label={LABELS[entry.type].payers} />
       <View className="rounded-xl border border-border bg-card px-4">
         {payments.map((item) => (

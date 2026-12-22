@@ -488,7 +488,7 @@ src/
 │   ├── bills/
 │   │   ├── __tests__/                # Bill schedule and reminders
 │   │   ├── components/               # Bill rows, reminder note and upcoming bill banner
-│   │   ├── hooks/                    # useBills and useBillReminderSync
+│   │   ├── hooks/                    # useBills, useBillReminderSync and the shared useReminderSync
 │   │   ├── bills.constants.ts        # Reminder scheduling limits
 │   │   ├── bills.messages.ts         # Bills screen and reminder copy
 │   │   ├── bill-reminders.ts         # Local notification planning
@@ -508,6 +508,7 @@ src/
 │   ├── split/invitations/            # Scoped inbox, sharing, review and membership
 │   ├── split/friends/                # Friend expenses, balances by group and invitation blocking
 │   ├── split/expenses/               # INR allocations, defaults, IOUs, edits, refunds, comments and edit history
+│   ├── split/recurring/              # Repeat choice, shared bill list and its reminders
 │   ├── split/settlements/            # Repayment review, reminders, receipts and reversals
 │   ├── split/shared/                 # Unlocked user, cancellable requests and parts used by group and friend screens
 │   ├── statements/
@@ -945,6 +946,12 @@ Due days beyond the end of a short month fall on its last day. Alerts
 use 10:00 local time on the due date minus the selected lead time.
 `useBillReminderSync` runs in the signed-in layout, so the Bills tab does
 not need to be open.
+
+Shared bills are repeating Split expenses. They have their own list in the Bills
+tab and their own reminders, one day before. Each scheduled notification carries
+its kind, `card` or `shared`, so replacing one list keeps the other. The app only
+reads `split_recurring`. An hourly `pg_cron` job runs
+`split_private.add_due_bills()`, which adds each due expense once.
 
 ## 6.5 Importing a statement PDF
 

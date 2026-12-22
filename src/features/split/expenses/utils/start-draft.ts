@@ -1,4 +1,8 @@
-import type { Expense, ExpenseFormValues } from "@/features/split/expenses/expenses.schemas";
+import type {
+  Expense,
+  ExpenseFormValues,
+  Frequency,
+} from "@/features/split/expenses/expenses.schemas";
 import type {
   Category,
   ExpenseDraft,
@@ -21,6 +25,7 @@ export type DraftStart = {
   rule: SplitRule;
   requiresReview: boolean;
   source?: string;
+  repeat: Frequency | null;
 };
 
 export function startNewDraft(
@@ -40,6 +45,7 @@ export function startNewDraft(
     rule: defaultRule ?? EQUAL_SPLIT,
     requiresReview: !!defaultRule && needsReview(defaultRule, participantIds),
     source: purchase?.source,
+    repeat: null,
   };
 }
 
@@ -79,5 +85,6 @@ export function startEditDraft(expense: Expense, members: Member[], userId: stri
     lender: firstPayer,
     rule: { method, values },
     requiresReview: participantIds.length !== shares.length || payerIds.length !== payments.length,
+    repeat: expense.split_recurring?.frequency ?? null,
   };
 }

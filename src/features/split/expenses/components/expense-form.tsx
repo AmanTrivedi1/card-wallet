@@ -16,6 +16,8 @@ import {
 } from "@/features/split/expenses/hooks/use-expense-draft";
 import { useRefunds } from "@/features/split/expenses/hooks/use-expenses";
 import { TripDateField } from "@/features/split/groups/components/trip-date-field";
+import { RepeatField } from "@/features/split/recurring/components/repeat-field";
+import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
 import { CategoryPicker } from "./category-picker";
 import { ExpenseConflict } from "./expense-conflict";
 import { ExpenseHeading } from "./expense-heading";
@@ -198,6 +200,17 @@ export function ExpenseForm(props: ExpenseFormProps) {
       <FormField control={control} name="date" label={messages.date}>
         {(input) => <TripDateField input={input} label={messages.date} disabled={isSubmitting} />}
       </FormField>
+      {!props.purchase && (
+        <View className="gap-2">
+          <FieldLabel label={RECURRING_MESSAGES.repeat} />
+          <RepeatField value={draft.repeat} disabled={isSubmitting} onChange={draft.chooseRepeat} />
+          {original?.split_recurring && (
+            <Text className="font-body text-sm text-muted-foreground">
+              {RECURRING_MESSAGES.futureOnly}
+            </Text>
+          )}
+        </View>
+      )}
       <FormField control={control} name="note" label={messages.note}>
         {(input) => (
           <Input

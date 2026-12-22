@@ -1,0 +1,36 @@
+import { Repeat } from "lucide-react-native";
+import { Text } from "react-native";
+import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
+import { formatAmount } from "@/features/split/expenses/utils/payments";
+import { RECURRING_MESSAGES as messages } from "@/features/split/recurring/recurring.messages";
+import type { RecurringBill } from "@/features/split/recurring/recurring.schemas";
+import { formatBillDate } from "@/features/split/recurring/utils/bill-dates";
+import { CompactRow } from "@/features/split/shared/compact-row";
+import { useTheme } from "@/theme/use-theme";
+
+export type RecurringBillRowProps = {
+  bill: RecurringBill;
+  hasDivider: boolean;
+  onPress: () => void;
+};
+
+export function RecurringBillRow({ bill, hasDivider, onPress }: RecurringBillRowProps) {
+  const { colors } = useTheme();
+  const { split_expenses: entry, split_ledgers: ledger } = bill;
+  const Icon = CATEGORIES.find((item) => item.key === entry.category)?.icon ?? Repeat;
+  const details = [formatBillDate(bill.next_on), messages.frequencies[bill.frequency]];
+  if (ledger.kind === "group") details.push(ledger.name);
+  return (
+    <CompactRow
+      badge={<Icon color={colors.accent} size={18} />}
+      title={entry.title}
+      detail={details.join(" · ")}
+      hasDivider={hasDivider}
+      onPress={onPress}
+    >
+      <Text className="font-body-semibold text-md text-foreground">
+        {formatAmount(entry.total_minor)}
+      </Text>
+    </CompactRow>
+  );
+}

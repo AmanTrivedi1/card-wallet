@@ -24,6 +24,7 @@ export type DefaultDraft = {
   currency: "INR";
   shares: Share[];
   source?: never;
+  repeat?: never;
 };
 export type Entry = ExpenseDraft | DefaultDraft;
 
@@ -45,7 +46,7 @@ export async function fetchExpense(id: string, signal: AbortSignal) {
     supabase
       .from("split_expenses")
       .select(
-        "id,ledger_id,title,category,note,currency,occurred_on,total_minor,method,type,revision,deleted_at,original_expense_id,split_expense_payers(id,member_id,amount_minor),split_expense_shares(id,member_id,amount_minor,allocation_input),split_ledgers(name,kind,archived_at)",
+        "id,ledger_id,title,category,note,currency,occurred_on,total_minor,method,type,revision,deleted_at,original_expense_id,split_recurring(frequency,next_on),split_expense_payers(id,member_id,amount_minor),split_expense_shares(id,member_id,amount_minor,allocation_input),split_ledgers(name,kind,archived_at)",
       )
       .eq("id", id)
       .abortSignal(s)
@@ -91,14 +92,16 @@ export async function fetchExpenseHistory(
 /**
  * `outdated` means the expense itself changed. `locked` means a related entry blocks it.
  * `duplicate` means the card purchase is already shared.
+ * `superseded` means a newer bill of the same series carries the repeat.
  */
-export type ExpenseRejection = Rejection | "outdated" | "locked" | "duplicate";
+export type ExpenseRejection = Rejection | "outdated" | "locked" | "duplicate" | "superseded";
 export type SaveResult = { ok: true; id: string } | { ok: false; error: ExpenseRejection };
 
 function toExpenseRejection(code: string | undefined): ExpenseRejection | null {
   if (code === "PT412") return "outdated";
   if (code === "PT422") return "duplicate";
   if (code === "PT423") return "locked";
+  if (code === "PT425") return "superseded";
   return toRejection(code);
 }
 
@@ -115,7 +118,7 @@ export async function saveExpense(
   entry: Entry,
   signal: AbortSignal,
 ): Promise<SaveResult> {
-  const { ledgerId, revision, source, ...payload } = entry;
+  const { ledgerId, revision, source, repeat, ...payload } = entry;
   const values = {
     p_user: userId,
     p_request: requestId,
@@ -123,12 +126,13 @@ export async function saveExpense(
     p_revision: revision,
     p_data: payload,
   };
-  const { data, error } = await request(signal, (s) =>
-    (source
-      ? supabase.rpc("save_split_purchase", { ...values, p_source: source })
-      : supabase.rpc("save_split_expense", values)
-    ).abortSignal(s),
-  );
+  const { data, error } = await request(signal, (s) => {
+    if (source)
+      return supabase.rpc("save_split_purchase", { ...values, p_source: source }).abortSignal(s);
+    if (repeat !== undefined)
+      return supabase.rpc("save_split_bill", { ...values, p_repeat: repeat }).abortSignal(s);
+    return supabase.rpc("save_split_expense", values).abortSignal(s);
+  });
   if (error) return refuse(error.code);
   return { ok: true, id: z.uuid().parse(data) };
 }
