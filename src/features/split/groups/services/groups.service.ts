@@ -11,24 +11,26 @@ import { request } from "@/features/split/shared/request";
 import { supabase } from "@/lib/supabase";
 
 const GROUP_FIELDS =
-  "id, creator_id, name, group_type, default_currency, start_date, end_date, revision, split_members!inner(user_id)";
+  "id, archived_at, name, group_type, default_currency, start_date, end_date, revision, split_members!inner(user_id)";
 
 function visibleGroups(userId: string) {
   return supabase
     .from("split_ledgers")
     .select(GROUP_FIELDS)
     .eq("split_members.user_id", userId)
-    .eq("kind", "group")
-    .is("archived_at", null);
+    .eq("kind", "group");
 }
 
 export async function fetchGroups(
   userId: string,
+  isDeleted: boolean,
   cursor: string | null,
   limit: number,
   signal: AbortSignal,
 ) {
   const query = visibleGroups(userId).order("id").limit(limit);
+  if (isDeleted) query.not("archived_at", "is", null);
+  else query.is("archived_at", null);
   if (cursor) query.gt("id", cursor);
   const { data, error } = await request(signal, (s) => query.abortSignal(s));
   if (error) throw new Error("Group list unavailable");
@@ -79,7 +81,7 @@ export async function fetchActivity(
   const query = supabase
     .from("split_activity")
     .select(
-      "id, actor_id, actor_alias, expense_id, settlement_id, event_type, created_at, revision, split_expenses(title,total_minor,type), split_ledgers!inner(name,split_members!inner(user_id))",
+      "id, actor_id, actor_alias, expense_id, settlement_id, subject_id, subject_alias, event_type, created_at, revision, split_expenses(title,total_minor,type), split_ledgers!inner(name,split_members!inner(user_id))",
     )
     .eq("split_ledgers.split_members.user_id", userId)
     .limit(limit);

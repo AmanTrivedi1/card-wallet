@@ -26,6 +26,7 @@ export const BALANCE_MESSAGES = {
   apply: "Use simplified debts",
   restore: "Use original debts",
   keep: "Keep current suggestions",
+  departed: "Someone who left is part of the original debts. Invite them back to switch.",
   details: "Show details",
   hide: "Hide details",
   direct: "Outside groups",

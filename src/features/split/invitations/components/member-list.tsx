@@ -1,13 +1,16 @@
-import { ActivityIndicator, Text, View } from "react-native";
+import { ChevronRight } from "lucide-react-native";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
 import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
+import { useTheme } from "@/theme/use-theme";
 
-export type MemberListProps = { groupId: string };
-export function MemberList({ groupId }: MemberListProps) {
+export type MemberListProps = { groupId: string; onSelect: (memberId: string) => void };
+export function MemberList({ groupId, onSelect }: MemberListProps) {
+  const { colors } = useTheme();
   const user = useSplitUser();
   const query = useMembers(groupId);
   return (
@@ -21,9 +24,12 @@ export function MemberList({ groupId }: MemberListProps) {
         </>
       )}
       {query.data?.map((member) => (
-        <View
+        <Pressable
           key={member.user_id}
-          className="flex-row items-center gap-3 rounded-xl border border-border bg-card p-4"
+          accessibilityRole={member.user_id === user?.id ? "text" : "button"}
+          disabled={member.user_id === user?.id}
+          className="flex-row items-center gap-3 rounded-xl border border-border bg-card p-4 active:opacity-70"
+          onPress={() => onSelect(member.user_id)}
         >
           <View className="size-10 items-center justify-center rounded-full bg-accent/10">
             <Text className="font-body-semibold text-accent">
@@ -33,10 +39,8 @@ export function MemberList({ groupId }: MemberListProps) {
           <Text className="flex-1 font-body-semibold text-md text-foreground">
             {member.user_id === user?.id ? messages.you : member.display_alias}
           </Text>
-          <Text className="font-body text-sm text-accent">
-            {member.role === "owner" ? messages.owner : messages.member}
-          </Text>
-        </View>
+          {member.user_id !== user?.id && <ChevronRight color={colors.mutedForeground} size={18} />}
+        </Pressable>
       ))}
     </View>
   );

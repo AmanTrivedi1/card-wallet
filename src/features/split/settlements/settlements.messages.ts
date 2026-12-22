@@ -21,6 +21,7 @@ export const SETTLEMENT_MESSAGES = {
     changed: "This balance changed. Go back and review it before recording a payment.",
     invalid: "This payment wasn’t accepted. Check the amount and try again.",
     unavailable: "You no longer have access to this balance.",
+    departed: "Someone on this payment left the group. Invite them back to reverse it.",
   },
   amount: "Paid amount",
   partial: "Full or partial payment",

@@ -37,7 +37,7 @@ export function ExpenseHistory({ entry, userId }: ExpenseHistoryProps) {
         <View key={day.key} className="gap-3">
           <FieldLabel label={day.label} />
           <View className="rounded-xl border border-border bg-card px-4">
-            {day.events.map((event, index) => (
+            {day.items.map((event, index) => (
               <ExpenseHistoryRow
                 key={event.id}
                 event={event}

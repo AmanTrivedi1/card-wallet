@@ -6,12 +6,13 @@ import type { Expense } from "@/features/split/expenses/expenses.schemas";
 import type { Member } from "@/features/split/expenses/expenses.types";
 import { useExpense } from "@/features/split/expenses/hooks/use-expenses";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
+import { useAllMembers } from "@/features/split/invitations/hooks/use-invitations";
 
 export type SavedExpenseView = {
   entry: Expense;
   userId: string;
   members: Member[];
+  hasDeparted: boolean;
   nameOf: (memberId: string | null) => string;
   isStale: boolean;
   retry: () => void;
@@ -25,7 +26,7 @@ export type SavedExpenseProps = {
 export function SavedExpense({ id, userId, children }: SavedExpenseProps) {
   const query = useExpense(id);
   const entry = query.data;
-  const people = useMembers(entry?.ledger_id);
+  const people = useAllMembers(entry?.ledger_id);
   function retry() {
     void query.refetch();
     if (entry) void people.refetch();
@@ -45,16 +46,21 @@ export function SavedExpense({ id, userId, children }: SavedExpenseProps) {
         <Button title={messages.retry} onPress={retry} />
       </StatusScreen>
     );
-  const members = people.data.map((member) => ({
+  const everyone = people.data.map((member) => ({
     id: member.user_id,
     name: member.user_id === userId ? messages.you : member.display_alias,
+    hasLeft: member.status === "left",
   }));
+  const participantIds = [...entry.split_expense_payers, ...entry.split_expense_shares].map(
+    (item) => item.member_id,
+  );
   return children({
     entry,
     userId,
-    members,
+    members: everyone.filter((member) => !member.hasLeft),
+    hasDeparted: everyone.some((member) => member.hasLeft && participantIds.includes(member.id)),
     nameOf: (memberId) =>
-      members.find((member) => member.id === memberId)?.name ?? GROUP_MESSAGES.formerMember,
+      everyone.find((member) => member.id === memberId)?.name ?? GROUP_MESSAGES.formerMember,
     isStale: query.isError || people.isError,
     retry,
   });

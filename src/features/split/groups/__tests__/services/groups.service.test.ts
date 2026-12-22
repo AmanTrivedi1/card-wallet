@@ -13,7 +13,7 @@ function respond(data: unknown, error: { code: string } | null) {
 
 it("submits an edit against the revision originally opened", async () => {
   respond(id, null);
-  const original = { ...input, id, creatorId: "owner", revision: 3 };
+  const original = { ...input, id, isDeleted: false, revision: 3 };
   await expect(saveGroup("owner", "request", input, original, signal)).resolves.toEqual({
     ok: true,
     id,

@@ -54,6 +54,7 @@ export async function setSimplification(
       .abortSignal(s),
   );
   if (error?.code === "PT409") return "conflict";
+  if (error?.code === "PT424") return "departed";
   if (error) throw new Error("Save failed");
   return "saved";
 }

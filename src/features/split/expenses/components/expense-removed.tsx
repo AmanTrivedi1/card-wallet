@@ -12,7 +12,6 @@ import { TrashBadge } from "./trash-badge";
 
 export type ExpenseRemovedProps = Pick<SavedExpenseView, "entry" | "userId">;
 
-/** A deleted entry. After a restore the live refresh replaces this with the details. */
 export function ExpenseRemoved({ entry, userId }: ExpenseRemovedProps) {
   const { save, saving, error, rejection } = useSaveEntry(setExpenseDeleted);
   usePreventRemove(saving);
@@ -22,16 +21,31 @@ export function ExpenseRemoved({ entry, userId }: ExpenseRemovedProps) {
     <FormScreen
       sensitive
       contentClassName="gap-4"
-      action={{
-        title: messages.restore,
-        loading: saving,
-        onPress: () => void save({ expenseId: entry.id, revision: entry.revision, deleted: false }),
-      }}
+      action={
+        entry.split_ledgers.archived_at
+          ? undefined
+          : {
+              title: messages.restore,
+              loading: saving,
+              onPress: () =>
+                void save({ expenseId: entry.id, revision: entry.revision, deleted: false }),
+            }
+      }
       actionHint={issue ? <Notice message={issue} /> : null}
     >
       <ExpenseHeading title={messages.removedTitle} accent={subject} />
       <TrashBadge title={subject + " "} accent={messages.removed} hint={messages.restoreHint} />
       <SavedExpenseSummary entry={entry} userId={userId} />
+      <Button
+        variant="link"
+        title={messages.comments}
+        onPress={() =>
+          router.navigate({
+            pathname: "/split/expenses/comments/[expenseId]",
+            params: { expenseId: entry.id },
+          })
+        }
+      />
       <Button
         variant="link"
         title={messages.editHistory}

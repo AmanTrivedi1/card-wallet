@@ -27,6 +27,16 @@ function verifyDebts(ledger: Ledger, debts: Debt[]) {
   }
 }
 
+/** Matches the server rule for leaving: zero balance, and no single debt unless simplified. */
+export function isMemberSettled(rows: Breakdown[], memberId: string) {
+  return rows.every(({ ledger }) => {
+    const net = ledger.members.find((member) => member.id === memberId)?.net ?? 0;
+    if (net !== 0) return false;
+    if (ledger.simplify_debts || !ledger.available) return true;
+    return !ledger.debts.some(({ from, to }) => from === memberId || to === memberId);
+  });
+}
+
 export function summarize(rows: Breakdown[]) {
   const totals = new Map<string, Total>();
   for (const { ledger, amount } of rows) {

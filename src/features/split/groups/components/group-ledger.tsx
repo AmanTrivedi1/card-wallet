@@ -12,7 +12,7 @@ import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messa
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { useGroupExpenses } from "@/features/split/groups/hooks/use-groups";
 import { InviteSheet } from "@/features/split/invitations/components/invite-sheet";
-import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
+import { useAllMembers } from "@/features/split/invitations/hooks/use-invitations";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { useTheme } from "@/theme/use-theme";
 import { GroupActivity } from "./group-activity";
@@ -32,7 +32,7 @@ export type GroupLedgerProps = { group: Group };
 export function GroupLedger({ group }: GroupLedgerProps) {
   const { colors } = useTheme();
   const user = useSplitUser();
-  const members = useMembers(group.id);
+  const members = useAllMembers(group.id);
   const query = useGroupExpenses(group.id);
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const [filters, setFilters] = useState(false);
@@ -51,7 +51,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
     <>
       <LedgerHeader
         group={group}
-        count={members.data?.length}
+        count={members.data?.filter((member) => member.status === "active").length}
         onMembers={() => setSheet("members")}
         onSettings={() => setSheet("settings")}
       />
@@ -146,16 +146,14 @@ export function GroupLedger({ group }: GroupLedgerProps) {
             ) : undefined
           }
         />
-        {group.creatorId && (
-          <Button
-            className="absolute right-4 bottom-4 h-12 rounded-full px-5 shadow-md"
-            icon={Plus}
-            title={EXPENSE_MESSAGES.add}
-            onPress={() =>
-              router.navigate({ pathname: "/split/expenses/new", params: { groupId: group.id } })
-            }
-          />
-        )}
+        <Button
+          className="absolute right-4 bottom-4 h-12 rounded-full px-5 shadow-md"
+          icon={Plus}
+          title={EXPENSE_MESSAGES.add}
+          onPress={() =>
+            router.navigate({ pathname: "/split/expenses/new", params: { groupId: group.id } })
+          }
+        />
       </View>
       {(sheet === "members" || sheet === "settings") && (
         <LedgerSettings

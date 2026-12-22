@@ -30,7 +30,7 @@ export async function fetchSettings(ledgerId: string, signal: AbortSignal) {
   const { data, error } = await request(signal, (s) =>
     supabase
       .from("split_ledgers")
-      .select("revision,kind,creator_id,default_split")
+      .select("revision,kind,default_split")
       .eq("id", ledgerId)
       .is("archived_at", null)
       .abortSignal(s)
@@ -44,7 +44,7 @@ export async function fetchExpense(id: string, signal: AbortSignal) {
     supabase
       .from("split_expenses")
       .select(
-        "id,ledger_id,title,category,note,currency,occurred_on,total_minor,method,type,revision,deleted_at,original_expense_id,split_expense_payers(id,member_id,amount_minor),split_expense_shares(id,member_id,amount_minor,allocation_input),split_ledgers(name,kind,creator_id)",
+        "id,ledger_id,title,category,note,currency,occurred_on,total_minor,method,type,revision,deleted_at,original_expense_id,split_expense_payers(id,member_id,amount_minor),split_expense_shares(id,member_id,amount_minor,allocation_input),split_ledgers(name,kind,archived_at)",
       )
       .eq("id", id)
       .abortSignal(s)
@@ -78,6 +78,7 @@ export async function fetchExpenseHistory(
     .from("split_activity")
     .select("id,actor_id,actor_alias,event_type,revision,created_at,changes")
     .eq("expense_id", expenseId)
+    .in("event_type", historyEvent.shape.event_type.options)
     .order("revision", { ascending: false })
     .limit(limit);
   if (before) query.lt("revision", before);
@@ -96,7 +97,8 @@ function toExpenseRejection(code: string | undefined): ExpenseRejection | null {
   return toRejection(code);
 }
 
-function refuse(code: string | undefined): SaveResult {
+/** Turn a database refusal into a reason. Anything else leaves the outcome unknown. */
+export function refuse(code: string | undefined): SaveResult {
   const error = toExpenseRejection(code);
   if (!error) throw new Error("Save not confirmed");
   return { ok: false, error };

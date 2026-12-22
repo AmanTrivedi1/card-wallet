@@ -10,6 +10,7 @@ import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { entryTitle, formatAmount } from "@/features/split/expenses/utils/payments";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
+import { describeEvent } from "@/features/split/groups/utils/describe-event";
 import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
 
 export type GroupActivityProps = { groupId?: string; empty?: ReactNode };
@@ -46,11 +47,7 @@ export function GroupActivity({ groupId, empty }: GroupActivityProps) {
             </Text>
           )}
           <Text className="font-body text-sm text-foreground">
-            {event.event_type !== "declined" &&
-              (event.actor_id === user?.id
-                ? messages.you
-                : (event.actor_alias ?? messages.formerMember)) + " "}
-            {messages.events[event.event_type]}
+            {describeEvent(event, user?.id)}
           </Text>
           <Text className="font-body text-xs text-muted-foreground">
             {new Date(event.created_at).toLocaleString()}

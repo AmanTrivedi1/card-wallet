@@ -33,7 +33,6 @@ const category = z.enum([
 export const settings = z.object({
   revision: z.number().int().positive(),
   kind: z.enum(["group", "direct"]),
-  creator_id: z.uuid().nullable(),
   default_split: z
     .object({
       method: z.enum(["equal", "percent", "shares"]),
@@ -68,7 +67,7 @@ export const expense = z.object({
   split_ledgers: z.object({
     name: z.string(),
     kind: z.enum(["group", "direct"]),
-    creator_id: z.uuid().nullable(),
+    archived_at: z.string().nullable(),
   }),
 });
 export const refund = expense
@@ -105,6 +104,20 @@ export const historyEvent = z.object({
     .nullable(),
 });
 
+export const comment = z.object({
+  id: z.uuid(),
+  author_id: z.uuid().nullable(),
+  author_alias: z.string().nullable(),
+  body: z.string(),
+  created_at: z.iso.datetime({ offset: true }),
+});
+export const commentFormSchema = z.object({
+  body: z.string().trim().min(1, messages.emptyComment).max(500, messages.longComment),
+});
+
+export type Comment = z.infer<typeof comment>;
+export type CommentCursor = Pick<Comment, "id" | "created_at">;
+export type CommentFormValues = z.infer<typeof commentFormSchema>;
 export type Expense = z.infer<typeof expense>;
 export type Refund = z.infer<typeof refund>;
 export type EntryType = z.infer<typeof entryType>;

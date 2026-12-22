@@ -4,19 +4,18 @@ import { StatusScreen } from "@/components/ui/status-screen";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { useGroup } from "@/features/split/groups/hooks/use-groups";
-import { useSplitUser } from "@/features/split/shared/use-split-user";
 
 export type GroupLoaderProps = {
   groupId: string;
-  ownerOnly?: boolean;
+  /** Show a deleted group instead of treating it as unavailable. */
+  allowDeleted?: boolean;
   children: (group: Group) => ReactNode;
 };
 
-export function GroupLoader({ groupId, children, ownerOnly }: GroupLoaderProps) {
-  const user = useSplitUser();
+export function GroupLoader({ groupId, children, allowDeleted }: GroupLoaderProps) {
   const query = useGroup(groupId);
   if (query.isPending) return <StatusScreen loading message={messages.loading} />;
-  if (!query.data || (ownerOnly && query.data.creatorId !== user?.id))
+  if (!query.data || (query.data.isDeleted && !allowDeleted))
     return (
       <StatusScreen
         message={query.isError ? messages.loadError : messages.unavailable}

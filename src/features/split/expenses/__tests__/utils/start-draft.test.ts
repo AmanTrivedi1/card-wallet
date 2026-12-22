@@ -25,7 +25,7 @@ function saved(method: Expense["method"], inputs: number[], amounts: number[]): 
       amount_minor: amount,
       allocation_input: inputs[index] ?? 0,
     })),
-    split_ledgers: { name: "Goa", kind: "group", creator_id: "a" },
+    split_ledgers: { name: "Goa", kind: "group", archived_at: null },
   };
 }
 

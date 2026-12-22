@@ -53,6 +53,7 @@ export default function AppLayout() {
           <Stack.Screen name="split/expenses/delete/[expenseId]" />
           <Stack.Screen name="split/expenses/history/[expenseId]" />
           <Stack.Screen name="split/expenses/refund/[expenseId]" />
+          <Stack.Screen name="split/expenses/comments/[expenseId]" />
           <Stack.Screen name="split/friends/[friendId]" />
           <Stack.Screen name="split/settlements/choose" />
           <Stack.Screen name="split/settlements/new" />
@@ -62,6 +63,10 @@ export default function AppLayout() {
           <Stack.Screen name="split/groups/new" />
           <Stack.Screen name="split/groups/[groupId]" />
           <Stack.Screen name="split/groups/edit/[groupId]" />
+          <Stack.Screen name="split/groups/past" />
+          <Stack.Screen name="split/groups/member/[memberId]" />
+          <Stack.Screen name="split/groups/leave/[groupId]" />
+          <Stack.Screen name="split/groups/delete/[groupId]" />
           <Stack.Screen name="cards/add" />
           <Stack.Screen name="cards/saved" />
           <Stack.Screen name="cards/[cardId]" />

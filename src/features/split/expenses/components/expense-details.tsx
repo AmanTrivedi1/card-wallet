@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { History, ReceiptText, Undo2 } from "lucide-react-native";
+import { Undo2 } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
@@ -11,6 +11,7 @@ import { formatAmount } from "@/features/split/expenses/utils/payments";
 import { refundableShares } from "@/features/split/expenses/utils/refunds";
 import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
 import { ExpenseHeading } from "./expense-heading";
+import { ExpenseLinks } from "./expense-links";
 import { ExpenseRow } from "./expense-row";
 import type { SavedExpenseView } from "./saved-expense";
 import { SavedExpenseSummary } from "./saved-expense-summary";
@@ -26,6 +27,7 @@ export function ExpenseDetails({
   entry,
   userId,
   members,
+  hasDeparted,
   nameOf,
   isStale,
   retry,
@@ -33,8 +35,9 @@ export function ExpenseDetails({
   const isRefund = entry.type === "refund";
   const refunds = useRefunds(entry.type === "purchase" ? entry.id : undefined);
   const { split_expense_payers: payments, split_expense_shares: shares } = entry;
-  const { kind, creator_id: ownerId } = entry.split_ledgers;
-  const canChange = kind === "group" ? !!ownerId : members.length === 2;
+  const { kind, archived_at: deletedGroupAt } = entry.split_ledgers;
+  const isOpen = !deletedGroupAt && (kind === "group" || members.length === 2);
+  const canChange = isOpen && !hasDeparted;
   const refundable =
     refunds.data &&
     refundableShares(
@@ -44,21 +47,25 @@ export function ExpenseDetails({
     );
   const method = isRefund ? messages.refund : messages.labels[entry.method];
   const params = { expenseId: entry.id };
-  const originalId = entry.original_expense_id;
   const friend = members.find((member) => member.id !== userId);
 
   return (
     <FormScreen
       sensitive
       contentClassName="gap-4"
-      action={{
-        title: SETTLEMENT_MESSAGES.settle,
-        onPress: () =>
-          router.navigate({
-            pathname: "/split/settlements/choose",
-            params: kind === "group" ? { groupId: entry.ledger_id } : { friendId: friend?.id },
-          }),
-      }}
+      action={
+        isOpen
+          ? {
+              title: SETTLEMENT_MESSAGES.settle,
+              onPress: () =>
+                router.navigate({
+                  pathname: "/split/settlements/choose",
+                  params:
+                    kind === "group" ? { groupId: entry.ledger_id } : { friendId: friend?.id },
+                }),
+            }
+          : undefined
+      }
       secondaryAction={
         canChange && !isRefund
           ? {
@@ -79,6 +86,7 @@ export function ExpenseDetails({
           <Button variant="link" title={messages.retry} onPress={retry} />
         </>
       )}
+      {isOpen && hasDeparted && <Notice message={messages.rejections.departed} />}
       <SavedExpenseSummary entry={entry} userId={userId} />
       <Text className="font-body text-sm text-muted-foreground">
         {messages.categories[entry.category]} · {entry.type === "iou" ? messages.iou : method}
@@ -125,37 +133,7 @@ export function ExpenseDetails({
           </View>
         </>
       )}
-      <View className="rounded-xl border border-border bg-card px-4">
-        {originalId && (
-          <ExpenseRow
-            icon={ReceiptText}
-            title={messages.original}
-            onPress={() =>
-              router.push({
-                pathname: "/split/expenses/[expenseId]",
-                params: { expenseId: originalId },
-              })
-            }
-          />
-        )}
-        {canChange && !!refundable?.length && (
-          <ExpenseRow
-            icon={Undo2}
-            title={messages.recordRefund}
-            detail={messages.refundHint}
-            onPress={() =>
-              router.navigate({ pathname: "/split/expenses/refund/[expenseId]", params })
-            }
-          />
-        )}
-        <ExpenseRow
-          icon={History}
-          title={messages.editHistory}
-          onPress={() =>
-            router.navigate({ pathname: "/split/expenses/history/[expenseId]", params })
-          }
-        />
-      </View>
+      <ExpenseLinks entry={entry} canRefund={canChange && !!refundable?.length} />
       {isRefund && canChange && (
         <Button
           variant="destructive"

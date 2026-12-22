@@ -1,4 +1,5 @@
 import { skipToken, useQuery } from "@tanstack/react-query";
+import type { GroupMember } from "@/features/split/invitations/invitations.schemas";
 import {
   fetchConnections,
   fetchMembers,
@@ -14,13 +15,27 @@ export function useConnections() {
   });
 }
 
-export function useMembers(groupId?: string) {
+function useMemberQuery<T>(groupId: string | undefined, select: (members: GroupMember[]) => T) {
   const user = useSplitUser();
   return useQuery({
     queryKey: ["split", user?.id, "members", groupId],
     queryFn: user && groupId ? ({ signal }) => fetchMembers(user.id, signal, groupId) : skipToken,
     staleTime: 0,
+    select,
   });
+}
+
+const selectActive = (members: GroupMember[]) =>
+  members.filter((member) => member.status === "active");
+const selectAll = (members: GroupMember[]) => members;
+
+export function useMembers(groupId?: string) {
+  return useMemberQuery(groupId, selectActive);
+}
+
+/** Includes people who left, to name them on earlier entries. */
+export function useAllMembers(groupId?: string) {
+  return useMemberQuery(groupId, selectAll);
 }
 
 export { useSplitAction as useInviteAction } from "@/features/split/shared/use-split-action";

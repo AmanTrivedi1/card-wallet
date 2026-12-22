@@ -2,21 +2,28 @@
 
 [Implementation plan](./split-impleentation.md) · [Splitwise rules](./split-impleentation.md#splitwise-rules) · [Build sequence](./split-impleentation.md#build-sequence) · [Verification requirements](./split-impleentation.md#verification)
 
-**Phase 8 steps 8.1 to 8.3 are implemented locally.** The migration is live and the main flows passed on an emulator. The checks marked below are pending. Steps 8.4 to 8.7 are next.
+**Phase 8 is implemented locally.** All its migrations are live and the main flows passed on an emulator with one account. The checks marked below are pending.
 
 **Product rule** — Split follows Splitwise. Check the [Splitwise rules](./split-impleentation.md#splitwise-rules) before starting any phase.
 
-**Next step** — Commit steps 8.1 to 8.3, then build 8.4. Release the app update to everyone using the live database. Older builds cannot read the new activity and refund entries.
+**Next step** — Run the two-account checks below. Update the app for everyone using the live database now. Older builds cannot read the new activity entries.
 
 ## Phase 8 — History and group lifecycle
 
 - [x] **8.1** Any active member can edit an expense, as in Splitwise. The server checks the version the edit started from. If someone else saved first, the app shows both versions and overwrites nothing. Edit history lists who changed what and when. Notes, payers and shares are only marked as updated.
 - [x] **8.2** Record full or partial refunds from the original purchase and choose who received the money. Each refund is divided by what is left of each share and can never exceed it. Amounts and people stay locked while a refund exists. Refunds after a settlement reopen the balance.
 - [x] **8.3** Delete and restore an entry. Balances update both ways. A deleted entry stays readable to members and offers Restore. Restoring is refused when members have left or a refund no longer fits its original.
-- [ ] **8.4** Comments on an expense. People delete only their own.
-- [ ] **8.5** Equal rights for every member. The app and database still limit some actions to the group creator: editing the group, inviting, the default split and simplified payments. Replace those checks and update the architecture diagram.
-- [ ] **8.6** Leave a group or remove a member, only when that person is settled.
-- [ ] **8.7** Delete a group for everyone and restore it.
+- [x] **8.4** Comment on an expense from its details. Everyone who can see the expense can read and add comments of up to 500 characters. People delete only their own, which erases the text. Deleted expenses and groups keep comments readable but accept no new ones.
+- [x] **8.5** Any member can edit the group, invite, set the default split and change simplified payments. Owner labels are gone. A group whose creator deleted their account works again. An invitation is valid while its sender is in the group.
+- [x] **8.6** Leave from group settings, or tap a member to remove them. Both are refused until that person is settled and link to the balances. Their name and entries stay. Those entries are locked until they are invited back, and simplified payments cannot be switched off while an original debt names them.
+- [x] **8.7** Delete a group for everyone from its settings, with a warning when money is still owed. It moves to Past groups, where any member can restore it.
+- [x] Reviewed designs 12, 19, 23, 40, 107 and 108. Hide group is omitted. Group settings stay in the existing sheet.
+- [x] The lifecycle migration ran on a disposable in-memory PostgreSQL with simulated Auth and Realtime. Verified comments, rights of members who did not create the group, leaving and removal with original and simplified debts, returning by invitation, locked entries, group deletion and restore, account deletion and denied access.
+- [x] Emulator checks with one account on the live database. Verified adding and deleting a comment, an offline comment with one saved copy after retry, the discard warning, the leave and member screens with an open balance, group deletion and restore, the open balance warning, and a read-only expense in a deleted group.
+- [ ] On two accounts, add a comment, delete it, and check the other person sees both changes.
+- [ ] From an account that did not create the group, rename it, invite someone and change the default split.
+- [ ] Try to leave with an open balance and check it links to the balances. Settle up, leave, check the group disappears, then join again with a new invite.
+- [ ] Delete a shared group with an open balance. Check it leaves both totals and the other member can restore it.
 - Hide, archive and transfer ownership were dropped to match Splitwise.
 - [x] Reviewed designs 38, 39, 41, 42, 99, 100 and 101. Refund opens from the expense instead of a separate entry type screen, because it always needs an original purchase. Itemized receipts belong to Phase 10.
 - [x] The migration ran on a disposable in-memory PostgreSQL with simulated Auth and Realtime. Verified edits, retries, stale versions, refund limits, delete, restore, a payment left after its expense is deleted, departed members and denied access. No live database change.
@@ -46,7 +53,7 @@
 
 - [x] **6.1** Derive member and pair balances from saved expenses. Check paid and owed totals per expense and reconcile each member against the suggested payments.
 - [x] **6.2** Show net, receivable and payable amounts per currency, with separate empty, settled and unavailable states. Expense entry still supports INR only.
-- [x] **6.3** Preview original and simplified payments. Owners can enable or restore suggestions for everyone, until 8.5 opens this to all members. Activity records the change without editing expenses.
+- [x] **6.3** Preview original and simplified payments. Any member can enable or restore suggestions for everyone. Activity records the change without editing expenses.
 - [x] **6.4** Tap a friend’s name for the combined balance, direct and shared group details, links to groups and paginated expense history.
 - [x] Disposable PostgreSQL with simulated Auth and Realtime checked a shared expense, friend history, owner-only changes and denied access for outsiders, spoofed identities and anonymous callers.
 - [ ] On two devices verify opposite amounts. Have a friend owe you ₹500 in Goa, owe them ₹300 in Home and ₹200 directly. Check that Show details retains all three even at zero net.
@@ -64,7 +71,7 @@
 - [x] **5.2** Check access, revision, active members, payer totals and allocation on the server. Save the expense, contributions, shares and one activity event together. Only active ledger members can read them. As agreed for Split, these shared records are server-readable and separate from the private vault.
 - [x] **5.3** Review → Save → confirmation → expense details. Reopen saved entries through Activity, group history or the friend’s screen. A retry after a lost response uses the original request ID and payload while the review is open. If the app closes, check history before starting a new draft.
 - [x] **5.4** Equal, exact INR, percentages to two decimals, whole shares and extra costs with the remainder divided equally. The picker shows each allocation and flags shortages or excesses.
-- [x] **5.5** Group owners can save equal, percentage or weighted defaults for all members, until 8.5 opens this to everyone. Changed membership requires review. Existing expenses retain their original allocations. Friends can record direct IOUs with a named lender and borrower.
+- [x] **5.5** Any member can save equal, percentage or weighted defaults for the group. Changed membership requires review. Existing expenses retain their original allocations. Friends can record direct IOUs with a named lender and borrower.
 
 ### Phase 5 verification
 
@@ -93,14 +100,14 @@
 
 Database prerequisites are the [invitation migration](../../supabase/migrations/20261223080000_split_invitations.sql) followed by the [duplicate invitation fix](../../supabase/migrations/20261224080000_deduplicate_split_invitations.sql).
 
-- [x] **3.1** Group owners and prospective friends can issue single-use invitations bound to a verified email. They expire after seven days and the sender can revoke them under Sent. Only the recipient address digest and token digest are stored alongside the sender's private label. The form never searches accounts.
+- [x] **3.1** Group members and prospective friends can issue single-use invitations bound to a verified email. They expire after seven days and the sender can revoke them under Sent. Only the recipient address digest and token digest are stored alongside the sender's private label. The form never searches accounts.
 - [ ] **3.2** Implemented the system share sheet, received invitations, pasted links and an in-memory link handoff through login and unlock. The recipient sees the inviter, their own profile name and history disclosure before acceptance. Device checks are still pending.
 - [x] **3.3** Friends supports pending requests, acceptance, decline, blocking and unblocking. Each accepted pair has one direct ledger. Blocking stops invitations while preserving shared history.
-- [x] **3.4** Active members see the member list and earlier group activity. Only owners edit and invite until 8.5. Invitation, revocation, decline and join events are recorded. Declines omit the recipient identity. Contact picking and a separate approval queue are deferred.
+- [x] **3.4** Active members see the member list and earlier group activity. Every member can edit and invite. Invitation, revocation, decline and join events are recorded. Declines omit the recipient identity. Contact picking and a separate approval queue are deferred.
 
 ### Privacy and retention
 
-Only the verified recipient may use either the inbox or the link. The system share sheet sends the link through an app the sender chooses. No automatic email is sent. A group member can see participants' display names and group events. No personal vault data is shared. With account deletion, private groups are deleted and remaining members retain shared history with the deleted actor anonymized. If the creator's account is deleted, nobody can add or change its expenses until 8.5 gives every member the same rights.
+Only the verified recipient may use either the inbox or the link. The system share sheet sends the link through an app the sender chooses. No automatic email is sent. A group member can see participants' display names and group events. No personal vault data is shared. With account deletion, private groups are deleted and remaining members retain shared history with the deleted actor anonymized. If the creator's account is deleted, the remaining members can keep using the group.
 
 ### Verification log
 

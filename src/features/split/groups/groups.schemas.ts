@@ -34,12 +34,12 @@ export const groupFormSchema = z
 export type GroupFormValues = z.infer<typeof groupFormSchema>;
 export type GroupType = GroupFormValues["type"];
 
-export type Group = GroupFormValues & { id: string; revision: number; creatorId: string | null };
+export type Group = GroupFormValues & { id: string; revision: number; isDeleted: boolean };
 
 export const groupRowSchema = z
   .object({
     id: z.uuid(),
-    creator_id: z.uuid().nullable(),
+    archived_at: z.string().nullable(),
     revision: z.number().int().positive(),
     name,
     group_type: groupType,
@@ -56,7 +56,7 @@ export const groupRowSchema = z
     }
     return {
       id: row.id,
-      creatorId: row.creator_id,
+      isDeleted: row.archived_at !== null,
       revision: row.revision,
       name: row.name,
       type: row.group_type,
@@ -85,6 +85,8 @@ export const eventSchema = z.object({
   actor_alias: z.string().nullable(),
   expense_id: z.uuid().nullish(),
   settlement_id: z.uuid().nullish(),
+  subject_id: z.uuid().nullish(),
+  subject_alias: z.string().nullish(),
   split_expenses: z
     .object({ title: z.string(), total_minor: z.number().int().positive(), type: entryType })
     .nullish(),
@@ -105,8 +107,14 @@ export const eventSchema = z.object({
     "default_changed",
     "simplified",
     "restored",
+    "comment_added",
+    "member_left",
+    "member_removed",
+    "group_deleted",
+    "group_restored",
   ]),
   created_at: z.iso.datetime({ offset: true }),
   revision: z.number().int().positive(),
   split_ledgers: z.object({ name }),
 });
+export type GroupEvent = z.infer<typeof eventSchema>;

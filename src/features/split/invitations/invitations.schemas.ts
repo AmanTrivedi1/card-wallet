@@ -22,10 +22,11 @@ export const membersSchema = z.array(
   z.object({
     user_id: z.uuid(),
     display_alias: z.string(),
-    role: z.enum(["owner", "member"]),
     joined_at: z.iso.datetime({ offset: true }),
+    status: z.enum(["active", "left"]),
   }),
 );
+export type GroupMember = z.infer<typeof membersSchema>[number];
 export const responseSchema = z.union([
   z.object({
     status: z.literal("pending"),

@@ -35,7 +35,7 @@ it("groups events by local day in order", () => {
     event(2, new Date(2026, 11, 14, 23, 55)),
     event(1, new Date(2026, 11, 14, 9)),
   ]);
-  expect(days.map((day) => [day.label, day.events.length])).toEqual([
+  expect(days.map((day) => [day.label, day.items.length])).toEqual([
     ["15 Dec 2026", 1],
     ["14 Dec 2026", 2],
   ]);

@@ -1,5 +1,9 @@
 import type { Ledger } from "@/features/split/balances/balances.schemas";
-import { buildBalances, summarize } from "@/features/split/balances/utils/balances";
+import {
+  buildBalances,
+  isMemberSettled,
+  summarize,
+} from "@/features/split/balances/utils/balances";
 import { sharedGroupsLabel } from "@/features/split/balances/utils/format-balance";
 import { simplifyDebts } from "@/features/split/balances/utils/simplify-debts";
 
@@ -71,4 +75,34 @@ it("names one shared group, counts several once each and falls back to outside g
   expect(sharedGroupsLabel(rows(ledger("direct", 0), ledger("Goa", 0)))).toBe("Goa");
   expect(sharedGroupsLabel(rows(ledger("Goa", 0), ledger("Goa", 0, "USD")))).toBe("Goa");
   expect(sharedGroupsLabel(rows(ledger("Goa", 0), ledger("Home", 0)))).toBe("2 groups");
+});
+
+it("treats a zero balance with open debts as settled only when simplified", () => {
+  const chain: Ledger = {
+    ...ledger("Goa", 0),
+    members: [
+      { id: "a", name: "A", net: 50 },
+      { id: "b", name: "B", net: 0 },
+      { id: "c", name: "C", net: -50 },
+    ],
+    debts: [
+      { from: "b", to: "a", amount: 50 },
+      { from: "c", to: "b", amount: 50 },
+    ],
+  };
+  const settled = (simplify: boolean) =>
+    ["a", "b", "c"].map((id) =>
+      isMemberSettled([{ ledger: { ...chain, simplify_debts: simplify }, amount: 0 }], id),
+    );
+  expect(settled(false)).toEqual([false, false, false]);
+  expect(settled(true)).toEqual([false, true, false]);
+});
+
+it("requires every currency to be settled", () => {
+  const rows = [ledger("Goa", 0), ledger("Goa", 10, "USD")].map((item) => ({
+    ledger: item,
+    amount: 0,
+  }));
+  expect(isMemberSettled(rows, "a")).toBe(false);
+  expect(isMemberSettled(rows.slice(0, 1), "a")).toBe(true);
 });

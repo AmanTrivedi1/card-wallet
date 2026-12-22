@@ -22,22 +22,15 @@ export default function NewExpenseScreen() {
   if (groupId)
     return (
       <GroupLoader groupId={id.data}>
-        {(group) =>
-          group.creatorId ? (
-            <ExpenseLoader
-              key={key}
-              userId={user.id}
-              ledgerId={group.id}
-              groupName={group.name}
-              defaults={defaults === "1"}
-            />
-          ) : (
-            <StatusScreen
-              message={messages.unavailable}
-              action={{ label: messages.back, href: "/split" }}
-            />
-          )
-        }
+        {(group) => (
+          <ExpenseLoader
+            key={key}
+            userId={user.id}
+            ledgerId={group.id}
+            groupName={group.name}
+            defaults={defaults === "1"}
+          />
+        )}
       </GroupLoader>
     );
   return <ExpenseLoader key={key} userId={user.id} ledgerId={id.data} />;

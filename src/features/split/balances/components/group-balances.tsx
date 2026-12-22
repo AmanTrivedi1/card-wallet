@@ -36,7 +36,7 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
       </StatusScreen>
     );
   if (review && rows.every((row) => row.ledger.available))
-    return <SimplifyDebts rows={rows} group={group} close={() => router.back()} />;
+    return <SimplifyDebts rows={rows} close={() => router.back()} />;
   return (
     <Screen contentClassName="gap-5">
       <ExpenseHeading title={messages.group} accent={messages.balances} />

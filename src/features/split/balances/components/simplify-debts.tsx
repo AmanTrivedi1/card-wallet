@@ -9,16 +9,15 @@ import type { Breakdown } from "@/features/split/balances/utils/balances";
 import { simplifyDebts } from "@/features/split/balances/utils/simplify-debts";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import type { Group } from "@/features/split/groups/groups.schemas";
 import { useSplitAction } from "@/features/split/shared/use-split-action";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { PaymentList } from "./payment-list";
 
-export type SimplifyDebtsProps = { rows: Breakdown[]; group: Group; close: () => void };
-export function SimplifyDebts({ rows, group, close }: SimplifyDebtsProps) {
+export type SimplifyDebtsProps = { rows: Breakdown[]; close: () => void };
+export function SimplifyDebts({ rows, close }: SimplifyDebtsProps) {
   const user = useSplitUser();
   const { run, busy, failed } = useSplitAction();
-  const [conflict, setConflict] = useState(false);
+  const [refusal, setRefusal] = useState<"conflict" | "departed" | null>(null);
   const ledger = rows[0].ledger;
   const enabled = ledger.simplify_debts;
   const previews = rows.map(({ ledger }) => ({
@@ -30,11 +29,11 @@ export function SimplifyDebts({ rows, group, close }: SimplifyDebtsProps) {
     simpler: simplifyDebts(ledger.debts),
   }));
   const fewer = previews.some((p) => p.simpler.length < p.original.length);
-  const canChange = group.creatorId === user?.id && (enabled || fewer);
+  const canChange = enabled || fewer;
   async function save() {
     const result = await run((id, signal) => setSimplification(id, signal, ledger, !enabled));
     if (result === "saved") close();
-    if (result === "conflict") setConflict(true);
+    else if (result) setRefusal(result);
   }
   return (
     <Screen contentClassName="gap-5">
@@ -50,8 +49,9 @@ export function SimplifyDebts({ rows, group, close }: SimplifyDebtsProps) {
         {fewer || enabled ? messages.shared : messages.unchanged}
       </Text>
       {failed && <Notice message={GROUP_MESSAGES.saveError} />}
-      {conflict && <Notice message={GROUP_MESSAGES.conflict} />}
-      {canChange && !conflict && (
+      {refusal === "conflict" && <Notice message={GROUP_MESSAGES.conflict} />}
+      {refusal === "departed" && <Notice message={messages.departed} />}
+      {canChange && !refusal && (
         <Button
           title={enabled ? messages.restore : messages.apply}
           loading={busy}

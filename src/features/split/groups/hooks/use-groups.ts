@@ -41,13 +41,13 @@ export function useGroupActivity(groupId?: string) {
   });
 }
 
-export function useGroups() {
+export function useGroups(isDeleted = false) {
   const userId = useSplitUser()?.id ?? null;
   return useInfiniteQuery({
-    queryKey: splitGroupsKey(userId),
+    queryKey: [...splitGroupsKey(userId), isDeleted ? "past" : "current"],
     initialPageParam: null as string | null,
     queryFn: userId
-      ? ({ pageParam, signal }) => fetchGroups(userId, pageParam, PAGE_SIZE, signal)
+      ? ({ pageParam, signal }) => fetchGroups(userId, isDeleted, pageParam, PAGE_SIZE, signal)
       : skipToken,
     getNextPageParam: (page) => (page.length === PAGE_SIZE ? page.at(-1)?.id : undefined),
     retry: 1,

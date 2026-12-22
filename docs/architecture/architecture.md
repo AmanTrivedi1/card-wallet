@@ -433,8 +433,8 @@ src/
 │   │   │   ├── split.tsx             # Groups, friends, invitations and recent activity
 │   │   │   ├── analytics.tsx         # Analytics: month total, trend, cards, top categories
 │   │   │   └── profile.tsx           # Name, email, lock vault, auto-lock, log out
-│   │   ├── split/groups/             # New group, ledger and edit routes behind vault unlock
-│   │   ├── split/expenses/           # Add, reopen, edit, refund, delete and restore an expense
+│   │   ├── split/groups/             # Group, member, leave, delete and past group routes behind vault unlock
+│   │   ├── split/expenses/           # Add, reopen, edit, refund, comment on, delete and restore an expense
 │   │   ├── split/settlements/        # Choose a debt, record, payment history and one receipt
 │   │   ├── analytics/
 │   │   │   ├── cards/[cardId].tsx    # One card: month or statement period, categories, recent
@@ -504,10 +504,10 @@ src/
 │   ├── profile/                      # Appearance sheet, hooks and messages
 │   ├── releases/                     # Android APK updates and installation reports
 │   ├── split/dashboard/              # Local selection of Groups, Friends and Activity
-│   ├── split/groups/                 # Owner edits, member reads, ledger and event history
+│   ├── split/groups/                 # Group edits, ledger, history, leave, remove, delete and restore
 │   ├── split/invitations/            # Scoped inbox, sharing, review and membership
 │   ├── split/friends/                # Accepted friends and invitation blocking
-│   ├── split/expenses/               # INR allocations, defaults, IOUs, edits, refunds and edit history
+│   ├── split/expenses/               # INR allocations, defaults, IOUs, edits, refunds, comments and edit history
 │   ├── split/settlements/            # Repayment review, reminders, receipts and reversals
 │   ├── split/shared/                 # Unlocked user and cancellable requests
 │   ├── statements/
@@ -677,7 +677,7 @@ flowchart TD
     CheckExpense -->|Correct selections or retry| DraftExpense
     CheckExpense -->|Yes| ReviewExpense["Review payments, allocations and visibility"]
     ReviewExpense -->|Edit| DraftExpense
-    Ledger -->|Owner| Defaults["Equal, percentage or weighted group default"]
+    Ledger -->|Any member| Defaults["Equal, percentage or weighted group default"]
     Defaults -->|New drafts only| DraftExpense
     ReviewExpense -->|Save| WriteExpense["save_split_expense checks access, request ID, revision and amounts"]
     Defaults -->|Save rule| WriteExpense
@@ -699,10 +699,13 @@ flowchart TD
     WriteRefund --> ExpenseDetail
     ExpenseDetail -->|Delete or restore| ToggleExpense["set_split_expense_deleted checks version, refunds and members"]
     ToggleExpense --> ExpenseDetail
+    ExpenseDetail --> Comments["Comments, readable by every member"]
+    Comments -->|Add or delete own| WriteComment["add_split_comment and delete_split_comment check membership and author"]
+    WriteComment --> Live
     WriteRefund --> Live
     ToggleExpense --> Live
     DraftExpense -->|Discard, lock or account switch| ClearExpense["Clear draft"]
-    Ledger -->|Owner| Invite["Invite by verified email and share link"]
+    Ledger -->|Any member| Invite["Invite by verified email and share link"]
     Split -->|Add friend| Invite
     Invite --> Pending{"Already pending for this sender, email and purpose?"}
     Pending -->|Yes| ExistingInvite["Keep the active link and show a warning for a new request"]
@@ -713,7 +716,15 @@ flowchart TD
     Join -->|Friend| Pair["One direct ledger per pair"]
     Review -->|Decline or block| Closed["No new access"]
     Split --> NewGroup["Create group"]
-    Ledger -->|Owner| EditGroup["Edit group with expected revision"]
+    Ledger -->|Any member| EditGroup["Edit group with expected revision"]
+    Ledger -->|Leave or remove someone| CheckSettled["remove_split_member locks the ledger and checks that person is settled"]
+    CheckSettled -->|Unsettled| Suggestions
+    CheckSettled -->|Settled| Departed["Access ends, name and entries stay, new invite can bring them back"]
+    Departed --> Live
+    Ledger -->|Any member, expected revision| DeleteGroup["set_split_group_deleted hides or restores the group for everyone"]
+    DeleteGroup --> PastGroups["Past groups"]
+    PastGroups -->|Restore| DeleteGroup
+    DeleteGroup --> Live
     NewGroup --> SaveGroup["save_split_group checks identity and writes group + event atomically"]
     EditGroup --> SaveGroup
     SaveGroup --> Ledger
@@ -737,7 +748,7 @@ flowchart TD
     Receipt --> History["split_payment_history with membership checks"]
     History -->|Either participant| Reverse["reverse_settlement retains the original record"]
     Reverse --> Live
-    Suggestions -->|Owner, expected revision| Preference["Save group preference and activity only"]
+    Suggestions -->|Any member, expected revision| Preference["Save group preference and activity only"]
     Preference --> Live
     Pages -->|Manual lock or background timeout| Lock["Clear active key and query cache"]
     Lock --> Unlock

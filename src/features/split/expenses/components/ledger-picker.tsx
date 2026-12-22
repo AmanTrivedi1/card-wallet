@@ -19,8 +19,7 @@ export function LedgerPicker() {
   const [search, setSearch] = useState("");
   const filter = search.trim().toLowerCase();
   const matches = (item: { name: string }) => item.name.toLowerCase().includes(filter);
-  const availableGroups =
-    groups.data?.pages.flat().filter((group) => group.creatorId && matches(group)) ?? [];
+  const availableGroups = groups.data?.pages.flat().filter(matches) ?? [];
   const { friends = [], blocked = [] } = connections.data ?? {};
   const availableFriends = friends.filter(
     (friend) => matches(friend) && !blocked.some((person) => person.id === friend.id),

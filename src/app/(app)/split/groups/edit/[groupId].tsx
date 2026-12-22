@@ -5,7 +5,7 @@ import { GroupLoader } from "@/features/split/groups/components/group-loader";
 export default function EditGroupScreen() {
   const { groupId } = useLocalSearchParams<{ groupId: string }>();
   return (
-    <GroupLoader groupId={groupId} ownerOnly>
+    <GroupLoader groupId={groupId}>
       {(group) => <GroupForm key={group.id} group={group} />}
     </GroupLoader>
   );

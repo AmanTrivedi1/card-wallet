@@ -23,6 +23,7 @@ it.each([
   ["PT409", "changed"],
   ["PT412", "outdated"],
   ["PT423", "locked"],
+  ["PT424", "departed"],
   ["42501", "unavailable"],
   ["22023", "invalid"],
 ])("reports refusal %s as %s", async (code, error) => {

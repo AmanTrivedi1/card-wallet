@@ -26,15 +26,14 @@ export function describeChanges(changes: HistoryEvent["changes"]) {
   ];
 }
 
-export function groupByDay(events: HistoryEvent[]) {
-  const days: { key: string; label: string; events: HistoryEvent[] }[] = [];
-  for (const event of events) {
-    const date = new Date(event.created_at);
+export function groupByDay<T extends { created_at: string }>(items: T[]) {
+  const days: { key: string; label: string; items: T[] }[] = [];
+  for (const item of items) {
+    const date = new Date(item.created_at);
     const key = date.toDateString();
     const day = days.at(-1);
-    if (day?.key === key) day.events.push(event);
-    else
-      days.push({ key, label: formatDayMonth(date) + " " + date.getFullYear(), events: [event] });
+    if (day?.key === key) day.items.push(item);
+    else days.push({ key, label: formatDayMonth(date) + " " + date.getFullYear(), items: [item] });
   }
   return days;
 }

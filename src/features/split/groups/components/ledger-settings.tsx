@@ -6,8 +6,8 @@ import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { MemberList } from "@/features/split/invitations/components/member-list";
+import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
 import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
-import { useSplitUser } from "@/features/split/shared/use-split-user";
 
 export type LedgerSettingsProps = {
   group: Group;
@@ -17,17 +17,25 @@ export type LedgerSettingsProps = {
 };
 export function LedgerSettings({ group, membersOnly, onClose, onInvite }: LedgerSettingsProps) {
   const { height } = useWindowDimensions();
-  const user = useSplitUser();
-  const owner = group.creatorId === user?.id;
-  function edit() {
+  const members = useMembers(group.id);
+  const params = { groupId: group.id };
+  const canLeave = (members.data?.length ?? 0) > 1;
+  function open(pathname: `/split/groups/${"edit" | "leave" | "delete"}/[groupId]`) {
     onClose();
-    router.navigate({ pathname: "/split/groups/edit/[groupId]", params: { groupId: group.id } });
+    router.navigate({ pathname, params });
+  }
+  function openMember(memberId: string) {
+    onClose();
+    router.navigate({
+      pathname: "/split/groups/member/[memberId]",
+      params: { ...params, memberId },
+    });
   }
   function defaults() {
     onClose();
     router.navigate({
       pathname: "/split/expenses/new",
-      params: { groupId: group.id, defaults: "1" },
+      params: { ...params, defaults: "1" },
     });
   }
   return (
@@ -49,19 +57,29 @@ export function LedgerSettings({ group, membersOnly, onClose, onInvite }: Ledger
                 {group.start} – {group.end}
               </Text>
             ) : null}
-            {!group.creatorId && (
-              <Text className="font-body text-muted-foreground">{INVITE_MESSAGES.noOwner}</Text>
-            )}
-            {owner && (
-              <View className="rounded-xl border border-border">
-                <SettingsRow label={messages.editGroup} onPress={edit} />
-                <SettingsRow label={EXPENSE_MESSAGES.defaultAction} onPress={defaults} hasDivider />
-                <SettingsRow label={INVITE_MESSAGES.invite} onPress={onInvite} hasDivider />
-              </View>
-            )}
+            <View className="rounded-xl border border-border">
+              <SettingsRow
+                label={messages.editGroup}
+                onPress={() => open("/split/groups/edit/[groupId]")}
+              />
+              <SettingsRow label={EXPENSE_MESSAGES.defaultAction} onPress={defaults} hasDivider />
+              <SettingsRow label={INVITE_MESSAGES.invite} onPress={onInvite} hasDivider />
+              {canLeave && (
+                <SettingsRow
+                  label={messages.leave}
+                  onPress={() => open("/split/groups/leave/[groupId]")}
+                  hasDivider
+                />
+              )}
+              <SettingsRow
+                label={messages.delete}
+                onPress={() => open("/split/groups/delete/[groupId]")}
+                hasDivider
+              />
+            </View>
           </>
         )}
-        <MemberList groupId={group.id} />
+        <MemberList groupId={group.id} onSelect={openMember} />
       </ScrollView>
     </BottomSheet>
   );

@@ -53,7 +53,7 @@ export function ExpenseLoader({
   const name = groupName ?? friend?.name;
   if (
     !settings.data ||
-    (defaults && settings.data.creator_id !== userId) ||
+    (defaults && settings.data.kind !== "group") ||
     !name ||
     !members.some((member) => member.id === userId)
   )
