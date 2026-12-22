@@ -18,7 +18,8 @@
 - [x] Reviewed designs 05, 76, 77 and 78. Daily, custom intervals, pause, skip and end date are left out to match Splitwise.
 - [x] The migration ran on a disposable in-memory PostgreSQL with a stand-in for the scheduler. Verified short months, leap years, retries, repeated and late runs, edits, stopping, deletion, leaving, account deletion and denied access.
 - [x] Emulator checks with one account on the live database. Verified adding a monthly bill, its next date, changing it to weekly, stopping it, turning it on again, deleting, restoring, the Bills list and reminders set for 10:00 the day before.
-- [ ] On the live database, check the job adds a bill on its date.
+- [x] On the live database, the job’s function was run by hand for a future date. It added one bill, moved the next date a month and updated the balance.
+- [ ] On the live database, check the hourly job adds a bill on its date without help.
 - [ ] On two accounts, check both see the new bill and get the reminder.
 
 ## Phase 9 — Card purchases
