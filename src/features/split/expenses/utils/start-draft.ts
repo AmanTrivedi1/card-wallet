@@ -7,6 +7,7 @@ import type {
   SplitRule,
 } from "@/features/split/expenses/expenses.types";
 import { toTripDate } from "@/features/split/groups/utils/trip-date";
+import type { PurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
 import { EQUAL_SPLIT, needsReview } from "./allocate-shares";
 import { toAmountInput } from "./payments";
 
@@ -19,23 +20,26 @@ export type DraftStart = {
   lender: string;
   rule: SplitRule;
   requiresReview: boolean;
+  source?: string;
 };
 
 export function startNewDraft(
   members: Member[],
   userId: string,
   defaultRule: SplitRule | null,
+  purchase?: PurchaseDraft,
 ): DraftStart {
   const participantIds = members.map((member) => member.id);
   return {
-    values: { title: "", amount: "", note: "", date: toTripDate(new Date()) },
+    values: purchase?.values ?? { title: "", amount: "", note: "", date: toTripDate(new Date()) },
     type: "purchase",
-    category: "other",
+    category: purchase?.category ?? "other",
     participantIds,
     payers: { mode: "single", id: userId },
     lender: userId,
     rule: defaultRule ?? EQUAL_SPLIT,
     requiresReview: !!defaultRule && needsReview(defaultRule, participantIds),
+    source: purchase?.source,
   };
 }
 

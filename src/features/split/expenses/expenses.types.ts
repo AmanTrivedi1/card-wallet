@@ -21,6 +21,8 @@ export type ExpenseDraft = {
   category: Category;
   note: string;
   payments: Payment[];
+  /** Private identity of the card purchase this came from. */
+  source?: string;
   expenseId?: string;
   expenseRevision?: number;
 };

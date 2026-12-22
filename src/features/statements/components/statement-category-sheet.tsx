@@ -1,4 +1,4 @@
-import { Check } from "lucide-react-native";
+import { Check, Split } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
@@ -22,6 +22,8 @@ export type StatementCategorySheetProps = {
   error?: string;
   onSave: (choice: CategoryChoice) => void;
   onForgetMerchantRule: () => void;
+  /** Leave out when the transaction is not a purchase. */
+  onSplit?: () => void;
   onClose: () => void;
 };
 
@@ -34,6 +36,7 @@ export function StatementCategorySheet({
   error,
   onSave,
   onForgetMerchantRule,
+  onSplit,
   onClose,
 }: StatementCategorySheetProps) {
   const { colors } = useTheme();
@@ -92,6 +95,15 @@ export function StatementCategorySheet({
           loading={isSaving}
           onPress={() => onSave({ category, shouldRemember: shouldRemember && Boolean(merchant) })}
         />
+        {onSplit ? (
+          <Button
+            variant="secondary"
+            icon={Split}
+            title={CATEGORY_MESSAGES.splitPurchase}
+            disabled={isSaving}
+            onPress={onSplit}
+          />
+        ) : null}
         {hasMerchantRule ? (
           <Button
             variant="link"

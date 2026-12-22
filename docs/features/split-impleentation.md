@@ -17,11 +17,13 @@ Split follows Splitwise. When this plan leaves a product choice open, do what Sp
 | Hide, archive or owner     | Not built. No Splitwise equivalent found, and there is no owner to change.                                                      | User decision, December 2026                                                                                                                  |
 | Simplified payments        | Off by default. Any member can switch it in group settings, for everyone.                                                       | [Splitwise help](https://splitwise.uservoice.com/knowledgebase/articles/107220-what-does-the-simplify-debts-setting-do)                       |
 | Comments                   | Members of the ledger can read and write them. People delete only their own.                                                    | Our choice. No help page found.                                                                                                               |
+| Charts                     | Spending by category and month. Available to everyone here, although Splitwise charges for charts. No export.                   | [Splitwise Pro](https://www.splitwise.com/pro). No export is a user decision, December 2026.                                                  |
 
 Differences we keep on purpose:
 
 - No ads, daily limits or paid features. Everything built is available to everyone.
 - The app records payments and never moves money.
+- Saving needs an internet connection, although Splitwise supports offline entry. A failed save says so, keeps the form open and offers a retry. User decision, December 2026.
 - Statements, cards and vault data stay private. Only reviewed expense details are shared.
 - If two people edit at once, the second reviews both versions. Nothing is overwritten silently.
 
@@ -42,17 +44,15 @@ The roadmap below is a proposal. Decide the details for one chunk at a time. Pre
 | 07    | Record and verify settlements                           | 06                                   |
 | 08    | Edit, refund, restore, comment and manage groups        | 07                                   |
 | 09    | Share a purchase from a private statement               | 05, 08                               |
-| 10    | Receipt capture and itemization                         | 05, attachment decision              |
 | 11    | Recurring expenses and reminders                        | 05, 08                               |
 | 12    | Foreign currency display and conversion                 | 06, 08                               |
-| 13    | Search, reports, charts and exports                     | 06, 08                               |
+| 13    | Search and charts                                       | 06, 08                               |
 | 14    | Preferences, permissions and notifications              | 03, 07, 08                           |
-| 15    | Durable offline writes and conflict review              | 05–08, storage decision              |
-| 16    | Direct bank connections, external payment apps and CSV  | 07, 09, provider decisions           |
-| 17    | Membership and early access                             | Product decision                     |
 | 18    | Cross-feature release review                            | All chunks selected for that release |
 
-**First useful end-to-end milestone:** two accounts join a group, split a meal, see opposite balances, record one repayment and both return to zero. Deliver through 7.3 before starting advanced integrations. Advanced split modes can follow that milestone. Navigation alone is an internal preview.
+**Out of scope:** receipt scanning and itemized bills, CSV import, any export of Split data, bank connections, payment app links, paid membership and saving while offline, formerly chunks 10 and 15 to 17. Every tool stays available without ads, quotas or paywalls. Later chunks keep their numbers.
+
+**First useful end-to-end milestone:** two accounts join a group, split a meal, see opposite balances, record one repayment and both return to zero. Deliver through 7.3 before starting later chunks. Advanced split modes can follow that milestone. Navigation alone is an internal preview.
 
 Before each chunk, read [AGENTS.md](../../AGENTS.md), [coding practices](../../.agents/skills/card-wallet-coding/best-practices.md) and [architecture](../architecture/architecture.md). Review the relevant screens, existing code and tests. Record progress in the [tracker](./split-tracker.md).
 
@@ -73,7 +73,6 @@ flowchart TD
     D --> G[Group or direct ledger]
     G --> E[Expense draft]
     P[Selected private purchase] -->|Preview shared fields| E
-    R[Reviewed receipt items] --> E
     E --> C[Calculate shares and review]
     C --> M[Authorized atomic write]
     M --> Q[Refresh affected queries]
@@ -97,7 +96,7 @@ src/app/(app)/split/                      Detail routes added as needed
   reports.tsx                             Shared spending
 src/features/split/
   dashboard/  groups/  friends/  expenses/  balances/  settlements/
-  activity/  receipts/  recurring/  reports/  preferences/
+  activity/  recurring/  reports/  preferences/
   shared/                                 Only proven cross-module Split contracts
 supabase/migrations/                      Versioned schema, grants, policies and functions
 ```
@@ -111,9 +110,8 @@ For example, add `expenses/components/expense-review.tsx`, `expenses/hooks/use-e
 | Input and validation                    | React Hook Form and Zod                                              | Current form                                               |
 | Multi-screen draft                      | Local reducer and scoped provider only if separate routes require it | Clear on cancel, save, lock or user change                 |
 | Active segment, open sheet, search text | Local component state                                                | Current view                                               |
-| Pending offline changes                 | Dedicated encrypted queue in chunk 15                                | Per account and installation                               |
 
-Use the existing query client. No Redux, second cache or new backend service is planned. Query keys start with `["split", userId]` and add resource, ledger ID, filters and currency where relevant. Disable queries until unlocked. Cancel requests and remove sensitive results on lock or sign-out. Never render a previous account’s data while the next query loads. On membership removal, clear that ledger and recheck access. Do not put secrets, draft objects or receipt contents in route parameters.
+Use the existing query client. No Redux, second cache or new backend service is planned. Query keys start with `["split", userId]` and add resource, ledger ID, filters and currency where relevant. Disable queries until unlocked. Cancel requests and remove sensitive results on lock or sign-out. Never render a previous account’s data while the next query loads. On membership removal, clear that ledger and recheck access. Do not put secrets or draft objects in route parameters.
 
 ### Decision gates
 
@@ -124,7 +122,6 @@ Use the existing query client. No Redux, second cache or new backend service is 
 | 04     | Currency and membership scope                                      | INR initially. Store currency from the first entry. Start with registered participants. Decide how to handle guests before supporting unclaimed shares.                                                                                                           |
 | 07     | Who confirms a payment?                                            | Decided. Either participant records or reverses a payment without a second approval. The app never verifies movement of money.                                                                                                                                    |
 | 09–12  | Platform permissions, providers and storage                        | Prefer existing local imports. Review each new native dependency, disclosure, offline fallback and release impact before installation.                                                                                                                            |
-| 15–17  | Offline retention, payment providers and pricing                   | Decide individually. All basic splitting remains independent of subscriptions or connected banks.                                                                                                                                                                 |
 
 ## Data contracts
 
@@ -144,8 +141,7 @@ Use one ledger ID for a group or a direct pair. A proposed `split_ledgers` table
 | `split_activity`                                  | id, ledger_id, actor_id, event_type, entity_id, revision, created_at, permitted change summary                                          | First shared write    |
 | `split_settlements`                               | id, ledger_id, sender_id, recipient_id, currency, amount_minor, status, method, occurred_on, revision                                   | 07                    |
 | `split_comments`                                  | expense_id, author_id, author_alias, body, created_at. Deleting erases the row                                                          | 08                    |
-| `split_purchase_links`                            | owner_id, private source identity, expense_id, unique active source per owner                                                           | 09                    |
-| `split_items` and `split_item_shares`             | expense_id, item_id, quantity, line total, assigned members and minor units                                                             | 10                    |
+| `split_purchase_links`                            | owner_id + source primary key, expense_id. The source is a keyed hash made on the device                                                | 09                    |
 | `split_recurring`                                 | ledger_id, template, timezone, start, frequency, next occurrence, end, status, revision                                                 | 11                    |
 | `split_preferences`                               | user_id, locale, display currency, reminder preferences                                                                                 | 14                    |
 
@@ -157,7 +153,7 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 - Active members read authorized entries for their ledger. Direct entries are visible only to that pair. Every active member has the same group rights, checked on the server. Keep private purchase links visible only to the person who created them and activity append-only. Existing `profiles` policies restrict access to the owner. Expose only agreed display aliases to other members.
 - For each mutation, validate the request schema, authorize current membership, lock the affected records in consistent order, check expected revision, validate money, write related rows and one activity event, then commit together. Restrict direct writes that could bypass these checks. Prefer invoker privileges. Review any privileged function’s explicit authorization, grants and fixed search path.
 - Generate one request ID per logical submit. Retry with the same ID. The same payload returns the original result. A different payload with the same ID fails. A stale revision returns a conflict for review. Never retry a rejected request as a new expense automatically.
-- Return typed failures for invalid input, expired invitation, missing access, duplicate, conflict, offline and unexpected error. Translate to local messages. Do not log note text, tokens, receipts, financial payloads or account secrets.
+- Return typed failures for invalid input, expired invitation, missing access, duplicate, conflict, offline and unexpected error. Translate to local messages. Do not log note text, tokens, financial payloads or account secrets.
 
 | Proposed operation  | Inputs besides request ID                                                             | On success refresh                                     |
 | ------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------ |
@@ -277,15 +273,6 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 
 **Exit:** A ₹3,600 card purchase split equally by three remains ₹3,600 in card spend and ₹1,200 in personal shared spend. Another participant cannot open the original statement.
 
-### 10 — Receipts
-
-- **10.1** Review on-device capture and text recognition options, native support, retention and permissions. Keep manual item entry. Do not send receipts to an external processing service.
-- **10.2** Review merchant, quantities, prices and totals before assigning items. Flag missing lines and require correction of mismatches.
-- **10.3** Assign quantities, shared items, fees, tax, discounts and tip. Allocate residual minor units deterministically. Reconcile assigned items with the receipt and expense total.
-- **10.4** Keep photos private by default. Decide whether to support explicit attachment sharing. If approved, restrict storage access and clean temporary files after cancel, error, timeout and lock.
-
-**Exit:** A permission denial or unreadable receipt still allows a manual split. Unallocated items cannot be saved as a complete bill.
-
 ### 11 — Recurring bills
 
 - **11.1** Model templates, recurrence, next due date, end date, timezone, pause and skip. Define end-of-month behavior and test leap years.
@@ -302,14 +289,13 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 
 **Exit:** Mixed currencies never appear as one unlabeled total. Missing or stale rates remain visible.
 
-### 13 — Search, reporting and export
+### 13 — Search and charts
 
 - **13.1** Add scoped search with date, category, group, payer and amount filters. Decide local versus server search from the encryption model. Cancel stale requests and provide clear-filter and no-result states.
-- **13.2** Reuse monthly trends and category presentation where appropriate. Separate group total, paid amount, personal share and outstanding balance. Handle zero and negative category totals.
-- **13.3** Preview the export scope and sensitive fields. Escape CSV formulas and delimiters, exclude private source references and clean temporary files. Add printable summaries separately.
-- **13.4** Profile large ledgers on device. Use stable IDs and virtualized lists with cursor pagination. Check search, filters and refresh without loading all history at once.
+- **13.2** Show spending by category and month as charts, plus group totals. Reuse the existing Analytics charts where they fit. Separate group total, paid amount, personal share and outstanding balance. Leave out settlements, because they are not spending. Handle refunds and zero or negative category totals.
+- **13.3** Profile large ledgers on device. Use stable IDs and virtualized lists with cursor pagination. Check search, filters and refresh without loading all history at once.
 
-**Exit:** The same filters yield reconcilable ledger, report and export totals, including refunds.
+**Exit:** The same filters give matching totals in the ledger and charts, including refunds. No option exports or shares the data.
 
 ### 14 — Preferences and notifications
 
@@ -318,30 +304,6 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 - **14.3** Add language selection only with translated messages, locale-aware currency and date tests. Gate remote push or email on explicit consent and available infrastructure.
 
 **Exit:** Opt-outs survive restart. A signed-out or removed member receives no new private content.
-
-### 15 — Durable offline changes
-
-- **15.1** Until this chunk, show connectivity failures and retry without claiming a save. Decide encrypted storage, retention and revoked-member behavior before caching shared data on disk.
-- **15.2** Queue validated operations per account with stable request IDs, base revisions and dependencies. Show pending, syncing, failed and conflict states. Suspend work on lock or sign-out.
-- **15.3** Replay in dependency order after reauthorization. Back off transient failures, quarantine conflicts and remove rejected private data according to policy. Never replay another account’s queue.
-- **15.4** Exercise airplane mode, restart, simultaneous edits, revoked access, retry after commit and account switching on two devices.
-
-**Exit:** Reconnection produces one confirmed effect per accepted operation. Pending amounts remain distinguishable from confirmed balances.
-
-### 16 — Optional integrations
-
-- **16.1** CSV import with column mapping, amount direction, limits, duplicate checks and review before save.
-- **16.2** Assess bank connection availability, consent, revocation and data minimization per region. Keep statement import independent.
-- **16.3** Assess external payment handoff separately. Verify recipient and amount before opening a supported provider. Cancellation or returning to the app cannot confirm payment.
-
-**Exit:** Unavailable providers leave the manual paths usable. No live payment or bank integration is approved by this plan.
-
-### 17 — Optional membership
-
-- **17.1** Decide whether any subscription is wanted. The current rule is access to all implemented tools without ads, quotas or paywalls.
-- **17.2** Only if approved, design entitlement verification, individual and Duo access, Trip Pass expiry, restore purchases and cancellation. Keep account data isolated. Treat early access as a separate preference.
-
-**Exit:** If deferred, hide purchase controls entirely. The prototype does not establish prices, billing or entitlements.
 
 ### 18 — Release review
 
@@ -391,12 +353,12 @@ Browse the 108 numbered screens in [dark](../design/split/dark/) or [light](../d
 | 12   | More split methods      | 34 Weighted shares or 35 Adjustments or 22 Saved split rules             | 05         |
 | 13   | Set the details         | 28 Expense options → 29 Categories or 30 Expense date                    | 04         |
 | 14   | Record a refund         | 28 Expense options → 100 Expense types → 101 Refund split                | 08         |
-| 15   | Capture and read        | 03 Add an expense → 43 Receipt capture → 44 Read and correct             | 10         |
-| 16   | Correct a mismatch      | 94 Scan mismatch → 45 Correct a receipt → 44 Read and correct            | 10         |
-| 17   | Assign food and charges | 46 Itemized split → 47 Assign portions or 48 Tax, tip and discount       | 10         |
+| 15   | Capture and read        | Not built. Out of scope                                                  | —          |
+| 16   | Correct a mismatch      | Not built. Out of scope                                                  | —          |
+| 17   | Assign food and charges | Not built. Out of scope                                                  | —          |
 | 18   | Use a saved transaction | 04 Cards shortcut → 51 Wallet transaction → 03 Add an expense            | 09         |
 | 19   | Select a purchase       | 49 Import sources → 50 Select a purchase → 51 Wallet transaction         | 09         |
-| 20   | Choose an import source | 52 Existing PDF import or 53 Connected accounts or 54 CSV mapping        | 09, 16     |
+| 20   | Choose an import source | 52 Existing PDF import                                                   | 09         |
 | 21   | Handle a duplicate      | 50 Select a purchase → 93 Duplicate warning → 98 Hotel detail            | 09         |
 | 22   | Edit an expense         | 38 Expense details → 39 Edit or delete → 36 Final review                 | 08         |
 | 23   | Discuss a purchase      | 14 Recent activity → 38 Expense details → 40 Discussion                  | 08         |
@@ -404,7 +366,7 @@ Browse the 108 numbered screens in [dark](../design/split/dark/) or [light](../d
 | 25   | Delete or restore       | 39 Edit or delete → 42 Delete confirmation → 99 Restore entry            | 08         |
 | 26   | Simplify debts          | 20 Who owes whom → 21 Simplify debts → 20 Who owes whom                  | 06         |
 | 27   | Pay a housemate         | 01 Split overview → 24 Household ledger → 56 You → Arjun                 | 07         |
-| 28   | Use a payment app       | 61 Payment integrations → 62 External handoff → 60 Settlement receipt    | 16         |
+| 28   | Use a payment app       | Not built. Out of scope                                                  | —          |
 | 29   | Record money received   | 57 Neha → You or 58 Kabir → You or 59 Sara → You                         | 07         |
 | 30   | Settle a direct loan    | 18 Direct IOU → 59 Sara → You → 60 Settlement receipt                    | 07         |
 | 31   | Send a reminder         | 13 Friends → 17 Individual ledger → 65 Friendly reminder                 | 07         |
@@ -417,13 +379,13 @@ Browse the 108 numbered screens in [dark](../design/split/dark/) or [light](../d
 | 38   | Adjust the schedule     | 78 Repeat options → 77 Schedule editor → 76 Recurring list               | 11         |
 | 39   | Convert a balance       | 73 Currency picker → 74 Currency conversion → 75 Conversion review       | 12         |
 | 40   | Explore your share      | 06 Analytics shortcut → 67 Spending trends → 68 Category breakdown       | 13         |
-| 41   | Export a report         | 70 Date filter → 69 Group totals → 71 Export records                     | 13         |
+| 41   | View group totals       | 70 Date filter → 69 Group totals. No export                              | 13         |
 | 42   | Find a past expense     | 72 Expense search → 96 Search filters → 38 Expense details               | 13         |
 | 43   | Recover an empty search | 95 Search empty state → 72 Expense search → 96 Search filters            | 13         |
 | 44   | Choose preferences      | 79 Profile integration → 80 Split settings → 81 Notification preferences | 14         |
 | 45   | Personal settings       | 82 Privacy controls or 102 Friend settings or 83 Language                | 14         |
-| 46   | Recover offline edits   | 91 Sync queue → 92 Sync conflict → 41 Revision history                   | 15         |
-| 47   | Choose a plan           | 79 Profile integration → 85 Plan comparison → 86 Individual access       | 17         |
-| 48   | Share a Duo plan        | 87 Duo access → 88 Partner invitation → 90 Manage plan                   | 17         |
-| 49   | Activate a Trip Pass    | 85 Plan comparison → 89 Trip Pass → 90 Manage plan                       | 17         |
-| 50   | Try early features      | 80 Split settings → 84 Early access → 80 Split settings                  | 17         |
+| 46   | Recover offline edits   | Not built. Out of scope                                                  | —          |
+| 47   | Choose a plan           | Not built. Out of scope                                                  | —          |
+| 48   | Share a Duo plan        | Not built. Out of scope                                                  | —          |
+| 49   | Activate a Trip Pass    | Not built. Out of scope                                                  | —          |
+| 50   | Try early features      | Not built. Out of scope                                                  | —          |

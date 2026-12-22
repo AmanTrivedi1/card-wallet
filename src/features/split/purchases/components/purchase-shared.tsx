@@ -1,0 +1,59 @@
+import { router } from "expo-router";
+import { Copy } from "lucide-react-native";
+import { Text, View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { FormScreen } from "@/components/ui/form-screen";
+import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
+import { formatAmount } from "@/features/split/expenses/utils/payments";
+import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
+import type { SharedPurchase } from "@/features/split/purchases/purchases.schemas";
+import { useTheme } from "@/theme/use-theme";
+
+export type PurchaseSharedProps = { shared: SharedPurchase };
+
+export function PurchaseShared({ shared }: PurchaseSharedProps) {
+  const { colors } = useTheme();
+  return (
+    <FormScreen
+      sensitive
+      contentClassName="gap-5"
+      action={
+        shared.can_open
+          ? {
+              title: messages.view,
+              onPress: () =>
+                router.navigate({
+                  pathname: "/split/expenses/[expenseId]",
+                  params: { expenseId: shared.expense_id },
+                }),
+            }
+          : undefined
+      }
+    >
+      <ExpenseHeading title={messages.already} accent={messages.shared} />
+      <View className="items-center gap-4 py-4">
+        <View className="size-20 items-center justify-center rounded-full border border-accent bg-accent/10">
+          <Copy color={colors.accent} size={32} strokeWidth={1.8} />
+        </View>
+        <Text className="text-center font-body text-md text-muted-foreground">
+          {shared.can_open ? messages.linked : messages.left}
+        </Text>
+      </View>
+      <View className="flex-row items-center gap-4 rounded-xl border border-border bg-card p-4">
+        <View className="flex-1">
+          <Text className="font-body-semibold text-md text-foreground">{shared.title}</Text>
+          {shared.group_name && (
+            <Text className="font-body text-sm text-muted-foreground">{shared.group_name}</Text>
+          )}
+        </View>
+        <View className="items-end">
+          <Text className="font-body text-xs text-muted-foreground">{messages.yourShare}</Text>
+          <Text className="font-body-semibold text-md text-foreground">
+            {formatAmount(shared.share_minor)}
+          </Text>
+        </View>
+      </View>
+      <Button variant="link" title={messages.back} onPress={() => router.back()} />
+    </FormScreen>
+  );
+}

@@ -22,6 +22,13 @@ export const ANALYTICS_MESSAGES = {
   topCategories: "Top categories",
   viewAll: "View all",
   noSpending: "No spending in this period.",
+  cardSpend: "Card spend",
+  sharedSpend: "Shared spend",
+  yourShare: "Your share",
+  shareHint: (amount: string) => `Out of ${amount} charged to your cards.`,
+  sharedPurchases: "Shared purchases",
+  charged: (amount: string) => `${amount} charged`,
+  noShared: "You haven’t split a card purchase from this month.",
 } as const;
 
 export const CARD_ANALYTICS_MESSAGES = {

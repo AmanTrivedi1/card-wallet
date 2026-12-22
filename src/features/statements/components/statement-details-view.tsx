@@ -12,6 +12,7 @@ import type {
   StatementDetailsState,
 } from "@/features/statements/hooks/use-statement-details";
 import { STATEMENT_DETAILS_MESSAGES } from "@/features/statements/statements.messages";
+import { isPurchase } from "@/features/statements/utils/purchase-source";
 import { formatStatementCoverage } from "@/features/statements/utils/statement-date";
 import { StatementCardRow } from "./statement-card-row";
 import { StatementCategorySheet } from "./statement-category-sheet";
@@ -26,6 +27,7 @@ export type StatementDetailsViewProps = {
 export function StatementDetailsView({ content, details }: StatementDetailsViewProps) {
   const { saved, payload, spend } = content;
   const categories = useCategoryOverride(saved, payload);
+  const { editing } = categories;
   const period = formatStatementCoverage(saved);
 
   const header = (
@@ -74,10 +76,10 @@ export function StatementDetailsView({ content, details }: StatementDetailsViewP
         categoryOf={categories.categoryOf}
         onPressTransaction={categories.open}
       />
-      {categories.editing && categories.currentCategory ? (
+      {editing && categories.currentCategory ? (
         <StatementCategorySheet
-          key={categories.editing.id}
-          transaction={categories.editing}
+          key={editing.id}
+          transaction={editing}
           merchant={categories.merchant}
           currentCategory={categories.currentCategory}
           hasMerchantRule={categories.hasMerchantRule}
@@ -85,6 +87,14 @@ export function StatementDetailsView({ content, details }: StatementDetailsViewP
           error={categories.error}
           onSave={categories.save}
           onForgetMerchantRule={categories.forgetMerchantRule}
+          onSplit={
+            isPurchase(editing)
+              ? () => {
+                  categories.close();
+                  details.splitPurchase(payload, editing.id);
+                }
+              : undefined
+          }
           onClose={categories.close}
         />
       ) : null}

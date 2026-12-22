@@ -4,6 +4,7 @@ import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses
 import type { Expense } from "@/features/split/expenses/expenses.schemas";
 import { useLedgerSettings } from "@/features/split/expenses/hooks/use-expenses";
 import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
+import type { PurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
 import { DefaultSplit } from "./default-split";
 import { ExpenseForm } from "./expense-form";
 
@@ -13,6 +14,7 @@ export type ExpenseLoaderProps = {
   userId: string;
   defaults?: boolean;
   original?: Expense;
+  purchase?: PurchaseDraft;
 };
 
 export function ExpenseLoader({
@@ -21,6 +23,7 @@ export function ExpenseLoader({
   userId,
   defaults,
   original,
+  purchase,
 }: ExpenseLoaderProps) {
   const settings = useLedgerSettings(ledgerId);
   const query = useMembers(ledgerId);
@@ -75,6 +78,7 @@ export function ExpenseLoader({
       direct={isDirect}
       defaultRule={settings.data.default_split}
       original={original}
+      purchase={purchase}
       ledgerId={ledgerId}
       ledgerName={name}
       userId={userId}

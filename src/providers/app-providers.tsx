@@ -6,7 +6,6 @@ import { VaultProvider } from "@/features/vault/providers/vault-provider";
 import { queryClient } from "@/lib/query-client";
 import { AppThemeProvider } from "@/theme/theme-provider";
 
-/** Every app-wide provider, in the order they must wrap the app. */
 export function AppProviders({ children }: PropsWithChildren) {
   return (
     <SafeAreaProvider>

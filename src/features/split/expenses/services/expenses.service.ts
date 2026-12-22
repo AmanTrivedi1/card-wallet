@@ -23,6 +23,7 @@ export type DefaultDraft = {
   totalPaise: number;
   currency: "INR";
   shares: Share[];
+  source?: never;
 };
 export type Entry = ExpenseDraft | DefaultDraft;
 
@@ -87,12 +88,16 @@ export async function fetchExpenseHistory(
   return historyEvent.array().parse(data);
 }
 
-/** `outdated` means the expense itself changed. `locked` means a related entry blocks it. */
-export type ExpenseRejection = Rejection | "outdated" | "locked";
+/**
+ * `outdated` means the expense itself changed. `locked` means a related entry blocks it.
+ * `duplicate` means the card purchase is already shared.
+ */
+export type ExpenseRejection = Rejection | "outdated" | "locked" | "duplicate";
 export type SaveResult = { ok: true; id: string } | { ok: false; error: ExpenseRejection };
 
 function toExpenseRejection(code: string | undefined): ExpenseRejection | null {
   if (code === "PT412") return "outdated";
+  if (code === "PT422") return "duplicate";
   if (code === "PT423") return "locked";
   return toRejection(code);
 }
@@ -110,17 +115,19 @@ export async function saveExpense(
   entry: Entry,
   signal: AbortSignal,
 ): Promise<SaveResult> {
-  const { ledgerId, revision, ...payload } = entry;
+  const { ledgerId, revision, source, ...payload } = entry;
+  const values = {
+    p_user: userId,
+    p_request: requestId,
+    p_ledger: ledgerId,
+    p_revision: revision,
+    p_data: payload,
+  };
   const { data, error } = await request(signal, (s) =>
-    supabase
-      .rpc("save_split_expense", {
-        p_user: userId,
-        p_request: requestId,
-        p_ledger: ledgerId,
-        p_revision: revision,
-        p_data: payload,
-      })
-      .abortSignal(s),
+    (source
+      ? supabase.rpc("save_split_purchase", { ...values, p_source: source })
+      : supabase.rpc("save_split_expense", values)
+    ).abortSignal(s),
   );
   if (error) return refuse(error.code);
   return { ok: true, id: z.uuid().parse(data) };

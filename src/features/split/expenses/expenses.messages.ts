@@ -81,6 +81,7 @@ export const EXPENSE_MESSAGES = {
   rejections: {
     changed: "This ledger changed. Reopen the review with the latest members before saving.",
     outdated: "This expense changed. Check the latest version and try again.",
+    duplicate: "You already shared this purchase. Open it from your card purchases.",
     locked: "This expense has a refund. Delete the refund first.",
     departed: "Someone on this expense left the group. Invite them back to change it.",
     invalid: "Check the date, payments and split amounts.",
@@ -194,6 +195,8 @@ export const EXPENSE_MESSAGES = {
   loading: "Loading members…",
   retry: "Try again",
   back: "Back to Split",
+  fromCard: "From a card purchase",
+  fromCardHint: "Fill in the details from your statement",
   groups: "Groups",
   friends: "Without a group",
   search: "Group or person",

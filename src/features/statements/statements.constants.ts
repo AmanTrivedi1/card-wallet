@@ -39,6 +39,7 @@ export const MERCHANT_PREFERENCES_PAYLOAD_VERSION = 1;
 export const STATEMENT_PAYLOAD_VERSION = 1;
 export const STATEMENT_SETTINGS_PAYLOAD_VERSION = 1;
 export const STATEMENT_FINGERPRINT_PURPOSE = "card-wallet statement fingerprint v1";
+export const PURCHASE_SOURCE_PURPOSE = "card-wallet purchase source v1";
 export const SAVE_RETRY_DELAYS_MS = [2_000, 10_000, 30_000] as const;
 export const REVIEW_PREVIEW_ROWS = 3;
 export const TRANSACTION_LIST_BATCH_SIZE = 10;

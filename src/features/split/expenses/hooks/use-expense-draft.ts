@@ -24,6 +24,7 @@ import {
   parsePaise,
 } from "@/features/split/expenses/utils/payments";
 import { startEditDraft, startNewDraft } from "@/features/split/expenses/utils/start-draft";
+import type { PurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
 import { useSaveEntry } from "./use-save-entry";
 
 type Picker = "category" | "participants" | "payers" | "split";
@@ -35,6 +36,8 @@ export type DraftOptions = {
   defaultRule: SplitRule | null;
   /** The saved expense to edit. Leave out for a new one. */
   original?: Expense;
+  /** The card purchase a new expense starts from. */
+  purchase?: PurchaseDraft;
   refreshMembers: () => Promise<{ ids: string[]; revision: number } | null>;
 };
 
@@ -45,11 +48,12 @@ export function useExpenseDraft({
   refreshMembers,
   defaultRule,
   original,
+  purchase,
 }: DraftOptions) {
   const [start] = useState(() =>
     original
       ? startEditDraft(original, members, userId)
-      : startNewDraft(members, userId, defaultRule),
+      : startNewDraft(members, userId, defaultRule, purchase),
   );
   // Live updates must not move the version this edit is based on.
   const [baseRevision, setBaseRevision] = useState(original?.revision);
@@ -155,6 +159,7 @@ export function useExpenseDraft({
         method: "equal",
         payments: [{ id: lender, paise: totalPaise }],
         shares: [{ id: borrower.id, input: 1, paise: totalPaise }],
+        source: start.source,
         ...edited,
       });
       return;
@@ -186,6 +191,7 @@ export function useExpenseDraft({
       method: rule.method,
       shares: allocation.shares,
       payments: result.payments,
+      source: start.source,
       ...edited,
     });
   });

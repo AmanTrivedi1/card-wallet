@@ -2,11 +2,25 @@
 
 [Implementation plan](./split-impleentation.md) · [Splitwise rules](./split-impleentation.md#splitwise-rules) · [Build sequence](./split-impleentation.md#build-sequence) · [Verification requirements](./split-impleentation.md#verification)
 
-**Phase 8 is implemented locally.** All its migrations are live and the main flows passed on an emulator with one account. The checks marked below are pending.
+**Phase 9 is implemented and its migration is live.** The main flows passed on an emulator with one account. Its two-account check and those of Phase 8 are pending.
 
 **Product rule** — Split follows Splitwise. Check the [Splitwise rules](./split-impleentation.md#splitwise-rules) before starting any phase.
 
-**Next step** — Run the two-account checks below. Update the app for everyone using the live database now. Older builds cannot read the new activity entries.
+**Next step** — Run the open checks of Phases 8 and 9.
+
+## Phase 9 — Card purchases
+
+- [x] **9.1** Open a purchase from a saved statement, or choose From a card purchase when adding an expense. Pick a card, then a purchase. Entering an expense by hand stays available.
+- [x] **9.2** A preview lists the description, amount, date and category that will be shared. The description is a short merchant name, because the bank’s full text can hold payment references. All four can be edited before saving.
+- [x] **9.3** The expense and a private link to the purchase are saved together. The link is a keyed hash made on the device from what the bank printed, so importing or replacing a statement keeps it. Only its owner can read it. A purchase that is already shared opens its expense. Deleting a statement keeps the expense.
+- [x] **9.4** Analytics has Card spend, which keeps the full amount, and Shared spend, which shows only your share after refunds. Only purchases are offered. Repayments, transfers, fees and refunds are left out.
+- [x] Reviewed designs 04, 06, 49–51 and 93. Bank connections and CSV are out of scope. Recent purchases on the Cards screen are not built.
+- [x] The migration ran on a disposable in-memory PostgreSQL. Verified retries, duplicates, refunds, deleting and restoring, deleted groups, leaving a group, account deletion and denied access for members, outsiders and anonymous users.
+- Deleting the expense or its group frees the purchase to be split again. Restoring the old expense afterwards leaves both, and the purchase stays linked to the newer one.
+- [x] Emulator checks with one account on the live database. Verified both ways to start, the filled-in details, saving, the shared label, a refused second save, deleting the expense to free the purchase, and Card spend beside Shared spend.
+- [ ] On a device, refund a shared purchase and check Shared spend drops by your part.
+- [ ] Delete and import the statement again, then check the purchase still shows its expense.
+- [ ] On two accounts, check the other person sees only the expense.
 
 ## Phase 8 — History and group lifecycle
 
@@ -25,7 +39,7 @@
 - [ ] Try to leave with an open balance and check it links to the balances. Settle up, leave, check the group disappears, then join again with a new invite.
 - [ ] Delete a shared group with an open balance. Check it leaves both totals and the other member can restore it.
 - Hide, archive and transfer ownership were dropped to match Splitwise.
-- [x] Reviewed designs 38, 39, 41, 42, 99, 100 and 101. Refund opens from the expense instead of a separate entry type screen, because it always needs an original purchase. Itemized receipts belong to Phase 10.
+- [x] Reviewed designs 38, 39, 41, 42, 99, 100 and 101. Refund opens from the expense instead of a separate entry type screen, because it always needs an original purchase.
 - [x] The migration ran on a disposable in-memory PostgreSQL with simulated Auth and Realtime. Verified edits, retries, stale versions, refund limits, delete, restore, a payment left after its expense is deleted, departed members and denied access. No live database change.
 - [x] Emulator checks with one account on the live database. Verified add, edit, edit history, discard warning, a ₹600 refund across two people, an excessive refund, locked amounts, renaming with a refund, deletion blocked by a refund, offline delete with retry, and restore from Activity.
 - [ ] On two accounts, open Edit on both phones, save on one, then save on the other. Check both versions appear. Check the other person sees each new balance.
@@ -96,7 +110,7 @@
 
 - The user reported completing Phase 4 testing before Phase 5 began. The following walkthrough remains available for regression checks.
 - [x] All 553 Jest tests passed across 74 suites. Expo lint, TypeScript and the Android JavaScript export passed. Coverage includes exact paise, mismatched totals, invalid dates, stale participants and loss of membership access.
-- Design references 02, 03, 25–30 and 36. Reuse the native calendar for the local date. Receipt capture, statement imports, allocation, balances and saving stay in later phases.
+- Design references 02, 03, 25–30 and 36. Reuse the native calendar for the local date. Statement imports, allocation, balances and saving stay in later phases.
 - [ ] Device checks in light and dark mode. Enter ₹3,600, select participants, change the category and date, and add a note. Check ₹2,400 + ₹1,199.99 leaves ₹0.01. Increase the second payment to ₹1,200 and review. Edit, change the total, and verify the old payments cannot pass review.
 - [ ] Check single-payer review with a friend, keyboard scrolling, Android Back from pickers, discard confirmation, retry after a connection failure, lock and account switching.
 
@@ -174,19 +188,15 @@ Before enabling invitations, replace private-owner deletion with retention rules
 | 06    | Balances, group totals and optional simplification      | In progress |
 | 07    | Record and verify settlements                           | In progress |
 | 08    | Edit, refund, restore, comment and manage groups        | In progress |
-| 09    | Share a purchase from a private statement               | Planned     |
-| 10    | Receipt capture and itemization                         | Planned     |
+| 09    | Share a purchase from a private statement               | In progress |
 | 11    | Recurring expenses and reminders                        | Planned     |
 | 12    | Foreign currency display and conversion                 | Planned     |
-| 13    | Search, reports, charts and exports                     | Planned     |
+| 13    | Search and charts                                       | Planned     |
 | 14    | Preferences, permissions and notifications              | Planned     |
-| 15    | Durable offline writes and conflict review              | Planned     |
-| 16    | Direct bank connections, external payment apps and CSV  | Optional    |
-| 17    | Membership and early access                             | Deferred    |
 | 18    | Cross-feature release review                            | Planned     |
 
 ## Maintaining this tracker
 
-Follow the [Splitwise rules](./split-impleentation.md#splitwise-rules) for product choices. Use the step numbers from the plan. Add a checklist when starting each phase. Record what changed, test results, migration status, remaining device checks and the next action. Mark a step complete only after verifying its outcome. If blocked, record why and how to resume.
+Follow the [Splitwise rules](./split-impleentation.md#splitwise-rules) for product choices. Use the step numbers from the plan. Chunks 10 and 15 to 17 are [out of scope](./split-impleentation.md#roadmap). Add a checklist when starting each phase. Record what changed, test results, migration status, remaining device checks and the next action. Mark a step complete only after verifying its outcome. If blocked, record why and how to resume.
 
 Update the plan only when scope, design or sequencing changes. Keep affected architecture diagrams current. Leave commits and deployments to the user.

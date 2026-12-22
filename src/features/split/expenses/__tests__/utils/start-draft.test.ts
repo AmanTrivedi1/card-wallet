@@ -1,6 +1,6 @@
 import type { Expense } from "@/features/split/expenses/expenses.schemas";
 import { allocateShares } from "@/features/split/expenses/utils/allocate-shares";
-import { startEditDraft } from "@/features/split/expenses/utils/start-draft";
+import { startEditDraft, startNewDraft } from "@/features/split/expenses/utils/start-draft";
 
 const members = ["a", "b"].map((id) => ({ id, name: id }));
 function saved(method: Expense["method"], inputs: number[], amounts: number[]): Expense {
@@ -54,4 +54,18 @@ it("asks for a review when someone on the expense has left", () => {
   const draft = startEditDraft(saved("equal", [1, 1], [5001, 5000]), members.slice(1), "b");
   expect(draft.participantIds).toEqual(["b"]);
   expect(draft.requiresReview).toBe(true);
+});
+
+it("starts from a card purchase with the user as the payer", () => {
+  const purchase = {
+    source: "private",
+    category: "dining",
+    values: { title: "Sample Cafe", amount: "3600", date: "2026-12-14", note: "" },
+  } as const;
+  expect(startNewDraft(members, "a", null, purchase)).toMatchObject({
+    ...purchase,
+    type: "purchase",
+    payers: { mode: "single", id: "a" },
+    participantIds: ["a", "b"],
+  });
 });

@@ -1,0 +1,45 @@
+import { summarizeSharedSpending } from "@/features/analytics/utils/shared-spending";
+import type { CardPurchase } from "@/features/split/purchases/purchases.types";
+
+function purchase(source: string, date: string, share: number | null): CardPurchase {
+  return {
+    source,
+    cardId: "card-1",
+    date,
+    name: "Sample Cafe",
+    amountPaise: 360_000,
+    category: "dining",
+    shared:
+      share === null
+        ? null
+        : {
+            source,
+            expense_id: "expense",
+            title: "Dinner",
+            group_name: "Goa",
+            share_minor: share,
+            can_open: true,
+          },
+  };
+}
+
+it("counts a ₹3,600 purchase split by three as a ₹1,200 share", () => {
+  const summary = summarizeSharedSpending(
+    [
+      purchase("a", "2026-12-01", 120_000),
+      purchase("b", "2026-12-31", null),
+      purchase("c", "2026-11-30", 90_000),
+    ],
+    "2026-12",
+  );
+  expect(summary.items.map((item) => item.source)).toEqual(["a"]);
+  expect(summary).toMatchObject({ chargedPaise: 360_000, sharePaise: 120_000 });
+});
+
+it("is zero when nothing was shared", () => {
+  expect(summarizeSharedSpending([purchase("a", "2026-12-01", null)], "2026-12")).toEqual({
+    items: [],
+    chargedPaise: 0,
+    sharePaise: 0,
+  });
+});

@@ -670,6 +670,11 @@ flowchart TD
     Pages --> Split["Split groups and recent activity"]
     Split --> Ledger["Group ledger, members and history"]
     Split --> ChooseLedger["Choose a group or friend"]
+    ChooseLedger -->|From a card purchase| PickPurchase["Choose a card and purchase"]
+    StatementPurchase["Purchase in a saved statement"] --> PreviewPurchase
+    PickPurchase --> PreviewPurchase{"Already shared?"}
+    PreviewPurchase -->|Yes| ExpenseDetail
+    PreviewPurchase -->|No, review shared details| ChooseLedger
     ChooseLedger --> DraftExpense["Draft expense in memory"]
     Ledger --> DraftExpense
     Split -->|Friend row| DraftExpense
@@ -1057,8 +1062,24 @@ with the pure functions in `analytics/utils`.
 - **Charts** use a fixed, colour-blind-checked palette (`CHART_SERIES_COLORS`)
   assigned by category, never by rank, always with names and amounts beside
   them. Shares are hidden when refunds make a total zero or negative.
+- **Shared spend** lists card purchases the user split and adds up their own
+  share after refunds. Card spend always keeps the full amount.
 - All analytics screens block screenshots; nothing is cached beyond the
   encrypted statement queries, which clear when the vault locks.
+
+## 6.7 Splitting a card purchase
+
+`src/features/split/purchases/` turns purchases from decrypted statements into
+expense drafts. Only a short merchant name, amount, date and category reach the
+draft. The bank's full text, card and statement stay on the device.
+
+`purchaseSources` gives each purchase a keyed hash of what the bank printed,
+using a key derived from the vault key. The same purchase keeps its hash after
+another import, and the server cannot read anything from it.
+`save_split_purchase` saves the expense and the row in `split_purchase_links`
+in one transaction and refuses a purchase that is already shared.
+`split_shared_purchases` returns only the caller's own links. The table has no
+direct grants.
 
 ---
 

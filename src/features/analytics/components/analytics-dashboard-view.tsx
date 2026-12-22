@@ -1,10 +1,10 @@
-import { ChevronRight, Plus, Upload } from "lucide-react-native";
+import { Plus, Upload } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
-import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SelectSheet } from "@/components/ui/select-sheet";
 import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
 import type { AnalyticsDashboardState } from "@/features/analytics/hooks/use-analytics-dashboard";
@@ -13,10 +13,16 @@ import { StatementImportIntro } from "@/features/statements/components/statement
 import { StatementPrivacyNote } from "@/features/statements/components/statement-privacy-note";
 import { useTheme } from "@/theme/use-theme";
 import { AnalyticsLoadState } from "./analytics-load-state";
-import { CardSpendRow } from "./card-spend-row";
-import { CategorySpendRow } from "./category-spend-row";
+import { CardSpending } from "./card-spending";
 import { PeriodButton } from "./period-button";
-import { SpendingSummaryCard } from "./spending-summary-card";
+import { SharedSpending } from "./shared-spending";
+
+const SEGMENTS = [
+  { value: "card", label: ANALYTICS_MESSAGES.cardSpend },
+  { value: "shared", label: ANALYTICS_MESSAGES.sharedSpend },
+] as const;
+
+type SpendView = (typeof SEGMENTS)[number]["value"];
 
 export type AnalyticsDashboardViewProps = {
   dashboard: AnalyticsDashboardState;
@@ -24,6 +30,7 @@ export type AnalyticsDashboardViewProps = {
 
 export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProps) {
   const { colors } = useTheme();
+  const [view, setView] = useState<SpendView>("card");
   const [isMonthSheetOpen, setIsMonthSheetOpen] = useState(false);
   const { summary } = dashboard;
   const isReady = !dashboard.isLoading && !dashboard.hasFailed;
@@ -90,8 +97,6 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
     );
   }
 
-  const maxCategory = dashboard.topCategories[0]?.paise ?? 0;
-
   return (
     <Screen contentClassName="pt-6 pb-32">
       {heading}
@@ -102,58 +107,12 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
         />
       ) : null}
 
-      <SpendingSummaryCard
-        className="mt-6"
-        summary={summary}
-        onSelectMonth={dashboard.selectMonth}
-      />
-
-      <FieldLabel className="mt-8 mb-3" label={ANALYTICS_MESSAGES.byCard} />
-      {dashboard.cardSpends.length > 0 ? (
-        <View className="gap-3">
-          {dashboard.cardSpends.map((spend) => (
-            <CardSpendRow
-              key={spend.cardId}
-              card={spend.card}
-              paise={spend.paise}
-              onPress={() => dashboard.openCard(spend.cardId)}
-            />
-          ))}
-        </View>
+      <SegmentedControl className="mt-6" segments={SEGMENTS} value={view} onChange={setView} />
+      {view === "shared" ? (
+        <SharedSpending month={summary.month} />
       ) : (
-        <Text className="font-body text-caption text-muted-foreground">
-          {ANALYTICS_MESSAGES.noSpending}
-        </Text>
+        <CardSpending dashboard={dashboard} summary={summary} />
       )}
-
-      {dashboard.topCategories.length > 0 ? (
-        <>
-          <View className="mt-8 mb-3 flex-row items-center justify-between">
-            <FieldLabel label={ANALYTICS_MESSAGES.topCategories} />
-            <Pressable
-              accessibilityRole="button"
-              hitSlop={8}
-              onPress={dashboard.openBreakdown}
-              className="flex-row items-center gap-1 active:opacity-70"
-            >
-              <Text className="font-body-medium text-sm text-accent">
-                {ANALYTICS_MESSAGES.viewAll}
-              </Text>
-              <ChevronRight color={colors.accent} size={16} strokeWidth={2} />
-            </Pressable>
-          </View>
-          <View className="gap-5 rounded-xl border border-border bg-card p-4">
-            {dashboard.topCategories.map((spend) => (
-              <CategorySpendRow
-                key={spend.category}
-                category={spend.category}
-                paise={spend.paise}
-                maxPaise={maxCategory}
-              />
-            ))}
-          </View>
-        </>
-      ) : null}
 
       <SelectSheet
         isOpen={isMonthSheetOpen}

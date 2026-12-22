@@ -1,4 +1,5 @@
 import { router } from "expo-router";
+import { CreditCard } from "lucide-react-native";
 import { useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,12 @@ import { useConnections } from "@/features/split/invitations/hooks/use-invitatio
 import { ExpenseHeading } from "./expense-heading";
 import { ExpenseRow } from "./expense-row";
 
-export function LedgerPicker() {
+export type LedgerPickerProps = {
+  /** Source of the card purchase to split. */
+  purchase?: string;
+};
+
+export function LedgerPicker({ purchase }: LedgerPickerProps) {
   const groups = useGroups();
   const connections = useConnections();
   const [search, setSearch] = useState("");
@@ -27,9 +33,24 @@ export function LedgerPicker() {
   const loading = groups.isPending || connections.isPending;
   const failed = groups.isError || connections.isError;
   const empty = !loading && !failed && !availableGroups.length && !availableFriends.length;
+  const startExpense = (ledger: { groupId: string } | { friendLedgerId: string }) =>
+    router.navigate({
+      pathname: "/split/expenses/new",
+      params: purchase ? { ...ledger, purchase } : ledger,
+    });
   return (
     <FormScreen sensitive contentClassName="gap-4">
       <ExpenseHeading title={messages.split} accent={messages.with} />
+      {!purchase && (
+        <View className="rounded-xl border border-border bg-card px-4">
+          <ExpenseRow
+            title={messages.fromCard}
+            detail={messages.fromCardHint}
+            icon={CreditCard}
+            onPress={() => router.navigate("/split/purchases/choose")}
+          />
+        </View>
+      )}
       <FieldLabel label={messages.search} />
       <Input accessibilityLabel={messages.search} value={search} onChangeText={setSearch} />
       {loading && (
@@ -62,12 +83,7 @@ export function LedgerPicker() {
                 key={group.id}
                 title={group.name}
                 icon={GROUP_ICONS[group.type]}
-                onPress={() =>
-                  router.navigate({
-                    pathname: "/split/expenses/new",
-                    params: { groupId: group.id },
-                  })
-                }
+                onPress={() => startExpense({ groupId: group.id })}
               />
             ))}
           </View>
@@ -89,12 +105,7 @@ export function LedgerPicker() {
               <ExpenseRow
                 key={friend.id}
                 title={friend.name}
-                onPress={() =>
-                  router.navigate({
-                    pathname: "/split/expenses/new",
-                    params: { friendLedgerId: friend.ledger_id },
-                  })
-                }
+                onPress={() => startExpense({ friendLedgerId: friend.ledger_id })}
               />
             ))}
           </View>

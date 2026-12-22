@@ -7,6 +7,7 @@ import {
   type StatementPayload,
 } from "@/features/statements/services/statements.service";
 import { STATEMENT_DETAILS_MESSAGES } from "@/features/statements/statements.messages";
+import { purchaseSources } from "@/features/statements/utils/purchase-source";
 import { readStatementPayload } from "@/features/statements/utils/statement-history";
 import { summarizeSpend, type StatementSpend } from "@/features/statements/utils/statement-spend";
 import { useVault } from "@/features/vault/hooks/use-vault";
@@ -52,9 +53,15 @@ export function useStatementDetails(statementId: string) {
     }
   };
 
+  const splitPurchase = (statement: StatementPayload, transactionId: string) => {
+    const source = purchaseSources(getVaultKey(), statement).get(transactionId);
+    if (source) router.navigate({ pathname: "/split/purchases/[source]", params: { source } });
+  };
+
   return {
     content,
     card: cards?.find((card) => card.id === saved?.cardId) ?? null,
+    splitPurchase,
     deleteError,
     isDeleteOpen,
     isDeleting: deletion.isPending,

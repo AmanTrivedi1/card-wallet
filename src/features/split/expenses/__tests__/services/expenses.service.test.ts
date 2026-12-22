@@ -1,5 +1,6 @@
 import {
   recordRefund,
+  saveExpense,
   setExpenseDeleted,
 } from "@/features/split/expenses/services/expenses.service";
 import { supabase } from "@/lib/supabase";
@@ -22,6 +23,7 @@ function respond(data: unknown, error: unknown = null) {
 it.each([
   ["PT409", "changed"],
   ["PT412", "outdated"],
+  ["PT422", "duplicate"],
   ["PT423", "locked"],
   ["PT424", "departed"],
   ["42501", "unavailable"],
@@ -47,4 +49,40 @@ it("sends the wanted state with the version the user saw", async () => {
     p_revision: 2,
     p_deleted: true,
   });
+});
+
+it("links a card purchase and keeps its source out of the shared details", async () => {
+  const draft = {
+    ledgerId: id,
+    revision: 4,
+    type: "purchase",
+    method: "equal",
+    title: "Dinner",
+    totalPaise: 100,
+    currency: "INR",
+    date: "2026-12-14",
+    category: "dining",
+    note: "",
+    payments: [{ id: actor, paise: 100 }],
+    shares: [{ id: actor, input: 1, paise: 100 }],
+  } as const;
+  const { ledgerId, revision, ...details } = draft;
+  const values = {
+    p_user: actor,
+    p_request: id,
+    p_ledger: ledgerId,
+    p_revision: revision,
+    p_data: details,
+  };
+  const entry = { ...draft, payments: [...draft.payments], shares: [...draft.shares] };
+
+  respond(id);
+  await saveExpense(actor, id, { ...entry, source: "private" }, signal);
+  expect(supabase.rpc).toHaveBeenLastCalledWith("save_split_purchase", {
+    ...values,
+    p_source: "private",
+  });
+  respond(id);
+  await saveExpense(actor, id, entry, signal);
+  expect(supabase.rpc).toHaveBeenLastCalledWith("save_split_expense", values);
 });

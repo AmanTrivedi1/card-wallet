@@ -208,4 +208,5 @@ export const CATEGORY_MESSAGES = {
   forgetRule: (merchant: string) => `Forget category for ${merchant}`,
   saveFailed: "We couldn't save this category. Check your connection and try again.",
   changeCategory: "Change category",
+  splitPurchase: "Split this purchase",
 } as const;

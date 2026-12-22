@@ -2,6 +2,7 @@ import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses
 import {
   checkParticipants,
   checkPayments,
+  formatAmount,
   netEffect,
   parsePaise,
 } from "@/features/split/expenses/utils/payments";
@@ -68,4 +69,12 @@ it("reverses the balance effect for a refund", () => {
   expect(netEffect("purchase", 360000, 120000)).toBe(240000);
   expect(netEffect("refund", 30000, 10000)).toBe(-20000);
   expect(netEffect("refund", 0, 10000)).toBe(10000);
+});
+
+it.each([
+  [402510, "₹4,025.10"],
+  [360000, "₹3,600"],
+  [-5, "-₹0.05"],
+])("shows %i paise as %s", (paise, text) => {
+  expect(formatAmount(paise)).toBe(text);
 });

@@ -3,18 +3,17 @@ import type { EntryType } from "@/features/split/expenses/expenses.schemas";
 import type { Payers, Payment } from "@/features/split/expenses/expenses.types";
 
 export const MAX_PAISE = 100_000_000_000;
-const rupees = new Intl.NumberFormat("en-IN", {
+const wholeRupees = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "INR",
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 2,
+  maximumFractionDigits: 0,
 });
+const exactRupees = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
 
 export function formatAmount(paise: number) {
-  return rupees.format(paise / 100);
+  return (paise % 100 === 0 ? wholeRupees : exactRupees).format(paise / 100);
 }
 
-/** Plain decimal text for an amount field. Reverses `parsePaise`. */
 export function toAmountInput(paise: number) {
   return Math.floor(paise / 100) + "." + String(paise % 100).padStart(2, "0");
 }
@@ -56,7 +55,6 @@ export function checkParticipants(ids: string[], activeIds: string[]) {
   if (ids.some((id) => !activeIds.includes(id))) return messages.stale;
 }
 
-/** What an entry does to one person's balance. A refund reverses a purchase. */
 export function netEffect(type: EntryType, paid: number, owed: number) {
   return type === "refund" ? owed - paid : paid - owed;
 }
