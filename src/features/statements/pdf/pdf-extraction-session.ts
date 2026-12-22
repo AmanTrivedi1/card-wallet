@@ -169,5 +169,3 @@ export function createPdfExtractionSession({ timeoutMs, limits, chunkLength }: S
     cancel: () => stop({ status: "cancelled" }),
   };
 }
-
-export type PdfExtractionSession = ReturnType<typeof createPdfExtractionSession>;

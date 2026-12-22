@@ -55,15 +55,6 @@ export function toTextLines(pages: PdfPage[]): TextLine[] {
   return lines;
 }
 
-export function findLineIndex(lines: TextLine[], matches: (line: TextLine) => boolean, from = 0) {
-  for (let index = from; index < lines.length; index++) {
-    if (matches(lines[index]!)) {
-      return index;
-    }
-  }
-  return -1;
-}
-
 /** Lower case with single spaces, for comparing against label wording. */
 export function normalizeText(text: string): string {
   return text.toLowerCase().replace(/\s+/g, " ").trim();

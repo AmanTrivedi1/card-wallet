@@ -506,10 +506,10 @@ src/
 │   ├── split/dashboard/              # Local selection of Groups, Friends and Activity
 │   ├── split/groups/                 # Group edits, ledger, history, leave, remove, delete and restore
 │   ├── split/invitations/            # Scoped inbox, sharing, review and membership
-│   ├── split/friends/                # Accepted friends and invitation blocking
+│   ├── split/friends/                # Friend expenses, balances by group and invitation blocking
 │   ├── split/expenses/               # INR allocations, defaults, IOUs, edits, refunds, comments and edit history
 │   ├── split/settlements/            # Repayment review, reminders, receipts and reversals
-│   ├── split/shared/                 # Unlocked user and cancellable requests
+│   ├── split/shared/                 # Unlocked user, cancellable requests and parts used by group and friend screens
 │   ├── statements/
 │   │   ├── __tests__/                # Mirrors pdf/, parsing/ and utils/; fixtures/ holds synthetic statements
 │   │   ├── components/               # Import intro and status, file row, password sheet
@@ -735,7 +735,7 @@ flowchart TD
     Live -->|Unlocked, on change or reconnect| RefreshSplit["Refresh active Split queries through existing permissions"]
     RefreshSplit --> Balances["split_balances aggregates active entries by currency and reverses refunds"]
     Balances --> DashboardTotals["Dashboard, group and friend balances"]
-    DashboardTotals --> FriendDetail["Direct and shared groups plus paginated split_friend_history"]
+    DashboardTotals --> FriendDetail["Friend expenses by month from split_friend_history, with balances by group on their own screen"]
     DashboardTotals --> Suggestions["Compare original and simplified payments"]
     DashboardTotals --> Settle["Choose a debt by ledger, participant and currency"]
     Settle -->|Receivable only| Reminder["Preview reminder and share manually"]

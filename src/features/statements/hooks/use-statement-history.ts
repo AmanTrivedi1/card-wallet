@@ -20,5 +20,3 @@ export function useStatementHistory(cardId: string) {
       router.navigate({ pathname: "/statements/[statementId]", params: { statementId } }),
   };
 }
-
-export type StatementHistoryState = ReturnType<typeof useStatementHistory>;

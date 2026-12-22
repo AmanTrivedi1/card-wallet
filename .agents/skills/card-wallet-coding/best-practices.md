@@ -33,7 +33,7 @@ for context. Keep the rules here aligned with the code when a convention changes
 - Respect domain ownership. Auth owns session state, vault owns keys, cards owns card persistence and NFC, bills owns scheduling. Avoid circular dependencies and feature imports in shared utilities.
 - Use kebab-case for files and folders. Use `use-*.ts` for hooks, `*.service.ts` for services and `<feature>.types.ts`, `.schemas.ts`, `.constants.ts` and `.messages.ts` for standard modules. Keep message files focused on copy. Put decisions, calculations and formatting logic in the appropriate utility or hook.
 - Use one React component per TSX file. Extract child components into named files. Keep ordinary event handlers with their owner. Use PascalCase named exports, `<Component>Props`, and default exports for route screens and layouts. Follow Expo Router naming for special files.
-- Use camelCase for functions and values, `useX` for hooks, `isX`, `hasX` or `shouldX` for flags and UPPER_SNAKE_CASE for module constants. Name values by purpose and include units such as `timeoutMs`.
+- Use camelCase for functions and values, `useX` for hooks, `isX`, `hasX` or `shouldX` for flags and UPPER_SNAKE_CASE for module constants. Shared `Intl` formatters stay camelCase, such as `monthTitle`. Name values by purpose and include units such as `timeoutMs`.
 - In app code use `./` for siblings and `@/` for other folders. Import tested modules with `@/`. Use type-only imports where applicable. Follow the repository's EditorConfig, Prettier and ESLint settings. Format only touched files.
 
 ## TypeScript, React and data flow

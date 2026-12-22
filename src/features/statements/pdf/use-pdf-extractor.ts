@@ -57,5 +57,3 @@ export function usePdfExtractor() {
     cancel: session.cancel,
   };
 }
-
-export type PdfExtractor = ReturnType<typeof usePdfExtractor>;

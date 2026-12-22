@@ -43,5 +43,3 @@ export function useAnalyticsData() {
     retry: () => void refetch(),
   };
 }
-
-export type AnalyticsData = ReturnType<typeof useAnalyticsData>;

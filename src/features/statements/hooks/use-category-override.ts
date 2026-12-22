@@ -102,5 +102,3 @@ export function useCategoryOverride(saved: SavedStatement, payload: StatementPay
     categoryOf: (transaction: StatementTransaction) => resolveCategory(transaction, preferences),
   };
 }
-
-export type CategoryOverrideState = ReturnType<typeof useCategoryOverride>;

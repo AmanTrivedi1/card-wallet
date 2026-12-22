@@ -98,5 +98,3 @@ export function useStatementFile() {
     chooseFile,
   };
 }
-
-export type StatementFileState = ReturnType<typeof useStatementFile>;

@@ -35,19 +35,19 @@ export function LeaveGroup({ group }: LeaveGroupProps) {
       action={
         isSettled
           ? {
-            title: messages.leave,
-            variant: "danger",
-            loading: busy,
-            onPress: () => void leave(),
-          }
+              title: messages.leave,
+              variant: "danger",
+              loading: busy,
+              onPress: () => void leave(),
+            }
           : {
-            title: messages.reviewBalances,
-            onPress: () =>
-              router.navigate({
-                pathname: "/split/groups/balances/[groupId]",
-                params: { groupId: group.id },
-              }),
-          }
+              title: messages.reviewBalances,
+              onPress: () =>
+                router.navigate({
+                  pathname: "/split/groups/balances/[groupId]",
+                  params: { groupId: group.id },
+                }),
+            }
       }
       actionHint={error ? <Notice message={error} /> : null}
     >

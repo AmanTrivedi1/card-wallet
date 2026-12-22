@@ -8,7 +8,6 @@ import {
   getCvvLength,
   getLastFour,
   isValidCardNumber,
-  maskCardNumber,
   normalizeCardNumber,
 } from "@/features/cards/utils/card-number";
 
@@ -93,8 +92,7 @@ describe("card numbers", () => {
     expect(formatCardNumberPreview(AMEX)).toBe("3782 822463 10005");
   });
 
-  it("masks and extracts the last four", () => {
+  it("extracts the last four", () => {
     expect(getLastFour("4111 1111 1111 1111")).toBe("1111");
-    expect(maskCardNumber("1111")).toBe("•••• 1111");
   });
 });

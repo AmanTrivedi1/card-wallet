@@ -100,10 +100,6 @@ export function maskCardNumberLong(lastFour: string): string {
   return `•••• •••• •••• ${lastFour}`;
 }
 
-export function maskCardNumber(lastFour: string): string {
-  return `•••• ${lastFour}`;
-}
-
 export function getLastFour(number: string): string {
   return normalizeCardNumber(number).slice(-4);
 }

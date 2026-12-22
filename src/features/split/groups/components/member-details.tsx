@@ -46,13 +46,13 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
           isSettled
             ? { title: messages.remove, variant: "danger", onPress: () => setIsRemoving(true) }
             : {
-              title: messages.reviewBalances,
-              onPress: () =>
-                router.navigate({
-                  pathname: "/split/groups/balances/[groupId]",
-                  params: { groupId: group.id },
-                }),
-            }
+                title: messages.reviewBalances,
+                onPress: () =>
+                  router.navigate({
+                    pathname: "/split/groups/balances/[groupId]",
+                    params: { groupId: group.id },
+                  }),
+              }
         }
       >
         <ExpenseHeading title={name} />

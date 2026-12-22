@@ -27,21 +27,25 @@ export function readableText(hex: string) {
   return contrastRatio(hex, "#000000") >= contrastRatio(hex, "#ffffff") ? "#000000" : "#ffffff";
 }
 
-// Search for the smallest blend toward white or black that meets text contrast.
-export function adjustAccent(hex: string, surface: string) {
-  if (contrastRatio(hex, surface) >= MIN_CONTRAST) return hex;
-  const target = readableText(surface) === "#ffffff" ? 255 : 0;
-  const rgb = channels(hex);
-  const blend = (step: number) =>
+export function mixColor(hex: string, target: "white" | "black", amount: number) {
+  const end = target === "white" ? 255 : 0;
+  return (
     "#" +
-    rgb
+    channels(hex)
       .map((channel) =>
-        Math.round(channel + ((target - channel) * step) / 255)
+        Math.round(channel + (end - channel) * amount)
           .toString(16)
           .padStart(2, "0"),
       )
       .join("")
-      .toUpperCase();
+      .toUpperCase()
+  );
+}
+
+export function adjustAccent(hex: string, surface: string) {
+  if (contrastRatio(hex, surface) >= MIN_CONTRAST) return hex;
+  const target = readableText(surface) === "#ffffff" ? "white" : "black";
+  const blend = (step: number) => mixColor(hex, target, step / 255);
   let low = 1;
   let high = 255;
   while (low < high) {

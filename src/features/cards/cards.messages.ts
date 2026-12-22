@@ -49,7 +49,6 @@ export const CARD_SCREEN_MESSAGES = {
     `${cardTitle} •• ${lastFour} is now in your vault.`,
   reminderSummary: (daysBefore: number, dueDayOrdinal: string) =>
     ` We'll remind you ${daysBefore} ${daysBefore === 1 ? "day" : "days"} before the ${dueDayOrdinal} every month.`,
-  billDateSummary: (dueDayOrdinal: string) => `Bill date · ${dueDayOrdinal}`,
 } as const;
 
 export const CARD_HOME_MESSAGES = {

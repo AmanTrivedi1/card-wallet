@@ -30,7 +30,7 @@ const segments = [
 type Segment = (typeof segments)[number]["value"];
 
 const ICONS = { groups: UsersRound, friends: UserPlus, activity: History };
-const FLOATING_BUTTON_CLASS = "h-12 rounded-full px-5 shadow-md";
+const FLOATING_BUTTON_CLASS = "h-12 px-5 shadow-md";
 
 export function SplitDashboard() {
   const [segment, setSegment] = useState<Segment>("groups");

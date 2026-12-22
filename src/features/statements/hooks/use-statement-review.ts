@@ -246,5 +246,3 @@ export function useStatementReview({
     },
   };
 }
-
-export type StatementReviewState = ReturnType<typeof useStatementReview>;

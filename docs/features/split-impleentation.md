@@ -89,7 +89,8 @@ flowchart TD
 src/app/(app)/(tabs)/split.tsx             Dashboard route
 src/app/(app)/split/                      Detail routes added as needed
   groups/[groupId].tsx                    Group ledger
-  friends/[friendId].tsx                  Direct relationship
+  friends/[friendId].tsx                  Shared expenses by month
+  friends/balances/[friendId].tsx         Balances by group
   expenses/new.tsx                        Draft and review flow
   expenses/[expenseId].tsx                Saved expense
   settlements/new.tsx                     Record payment
@@ -241,7 +242,7 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 - **6.3** Add optional simplified suggestions. Show before and after amounts and keep the underlying history intact. Test cycles, equal balances, disconnected groups and partially settled debts.
 
 - **6.4 Friend balance breakdown.** Follow the [friend view described by Splitwise Support](https://feedback.splitwise.com/forums/162446-general/suggestions/3059060-include-group-balances-when-viewing-a-friendship). From Friends, tap a name to open the individual ledger (screen 17). Show the combined balance with that friend at the top, separately for each currency. Include both direct and shared group transactions in the history, labelled by source.
-  - **Show details** lists non-group expenses separately, followed by each shared group by name. Show what you owe that friend or what they owe you within each group, using the same debt calculation as the group screen. Exclude balances with other members and groups the viewer cannot access.
+  - **View balances** lists non-group expenses separately, followed by each shared group by name. Show what you owe that friend or what they owe you within each group, using the same debt calculation as the group screen. Exclude balances with other members and groups the viewer cannot access.
   - Keep the breakdown available even when balances cancel out. Mark groups with no outstanding debt as settled. Opening a group row takes the user to that group’s ledger.
 
 **Exit:** Both participants see equal and opposite amounts for a direct split. The dashboard agrees with ledger totals. Test a friend who owes you ₹500 in Goa Trip while you owe them ₹300 in Home and ₹200 directly. The combined balance is zero, all three amounts remain visible in details and no debt is automatically settled or counted twice. Also test a friend with no shared groups and balances in different currencies.

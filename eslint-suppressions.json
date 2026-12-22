@@ -39,11 +39,6 @@
       "count": 1
     }
   },
-  "src/features/statements/parsing/text-lines.ts": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    }
-  },
   "src/features/statements/utils/categories.ts": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 1

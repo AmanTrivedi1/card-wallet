@@ -41,7 +41,11 @@
 - [x] **7.3** Open Payment history or an Activity entry to view a receipt. Reversals retain both events and the original receipt.
 - [x] **7.4** Preview a reminder on a receivable and open the system share sheet explicitly. Cancel without sending.
 - [x] Reviewed against the coding practices. Back closes one step at a time and asks before leaving an unconfirmed payment. Refused payments show their reason instead of a retry. The list and the receipt are separate screens.
-- [x] Friends, Groups and a friend’s recent activity use the same compact row. Tap a row for the balance, shared expenses and Add expense. The block icon on the friend screen opens a confirmation sheet, and Unblock stays in the list. Designs 013, 017 and 017a are updated. Earlier versions are in the reference folder.
+- [x] Every group type has its own cover, shown when creating a group, on the group screen, in invitations, balances and when leaving. This replaces the plain type row in designs 103 to 105. Group and friend covers use shades of the selected theme color, the same in light and dark mode.
+- [x] The friend screen follows the group screen, with its own cover, a balance strip and expenses by month. Each amount is only what is between you and that friend. View balances holds Settle up and the balance in each group. Database tests matched these amounts with the group debts for 99 rows with several payers and a refund.
+- [x] The friend expense migration is live. Emulator checks verified the amounts, View balances, Settle up, group links, expense details, Add expense and the Block sheet. The group screen kept its layout.
+- [ ] On a device, check the friend screen in both themes, with a long name and with several months of expenses.
+- [x] Friends and Groups use the same compact row. Tap a row for the balance, shared expenses and Add expense. The block icon on the friend screen opens a confirmation sheet, and Unblock stays in the list. Designs 013, 017 and 017a are updated. Earlier versions are in the reference folder.
 - [ ] On a device, block a friend and check they move to Blocked. Repeat offline and check the sheet stays open with an error. Cancel, tap outside and press Back, then check nothing changed. Unblock.
 - [ ] On a device, press Back from the reminder and the review. Go offline while recording, then check Back asks first and a retry saves one payment.
 - [ ] Verify on two accounts that paying ₹300 against ₹800 leaves ₹500, paying the rest clears both balances, and reversing the last payment restores ₹500. Check that expenses stay unchanged and both screens refresh.
@@ -56,7 +60,7 @@
 - [x] **6.3** Preview original and simplified payments. Any member can enable or restore suggestions for everyone. Activity records the change without editing expenses.
 - [x] **6.4** Tap a friend’s name for the combined balance, direct and shared group details, links to groups and paginated expense history.
 - [x] Disposable PostgreSQL with simulated Auth and Realtime checked a shared expense, friend history, owner-only changes and denied access for outsiders, spoofed identities and anonymous callers.
-- [ ] On two devices verify opposite amounts. Have a friend owe you ₹500 in Goa, owe them ₹300 in Home and ₹200 directly. Check that Show details retains all three even at zero net.
+- [ ] On two devices verify opposite amounts. Have a friend owe you ₹500 in Goa, owe them ₹300 in Home and ₹200 directly. Check that View balances retains all three even at zero net.
 - [ ] With three members, compare a chain of debts before and after simplification. Verify the same net per member, unchanged expenses and restoration on both devices.
 
 ## Live refresh

@@ -1,107 +1,83 @@
-import { router } from "expo-router";
-import { Ban, Plus } from "lucide-react-native";
+import { Ban } from "lucide-react-native";
 import { useState } from "react";
-import { Pressable, View } from "react-native";
-import { Button } from "@/components/ui/button";
-import { Screen } from "@/components/ui/screen";
-import { StatusScreen } from "@/components/ui/status-screen";
+import { Pressable, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
-import { BalanceSummary } from "@/features/split/balances/components/balance-summary";
-import { useBalances } from "@/features/split/balances/hooks/use-balances";
-import { balanceLabel } from "@/features/split/balances/utils/format-balance";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
-import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
+import { useBalances, useFriendHistory } from "@/features/split/balances/hooks/use-balances";
+import { sharedGroupsLabel } from "@/features/split/balances/utils/format-balance";
+import { AddExpenseButton } from "@/features/split/expenses/components/add-expense-button";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import { useConnections } from "@/features/split/invitations/hooks/use-invitations";
+import { friendArt } from "@/features/split/friends/assets/friend-art";
 import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
-import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
-import { useTheme } from "@/theme/use-theme";
+import { formatMonth } from "@/features/split/shared/expense-month";
+import { ExpenseMonthList } from "@/features/split/shared/expense-month-list";
+import { LedgerCover } from "@/features/split/shared/ledger-cover";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { BlockFriendSheet } from "./block-friend-sheet";
-import { FriendHistory } from "./friend-history";
+import { FriendBalanceLink } from "./friend-balance-link";
+import { FriendExpenseRow } from "./friend-expense-row";
+import type { FriendView } from "./friend-loader";
 
-export type FriendLedgerProps = { friendId: string };
-export function FriendLedger({ friendId }: FriendLedgerProps) {
-  useSensitiveScreen();
-  const { colors } = useTheme();
-  const connections = useConnections();
-  const balances = useBalances();
-  const [expanded, setExpanded] = useState(false);
+export type FriendLedgerProps = { friend: FriendView };
+export function FriendLedger({ friend }: FriendLedgerProps) {
+  const user = useSplitUser();
+  const rows = useBalances().data?.friends.get(friend.id);
+  const query = useFriendHistory(friend.id);
   const [isBlocking, setIsBlocking] = useState(false);
-  const friend = connections.data?.friends.find((person) => person.id === friendId);
-  if (connections.isPending) return <StatusScreen loading message={messages.loading} />;
-  if (!friend)
-    return (
-      <StatusScreen
-        message={messages.friendUnavailable}
-        action={{ label: GROUP_MESSAGES.back, href: "/split" }}
-      >
-        {connections.isError && (
-          <Button title={messages.retry} onPress={() => void connections.refetch()} />
-        )}
-      </StatusScreen>
-    );
-  const rows = balances.data?.friends.get(friendId);
-  const isBlocked = connections.data?.blocked.some((person) => person.id === friendId);
-  return (
-    <Screen contentClassName="gap-3">
-      <ExpenseHeading
+  const expenses = query.data?.pages.flat() ?? [];
+  const latest = expenses[0];
+  if (!user) return null;
+
+  const header = (
+    <>
+      <LedgerCover
         title={friend.name}
-        accent=""
+        art={friendArt}
+        titleClassName="max-w-1/2"
         action={
-          !isBlocked && (
+          !friend.isBlocked && (
             <Pressable
               accessibilityLabel={INVITE_MESSAGES.block}
               accessibilityRole="button"
-              className="size-12 items-center justify-center rounded-md border border-border bg-card active:opacity-70"
+              className="size-12 items-center justify-center active:opacity-70"
               onPress={() => setIsBlocking(true)}
             >
-              <Ban color={colors.destructive} size={22} strokeWidth={2} />
+              <Ban color="white" size={23} />
             </Pressable>
           )
         }
-      />
-      <BalanceSummary query={balances} friendId={friendId} />
-      {rows && (
-        <Button
-          variant="link"
-          title={expanded ? messages.hide : messages.details}
-          accessibilityState={{ expanded }}
-          onPress={() => setExpanded(!expanded)}
+      >
+        <Text
+          numberOfLines={1}
+          className="min-h-10 max-w-1/2 py-2 font-body-semibold text-sm text-white"
+        >
+          {rows ? sharedGroupsLabel(rows) : INVITE_MESSAGES.friends}
+        </Text>
+      </LedgerCover>
+      <FriendBalanceLink friendId={friend.id} />
+      <Text
+        accessibilityRole="header"
+        className="mx-4 border-b border-border py-3 font-display text-xl text-foreground"
+      >
+        {latest ? formatMonth(latest.occurred_on) : EXPENSE_MESSAGES.history}
+      </Text>
+    </>
+  );
+
+  return (
+    <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+      <View className="flex-1">
+        <ExpenseMonthList
+          header={header}
+          query={query}
+          expenses={expenses}
+          emptyMessage={messages.empty}
+          errorMessage={messages.historyError}
+          renderExpense={(expense) => <FriendExpenseRow expense={expense} userId={user.id} />}
         />
-      )}
-      {expanded && rows && (
-        <View className="rounded-xl border border-border bg-card px-4">
-          {rows.map((row) => (
-            <ExpenseRow
-              key={row.ledger.id + row.ledger.currency}
-              title={row.ledger.kind === "direct" ? messages.direct : row.ledger.name}
-              detail={balanceLabel(row)}
-              onPress={
-                row.ledger.kind === "group"
-                  ? () =>
-                      router.navigate({
-                        pathname: "/split/groups/[groupId]",
-                        params: { groupId: row.ledger.id },
-                      })
-                  : undefined
-              }
-            />
-          ))}
-        </View>
-      )}
-      <Button
-        icon={Plus}
-        title={EXPENSE_MESSAGES.add}
-        onPress={() =>
-          router.navigate({
-            pathname: "/split/expenses/new",
-            params: { friendLedgerId: friend.ledger_id },
-          })
-        }
-      />
-      <FriendHistory friendId={friendId} />
+        <AddExpenseButton params={{ friendLedgerId: friend.ledgerId }} />
+      </View>
       {isBlocking && <BlockFriendSheet friend={friend} onClose={() => setIsBlocking(false)} />}
-    </Screen>
+    </SafeAreaView>
   );
 }
