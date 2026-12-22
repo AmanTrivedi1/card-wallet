@@ -77,6 +77,7 @@ export function ExpenseLoader({
     <ExpenseForm
       direct={isDirect}
       defaultRule={settings.data.default_split}
+      lastCurrency={settings.data.split_expenses[0]?.currency ?? "INR"}
       original={original}
       purchase={purchase}
       ledgerId={ledgerId}

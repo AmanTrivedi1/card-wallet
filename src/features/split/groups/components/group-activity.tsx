@@ -7,11 +7,12 @@ import { Notice } from "@/components/ui/notice";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { entryTitle, formatAmount } from "@/features/split/expenses/utils/payments";
+import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
 import { describeEvent } from "@/features/split/groups/utils/describe-event";
 import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
+import { formatMoney } from "@/features/split/shared/money";
 
 export type GroupActivityProps = { groupId?: string; empty?: ReactNode };
 
@@ -70,7 +71,7 @@ export function GroupActivity({ groupId, empty }: GroupActivityProps) {
                 event.split_expenses
                   ? entryTitle(event.split_expenses.type, event.split_expenses.title) +
                     " · " +
-                    formatAmount(event.split_expenses.total_minor)
+                    formatMoney(event.split_expenses.total_minor, event.split_expenses.currency)
                   : EXPENSE_MESSAGES.view
               }
               variant="link"

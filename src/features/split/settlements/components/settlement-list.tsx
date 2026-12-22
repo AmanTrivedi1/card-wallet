@@ -6,11 +6,11 @@ import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
 import { useBalances } from "@/features/split/balances/hooks/use-balances";
-import { money } from "@/features/split/balances/utils/format-balance";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
 import type { Scope } from "@/features/split/settlements/settlements.schemas";
 import { outstandingPayments } from "@/features/split/settlements/utils/settlements";
+import { formatMoney } from "@/features/split/shared/money";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 
 export type SettlementListProps = { scope: Scope };
@@ -77,7 +77,7 @@ export function SettlementList({ scope }: SettlementListProps) {
                           : "font-body-semibold text-accent"
                       }
                     >
-                      {money(Math.abs(amount), currency)}
+                      {formatMoney(Math.abs(amount), currency)}
                     </Text>
                   </Pressable>
                 ))}

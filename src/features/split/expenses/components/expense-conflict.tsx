@@ -59,6 +59,7 @@ export function ExpenseConflict({
         label={messages.yourVersion}
         title={draft.title}
         total={draft.totalPaise}
+        currency={draft.currency}
         date={draft.date}
         paid={draft.payments.find((p) => p.id === userId)?.paise ?? 0}
         owed={draft.shares.find((s) => s.id === userId)?.paise ?? 0}

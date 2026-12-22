@@ -507,10 +507,10 @@ src/
 │   ├── split/groups/                 # Group edits, ledger, history, leave, remove, delete and restore
 │   ├── split/invitations/            # Scoped inbox, sharing, review and membership
 │   ├── split/friends/                # Friend expenses, balances by group and invitation blocking
-│   ├── split/expenses/               # INR allocations, defaults, IOUs, edits, refunds, comments and edit history
+│   ├── split/expenses/               # Currency choice, allocations, defaults, IOUs, edits, refunds, comments and edit history
 │   ├── split/recurring/              # Repeat choice, shared bill list and its reminders
 │   ├── split/settlements/            # Repayment review, reminders, receipts and reversals
-│   ├── split/shared/                 # Unlocked user, cancellable requests and parts used by group and friend screens
+│   ├── split/shared/                 # Currencies, exact money, unlocked user, requests and parts used by group and friend screens
 │   ├── statements/
 │   │   ├── __tests__/                # Mirrors pdf/, parsing/ and utils/; fixtures/ holds synthetic statements
 │   │   ├── components/               # Import intro and status, file row, password sheet

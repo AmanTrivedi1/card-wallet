@@ -50,7 +50,7 @@ export function LedgerSettings({ group, membersOnly, onClose, onInvite }: Ledger
               {messages.settings}
             </Text>
             <Text className="font-body text-sm text-muted-foreground">
-              {messages.types[group.type]} · {messages.rupee}
+              {messages.types[group.type]}
             </Text>
             {group.start && group.end ? (
               <Text className="font-body text-foreground">

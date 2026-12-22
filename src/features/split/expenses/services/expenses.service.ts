@@ -11,6 +11,7 @@ import type {
   RefundDraft,
   Share,
 } from "@/features/split/expenses/expenses.types";
+import type { Currency } from "@/features/split/shared/currencies";
 import { toRejection, type Rejection } from "@/features/split/shared/rejection";
 import { request } from "@/features/split/shared/request";
 import { supabase } from "@/lib/supabase";
@@ -21,7 +22,7 @@ export type DefaultDraft = {
   revision: number;
   method: Method;
   totalPaise: number;
-  currency: "INR";
+  currency: Currency;
   shares: Share[];
   source?: never;
   repeat?: never;
@@ -32,9 +33,12 @@ export async function fetchSettings(ledgerId: string, signal: AbortSignal) {
   const { data, error } = await request(signal, (s) =>
     supabase
       .from("split_ledgers")
-      .select("revision,kind,default_split")
+      .select("revision,kind,default_split,split_expenses(currency)")
       .eq("id", ledgerId)
       .is("archived_at", null)
+      .is("split_expenses.deleted_at", null)
+      .order("created_at", { referencedTable: "split_expenses", ascending: false })
+      .limit(1, { referencedTable: "split_expenses" })
       .abortSignal(s)
       .maybeSingle(),
   );

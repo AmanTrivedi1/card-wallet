@@ -7,14 +7,17 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import type { Member, Method, Share, SplitRule } from "@/features/split/expenses/expenses.types";
 import { allocateShares } from "@/features/split/expenses/utils/allocate-shares";
-import { formatAmount } from "@/features/split/expenses/utils/payments";
+import type { Currency } from "@/features/split/shared/currencies";
+import { formatMoney } from "@/features/split/shared/money";
 import { ExpenseHeading } from "./expense-heading";
 import { ExpenseRow } from "./expense-row";
 
 const METHODS: Method[] = ["equal", "exact", "percent", "shares", "adjust"];
+const PLACEHOLDERS: Partial<Record<Method, string>> = { percent: "0%", shares: "0" };
 export type SplitPickerProps = {
   members: Member[];
   total: number;
+  currency: Currency;
   rule: SplitRule;
   onApply: (rule: SplitRule, shares: Share[]) => void;
   defaults?: boolean;
@@ -26,6 +29,7 @@ export type SplitPickerProps = {
 export function SplitPicker({
   members,
   total,
+  currency,
   rule,
   onApply,
   defaults,
@@ -44,12 +48,15 @@ export function SplitPicker({
   ).map((value) => ({ value, label: messages.methods[value] }));
   const result = allocateShares(
     total,
+    currency,
     members.map((member) => member.id),
     { method, values },
   );
   const remaining = result.remaining ?? 0;
   const difference =
-    method === "percent" ? Math.abs(remaining) / 100 + "%" : formatAmount(Math.abs(remaining));
+    method === "percent"
+      ? Math.abs(remaining) / 100 + "%"
+      : formatMoney(Math.abs(remaining), currency);
   const invalid = result.error;
   const hint = remaining
     ? difference + " " + (remaining < 0 ? messages.excess : messages.left)
@@ -82,7 +89,7 @@ export function SplitPicker({
         numberOfLines={1}
         adjustsFontSizeToFit
       >
-        {formatAmount(total)}
+        {formatMoney(total, currency)}
       </Text>
       <SegmentedControl
         segments={segments}
@@ -95,7 +102,7 @@ export function SplitPicker({
       <View className="rounded-xl border border-border bg-card px-4">
         {members.map((member, index) => {
           const share = result.shares?.[index];
-          const amount = share ? formatAmount(share.paise) : "";
+          const amount = share ? formatMoney(share.paise, currency) : "";
           if (method === "equal")
             return <ExpenseRow key={member.id} title={member.name} detail={amount} />;
           return (
@@ -114,7 +121,7 @@ export function SplitPicker({
                 editable={!busy && !readOnly}
                 accessibilityLabel={messages.labels[method] + " · " + member.name}
                 keyboardType={method === "shares" ? "number-pad" : "decimal-pad"}
-                placeholder={method === "percent" ? "0%" : method === "shares" ? "0" : "₹0"}
+                placeholder={PLACEHOLDERS[method] ?? formatMoney(0, currency)}
                 value={values[member.id] ?? ""}
                 onChangeText={(value) =>
                   setInputs((current) => ({
@@ -132,7 +139,8 @@ export function SplitPicker({
           accessibilityLiveRegion="polite"
           className="rounded-lg bg-accent/10 p-4 font-body text-sm text-foreground"
         >
-          {formatAmount(total)} {messages.allocated} · {formatAmount(0)} {messages.left}
+          {formatMoney(total, currency)} {messages.allocated} · {formatMoney(0, currency)}{" "}
+          {messages.left}
         </Text>
       )}
     </FormScreen>

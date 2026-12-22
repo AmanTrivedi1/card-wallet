@@ -18,6 +18,7 @@ function purchase(source: string, date: string, share: number | null): CardPurch
             title: "Dinner",
             group_name: "Goa",
             share_minor: share,
+            currency: "INR",
             can_open: true,
           },
   };
@@ -34,6 +35,12 @@ it("counts a ₹3,600 purchase split by three as a ₹1,200 share", () => {
   );
   expect(summary.items.map((item) => item.source)).toEqual(["a"]);
   expect(summary).toMatchObject({ chargedPaise: 360_000, sharePaise: 120_000 });
+});
+
+it("leaves out a share changed to another currency", () => {
+  const item = purchase("a", "2026-12-01", 120_000);
+  const shared = item.shared && ({ ...item.shared, currency: "USD" } as const);
+  expect(summarizeSharedSpending([{ ...item, shared }], "2026-12").items).toEqual([]);
 });
 
 it("is zero when nothing was shared", () => {

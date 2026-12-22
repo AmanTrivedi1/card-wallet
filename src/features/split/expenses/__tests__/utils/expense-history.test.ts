@@ -29,6 +29,14 @@ it("describes each changed field without revealing note text", () => {
   expect(describeChanges(null)).toEqual([]);
 });
 
+it("shows a currency change with its old and new amount", () => {
+  const { changes } = event(1, new Date(2026, 11, 14), {
+    total: [50000, 50000],
+    currency: ["INR", "USD"],
+  });
+  expect(describeChanges(changes)).toEqual(["Amount ₹500 → $500"]);
+});
+
 it("groups events by local day in order", () => {
   const days = groupByDay([
     event(3, new Date(2026, 11, 15, 0, 5)),

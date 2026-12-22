@@ -6,13 +6,13 @@ import { Screen } from "@/components/ui/screen";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 import { useBalances } from "@/features/split/balances/hooks/use-balances";
-import { money } from "@/features/split/balances/utils/format-balance";
 import { simplifyDebts } from "@/features/split/balances/utils/simplify-debts";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { GroupCover } from "@/features/split/groups/components/group-cover";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
+import { formatMoney } from "@/features/split/shared/money";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { PaymentList } from "./payment-list";
@@ -83,7 +83,7 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
                     }
                   >
                     {member.net > 0 ? "+" : ""}
-                    {money(member.net, currency)}
+                    {formatMoney(member.net, currency)}
                   </Text>
                 </View>
               ))}

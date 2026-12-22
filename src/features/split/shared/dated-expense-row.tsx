@@ -2,11 +2,12 @@ import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { entryTitle, formatAmount } from "@/features/split/expenses/utils/payments";
+import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { LedgerExpense } from "@/features/split/groups/groups.schemas";
 import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
+import { formatMoney } from "./money";
 
 const month = new Intl.DateTimeFormat("en-GB", { month: "short" });
 const CATEGORY_TINTS = {
@@ -23,7 +24,7 @@ const CATEGORY_TINTS = {
 export type DatedExpenseRowProps = {
   expense: Pick<
     LedgerExpense,
-    "id" | "title" | "type" | "occurred_on" | "category" | "total_minor"
+    "id" | "title" | "type" | "occurred_on" | "category" | "total_minor" | "currency"
   >;
   payer: string;
   /** Where the expense belongs, when the list mixes several groups. */
@@ -81,7 +82,7 @@ export function DatedExpenseRow({
         </Text>
         <Text className="font-body text-xs text-muted-foreground" numberOfLines={2}>
           {payer} {isRefund ? EXPENSE_MESSAGES.receivedLabel : EXPENSE_MESSAGES.paidLabel}{" "}
-          {formatAmount(expense.total_minor)}
+          {formatMoney(expense.total_minor, expense.currency)}
         </Text>
         {context && (
           <Text className="font-body text-xs text-muted-foreground" numberOfLines={1}>
@@ -96,7 +97,7 @@ export function DatedExpenseRow({
           <>
             <Text className={cn("text-right font-body text-xs", tone)}>{direction}</Text>
             <Text className={cn("text-right font-body-semibold text-md", tone)}>
-              {formatAmount(Math.abs(balance))}
+              {formatMoney(Math.abs(balance), expense.currency)}
             </Text>
           </>
         )}

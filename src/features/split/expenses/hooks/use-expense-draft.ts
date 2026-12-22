@@ -19,22 +19,21 @@ import type {
 } from "@/features/split/expenses/expenses.types";
 import { saveExpense } from "@/features/split/expenses/services/expenses.service";
 import { allocateShares } from "@/features/split/expenses/utils/allocate-shares";
-import {
-  checkParticipants,
-  checkPayments,
-  parsePaise,
-} from "@/features/split/expenses/utils/payments";
+import { checkParticipants, checkPayments } from "@/features/split/expenses/utils/payments";
 import { startEditDraft, startNewDraft } from "@/features/split/expenses/utils/start-draft";
 import type { PurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
+import type { Currency } from "@/features/split/shared/currencies";
+import { parseAmount } from "@/features/split/shared/money";
 import { useSaveEntry } from "./use-save-entry";
 
-type Picker = "category" | "participants" | "payers" | "split";
+type Picker = "category" | "currency" | "participants" | "payers" | "split";
 export type DraftOptions = {
   ledgerId: string;
   userId: string;
   members: Member[];
   direct: boolean;
   defaultRule: SplitRule | null;
+  lastCurrency: Currency;
   original?: Expense;
   purchase?: PurchaseDraft;
   refreshMembers: () => Promise<{ ids: string[]; revision: number } | null>;
@@ -46,13 +45,14 @@ export function useExpenseDraft({
   members,
   refreshMembers,
   defaultRule,
+  lastCurrency,
   original,
   purchase,
 }: DraftOptions) {
   const [start] = useState(() =>
     original
       ? startEditDraft(original, members, userId)
-      : startNewDraft(members, userId, defaultRule, purchase),
+      : startNewDraft(members, userId, defaultRule, lastCurrency, purchase),
   );
 
   const [baseRevision, setBaseRevision] = useState(original?.revision);
@@ -60,14 +60,15 @@ export function useExpenseDraft({
     control,
     handleSubmit,
     setError,
+    setValue,
     clearErrors,
     formState: { isDirty, isSubmitting },
   } = useForm<ExpenseFormValues>({
     resolver: zodResolver(expenseFormSchema),
     defaultValues: start.values,
   });
-  const total =
-    parsePaise(useWatch({ control, name: "amount", defaultValue: start.values.amount })) ?? 0;
+  const [amount, currency] = useWatch({ control, name: ["amount", "currency"] });
+  const total = parseAmount(amount, currency) ?? 0;
   const [participantIds, setParticipants] = useState(start.participantIds);
   const [rule, setRule] = useState(start.rule);
   const [requiresReview, setRequiresReview] = useState(start.requiresReview);
@@ -129,10 +130,10 @@ export function useExpenseDraft({
     setChanged(true);
     setPicker(null);
   }
-  const submit = handleSubmit(async ({ title, amount, date, note }) => {
+  const submit = handleSubmit(async ({ title, amount, currency, date, note }) => {
     Keyboard.dismiss();
     setIssue("");
-    const totalPaise = parsePaise(amount);
+    const totalPaise = parseAmount(amount, currency);
     if (!totalPaise) return;
     const current = await refreshMembers();
     if (!current) return setIssue(messages.failed);
@@ -155,7 +156,7 @@ export function useExpenseDraft({
         totalPaise,
         date,
         note,
-        currency: "INR",
+        currency,
         category,
         method: "equal",
         payments: [{ id: lender, paise: totalPaise }],
@@ -176,9 +177,9 @@ export function useExpenseDraft({
     }
     const issue = checkParticipants(participantIds, activeIds);
     if (issue) return setIssue(issue);
-    const result = checkPayments(totalPaise, payers, activeIds);
+    const result = checkPayments(totalPaise, currency, payers, activeIds);
     if (!result.payments) return setIssue(result.error);
-    const allocation = allocateShares(totalPaise, participantIds, rule);
+    const allocation = allocateShares(totalPaise, currency, participantIds, rule);
     if (!allocation.shares) return setIssue(allocation.error);
     setReview({
       ledgerId,
@@ -186,7 +187,7 @@ export function useExpenseDraft({
       totalPaise,
       date,
       note,
-      currency: "INR",
+      currency,
       category,
       revision,
       type,
@@ -234,6 +235,7 @@ export function useExpenseDraft({
       apply();
     },
     total,
+    currency,
     participantIds,
     payers,
     category,
@@ -252,6 +254,11 @@ export function useExpenseDraft({
     chooseRepeat: (value: Frequency | null) => {
       setRepeat(value);
       setChanged(true);
+    },
+    chooseCurrency: (value: Currency) => {
+      setValue("currency", value, { shouldDirty: true });
+      clearErrors("amount");
+      setPicker(null);
     },
     chooseCategory: (value: Category) => {
       setCategory(value);

@@ -1,11 +1,11 @@
 import { Repeat } from "lucide-react-native";
 import { Text } from "react-native";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
-import { formatAmount } from "@/features/split/expenses/utils/payments";
 import { RECURRING_MESSAGES as messages } from "@/features/split/recurring/recurring.messages";
 import type { RecurringBill } from "@/features/split/recurring/recurring.schemas";
 import { formatBillDate } from "@/features/split/recurring/utils/bill-dates";
 import { CompactRow } from "@/features/split/shared/compact-row";
+import { formatMoney } from "@/features/split/shared/money";
 import { useTheme } from "@/theme/use-theme";
 
 export type RecurringBillRowProps = {
@@ -29,7 +29,7 @@ export function RecurringBillRow({ bill, hasDivider, onPress }: RecurringBillRow
       onPress={onPress}
     >
       <Text className="font-body-semibold text-md text-foreground">
-        {formatAmount(entry.total_minor)}
+        {formatMoney(entry.total_minor, entry.currency)}
       </Text>
     </CompactRow>
   );

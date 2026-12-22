@@ -2,12 +2,16 @@ import type { Ledger } from "@/features/split/balances/balances.schemas";
 import {
   buildBalances,
   isMemberSettled,
+  openRows,
+  openTotals,
   summarize,
+  type Total,
 } from "@/features/split/balances/utils/balances";
-import { sharedGroupsLabel } from "@/features/split/balances/utils/format-balance";
+import { sharedGroupsLabel, totalDetail } from "@/features/split/balances/utils/format-balance";
 import { simplifyDebts } from "@/features/split/balances/utils/simplify-debts";
+import type { Currency } from "@/features/split/shared/currencies";
 
-function ledger(id: string, amount: number, currency = "INR"): Ledger {
+function ledger(id: string, amount: number, currency: Currency = "INR"): Ledger {
   return {
     id,
     name: id,
@@ -49,10 +53,30 @@ it("separates currencies, empty ledgers and unavailable amounts", () => {
     ],
     "a",
   );
-  expect(result.totals.map((t) => t.receive - t.owe)).toEqual([17, -10, 0, 0]);
-  expect(result.totals[2].hasExpenses).toBe(false);
-  expect(result.totals[3].available).toBe(false);
+  expect(result.totals.map((t) => t.receive - t.owe)).toEqual([17, -10, 0]);
+  expect(result.totals[2].available).toBe(false);
   expect(() => buildBalances([{ ...ledger("direct", 20), debts: [] }], "a")).toThrow();
+});
+it("shows an empty group only until a currency is used", () => {
+  const empty = { ...ledger("New", 0), expense_count: 0 };
+  expect(buildBalances([empty], "a").totals).toMatchObject([
+    { currency: "INR", hasExpenses: false },
+  ]);
+  const totals = buildBalances([empty, ledger("Trip", 10, "USD")], "a").totals;
+  expect(totals.map((total) => total.currency)).toEqual(["USD"]);
+});
+it("lists only open currencies in compact rows, or one settled line", () => {
+  const settled = ledger("Trip", 0);
+  const mixed = buildBalances([settled, ledger("Trip", 10, "USD")], "a");
+  const rows = mixed.groups.get("Trip") ?? [];
+  expect(openRows(rows).map((row) => row.ledger.currency)).toEqual(["USD"]);
+  expect(openTotals(mixed.totals).map((total) => total.currency)).toEqual(["USD"]);
+  const done = buildBalances([settled, ledger("Trip", 0, "USD")], "a").groups.get("Trip") ?? [];
+  expect(openRows(done)).toHaveLength(1);
+});
+it("puts rupees first", () => {
+  const { totals } = buildBalances([ledger("Trip", 10, "EUR"), ledger("Trip", 10)], "a");
+  expect(totals.map((total) => total.currency)).toEqual(["INR", "EUR"]);
 });
 it("cancels cycles and simplifies remaining debts within connected sets only", () => {
   const debts = [
@@ -105,4 +129,16 @@ it("requires every currency to be settled", () => {
   }));
   expect(isMemberSettled(rows, "a")).toBe(false);
   expect(isMemberSettled(rows.slice(0, 1), "a")).toBe(true);
+});
+it("describes both sides of a total only when money is owed each way", () => {
+  const total: Total = {
+    currency: "USD",
+    receive: 3000,
+    owe: 1000,
+    available: true,
+    hasExpenses: true,
+  };
+  expect(totalDetail(total)).toBe("You get back $30 · You owe $10");
+  expect(totalDetail({ ...total, owe: 0 })).toBe("You get back");
+  expect(totalDetail({ ...total, receive: 0, owe: 0 })).toBe("Settled");
 });

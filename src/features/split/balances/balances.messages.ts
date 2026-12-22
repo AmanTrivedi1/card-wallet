@@ -2,6 +2,8 @@ export const BALANCE_MESSAGES = {
   net: "Net balance",
   receive: "You get back",
   owe: "You owe",
+  /** `debts` counts the hidden currencies the user owes. */
+  more: (count: number, debts: number) => `+${count} more` + (debts ? `, you owe in ${debts}` : ""),
   even: "Even overall",
   settled: "Settled",
   empty: "No expenses yet.",

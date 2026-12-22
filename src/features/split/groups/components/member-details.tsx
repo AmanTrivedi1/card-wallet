@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { FormScreen } from "@/components/ui/form-screen";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { useBalances } from "@/features/split/balances/hooks/use-balances";
-import { isMemberSettled } from "@/features/split/balances/utils/balances";
+import { isMemberSettled, openRows } from "@/features/split/balances/utils/balances";
 import { balanceLabel } from "@/features/split/balances/utils/format-balance";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
@@ -57,7 +57,7 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
       >
         <ExpenseHeading title={name} />
         <View className="gap-1 rounded-xl border border-border bg-card p-4">
-          {withYou.map((row) => (
+          {openRows(withYou).map((row) => (
             <Text
               key={row.ledger.currency}
               className="font-display text-display-sm text-foreground"

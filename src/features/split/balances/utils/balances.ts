@@ -1,8 +1,9 @@
 import type { Debt, Ledger } from "@/features/split/balances/balances.schemas";
+import type { Currency } from "@/features/split/shared/currencies";
 import { simplifyDebts } from "./simplify-debts";
 
 export type Total = {
-  currency: string;
+  currency: Currency;
   receive: number;
   owe: number;
   available: boolean;
@@ -38,7 +39,7 @@ export function isMemberSettled(rows: Breakdown[], memberId: string) {
 }
 
 export function summarize(rows: Breakdown[]) {
-  const totals = new Map<string, Total>();
+  const totals = new Map<Currency, Total>();
   for (const { ledger, amount } of rows) {
     const { currency, available, expense_count } = ledger;
     const total = totals.get(currency) ?? {
@@ -54,7 +55,27 @@ export function summarize(rows: Breakdown[]) {
     else total.owe = checked(total.owe - amount);
     totals.set(currency, total);
   }
-  return Array.from(totals.values());
+  // An unused group has a placeholder currency. Skip it when a real one exists.
+  const all = Array.from(totals.values());
+  const used = all.filter((total) => total.hasExpenses || !total.available);
+  return used.length ? used : all;
+}
+
+/** One line per open currency for compact rows, or a single line when nothing is open. */
+function keepOpen<T>(rows: T[], isOpen: (row: T) => boolean) {
+  const open = rows.filter(isOpen);
+  return open.length ? open : rows.slice(0, 1);
+}
+
+export function openTotals(totals: Total[]) {
+  return keepOpen(totals, ({ available, receive, owe }) => !available || !!receive || !!owe);
+}
+
+export function openRows(rows: Breakdown[]) {
+  return keepOpen(
+    rows,
+    ({ ledger, amount, hasOpenDebts }) => !ledger.available || !!amount || !!hasOpenDebts,
+  );
 }
 
 export function buildBalances(ledgers: Ledger[], userId: string) {
@@ -62,7 +83,10 @@ export function buildBalances(ledgers: Ledger[], userId: string) {
   const friends = new Map<string, Breakdown[]>();
   const dashboard: Breakdown[] = [];
 
-  for (const ledger of ledgers) {
+  // Rupees first, so they are the main amount wherever only one fits.
+  const isRupee = (ledger: Ledger) => Number(ledger.currency === "INR");
+  const sorted = [...ledgers].sort((a, b) => isRupee(b) - isRupee(a));
+  for (const ledger of sorted) {
     const me = ledger.members.find((member) => member.id === userId);
     if (!me) throw new Error("Invalid membership");
 

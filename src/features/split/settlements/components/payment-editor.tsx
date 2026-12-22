@@ -11,10 +11,8 @@ import { FormScreen } from "@/components/ui/form-screen";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
-import { money } from "@/features/split/balances/utils/format-balance";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
-import { toAmountInput } from "@/features/split/expenses/utils/payments";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { usePaymentAction } from "@/features/split/settlements/hooks/use-settlements";
 import {
@@ -29,6 +27,7 @@ import {
   type PaymentForm,
 } from "@/features/split/settlements/settlements.schemas";
 import type { Outstanding } from "@/features/split/settlements/utils/settlements";
+import { formatMoney, toAmountInput } from "@/features/split/shared/money";
 import { PaymentReminder } from "./payment-reminder";
 
 const icons = { cash: Banknote, bank: Landmark, app: Smartphone };
@@ -41,10 +40,11 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
   const [leaving, setLeaving] = useState(false);
   const { submit, busy, uncertain, rejection, error, clearRejection } = usePaymentAction();
   const max = Math.abs(payment?.amount ?? 0);
+  const currency = payment?.currency ?? "INR";
   const { control, handleSubmit } = useForm<PaymentForm, unknown, ReviewedPayment>({
-    resolver: zodResolver(paymentForm(max)),
+    resolver: zodResolver(paymentForm(max, currency)),
     defaultValues: {
-      amount: toAmountInput(max),
+      amount: toAmountInput(max, currency),
       method: "cash",
     },
   });
@@ -123,7 +123,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
       <View className="gap-2 rounded-xl border border-border bg-card p-4">
         <FieldLabel label={direction.join(" → ")} />
         <Text className="font-display text-display-md text-foreground">
-          {money(preview?.amount ?? max, payment.currency)}
+          {formatMoney(preview?.amount ?? max, currency)}
         </Text>
         <Text className="font-body text-muted-foreground">
           {payment.groupName ?? balances.direct} ·{" "}

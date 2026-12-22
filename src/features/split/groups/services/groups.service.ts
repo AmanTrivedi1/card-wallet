@@ -11,7 +11,7 @@ import { request } from "@/features/split/shared/request";
 import { supabase } from "@/lib/supabase";
 
 const GROUP_FIELDS =
-  "id, archived_at, name, group_type, default_currency, start_date, end_date, revision, split_members!inner(user_id)";
+  "id, archived_at, name, group_type, start_date, end_date, revision, split_members!inner(user_id)";
 
 function visibleGroups(userId: string) {
   return supabase
@@ -55,7 +55,7 @@ export async function fetchGroupExpenses(
   const query = supabase
     .from("split_expenses")
     .select(
-      "id,title,type,occurred_on,category,total_minor,split_expense_payers(id,member_id,amount_minor),split_expense_shares(id,member_id,amount_minor)",
+      "id,title,type,occurred_on,category,total_minor,currency,split_expense_payers(id,member_id,amount_minor),split_expense_shares(id,member_id,amount_minor)",
     )
     .eq("ledger_id", groupId)
     .is("deleted_at", null)
@@ -81,7 +81,7 @@ export async function fetchActivity(
   const query = supabase
     .from("split_activity")
     .select(
-      "id, actor_id, actor_alias, expense_id, settlement_id, subject_id, subject_alias, event_type, created_at, revision, split_expenses(title,total_minor,type), split_ledgers!inner(name,split_members!inner(user_id))",
+      "id, actor_id, actor_alias, expense_id, settlement_id, subject_id, subject_alias, event_type, created_at, revision, split_expenses(title,total_minor,currency,type), split_ledgers!inner(name,split_members!inner(user_id))",
     )
     .eq("split_ledgers.split_members.user_id", userId)
     .limit(limit);

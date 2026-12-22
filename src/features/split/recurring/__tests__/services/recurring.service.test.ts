@@ -12,6 +12,7 @@ const row = {
   split_expenses: {
     title: "Rent",
     total_minor: 2400000,
+    currency: "INR",
     category: "accommodation",
     split_expense_payers: [{ member_id: payer }],
     split_expense_shares: [{ member_id: sharer }, { member_id: null }],

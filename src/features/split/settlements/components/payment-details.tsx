@@ -4,13 +4,13 @@ import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
-import { money } from "@/features/split/balances/utils/format-balance";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { usePayment, usePaymentAction } from "@/features/split/settlements/hooks/use-settlements";
 import { reversePayment } from "@/features/split/settlements/services/settlements.service";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
 import { receiptTitle } from "@/features/split/settlements/utils/settlements";
+import { formatMoney } from "@/features/split/shared/money";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 
 export type PaymentDetailsProps = { paymentId: string; userId: string };
@@ -65,7 +65,7 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
       <View className="gap-2 rounded-xl border border-border bg-card p-4">
         <Text className="font-body-semibold text-foreground">{receiptTitle(payment, userId)}</Text>
         <Text className="font-display text-display-md text-foreground">
-          {money(payment.amount_minor, payment.currency)}
+          {formatMoney(payment.amount_minor, payment.currency)}
         </Text>
         <Text className="font-body text-foreground">
           {payment.group_name ?? balances.direct} · {messages.methods[payment.method]}

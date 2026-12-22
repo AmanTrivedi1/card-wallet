@@ -7,11 +7,11 @@ import { FormScreen } from "@/components/ui/form-screen";
 import { Notice } from "@/components/ui/notice";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import { useRefunds } from "@/features/split/expenses/hooks/use-expenses";
-import { formatAmount } from "@/features/split/expenses/utils/payments";
 import { refundableShares } from "@/features/split/expenses/utils/refunds";
 import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
 import { formatBillDate } from "@/features/split/recurring/utils/bill-dates";
 import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
+import { formatMoney } from "@/features/split/shared/money";
 import { ExpenseHeading } from "./expense-heading";
 import { ExpenseLinks } from "./expense-links";
 import { ExpenseRow } from "./expense-row";
@@ -113,7 +113,7 @@ export function ExpenseDetails({
           <ExpenseRow
             key={item.id}
             title={nameOf(item.member_id)}
-            detail={formatAmount(item.amount_minor)}
+            detail={formatMoney(item.amount_minor, entry.currency)}
           />
         ))}
       </View>
@@ -123,7 +123,7 @@ export function ExpenseDetails({
           <ExpenseRow
             key={item.id}
             title={nameOf(item.member_id)}
-            detail={formatAmount(item.amount_minor)}
+            detail={formatMoney(item.amount_minor, entry.currency)}
           />
         ))}
       </View>
@@ -135,7 +135,7 @@ export function ExpenseDetails({
               <ExpenseRow
                 key={refund.id}
                 icon={Undo2}
-                title={formatAmount(refund.total_minor)}
+                title={formatMoney(refund.total_minor, entry.currency)}
                 detail={refund.occurred_on}
                 onPress={() =>
                   router.push({

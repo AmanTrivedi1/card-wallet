@@ -8,10 +8,10 @@ import { useCards } from "@/features/cards/hooks/use-cards";
 import { getCardLabel } from "@/features/cards/utils/card-format";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { formatAmount } from "@/features/split/expenses/utils/payments";
 import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
 import type { CardPurchase } from "@/features/split/purchases/purchases.types";
 import { toPurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
+import { formatMoney } from "@/features/split/shared/money";
 import { formatStatementDate } from "@/features/statements/utils/statement-date";
 import { PrivacyLine } from "./privacy-line";
 
@@ -22,7 +22,7 @@ export function PurchaseDetails({ purchase }: PurchaseDetailsProps) {
   const { data: cards } = useCards();
   const card = cards?.find((item) => item.id === purchase.cardId);
   const { values, category } = toPurchaseDraft(purchase);
-  const amount = formatAmount(purchase.amountPaise);
+  const amount = formatMoney(purchase.amountPaise, "INR");
   const sharedDetails = [
     { label: messages.description, value: values.title },
     { label: messages.amount, value: amount },

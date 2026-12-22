@@ -1,3 +1,4 @@
+import type { Currency } from "@/features/split/shared/currencies";
 import type { EXPENSE_MESSAGES } from "./expenses.messages";
 import type { Frequency } from "./expenses.schemas";
 
@@ -17,7 +18,7 @@ export type ExpenseDraft = {
   shares: Share[];
   title: string;
   totalPaise: number;
-  currency: "INR";
+  currency: Currency;
   date: string;
   category: Category;
   note: string;

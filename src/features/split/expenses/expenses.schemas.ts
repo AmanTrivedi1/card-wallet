@@ -1,21 +1,30 @@
 import { z } from "zod";
-import { parsePaise } from "@/features/split/expenses/utils/payments";
 import { FREQUENCIES } from "@/features/split/recurring/recurring.constants";
+import { currencySchema, type Currency } from "@/features/split/shared/currencies";
+import { parseAmount } from "@/features/split/shared/money";
 import { EXPENSE_MESSAGES as messages } from "./expenses.messages";
 
-export const expenseFormSchema = z.object({
-  title: z.string().trim().min(1, messages.invalidTitle).max(120),
-  amount: z.string().refine((value) => (parsePaise(value) ?? 0) > 0, messages.invalidAmount),
-  date: z.iso
-    .date(messages.invalidDate)
-    .refine((value) => !value.startsWith("0000"), messages.invalidDate),
-  note: z.string().trim().max(500),
-});
+export const expenseFormSchema = z
+  .object({
+    title: z.string().trim().min(1, messages.invalidTitle).max(120),
+    amount: z.string(),
+    currency: currencySchema,
+    date: z.iso
+      .date(messages.invalidDate)
+      .refine((value) => !value.startsWith("0000"), messages.invalidDate),
+    note: z.string().trim().max(500),
+  })
+  .refine(({ amount, currency }) => (parseAmount(amount, currency) ?? 0) > 0, {
+    path: ["amount"],
+    message: messages.invalidAmount,
+  });
 export type ExpenseFormValues = z.infer<typeof expenseFormSchema>;
 
-export function refundFormSchema(limit: number) {
+export function refundFormSchema(limit: number, currency: Currency) {
   return z.object({
-    amount: z.string().refine((value) => (parsePaise(value, limit) ?? 0) > 0, messages.badRefund),
+    amount: z
+      .string()
+      .refine((value) => (parseAmount(value, currency, limit) ?? 0) > 0, messages.badRefund),
   });
 }
 export type RefundFormValues = z.infer<ReturnType<typeof refundFormSchema>>;
@@ -31,6 +40,7 @@ const category = z.enum([
   "utilities",
   "other",
 ]);
+/** `split_expenses` holds only the newest expense, for its currency. */
 export const settings = z.object({
   revision: z.number().int().positive(),
   kind: z.enum(["group", "direct"]),
@@ -40,6 +50,7 @@ export const settings = z.object({
       values: z.record(z.uuid(), z.string()),
     })
     .nullable(),
+  split_expenses: z.object({ currency: currencySchema }).array(),
 });
 export const contribution = z.object({
   id: z.uuid(),
@@ -55,7 +66,7 @@ export const expense = z.object({
   title: z.string(),
   category,
   note: z.string(),
-  currency: z.literal("INR"),
+  currency: currencySchema,
   occurred_on: z.iso.date(),
   total_minor: z.number().int().positive(),
   method,
@@ -101,6 +112,7 @@ export const historyEvent = z.object({
     .object({
       title: pair(z.string()),
       total: pair(z.number().int().positive()),
+      currency: pair(currencySchema),
       date: pair(z.iso.date()),
       category: pair(category),
       method: pair(method),

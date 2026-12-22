@@ -18,7 +18,9 @@ import { useRefunds } from "@/features/split/expenses/hooks/use-expenses";
 import { TripDateField } from "@/features/split/groups/components/trip-date-field";
 import { RepeatField } from "@/features/split/recurring/components/repeat-field";
 import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
+import { AmountField } from "./amount-field";
 import { CategoryPicker } from "./category-picker";
+import { CurrencyPicker } from "./currency-picker";
 import { ExpenseConflict } from "./expense-conflict";
 import { ExpenseHeading } from "./expense-heading";
 import { ExpenseReview } from "./expense-review";
@@ -38,18 +40,21 @@ export function ExpenseForm(props: ExpenseFormProps) {
   const { members, userId, ledgerName, original } = props;
   const refunds = useRefunds(original?.id);
   const draft = useExpenseDraft(props);
-  const { control, picker, participantIds, payers, category, isSubmitting } = draft;
+  const { control, currency, picker, participantIds, payers, category, isSubmitting } = draft;
   const participants = members.filter((member) => participantIds.includes(member.id));
   if (picker === "split")
     return (
       <SplitPicker
         members={participants}
         total={draft.total}
+        currency={currency}
         rule={draft.rule}
         stale={draft.requiresReview}
         onApply={draft.chooseRule}
       />
     );
+  if (picker === "currency")
+    return <CurrencyPicker currency={currency} onApply={draft.chooseCurrency} />;
   if (picker === "category")
     return <CategoryPicker category={category} onApply={draft.chooseCategory} />;
   if (picker === "participants")
@@ -67,6 +72,7 @@ export function ExpenseForm(props: ExpenseFormProps) {
         userId={userId}
         payers={payers}
         total={draft.total}
+        currency={currency}
         onApply={draft.choosePayers}
       />
     );
@@ -125,21 +131,12 @@ export function ExpenseForm(props: ExpenseFormProps) {
           }}
         />
       )}
-      <FormField control={control} name="amount" label={messages.amount}>
-        {(input) => (
-          <View className="flex-row items-center justify-center">
-            <Text className="font-display text-display-md text-foreground">₹</Text>
-            <Input
-              {...input}
-              accessibilityLabel={messages.amount}
-              editable={!isSubmitting}
-              keyboardType="decimal-pad"
-              placeholder="0"
-              className="h-16 max-w-[85%] min-w-16 border-0 bg-background px-1 text-center font-display text-display-md"
-            />
-          </View>
-        )}
-      </FormField>
+      <AmountField
+        control={control}
+        currency={currency}
+        disabled={isSubmitting}
+        onChooseCurrency={() => draft.open("currency")}
+      />
       <FormField control={control} name="title" label={messages.description}>
         {(input) => (
           <Input

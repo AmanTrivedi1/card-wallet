@@ -66,6 +66,7 @@ it("finds the shared expense again after another import", () => {
     title: "Dinner",
     group_name: "Goa",
     share_minor: 120_000,
+    currency: "INR",
     can_open: true,
   };
   const [after, other] = read(
@@ -86,6 +87,7 @@ it("fills in reviewed details without the bank's payment reference", () => {
     values: {
       title: expect.stringMatching(/^Sample Cafe/),
       amount: "3600.00",
+      currency: "INR",
       date: "2026-12-14",
       note: "",
     },

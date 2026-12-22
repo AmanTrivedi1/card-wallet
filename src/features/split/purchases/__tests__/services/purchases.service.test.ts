@@ -9,6 +9,7 @@ const shared = {
   title: "Dinner",
   group_name: null,
   share_minor: 0,
+  currency: "INR",
   can_open: true,
 };
 function respond(data: unknown, error: unknown = null) {

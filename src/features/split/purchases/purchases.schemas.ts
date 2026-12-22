@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { currencySchema } from "@/features/split/shared/currencies";
 
 export const purchaseSource = z.string().regex(/^[0-9a-f]{64}$/);
 
@@ -9,6 +10,7 @@ export const sharedPurchase = z.object({
   title: z.string(),
   group_name: z.string().nullable(),
   share_minor: z.number().int(),
+  currency: currencySchema,
   can_open: z.boolean(),
 });
 

@@ -1,10 +1,10 @@
 import type { ExpenseFormValues } from "@/features/split/expenses/expenses.schemas";
 import type { Category } from "@/features/split/expenses/expenses.types";
-import { toAmountInput } from "@/features/split/expenses/utils/payments";
 import { SPLIT_CATEGORIES } from "@/features/split/purchases/purchases.constants";
 import { PURCHASE_MESSAGES } from "@/features/split/purchases/purchases.messages";
 import type { SharedPurchase } from "@/features/split/purchases/purchases.schemas";
 import type { CardPurchase } from "@/features/split/purchases/purchases.types";
+import { toAmountInput } from "@/features/split/shared/money";
 import type { ReadableStatement } from "@/features/statements/hooks/use-readable-statements";
 import {
   merchantKey,
@@ -60,7 +60,8 @@ export function toPurchaseDraft(purchase: CardPurchase): PurchaseDraft {
     source: purchase.source,
     values: {
       title: purchase.name,
-      amount: toAmountInput(purchase.amountPaise),
+      amount: toAmountInput(purchase.amountPaise, "INR"),
+      currency: "INR",
       date: purchase.date,
       note: "",
     },

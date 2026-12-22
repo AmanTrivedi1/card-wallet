@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useBalances } from "@/features/split/balances/hooks/use-balances";
-import { balanceLabel } from "@/features/split/balances/utils/format-balance";
+import { compactGroupBalance } from "@/features/split/balances/utils/compact-balance";
 import { BalanceStrip } from "./balance-strip";
 
 export type GroupBalanceLinkProps = { groupId: string };
@@ -10,16 +10,7 @@ export function GroupBalanceLink({ groupId }: GroupBalanceLinkProps) {
   return (
     <BalanceStrip
       isPending={query.isPending}
-      balances={rows?.map((row) => ({
-        currency: row.ledger.currency,
-        label: balanceLabel(row),
-        isDebt: row.amount < 0,
-        isSettled:
-          row.ledger.available &&
-          row.ledger.expense_count > 0 &&
-          row.amount === 0 &&
-          !row.hasOpenDebts,
-      }))}
+      balance={rows && compactGroupBalance(rows)}
       onPress={() =>
         router.navigate({ pathname: "/split/groups/balances/[groupId]", params: { groupId } })
       }

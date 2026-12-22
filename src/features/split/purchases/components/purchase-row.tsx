@@ -1,8 +1,8 @@
 import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
-import { formatAmount } from "@/features/split/expenses/utils/payments";
 import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
 import type { CardPurchase } from "@/features/split/purchases/purchases.types";
+import { formatMoney } from "@/features/split/shared/money";
 import { CATEGORY_ICONS } from "@/features/statements/components/transaction-icons";
 import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
 import { useTheme } from "@/theme/use-theme";
@@ -36,7 +36,7 @@ export function PurchaseRow({ purchase }: PurchaseRowProps) {
         </Text>
       ) : (
         <Text className="font-body-semibold text-md text-foreground">
-          {formatAmount(amountPaise)}
+          {formatMoney(amountPaise, "INR")}
         </Text>
       )}
     </Pressable>

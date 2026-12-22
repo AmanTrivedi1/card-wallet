@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { parsePaise } from "@/features/split/expenses/utils/payments";
+import { currencySchema, type Currency } from "@/features/split/shared/currencies";
+import { parseAmount } from "@/features/split/shared/money";
 import { SETTLEMENT_MESSAGES as messages } from "./settlements.messages";
 
 export const scopeSchema = z.object({
@@ -10,16 +11,16 @@ export type Scope = z.infer<typeof scopeSchema>;
 export const targetSchema = z.object({
   ledgerId: z.uuid(),
   friendId: z.uuid(),
-  currency: z.literal("INR"),
+  currency: currencySchema,
 });
 export const methodSchema = z.enum(["cash", "bank", "app"]);
 export type Method = z.infer<typeof methodSchema>;
 
-export function paymentForm(max: number) {
+export function paymentForm(max: number, currency: Currency) {
   return z.object({
     amount: z
       .string()
-      .transform((value) => parsePaise(value, max) ?? 0)
+      .transform((value) => parseAmount(value, currency, max) ?? 0)
       .pipe(z.int().positive(messages.invalid)),
     method: methodSchema,
   });
@@ -34,7 +35,7 @@ export const receiptSchema = z.object({
   sender: z.string().nullable(),
   recipient: z.string().nullable(),
   amount_minor: z.int().positive(),
-  currency: z.literal("INR"),
+  currency: currencySchema,
   method: methodSchema,
   status: z.enum(["confirmed", "reversed"]),
   created_at: z.iso.datetime({ offset: true }),

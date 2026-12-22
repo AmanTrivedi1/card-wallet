@@ -41,6 +41,7 @@ export function DefaultSplit({ ledgerId, members, settings }: DefaultSplitProps)
     <SplitPicker
       defaults
       total={EXAMPLE_TOTAL}
+      currency="INR"
       members={members}
       rule={rule ?? EQUAL_SPLIT}
       stale={stale}

@@ -7,7 +7,9 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { PAYER_MODES } from "@/features/split/expenses/expenses.constants";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import type { Member, Payers } from "@/features/split/expenses/expenses.types";
-import { checkPayments, formatAmount } from "@/features/split/expenses/utils/payments";
+import { checkPayments } from "@/features/split/expenses/utils/payments";
+import type { Currency } from "@/features/split/shared/currencies";
+import { formatMoney } from "@/features/split/shared/money";
 import { ExpenseHeading } from "./expense-heading";
 import { ExpenseRow } from "./expense-row";
 
@@ -15,10 +17,18 @@ export type PayerPickerProps = {
   members: Member[];
   payers: Payers;
   total: number;
+  currency: Currency;
   userId: string;
   onApply: (value: Payers) => void;
 };
-export function PayerPicker({ members, payers, total, userId, onApply }: PayerPickerProps) {
+export function PayerPicker({
+  members,
+  payers,
+  total,
+  currency,
+  userId,
+  onApply,
+}: PayerPickerProps) {
   const [mode, setMode] = useState(payers.mode);
   const [id, setId] = useState(payers.mode === "single" ? payers.id : userId);
   const [amounts, setAmounts] = useState<Record<string, string>>(() =>
@@ -29,6 +39,7 @@ export function PayerPicker({ members, payers, total, userId, onApply }: PayerPi
   const selection: Payers = mode === "single" ? { mode, id } : { mode, amounts };
   const { error, paid, remaining } = checkPayments(
     total,
+    currency,
     selection,
     members.map((member) => member.id),
   );
@@ -47,7 +58,7 @@ export function PayerPicker({ members, payers, total, userId, onApply }: PayerPi
           numberOfLines={1}
           className="font-display text-display-md text-foreground"
         >
-          {formatAmount(total)}
+          {formatMoney(total, currency)}
         </Text>
       </View>
       <SegmentedControl segments={PAYER_MODES} value={mode} onChange={setMode} />
@@ -69,9 +80,9 @@ export function PayerPicker({ members, payers, total, userId, onApply }: PayerPi
                 {member.name}
               </Text>
               <Input
-                accessibilityLabel={messages.payers + " " + member.name + " · INR"}
+                accessibilityLabel={messages.payers + " " + member.name + " · " + currency}
                 keyboardType="decimal-pad"
-                placeholder="₹0"
+                placeholder={formatMoney(0, currency)}
                 className="w-1/2 text-right"
                 value={amounts[member.id] ?? ""}
                 onChangeText={(value) =>
@@ -93,7 +104,8 @@ export function PayerPicker({ members, payers, total, userId, onApply }: PayerPi
             accessibilityLiveRegion="polite"
             className="rounded-lg bg-accent/10 p-4 font-body text-sm text-foreground"
           >
-            {formatAmount(paid)} {messages.paidLabel} · {formatAmount(Math.abs(remaining))}{" "}
+            {formatMoney(paid, currency)} {messages.paidLabel} ·{" "}
+            {formatMoney(Math.abs(remaining), currency)}{" "}
             {remaining < 0 ? messages.over : messages.remaining}
           </Text>
         )

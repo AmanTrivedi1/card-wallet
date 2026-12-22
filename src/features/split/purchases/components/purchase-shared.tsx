@@ -4,9 +4,9 @@ import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { FormScreen } from "@/components/ui/form-screen";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
-import { formatAmount } from "@/features/split/expenses/utils/payments";
 import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
 import type { SharedPurchase } from "@/features/split/purchases/purchases.schemas";
+import { formatMoney } from "@/features/split/shared/money";
 import { useTheme } from "@/theme/use-theme";
 
 export type PurchaseSharedProps = { shared: SharedPurchase };
@@ -49,7 +49,7 @@ export function PurchaseShared({ shared }: PurchaseSharedProps) {
         <View className="items-end">
           <Text className="font-body text-xs text-muted-foreground">{messages.yourShare}</Text>
           <Text className="font-body-semibold text-md text-foreground">
-            {formatAmount(shared.share_minor)}
+            {formatMoney(shared.share_minor, shared.currency)}
           </Text>
         </View>
       </View>

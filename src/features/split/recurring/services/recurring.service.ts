@@ -10,7 +10,7 @@ export async function fetchRecurringBills(
     supabase
       .from("split_recurring")
       .select(
-        "expense_id,frequency,anchor_on,next_on,split_expenses(title,total_minor,category,split_expense_payers(member_id),split_expense_shares(member_id)),split_ledgers!inner(name,kind)",
+        "expense_id,frequency,anchor_on,next_on,split_expenses(title,total_minor,currency,category,split_expense_payers(member_id),split_expense_shares(member_id)),split_ledgers!inner(name,kind)",
       )
       .is("split_ledgers.archived_at", null)
       .order("next_on")

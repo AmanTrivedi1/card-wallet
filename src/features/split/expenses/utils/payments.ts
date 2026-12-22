@@ -1,32 +1,15 @@
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import type { EntryType } from "@/features/split/expenses/expenses.schemas";
 import type { Payers, Payment } from "@/features/split/expenses/expenses.types";
+import type { Currency } from "@/features/split/shared/currencies";
+import { parseAmount } from "@/features/split/shared/money";
 
-export const MAX_PAISE = 100_000_000_000;
-const wholeRupees = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0,
-});
-const exactRupees = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
-
-export function formatAmount(paise: number) {
-  return (paise % 100 === 0 ? wholeRupees : exactRupees).format(paise / 100);
-}
-
-export function toAmountInput(paise: number) {
-  return Math.floor(paise / 100) + "." + String(paise % 100).padStart(2, "0");
-}
-
-export function parsePaise(input: string, limit = MAX_PAISE) {
-  const text = input.trim();
-  if (!/^\d+(?:\.\d{1,2})?$/.test(text)) return null;
-  const [whole, fraction = ""] = text.split(".");
-  const paise = Number(whole + fraction.padEnd(2, "0"));
-  return Number.isSafeInteger(paise) && paise <= limit ? paise : null;
-}
-
-export function checkPayments(total: number, payers: Payers, activeIds: string[]) {
+export function checkPayments(
+  total: number,
+  currency: Currency,
+  payers: Payers,
+  activeIds: string[],
+) {
   const payments: Payment[] = [];
   let paid = 0;
   if (payers.mode === "single") {
@@ -35,7 +18,7 @@ export function checkPayments(total: number, payers: Payers, activeIds: string[]
   } else {
     for (const [id, input] of Object.entries(payers.amounts)) {
       if (!input.trim()) continue;
-      const paise = parsePaise(input);
+      const paise = parseAmount(input, currency);
       if (paise === null) return { error: messages.invalidPayment };
       if (!paise) continue;
       payments.push({ id, paise });

@@ -17,25 +17,26 @@ import {
 import type { Member, Payment, RefundDraft } from "@/features/split/expenses/expenses.types";
 import { useSaveEntry } from "@/features/split/expenses/hooks/use-save-entry";
 import { recordRefund } from "@/features/split/expenses/services/expenses.service";
-import { formatAmount, parsePaise } from "@/features/split/expenses/utils/payments";
 import { allocateRefund } from "@/features/split/expenses/utils/refunds";
 import { toTripDate } from "@/features/split/groups/utils/trip-date";
 import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
+import { formatMoney, parseAmount } from "@/features/split/shared/money";
 import { ExpenseHeading } from "./expense-heading";
 import { ExpenseRow } from "./expense-row";
 
 export type RefundFormProps = { original: Expense; members: Member[]; remaining: Payment[] };
 export function RefundForm({ original, members, remaining }: RefundFormProps) {
+  const { currency } = original;
   const limit = remaining.reduce((sum, share) => sum + share.paise, 0);
   const { save, saving, uncertain, error } = useSaveEntry(recordRefund);
   const [receiverId, setReceiverId] = useState(original.split_expense_payers[0]?.member_id);
   const [sent, setSent] = useState<RefundDraft | null>(null);
   const [leaving, setLeaving] = useState(false);
   const { control, handleSubmit } = useForm<RefundFormValues>({
-    resolver: zodResolver(refundFormSchema(limit)),
+    resolver: zodResolver(refundFormSchema(limit, currency)),
     defaultValues: { amount: "" },
   });
-  const typed = parsePaise(useWatch({ control, name: "amount" }), limit) ?? 0;
+  const typed = parseAmount(useWatch({ control, name: "amount" }), currency, limit) ?? 0;
   const isLocked = saving || uncertain;
   const shares = (isLocked && sent?.shares) || allocateRefund(typed, remaining);
 
@@ -70,7 +71,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
       expenseId: original.id,
       receiverId,
       date: toTripDate(new Date()),
-      shares: allocateRefund(parsePaise(amount, limit) ?? 0, remaining),
+      shares: allocateRefund(parseAmount(amount, currency, limit) ?? 0, remaining),
     });
   });
 
@@ -90,7 +91,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
       <View className="rounded-xl border border-border bg-card px-4">
         <ExpenseRow
           title={original.title}
-          detail={formatAmount(original.total_minor) + " · " + original.occurred_on}
+          detail={formatMoney(original.total_minor, currency) + " · " + original.occurred_on}
         />
       </View>
       <FormField control={control} name="amount" label={messages.refunded}>
@@ -100,12 +101,12 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
             accessibilityLabel={messages.refunded}
             editable={!isLocked}
             keyboardType="decimal-pad"
-            placeholder="₹0"
+            placeholder={formatMoney(0, currency)}
           />
         )}
       </FormField>
       <Text className="font-body text-sm text-muted-foreground">
-        {formatAmount(limit)} {messages.remainingRefund}
+        {formatMoney(limit, currency)} {messages.remainingRefund}
       </Text>
       <FieldLabel label={messages.receiver} />
       <View className="rounded-xl border border-border bg-card px-4">
@@ -128,7 +129,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
               <ExpenseRow
                 key={share.id}
                 title={members.find((member) => member.id === share.id)?.name ?? messages.stale}
-                detail={formatAmount(share.paise)}
+                detail={formatMoney(share.paise, currency)}
               />
             ))}
           </View>

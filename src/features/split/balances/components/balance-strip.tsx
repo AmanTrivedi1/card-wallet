@@ -2,35 +2,26 @@ import { ChevronRight, CircleCheck } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
+import type { CompactBalance } from "@/features/split/balances/utils/compact-balance";
 import { useTheme } from "@/theme/use-theme";
-import { cn } from "@/utils/cn";
+import { CompactBalanceText } from "./compact-balance-text";
 
 export type BalanceStripProps = {
-  /** One line per currency. Leave out while the balances are missing. */
-  balances?: { currency: string; label: string; isDebt: boolean; isSettled: boolean }[];
+  /** Leave out while the balances are missing. */
+  balance?: CompactBalance;
   isPending: boolean;
   onPress: () => void;
 };
-export function BalanceStrip({ balances, isPending, onPress }: BalanceStripProps) {
+export function BalanceStrip({ balance, isPending, onPress }: BalanceStripProps) {
   const { colors } = useTheme();
   return (
     <View className="min-h-12 flex-row items-center justify-between gap-2 border-b border-border bg-card px-4">
       <ScreenCaptureGuard />
-      <View className="flex-1">
-        {balances?.map(({ currency, label, isDebt, isSettled }) => (
-          <View key={currency} className="flex-row items-center gap-2">
-            {isSettled && <CircleCheck color={colors.success} size={20} />}
-            <Text
-              className={cn(
-                "shrink font-body-semibold",
-                isDebt ? "text-destructive" : "text-success",
-              )}
-            >
-              {label}
-            </Text>
-          </View>
-        ))}
-        {!balances && (
+      <View className="flex-1 flex-row items-center gap-2 py-2">
+        {balance?.state === "settled" && <CircleCheck color={colors.success} size={20} />}
+        {balance ? (
+          <CompactBalanceText isInline balance={balance} />
+        ) : (
           <Text className="font-body text-sm text-muted-foreground">
             {isPending ? messages.loading : messages.unavailable}
           </Text>

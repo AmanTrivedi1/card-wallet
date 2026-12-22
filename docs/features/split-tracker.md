@@ -2,11 +2,22 @@
 
 [Implementation plan](./split-impleentation.md) · [Splitwise rules](./split-impleentation.md#splitwise-rules) · [Build sequence](./split-impleentation.md#build-sequence) · [Verification requirements](./split-impleentation.md#verification)
 
-**Phase 11 is implemented and its migration is live.** The app flows passed on an emulator with one account. The two-account checks of Phases 8, 9 and 11 are pending.
+**Phase 12 is implemented and its migration is live.** The app flows passed on an emulator with one account. Phase 11 is live too. The two-account checks of Phases 8, 9, 11 and 12 are pending.
 
 **Product rule** — Split follows Splitwise. Check the [Splitwise rules](./split-impleentation.md#splitwise-rules) before starting any phase.
 
-**Next step** — Run the open checks of Phases 8, 9 and 11.
+**Next step** — Run the open checks of Phases 8, 9, 11 and 12.
+
+## Phase 12 — Currencies
+
+- [x] **12.1** Tap the symbol beside the amount to choose one of 25 currencies, with search. A new expense starts with the last currency used in that group or friendship. Amounts follow the decimals of their currency. Changing it on a saved expense keeps the number, and the edit history shows both, such as ₹500 → $500.
+- [x] **12.2** Balances, group and friend lists, Bills and Activity show each currency on its own. With several currencies, the balance card shows one main amount and the others in a line below it. Group and friend rows show the main amount with a note such as “+3 more, you owe in 1”, and View balances has the full list. Rupees come first when that balance is open. Settled currencies are left out while another is open. Shared spend in Analytics counts rupee shares only, because card purchases are in rupees.
+- [x] **12.3** A payment uses the currency of the balance it settles. Refunds and repeating bills keep the currency of their expense. An expense with a refund can’t change currency.
+- [x] Reviewed design 073. Designs 074 and 075 are not built, because nothing is converted.
+- [x] No new tables. The migration ran on a disposable in-memory PostgreSQL. Verified separate balances, payments, overpayments, refunds, repeats, simplified payments, leaving, unsupported currencies and denied access.
+- [x] Emulator checks with one account on the live database. Verified adding in dollars, yen and dinars, changing a currency and its history, a partial euro payment, a refund, the refund lock, a weekly yen bill, an IOU, and that card purchases and Analytics still work in rupees.
+- [x] On the emulator, checked the balance card with four currencies on the dashboard and for a friend.
+- [ ] On two accounts, check both see the same balance in each currency.
 
 ## Phase 11 — Recurring bills
 
@@ -84,7 +95,7 @@
 ## Phase 6 — Balances
 
 - [x] **6.1** Derive member and pair balances from saved expenses. Check paid and owed totals per expense and reconcile each member against the suggested payments.
-- [x] **6.2** Show net, receivable and payable amounts per currency, with separate empty, settled and unavailable states. Expense entry still supports INR only.
+- [x] **6.2** Show net, receivable and payable amounts per currency, with separate empty, settled and unavailable states.
 - [x] **6.3** Preview original and simplified payments. Any member can enable or restore suggestions for everyone. Activity records the change without editing expenses.
 - [x] **6.4** Tap a friend’s name for the combined balance, direct and shared group details, links to groups and paginated expense history.
 - [x] Disposable PostgreSQL with simulated Auth and Realtime checked a shared expense, friend history, owner-only changes and denied access for outsiders, spoofed identities and anonymous callers.
@@ -155,7 +166,7 @@ Only the verified recipient may use either the inbox or the link. The system sha
 - [x] **2.1** Reviewed designs 01, 02, 08 and 103–105. Adopted the shared ledger model described below.
 - [x] **2.2** Added ledgers, owner membership and an activity log. The same database transaction records each successful creation or edit once. A request ID and fingerprint on the event prevent duplicate retries.
 - [x] **2.3** Added account-scoped queries with loading, retry, empty and populated states. The Activity tab shows the latest 30 group events. Each group has its own paged history.
-- [x] **2.4** Added create and edit forms for Trip, Home, Couple and Other. Currency is INR. Trip dates are optional. Start and end use native calendars with range limits and a Clear dates action. Only target builds that include the native date picker.
+- [x] **2.4** Added create and edit forms for Trip, Home, Couple and Other. Trip dates are optional. Start and end use native calendars with range limits and a Clear dates action. Only target builds that include the native date picker.
 - [x] **2.5** Added the group ledger with owner, details, empty expenses and event history. Invitations, payments and expenses remain outside this phase.
 
 ### Privacy and retention
@@ -204,7 +215,7 @@ Before enabling invitations, replace private-owner deletion with retention rules
 | 08    | Edit, refund, restore, comment and manage groups        | In progress |
 | 09    | Share a purchase from a private statement               | In progress |
 | 11    | Recurring expenses and reminders                        | In progress |
-| 12    | Foreign currency display and conversion                 | Planned     |
+| 12    | Expenses, balances and payments in other currencies     | In progress |
 | 13    | Search and charts                                       | Planned     |
 | 14    | Preferences, permissions and notifications              | Planned     |
 | 18    | Cross-feature release review                            | Planned     |

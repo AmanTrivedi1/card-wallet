@@ -1,27 +1,17 @@
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 import type { Breakdown, Total } from "@/features/split/balances/utils/balances";
-import { formatAmount } from "@/features/split/expenses/utils/payments";
+import { formatMoney } from "@/features/split/shared/money";
 
-export function money(amount: number, currency: string) {
-  if (currency === "INR") return formatAmount(amount);
-  const formatter = new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency,
-    currencyDisplay: "code",
-  });
-  const digits = formatter.resolvedOptions().maximumFractionDigits ?? 2;
-  return formatter.format(amount / 10 ** digits);
-}
-
-export function formatTotal({ currency, available, hasExpenses, receive, owe }: Total) {
+/** The direction of a total. Shows both sides when money is owed each way. */
+export function totalDetail({ currency, available, receive, owe }: Total) {
   if (!available) return messages.unavailable;
-  if (!hasExpenses) return messages.empty;
-  if (receive === owe) return receive ? messages.even : messages.settled;
-  return (
-    (receive > owe ? messages.receive : messages.owe) +
-    " " +
-    money(Math.abs(receive - owe), currency)
-  );
+  if (receive && owe)
+    return [
+      messages.receive + " " + formatMoney(receive, currency),
+      messages.owe + " " + formatMoney(owe, currency),
+    ].join(" · ");
+  if (receive) return messages.receive;
+  return owe ? messages.owe : messages.settled;
 }
 
 export function balanceLabel({ ledger, amount, hasOpenDebts }: Breakdown) {
@@ -29,7 +19,9 @@ export function balanceLabel({ ledger, amount, hasOpenDebts }: Breakdown) {
   if (!ledger.expense_count) return messages.empty;
   if (!amount) return hasOpenDebts ? messages.even : messages.settled;
   return (
-    (amount > 0 ? messages.receive : messages.owe) + " " + money(Math.abs(amount), ledger.currency)
+    (amount > 0 ? messages.receive : messages.owe) +
+    " " +
+    formatMoney(Math.abs(amount), ledger.currency)
   );
 }
 

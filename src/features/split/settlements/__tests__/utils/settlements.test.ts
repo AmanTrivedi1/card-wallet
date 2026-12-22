@@ -54,8 +54,16 @@ it("keeps direct repayments separate from groups and excludes settled and unavai
   expect(outstandingPayments(friends, { friendId: "c" })).toEqual([]);
 });
 
+it("offers one payment per currency in the same group", () => {
+  const { friends } = buildBalances([trip, { ...trip, currency: "USD" }], "a");
+  expect(outstandingPayments(friends, { groupId: "trip" }).map((p) => p.currency)).toEqual([
+    "INR",
+    "USD",
+  ]);
+});
+
 it("accepts partial and exact repayments in paise without rounding", () => {
-  const form = paymentForm(80000);
+  const form = paymentForm(80000, "INR");
   expect(form.parse({ amount: "0.29", method: "cash" }).amount).toBe(29);
   expect(form.parse({ amount: "800.00", method: "bank" }).amount).toBe(80000);
   for (const amount of ["0", "-1", "1.001", "800.01", "1e2", ""]) {

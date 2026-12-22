@@ -47,7 +47,7 @@ export function LedgerHeader({ group, count, onMembers, onSettings }: LedgerHead
           <ChevronRight color="white" size={14} />
         </Pressable>
         <Text className="font-body text-sm text-white">
-          · {dates || messages.types[group.type]} · INR
+          · {dates || messages.types[group.type]}
         </Text>
       </View>
     </LedgerCover>

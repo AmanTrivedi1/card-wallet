@@ -26,7 +26,7 @@ export const SETTLEMENT_MESSAGES = {
   amount: "Paid amount",
   partial: "Full or partial payment",
   invalid:
-    "Enter a positive amount up to the outstanding balance, with at most two decimal places.",
+    "Enter an amount up to the outstanding balance, with the right decimals for its currency.",
   methods: { cash: "Cash", bank: "Bank transfer", app: "Payment app" },
   note: "Only record a completed payment. This updates balances immediately and moves no money.",
   preview: "Preview receipt",

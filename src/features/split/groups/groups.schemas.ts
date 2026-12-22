@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { contribution, entryType, expense } from "@/features/split/expenses/expenses.schemas";
+import { currencySchema } from "@/features/split/shared/currencies";
 import { GROUP_MESSAGES as messages } from "./groups.messages";
 
 export const groupType = z.enum(["trip", "home", "couple", "other"]);
@@ -43,7 +44,6 @@ export const groupRowSchema = z
     revision: z.number().int().positive(),
     name,
     group_type: groupType,
-    default_currency: z.literal("INR"),
     start_date: date.nullable(),
     end_date: date.nullable(),
   })
@@ -73,6 +73,7 @@ export const ledgerExpenseSchema = expense
     occurred_on: true,
     category: true,
     total_minor: true,
+    currency: true,
     split_expense_payers: true,
   })
   .extend({ split_expense_shares: contribution.array() });
@@ -88,7 +89,12 @@ export const eventSchema = z.object({
   subject_id: z.uuid().nullish(),
   subject_alias: z.string().nullish(),
   split_expenses: z
-    .object({ title: z.string(), total_minor: z.number().int().positive(), type: entryType })
+    .object({
+      title: z.string(),
+      total_minor: z.number().int().positive(),
+      currency: currencySchema,
+      type: entryType,
+    })
     .nullish(),
   event_type: z.enum([
     "created",

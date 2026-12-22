@@ -11,6 +11,7 @@ export function SavedExpenseSummary({ entry, userId, label }: SavedExpenseSummar
       label={label}
       title={entry.title}
       total={entry.total_minor}
+      currency={entry.currency}
       date={entry.occurred_on}
       paid={entry.split_expense_payers.find(isMine)?.amount_minor ?? 0}
       owed={entry.split_expense_shares.find(isMine)?.amount_minor ?? 0}

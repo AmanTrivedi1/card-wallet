@@ -1,13 +1,14 @@
 import type { Breakdown } from "@/features/split/balances/utils/balances";
-import { money } from "@/features/split/balances/utils/format-balance";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
 import type { Receipt, Scope } from "@/features/split/settlements/settlements.schemas";
+import type { Currency } from "@/features/split/shared/currencies";
+import { formatMoney } from "@/features/split/shared/money";
 
 export type Outstanding = {
   ledgerId: string;
   revision: number;
-  currency: string;
+  currency: Currency;
   groupName: string | null;
   friendId: string;
   name: string;
@@ -20,7 +21,7 @@ export function outstandingPayments(friends: Map<string, Breakdown[]>, scope: Sc
     if (scope.friendId && scope.friendId !== friendId) continue;
     for (const { ledger, amount } of rows) {
       if (scope.groupId && scope.groupId !== ledger.id) continue;
-      if (!ledger.available || !amount || ledger.currency !== "INR") continue;
+      if (!ledger.available || !amount) continue;
       const member = ledger.members.find((person) => person.id === friendId);
       if (member)
         payments.push({
@@ -44,7 +45,7 @@ export function paymentParties(userId: string, payment: Outstanding) {
 }
 
 export function reminderMessage({ name, amount, currency, groupName }: Outstanding) {
-  const balance = money(amount, currency);
+  const balance = formatMoney(amount, currency);
   return groupName
     ? messages.groupReminder(name, balance, groupName)
     : messages.directReminder(name, balance);

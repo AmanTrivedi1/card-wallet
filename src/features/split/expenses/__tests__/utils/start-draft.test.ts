@@ -41,14 +41,26 @@ it.each([
   expect(draft.values).toEqual({
     title: "Dinner",
     amount: "100.01",
+    currency: "INR",
     note: "Window table",
     date: "2026-12-14",
   });
   expect(draft.payers).toEqual({ mode: "single", id: "b" });
   expect(draft.requiresReview).toBe(false);
-  const { shares } = allocateShares(10001, draft.participantIds, draft.rule);
+  const { shares } = allocateShares(10001, "INR", draft.participantIds, draft.rule);
   expect(shares?.map((share) => share.paise)).toEqual(amounts);
   expect(shares?.map((share) => share.input)).toEqual(inputs);
+});
+
+it("reopens a yen expense without decimals, but keeps those of its percentages", () => {
+  const yen = { ...saved("percent", [3333, 6667], [3333, 6668]), currency: "JPY" } as const;
+  const { values, rule } = startEditDraft(yen, members, "a");
+  expect(values).toMatchObject({ amount: "10001", currency: "JPY" });
+  expect(rule.values).toEqual({ a: "33.33", b: "66.67" });
+});
+
+it("starts with the last currency", () => {
+  expect(startNewDraft(members, "a", null, "USD").values.currency).toBe("USD");
 });
 
 it("asks for a review when someone on the expense has left", () => {
@@ -63,16 +75,16 @@ it("keeps how often a bill repeats", () => {
     split_recurring: { frequency: "monthly", next_on: "2027-01-14" },
   } as const;
   expect(startEditDraft(repeating, members, "a").repeat).toBe("monthly");
-  expect(startNewDraft(members, "a", null).repeat).toBeNull();
+  expect(startNewDraft(members, "a", null, "INR").repeat).toBeNull();
 });
 
 it("starts from a card purchase with the user as the payer", () => {
   const purchase = {
     source: "private",
     category: "dining",
-    values: { title: "Sample Cafe", amount: "3600", date: "2026-12-14", note: "" },
+    values: { title: "Sample Cafe", amount: "3600", currency: "INR", date: "2026-12-14", note: "" },
   } as const;
-  expect(startNewDraft(members, "a", null, purchase)).toMatchObject({
+  expect(startNewDraft(members, "a", null, "USD", purchase)).toMatchObject({
     ...purchase,
     type: "purchase",
     payers: { mode: "single", id: "a" },

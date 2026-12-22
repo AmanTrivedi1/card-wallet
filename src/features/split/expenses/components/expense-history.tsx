@@ -8,7 +8,8 @@ import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import { useExpenseHistory } from "@/features/split/expenses/hooks/use-expenses";
 import { groupByDay } from "@/features/split/expenses/utils/expense-history";
-import { entryTitle, formatAmount } from "@/features/split/expenses/utils/payments";
+import { entryTitle } from "@/features/split/expenses/utils/payments";
+import { formatMoney } from "@/features/split/shared/money";
 import { ExpenseHeading } from "./expense-heading";
 import { ExpenseHistoryRow } from "./expense-history-row";
 import { ExpenseRow } from "./expense-row";
@@ -29,7 +30,7 @@ export function ExpenseHistory({ entry, userId }: ExpenseHistoryProps) {
         <ExpenseRow
           icon={CATEGORIES.find((item) => item.key === entry.category)?.icon}
           title={entryTitle(entry.type, entry.title)}
-          detail={entry.occurred_on + " · " + formatAmount(entry.total_minor)}
+          detail={entry.occurred_on + " · " + formatMoney(entry.total_minor, entry.currency)}
         />
       </View>
       {query.isPending && <ActivityIndicator className="text-accent" />}

@@ -1,14 +1,14 @@
 import { z } from "zod";
 import { entryType, expense } from "@/features/split/expenses/expenses.schemas";
+import { currencySchema } from "@/features/split/shared/currencies";
 
-const currency = z.string().regex(/^[A-Z]{3}$/);
 const debt = z.object({ from: z.uuid(), to: z.uuid(), amount: z.int().positive() });
 const ledger = z.object({
   id: z.uuid(),
   name: z.string(),
   kind: z.enum(["group", "direct"]),
   revision: z.int().positive(),
-  currency,
+  currency: currencySchema,
   available: z.boolean(),
   expense_count: z.int().nonnegative(),
   simplify_debts: z.boolean(),
@@ -24,7 +24,7 @@ export const historySchema = z.array(
     type: entryType,
     group_name: z.string().nullable(),
     occurred_on: z.iso.date(),
-    currency,
+    currency: currencySchema,
     total_minor: z.int().positive(),
     category: expense.shape.category,
     payer_count: z.int().positive(),

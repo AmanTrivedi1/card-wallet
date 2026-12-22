@@ -30,8 +30,6 @@ export const GROUP_MESSAGES = {
   clearDates: "Clear dates",
   done: "Done",
   cancel: "Cancel",
-  currency: "Group currency",
-  rupee: "Indian rupee · INR",
   you: "You",
   youObject: "you",
   history: "History",

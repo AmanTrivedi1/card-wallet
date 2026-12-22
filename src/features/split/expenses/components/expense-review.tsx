@@ -7,8 +7,8 @@ import { FormScreen } from "@/components/ui/form-screen";
 import { Notice } from "@/components/ui/notice";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import type { ExpenseDraft, Member } from "@/features/split/expenses/expenses.types";
-import { formatAmount } from "@/features/split/expenses/utils/payments";
 import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
+import { formatMoney } from "@/features/split/shared/money";
 import { useTheme } from "@/theme/use-theme";
 import { ExpenseHeading } from "./expense-heading";
 import { ExpenseRow } from "./expense-row";
@@ -56,6 +56,7 @@ export function ExpenseReview({
     <ExpenseSummary
       title={draft.title}
       total={draft.totalPaise}
+      currency={draft.currency}
       date={draft.date}
       paid={draft.payments.find((p) => p.id === userId)?.paise ?? 0}
       owed={draft.shares.find((s) => s.id === userId)?.paise ?? 0}
@@ -108,7 +109,7 @@ export function ExpenseReview({
           <ExpenseRow
             key={payment.id}
             title={names.get(payment.id) ?? messages.stale}
-            detail={formatAmount(payment.paise)}
+            detail={formatMoney(payment.paise, draft.currency)}
           />
         ))}
       </View>
@@ -118,7 +119,7 @@ export function ExpenseReview({
           <ExpenseRow
             key={share.id}
             title={names.get(share.id) ?? messages.stale}
-            detail={formatAmount(share.paise)}
+            detail={formatMoney(share.paise, draft.currency)}
           />
         ))}
       </View>

@@ -1,8 +1,10 @@
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import type { Method, Share, SplitRule } from "@/features/split/expenses/expenses.types";
-import { MAX_PAISE, parsePaise } from "./payments";
+import type { Currency } from "@/features/split/shared/currencies";
+import { MAX_AMOUNT, parseAmount, parseDecimal } from "@/features/split/shared/money";
 
 export const EQUAL_SPLIT: SplitRule = { method: "equal", values: {} };
+export const PERCENT_DIGITS = 2;
 const PERCENT_TOTAL = 10_000; // Hundredths of a percent.
 const MAX_WEIGHT = 10_000;
 
@@ -10,16 +12,22 @@ type Allocation =
   | { shares: Share[]; error?: never; remaining?: never }
   | { error: string; remaining?: number; shares?: never };
 
-function parseInput(method: Method, text: string) {
+function parseInput(method: Method, text: string, currency: Currency) {
   if (method === "equal") return 1;
   if (!text.trim()) return 0;
   if (method === "shares")
     return /^\d+$/.test(text) && Number(text) <= MAX_WEIGHT ? Number(text) : null;
-  return parsePaise(text);
+  if (method === "percent") return parseDecimal(text, PERCENT_DIGITS);
+  return parseAmount(text, currency);
 }
 
-export function allocateShares(total: number, ids: string[], rule: SplitRule): Allocation {
-  if (!Number.isSafeInteger(total) || total <= 0 || total > MAX_PAISE)
+export function allocateShares(
+  total: number,
+  currency: Currency,
+  ids: string[],
+  rule: SplitRule,
+): Allocation {
+  if (!Number.isSafeInteger(total) || total <= 0 || total > MAX_AMOUNT)
     return { error: messages.invalidAmount };
   if (!ids.length || new Set(ids).size !== ids.length)
     return { error: messages.invalidParticipants };
@@ -27,7 +35,7 @@ export function allocateShares(total: number, ids: string[], rule: SplitRule): A
   const shares: Share[] = [];
   let sum = 0;
   for (const id of ids) {
-    const input = parseInput(method, values[id] ?? "");
+    const input = parseInput(method, values[id] ?? "", currency);
     if (input === null)
       return { error: method === "shares" ? messages.badWeight : messages.badInput };
     sum += input;

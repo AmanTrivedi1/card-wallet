@@ -4,13 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
-import { money } from "@/features/split/balances/utils/format-balance";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
 import { usePaymentHistory } from "@/features/split/settlements/hooks/use-settlements";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
 import type { Scope } from "@/features/split/settlements/settlements.schemas";
 import { receiptTitle } from "@/features/split/settlements/utils/settlements";
+import { formatMoney } from "@/features/split/shared/money";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 
@@ -46,7 +46,7 @@ export function PaymentHistory({ scope }: PaymentHistoryProps) {
           title={receiptTitle(payment, user?.id)}
           detail={[
             payment.group_name ?? balances.direct,
-            money(payment.amount_minor, payment.currency),
+            formatMoney(payment.amount_minor, payment.currency),
             new Date(payment.created_at).toLocaleDateString(),
             payment.status === "reversed" ? messages.reversed : null,
           ]
