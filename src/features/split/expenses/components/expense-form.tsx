@@ -1,5 +1,7 @@
+import { router } from "expo-router";
 import { Split, UsersRound, Wallet } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormField } from "@/components/ui/form-field";
 import { FormScreen } from "@/components/ui/form-screen";
@@ -12,8 +14,10 @@ import {
   useExpenseDraft,
   type DraftOptions,
 } from "@/features/split/expenses/hooks/use-expense-draft";
+import { useRefunds } from "@/features/split/expenses/hooks/use-expenses";
 import { TripDateField } from "@/features/split/groups/components/trip-date-field";
 import { CategoryPicker } from "./category-picker";
+import { ExpenseConflict } from "./expense-conflict";
 import { ExpenseHeading } from "./expense-heading";
 import { ExpenseReview } from "./expense-review";
 import { ExpenseRow } from "./expense-row";
@@ -29,7 +33,8 @@ const entryTypes = [
 export type ExpenseFormProps = DraftOptions & { ledgerName: string };
 
 export function ExpenseForm(props: ExpenseFormProps) {
-  const { members, userId, ledgerName } = props;
+  const { members, userId, ledgerName, original } = props;
+  const refunds = useRefunds(original?.id);
   const draft = useExpenseDraft(props);
   const { control, picker, participantIds, payers, category, isSubmitting } = draft;
   const participants = members.filter((member) => participantIds.includes(member.id));
@@ -63,6 +68,16 @@ export function ExpenseForm(props: ExpenseFormProps) {
         onApply={draft.choosePayers}
       />
     );
+  if (draft.review && draft.hasConflict && original)
+    return (
+      <ExpenseConflict
+        draft={draft.review}
+        expenseId={original.id}
+        userId={userId}
+        onContinue={draft.continueFrom}
+        onDiscard={draft.discard}
+      />
+    );
   if (draft.review)
     return (
       <ExpenseReview
@@ -88,14 +103,18 @@ export function ExpenseForm(props: ExpenseFormProps) {
       sensitive
       contentClassName="gap-4"
       action={{
-        title: messages.reviewAction,
+        title: original ? messages.reviewChanges : messages.reviewAction,
         onPress: () => void draft.submit(),
         loading: isSubmitting,
       }}
       actionHint={draft.error ? <Notice message={draft.error} /> : null}
     >
-      <ExpenseHeading title={messages.new} accent={messages.expense} />
-      {props.direct && (
+      <ExpenseHeading
+        title={original ? messages.editTitle : messages.new}
+        accent={messages.expense}
+      />
+      {!!refunds.data?.length && <Notice message={messages.refundedNote} />}
+      {props.direct && !original && (
         <SegmentedControl
           segments={entryTypes}
           value={draft.type}
@@ -193,6 +212,24 @@ export function ExpenseForm(props: ExpenseFormProps) {
           />
         )}
       </FormField>
+      {original && (
+        <>
+          <Text className="rounded-lg bg-accent/10 p-4 font-body text-sm text-foreground">
+            {messages.editNote}
+          </Text>
+          <Button
+            variant="link"
+            title={messages.deleteAction}
+            disabled={isSubmitting}
+            onPress={() =>
+              router.replace({
+                pathname: "/split/expenses/delete/[expenseId]",
+                params: { expenseId: original.id },
+              })
+            }
+          />
+        </>
+      )}
     </FormScreen>
   );
 }

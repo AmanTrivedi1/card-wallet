@@ -7,6 +7,12 @@ Before writing, editing or reviewing any code in this repository, read and follo
 Apply the relevant rules to the task and check the final diff against them.
 This includes tests, configuration, scripts, migrations and Edge Functions.
 
+## Split feature
+
+Split follows Splitwise. Before planning or changing it, read the
+[Splitwise rules](docs/features/split-impleentation.md#splitwise-rules) and the
+[tracker](docs/features/split-tracker.md). Update both when a rule or step changes.
+
 ## Expo has changed — do not trust your training data
 
 Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:

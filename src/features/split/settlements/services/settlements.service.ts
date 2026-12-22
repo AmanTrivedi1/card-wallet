@@ -6,6 +6,7 @@ import {
   type Scope,
 } from "@/features/split/settlements/settlements.schemas";
 import { paymentParties, type Outstanding } from "@/features/split/settlements/utils/settlements";
+import { toRejection, type Rejection } from "@/features/split/shared/rejection";
 import { request } from "@/features/split/shared/request";
 import { supabase } from "@/lib/supabase";
 
@@ -16,16 +17,7 @@ export type PaymentEntry = {
   requestId: string;
 };
 
-export type PaymentRejection = "changed" | "invalid" | "unavailable";
-export type PaymentResult = { ok: true; id: string } | { ok: false; error: PaymentRejection };
-
-/** The server refused, so nothing was saved. Any other failure leaves the outcome unknown. */
-function toRejection(code: string | undefined): PaymentRejection | null {
-  if (code === "PT409" || code === "23505") return "changed";
-  if (code === "42501") return "unavailable";
-  if (code?.startsWith("22") || code?.startsWith("23")) return "invalid";
-  return null;
-}
+export type PaymentResult = { ok: true; id: string } | { ok: false; error: Rejection };
 
 export async function recordPayment(
   userId: string,

@@ -434,7 +434,7 @@ src/
 │   │   │   ├── analytics.tsx         # Analytics: month total, trend, cards, top categories
 │   │   │   └── profile.tsx           # Name, email, lock vault, auto-lock, log out
 │   │   ├── split/groups/             # New group, ledger and edit routes behind vault unlock
-│   │   ├── split/expenses/           # Choose a ledger, review, save and reopen an expense
+│   │   ├── split/expenses/           # Add, reopen, edit, refund, delete and restore an expense
 │   │   ├── split/settlements/        # Choose a debt, record, payment history and one receipt
 │   │   ├── analytics/
 │   │   │   ├── cards/[cardId].tsx    # One card: month or statement period, categories, recent
@@ -507,7 +507,7 @@ src/
 │   ├── split/groups/                 # Owner edits, member reads, ledger and event history
 │   ├── split/invitations/            # Scoped inbox, sharing, review and membership
 │   ├── split/friends/                # Accepted friends and invitation blocking
-│   ├── split/expenses/               # INR allocations, group defaults, direct IOUs and saved entries
+│   ├── split/expenses/               # INR allocations, defaults, IOUs, edits, refunds and edit history
 │   ├── split/settlements/            # Repayment review, reminders, receipts and reversals
 │   ├── split/shared/                 # Unlocked user and cancellable requests
 │   ├── statements/
@@ -689,6 +689,18 @@ flowchart TD
     SavedExpense --> ExpenseDetail["Read member-visible expense details"]
     Ledger -->|History| ExpenseDetail
     Split -->|Activity or friend history| ExpenseDetail
+    ExpenseDetail -->|Edit, any active member| DraftExpense
+    WriteExpense -->|Expense changed or deleted| CompareExpense["Show latest and own version"]
+    CompareExpense -->|Continue with own version| DraftExpense
+    CompareExpense -->|Use latest| ExpenseDetail
+    ExpenseDetail --> EditHistory["Edit history from split_activity changes"]
+    ExpenseDetail -->|Purchase only| RefundPreview["Preview the refund by remaining shares"]
+    RefundPreview --> WriteRefund["record_split_refund recomputes the preview and caps the total"]
+    WriteRefund --> ExpenseDetail
+    ExpenseDetail -->|Delete or restore| ToggleExpense["set_split_expense_deleted checks version, refunds and members"]
+    ToggleExpense --> ExpenseDetail
+    WriteRefund --> Live
+    ToggleExpense --> Live
     DraftExpense -->|Discard, lock or account switch| ClearExpense["Clear draft"]
     Ledger -->|Owner| Invite["Invite by verified email and share link"]
     Split -->|Add friend| Invite
@@ -710,7 +722,7 @@ flowchart TD
     Inbox --> Live
     Join --> Live
     Live -->|Unlocked, on change or reconnect| RefreshSplit["Refresh active Split queries through existing permissions"]
-    RefreshSplit --> Balances["split_balances aggregates active ledgers by currency"]
+    RefreshSplit --> Balances["split_balances aggregates active entries by currency and reverses refunds"]
     Balances --> DashboardTotals["Dashboard, group and friend balances"]
     DashboardTotals --> FriendDetail["Direct and shared groups plus paginated split_friend_history"]
     DashboardTotals --> Suggestions["Compare original and simplified payments"]

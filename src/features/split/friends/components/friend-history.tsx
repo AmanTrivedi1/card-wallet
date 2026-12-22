@@ -6,6 +6,7 @@ import { Notice } from "@/components/ui/notice";
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 import { useFriendHistory } from "@/features/split/balances/hooks/use-balances";
 import { money } from "@/features/split/balances/utils/format-balance";
+import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { CompactRow } from "@/features/split/shared/compact-row";
 import { formatDayMonth } from "@/utils/date";
 
@@ -43,7 +44,7 @@ export function FriendHistory({ friendId }: FriendHistoryProps) {
                   {expense.title.slice(0, 1).toUpperCase()}
                 </Text>
               }
-              title={expense.title}
+              title={entryTitle(expense.type, expense.title)}
               detail={
                 formatDayMonth(new Date(expense.occurred_on + "T12:00:00")) +
                 " · " +

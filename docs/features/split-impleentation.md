@@ -1,6 +1,30 @@
 # Split implementation plan
 
-[Implementation tracker](./split-tracker.md) · [Roadmap](#roadmap) · [Architecture](#architecture) · [Data contracts](#data-contracts) · [Build sequence](#build-sequence) · [Verification](#verification) · [Screen map](#screen-map)
+[Implementation tracker](./split-tracker.md) · [Splitwise rules](#splitwise-rules) · [Roadmap](#roadmap) · [Architecture](#architecture) · [Data contracts](#data-contracts) · [Build sequence](#build-sequence) · [Verification](#verification) · [Screen map](#screen-map)
+
+## Splitwise rules
+
+Split follows Splitwise. When this plan leaves a product choice open, do what Splitwise does. These rules win over any older wording or prototype screen.
+
+| Topic                  | Rule                                                                                                                            | Basis                                                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rights in a group      | No owner or admin. Every active member has the same rights. The creator is kept only as a record.                               | [Splitwise help](https://splitwise.uservoice.com/knowledgebase/articles/264547-can-i-set-a-group-admin-or-set-different-permis)               |
+| Edit or delete entries | Any active member, or either friend outside a group. History shows who changed what.                                            | [Splitwise help](https://splitwise.uservoice.com/knowledgebase/articles/89944-why-can-other-people-edit-or-delete-expenses-that)              |
+| Remove a member        | Only when settled in that group. With simplified payments on, their group balance must be zero. With it off, every single debt. | [Splitwise help](https://splitwise.uservoice.com/knowledgebase/articles/386282-why-can-t-i-remove-a-group-member-with-a-non-zero)             |
+| Leave a group          | Same balance rule as removal.                                                                                                   | Our choice. No help page found.                                                                                                               |
+| Delete a group         | Deletes it for everyone. Any member can delete or restore it. Warn first if anyone still owes money.                            | [Splitwise help](https://splitwise.uservoice.com/knowledgebase/articles/77192-how-do-i-delete-a-group). Who may delete follows from no admin. |
+| Hide, archive or owner | Not built. No Splitwise equivalent found, and there is no owner to change.                                                      | User decision, December 2026                                                                                                                  |
+| Simplified payments    | Off by default. Any member can switch it in group settings, for everyone.                                                       | [Splitwise help](https://splitwise.uservoice.com/knowledgebase/articles/107220-what-does-the-simplify-debts-setting-do)                       |
+| Comments               | Members of the ledger can read and write them. People delete only their own.                                                    | Our choice. No help page found.                                                                                                               |
+
+Differences we keep on purpose:
+
+- No ads, daily limits or paid features. Everything built is available to everyone.
+- The app records payments and never moves money.
+- Statements, cards and vault data stay private. Only reviewed expense details are shared.
+- If two people edit at once, the second reviews both versions. Nothing is overwritten silently.
+
+Before starting a phase, check how Splitwise handles it, preferably in its help pages. Some of those pages are old. Add the rule and its link above, or write “Our choice” when no source is found. Ask the user before choosing a different behavior.
 
 ## Roadmap
 
@@ -15,7 +39,7 @@ The roadmap below is a proposal. Decide the details for one chunk at a time. Pre
 | 05    | Allocate and save an equal split, then advanced methods | 04                                   |
 | 06    | Balances, group totals and optional simplification      | 05                                   |
 | 07    | Record and verify settlements                           | 06                                   |
-| 08    | Edit, refund, restore, discuss and archive              | 07                                   |
+| 08    | Edit, refund, restore, comment and manage groups        | 07                                   |
 | 09    | Share a purchase from a private statement               | 05, 08                               |
 | 10    | Receipt capture and itemization                         | 05, attachment decision              |
 | 11    | Recurring expenses and reminders                        | 05, 08                               |
@@ -94,9 +118,9 @@ Use the existing query client. No Redux, second cache or new backend service is 
 | Before | Decision                                                           | Recommended starting point                                                                                                                                                                                                                                        |
 | ------ | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 02     | Who can read shared financial data, including the server?          | Document the trust model before saving real data. Server-side validation requires access to amounts. If end-to-end protection is required, resolve group keys, rotation, revocation, recovery and verifiable calculations first. Never reuse personal vault keys. |
-| 03     | Can newcomers see earlier expenses? Who may invite, edit or leave? | Explicit acceptance, clear history disclosure, owner-managed invites and no silent transfer of obligations.                                                                                                                                                       |
+| 03     | Can newcomers see earlier expenses? Who may invite, edit or leave? | Explicit acceptance, clear history disclosure and no silent transfer of obligations. Any member may invite or edit. See [Splitwise rules](#splitwise-rules).                                                                                                      |
 | 04     | Currency and membership scope                                      | INR initially. Store currency from the first entry. Start with registered participants. Decide how to handle guests before supporting unclaimed shares.                                                                                                           |
-| 07     | Who confirms a payment?                                            | Distinguish a recorded transfer from verified movement of money. Choose whether recipient confirmation is required.                                                                                                                                               |
+| 07     | Who confirms a payment?                                            | Decided. Either participant records or reverses a payment without a second approval. The app never verifies movement of money.                                                                                                                                    |
 | 09–12  | Platform permissions, providers and storage                        | Prefer existing local imports. Review each new native dependency, disclosure, offline fallback and release impact before installation.                                                                                                                            |
 | 15–17  | Offline retention, payment providers and pricing                   | Decide individually. All basic splitting remains independent of subscriptions or connected banks.                                                                                                                                                                 |
 
@@ -108,8 +132,8 @@ Use one ledger ID for a group or a direct pair. A proposed `split_ledgers` table
 
 | Proposed table                                    | Minimum fields and constraints                                                                                                          | Introduce             |
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| `split_ledgers`                                   | id, kind, name, group_type, default_currency, creator_id, dates, archived_at, revision                                                  | 02                    |
-| `split_members`                                   | ledger_id + user_id unique, role, status, joined_at, left_at, display alias                                                             | 02                    |
+| `split_ledgers`                                   | id, kind, name, group_type, default_currency, creator_id as a record only, dates, archived_at marks deletion, revision                  | 02                    |
+| `split_members`                                   | ledger_id + user_id unique, role (grants nothing after 8.5), status, joined_at, left_at, display alias                                  | 02                    |
 | `split_invitations`                               | id, ledger_id, inviter_id, token_digest, expiry, status, accepted_by, optional intended recipient                                       | 03                    |
 | `split_friendships`                               | unique ordered pair, requester, status, direct_ledger_id                                                                                | 03                    |
 | `split_expenses`                                  | id, ledger_id, creator_id, type, title, category, occurred_on, currency, total_minor, method, original_expense_id, revision, deleted_at | 05                    |
@@ -128,7 +152,7 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 ### Authorization and writes
 
 - Enable RLS and explicit grants in the same migration as every table. Deny anonymous access. Derive actor identity from the authenticated session. A ledger ID alone is never authorization.
-- Active members read authorized entries for their ledger. Direct entries are visible only to that pair. Restrict management functions to the appropriate role. Keep private purchase links owner-only and activity append-only. Existing `profiles` policies restrict access to the owner. Expose only agreed display aliases to other members.
+- Active members read authorized entries for their ledger. Direct entries are visible only to that pair. Every active member has the same group rights, checked on the server. Keep private purchase links visible only to the person who created them and activity append-only. Existing `profiles` policies restrict access to the owner. Expose only agreed display aliases to other members.
 - For each mutation, validate the request schema, authorize current membership, lock the affected records in consistent order, check expected revision, validate money, write related rows and one activity event, then commit together. Restrict direct writes that could bypass these checks. Prefer invoker privileges. Review any privileged function’s explicit authorization, grants and fixed search path.
 - Generate one request ID per logical submit. Retry with the same ID. The same payload returns the original result. A different payload with the same ID fails. A stale revision returns a conflict for review. Never retry a rejected request as a new expense automatically.
 - Return typed failures for invalid input, expired invitation, missing access, duplicate, conflict, offline and unexpected error. Translate to local messages. Do not log note text, tokens, receipts, financial payloads or account secrets.
@@ -174,10 +198,10 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 ### 02 — First private group
 
 - **2.1 Resolve shared privacy.** Record approved visibility, encryption, invitation history and account deletion rules. Decide what a server operator may see. Do this before persisting real information.
-- **2.2 Persistence.** Add a migration for ledgers, members and the minimal retry contract. Create the group and its owner membership atomically. Exercise owner, outsider and anonymous access in a disposable database.
+- **2.2 Persistence.** Add a migration for ledgers, members and the minimal retry contract. Create the group and its first membership atomically. Exercise creator, outsider and anonymous access in a disposable database.
 - **2.3 Read path.** Add `groups/services/groups.service.ts`, response schema, query keys and a user-scoped groups hook. Render loading, error with retry, empty and populated lists separately.
 - **2.4 Write path.** Build Create group with `FormScreen`, name, type, currency and optional trip dates. Prevent double submit and invalid ranges. Open the new group after a successful response. Preserve input on failure.
-- **2.5 Ledger shell.** Show owner, empty history, editable group details and safe back navigation. No payment buttons until settlement exists.
+- **2.5 Ledger shell.** Show members, empty history, editable group details and safe back navigation. No payment buttons until settlement exists.
 
 **Exit:** Create a group, restart, edit and sign in as another account. The second account sees nothing from the first.
 
@@ -186,7 +210,7 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 - **3.1** Issue expiring, revocable, single-use invitations. Store only token digests. Handle invalid, expired, already joined, declined and wrong-recipient states.
 - **3.2** Share through the system sheet. Show the group, identity and history disclosure before accepting. Revalidate after login or unlock. Test concurrent acceptance and remove reusable tokens from navigation history.
 - **3.3** Add friends by invitation. Support one direct ledger per canonical pair. Handle outgoing, incoming, blocked and accepted states. Avoid exposing account existence through search.
-- **3.4** Add the member list and role checks. Decide whether to allow link approval or contact picking later. Keep manual invitations available if contacts are denied. Avoid uploading the address book.
+- **3.4** Add the member list and membership checks. Decide whether to allow link approval or contact picking later. Keep manual invitations available if contacts are denied. Avoid uploading the address book.
 
 **Exit:** Two test accounts can join the same ledger. A third cannot read it by guessing an ID. A revoked invite cannot restore access.
 
@@ -205,7 +229,7 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 - **5.2** Add expense, payer, share and activity migrations plus the atomic save operation. Reject malformed allocations and unauthorized ledger IDs even when called directly.
 - **5.3** Connect review → save → success → detail. Invalidate scoped queries. Test a timeout after commit, retry and duplicate taps. All paths must leave one expense.
 - **5.4** Add exact amounts, percentages, shares and adjustments one at a time. Show remaining amount or percentage before saving. Test zero shares, invalid totals, precision limits and multiple payers.
-- **5.5** Save group defaults with permissions. Snapshot allocations on save. If membership changes, require review before applying a stale default. Direct IOUs use an explicit lender and borrower.
+- **5.5** Save group defaults. Any member can change them from 8.5 onward. Snapshot allocations on save. If membership changes, require review before applying a stale default. Direct IOUs use an explicit lender and borrower.
 
 **Exit:** Client preview and persisted allocation agree for each enabled method. Existing entries stay unchanged when a default changes.
 
@@ -235,16 +259,18 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 - **8.1** Implement revision-checked editing. Show stale and latest versions for conflicts. Record actor, changed fields and time. Never silently overwrite another edit.
 - **8.2** Link refunds to the original expense. Support partial refunds, cap cumulative refunds and define who received the funds. Handle already settled expenses explicitly.
 - **8.3** Soft-delete and restore with authorization, revision checks and balance recalculation. Block invalid restoration when participants or related entries have changed.
-- **8.4** Add comments and paginated activity. Validate content length, visibility and deleted-entry behavior.
-- **8.5** Separate hide, archive, leave, remove member and transfer ownership. Preserve history, block stranded debts and ensure the last owner cannot leave an active group unmanaged.
+- **8.4 Comments.** Members of the ledger can comment on an expense. People delete only their own comment. Validate length on the server, page older comments and show new ones in Activity. Deleted expenses keep their comments readable but accept no new ones.
+- **8.5 Equal rights.** Replace every creator check with an active membership check. This covers editing a group, inviting, accepting an invitation after its sender leaves, the default split and simplified payments. A group whose creator deleted their account becomes usable again. Remove owner labels from the app.
+- **8.6 Leave or remove a member.** Any member can remove another member or leave. Refuse while that person is not settled, following the rule above, and link to the balances. Keep their past entries and name. Clear their cached group data. They can be invited again.
+- **8.7 Delete or restore a group.** Any member can do both. Show outstanding balances before confirming. A deleted group leaves every overview and total but keeps its history, and members can restore it from Past groups. No hide or archive.
 
-**Exit:** Participants can reconstruct how a balance changed. Removed users cannot read new entries or cached ledger data.
+**Exit:** Participants can reconstruct how a balance changed. Removed users cannot read new entries or cached ledger data. A member who did not create the group can do everything the creator can.
 
 ### 09 — Card purchase integration
 
 - **9.1** Launch from an existing statement transaction or the Split import picker. Use the Statements feature’s existing access checks. Provide manual fallback.
 - **9.2** Show an explicit sharing preview. Copy only reviewed description, amount, currency, date and category into the draft. Never share the PDF, account identifiers, card numbers, CVV, password, private notes or vault key.
-- **9.3** Save an owner-only source link atomically. Define stable deduplication across reimports and statement replacement. A duplicate opens the existing entry. Deleting a statement must not erase a group debt.
+- **9.3** Save a source link atomically that only the person who shared the purchase can read. Define stable deduplication across reimports and statement replacement. A duplicate opens the existing entry. Deleting a statement must not erase a group debt.
 - **9.4** Preserve full card spend in statement analytics. Provide personal share as a separate view. Exclude card repayments and transfers from suggested purchases.
 
 **Exit:** A ₹3,600 card purchase split equally by three remains ₹3,600 in card spend and ₹1,200 in personal shared spend. Another participant cannot open the original statement.
@@ -261,7 +287,7 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 ### 11 — Recurring bills
 
 - **11.1** Model templates, recurrence, next due date, end date, timezone, pause and skip. Define end-of-month behavior and test leap years.
-- **11.2** Choose one authoritative scheduler. Deduplicate by template and occurrence. Recheck membership before generation. Editing future occurrences must not rewrite history.
+- **11.2** Choose one authoritative scheduler. Deduplicate by template and occurrence. Recheck membership before generation. Any member can edit, pause or stop a schedule. Editing future occurrences must not rewrite history.
 - **11.3** Add a separate Shared bills section to Bills with independent reminder IDs. Preserve existing card reminders. Respect permission denial.
 
 **Exit:** Two devices reopening after a missed interval cannot create the same occurrence twice. Future entries do not affect today’s balance.
@@ -270,7 +296,7 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 
 - **12.1** Add a currency picker, minor-unit metadata and locale-aware formatting. Test zero-, two- and three-decimal currencies.
 - **12.2** Preview original and target amounts, rate, source, date and rounding. Support manual rates when offline. Do not invent a live rate.
-- **12.3** Start with display-only conversion. Treat rewriting a shared ledger as a separate approval, with permission checks, explicit confirmation, original values and a reversible audit trail.
+- **12.3** Start with display-only conversion. Treat rewriting a shared ledger as a separate approval, with a membership check, explicit confirmation, original values and a reversible audit trail.
 
 **Exit:** Mixed currencies never appear as one unlabeled total. Missing or stale rates remain visible.
 
@@ -286,7 +312,7 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 ### 14 — Preferences and notifications
 
 - **14.1** Add Split preferences to Profile. Keep app appearance and vault settings shared. Scope preferences to the signed-in account.
-- **14.2** Define event preferences, mute, block, group permissions and quiet notification content. Never include private amounts or member names on the lock screen by default.
+- **14.2** Define event preferences, mute, block and quiet notification content. There are no group permissions to set. Never include private amounts or member names on the lock screen by default.
 - **14.3** Add language selection only with translated messages, locale-aware currency and date tests. Gate remote push or email on explicit consent and available infrastructure.
 
 **Exit:** Opt-outs survive restart. A signed-out or removed member receives no new private content.
@@ -310,7 +336,7 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 
 ### 17 — Optional membership
 
-- **17.1** Decide whether any subscription is wanted. The recommended personal-app default is access to all implemented tools without ads, quotas or paywalls.
+- **17.1** Decide whether any subscription is wanted. The current rule is access to all implemented tools without ads, quotas or paywalls.
 - **17.2** Only if approved, design entitlement verification, individual and Duo access, Trip Pass expiry, restore purchases and cancellation. Keep account data isolated. Treat early access as a separate preference.
 
 **Exit:** If deferred, hide purchase controls entirely. The prototype does not establish prices, billing or entitlements.
@@ -345,7 +371,7 @@ Check formatting on touched files, including untracked files. Validate SQL and s
 
 ## Screen map
 
-Browse the 108 numbered screens in [dark](../design/split/dark/) or [light](../design/split/light/) mode. Follow the 50 journeys in the [dark flow guide](../design/split/reference/Flow.pdf) or [light flow guide](../design/split/reference/Flow-light.pdf). The interactive originals remain in `Card-Wallet-Split-Review` beside the repository. Screen numbers follow the prototype. Use the chunk list for implementation order. Screens 013 and 017 were updated for the compact friend rows, and 017a shows the block confirmation. Their earlier versions are in the reference folder. Reuse controls and parameterized routes across equivalent states. A journey may span several chunks.
+Browse the 108 numbered screens in [dark](../design/split/dark/) or [light](../design/split/light/) mode. Follow the 50 journeys in the [dark flow guide](../design/split/reference/Flow.pdf) or [light flow guide](../design/split/reference/Flow-light.pdf). The interactive originals remain in `Card-Wallet-Split-Review` beside the repository. Screen numbers follow the prototype. Use the chunk list for implementation order. Screens 013 and 017 were updated for the compact friend rows, and 017a shows the block confirmation. Their earlier versions are in the reference folder. Reuse controls and parameterized routes across equivalent states. Screen 106 is not built because every member has the same rights. In 107, leave out Hide group. Use 012 and 108 for deleted groups instead of hidden ones. A journey may span several chunks.
 
 | Flow | Journey                 | Screen sequence or alternatives                                          | Chunks     |
 | ---- | ----------------------- | ------------------------------------------------------------------------ | ---------- |
@@ -382,9 +408,9 @@ Browse the 108 numbered screens in [dark](../design/split/dark/) or [light](../d
 | 31   | Send a reminder         | 13 Friends → 17 Individual ledger → 65 Friendly reminder                 | 07         |
 | 32   | Inspect past payments   | 55 Payment overview → 63 Payment history → 64 Payment details            | 07         |
 | 33   | Manage people           | 19 Group settings → 09 Invite members → 23 Member details                | 03         |
-| 34   | Review permissions      | 23 Member details → 106 Permissions → 19 Group settings                  | 03, 14     |
+| 34   | Review permissions      | Not built. Every member has the same rights                              | —          |
 | 35   | Choose defaults         | 19 Group settings → 22 Saved split rules → 19 Group settings             | 05         |
-| 36   | Archive or restore      | 107 Leave group → 12 Settled groups → 108 Restore group                  | 08         |
+| 36   | Leave, delete, restore  | 107 Leave group → 12 Past groups → 108 Restore group                     | 08         |
 | 37   | Schedule a shared bill  | 05 Bills shortcut → 76 Recurring list → 77 Schedule editor               | 11         |
 | 38   | Adjust the schedule     | 78 Repeat options → 77 Schedule editor → 76 Recurring list               | 11         |
 | 39   | Convert a balance       | 73 Currency picker → 74 Currency conversion → 75 Conversion review       | 12         |

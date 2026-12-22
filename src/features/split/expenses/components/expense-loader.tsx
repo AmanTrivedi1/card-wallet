@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
+import type { Expense } from "@/features/split/expenses/expenses.schemas";
 import { useLedgerSettings } from "@/features/split/expenses/hooks/use-expenses";
 import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
 import { DefaultSplit } from "./default-split";
@@ -11,9 +12,16 @@ export type ExpenseLoaderProps = {
   groupName?: string;
   userId: string;
   defaults?: boolean;
+  original?: Expense;
 };
 
-export function ExpenseLoader({ ledgerId, groupName, userId, defaults }: ExpenseLoaderProps) {
+export function ExpenseLoader({
+  ledgerId,
+  groupName,
+  userId,
+  defaults,
+  original,
+}: ExpenseLoaderProps) {
   const settings = useLedgerSettings(ledgerId);
   const query = useMembers(ledgerId);
   if (
@@ -66,6 +74,7 @@ export function ExpenseLoader({ ledgerId, groupName, userId, defaults }: Expense
     <ExpenseForm
       direct={isDirect}
       defaultRule={settings.data.default_split}
+      original={original}
       ledgerId={ledgerId}
       ledgerName={name}
       userId={userId}

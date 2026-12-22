@@ -53,13 +53,13 @@ export async function fetchGroupExpenses(
   const query = supabase
     .from("split_expenses")
     .select(
-      "id,title,occurred_on,category,total_minor,split_expense_payers(id,member_id,amount_minor),split_expense_shares(id,member_id,amount_minor)",
+      "id,title,type,occurred_on,category,total_minor,split_expense_payers(id,member_id,amount_minor),split_expense_shares(id,member_id,amount_minor)",
     )
     .eq("ledger_id", groupId)
+    .is("deleted_at", null)
     .order("occurred_on", { ascending: false })
     .order("id", { ascending: false })
     .limit(limit);
-  // Tie-break on ID so expenses on the same day can span pages.
   if (before)
     query.or(
       `occurred_on.lt.${before.occurred_on},and(occurred_on.eq.${before.occurred_on},id.lt.${before.id})`,
@@ -79,7 +79,7 @@ export async function fetchActivity(
   const query = supabase
     .from("split_activity")
     .select(
-      "id, actor_id, actor_alias, expense_id, settlement_id, event_type, created_at, revision, split_expenses(title,total_minor), split_ledgers!inner(name,split_members!inner(user_id))",
+      "id, actor_id, actor_alias, expense_id, settlement_id, event_type, created_at, revision, split_expenses(title,total_minor,type), split_ledgers!inner(name,split_members!inner(user_id))",
     )
     .eq("split_ledgers.split_members.user_id", userId)
     .limit(limit);

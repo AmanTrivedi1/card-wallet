@@ -1,4 +1,5 @@
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
+import type { EntryType } from "@/features/split/expenses/expenses.schemas";
 import type { Payers, Payment } from "@/features/split/expenses/expenses.types";
 
 export const MAX_PAISE = 100_000_000_000;
@@ -53,4 +54,13 @@ export function checkPayments(total: number, payers: Payers, activeIds: string[]
 export function checkParticipants(ids: string[], activeIds: string[]) {
   if (!ids.length) return messages.invalidParticipants;
   if (ids.some((id) => !activeIds.includes(id))) return messages.stale;
+}
+
+/** What an entry does to one person's balance. A refund reverses a purchase. */
+export function netEffect(type: EntryType, paid: number, owed: number) {
+  return type === "refund" ? owed - paid : paid - owed;
+}
+
+export function entryTitle(type: EntryType, title: string) {
+  return type === "refund" ? messages.refund + " · " + title : title;
 }

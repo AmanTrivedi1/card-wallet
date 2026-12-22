@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { entryType } from "@/features/split/expenses/expenses.schemas";
 
 const currency = z.string().regex(/^[A-Z]{3}$/);
 const debt = z.object({ from: z.uuid(), to: z.uuid(), amount: z.int().positive() });
@@ -20,6 +21,7 @@ export const historySchema = z.array(
   z.object({
     id: z.uuid(),
     title: z.string(),
+    type: entryType,
     group_name: z.string().nullable(),
     occurred_on: z.iso.date(),
     currency,

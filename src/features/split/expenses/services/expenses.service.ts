@@ -1,6 +1,17 @@
 import { z } from "zod";
-import { expense, settings } from "@/features/split/expenses/expenses.schemas";
-import type { ExpenseDraft, Share, Method } from "@/features/split/expenses/expenses.types";
+import {
+  expense,
+  historyEvent,
+  refund,
+  settings,
+} from "@/features/split/expenses/expenses.schemas";
+import type {
+  ExpenseDraft,
+  Method,
+  RefundDraft,
+  Share,
+} from "@/features/split/expenses/expenses.types";
+import { toRejection, type Rejection } from "@/features/split/shared/rejection";
 import { request } from "@/features/split/shared/request";
 import { supabase } from "@/lib/supabase";
 
@@ -33,7 +44,7 @@ export async function fetchExpense(id: string, signal: AbortSignal) {
     supabase
       .from("split_expenses")
       .select(
-        "id,ledger_id,title,category,note,currency,occurred_on,total_minor,method,type,split_expense_payers(id,member_id,amount_minor),split_expense_shares(id,member_id,amount_minor)",
+        "id,ledger_id,title,category,note,currency,occurred_on,total_minor,method,type,revision,deleted_at,original_expense_id,split_expense_payers(id,member_id,amount_minor),split_expense_shares(id,member_id,amount_minor,allocation_input),split_ledgers(name,kind,creator_id)",
       )
       .eq("id", id)
       .abortSignal(s)
@@ -42,15 +53,61 @@ export async function fetchExpense(id: string, signal: AbortSignal) {
   if (error) throw new Error("Expense unavailable");
   return expense.nullable().parse(data);
 }
-type Result =
-  | { id: string; error?: never }
-  | { error: "conflict" | "invalid" | "unavailable" | "saveError"; id?: never };
+
+export async function fetchRefunds(expenseId: string, signal: AbortSignal) {
+  const { data, error } = await request(signal, (s) =>
+    supabase
+      .from("split_expenses")
+      .select("id,total_minor,occurred_on,split_expense_shares(id,member_id,amount_minor)")
+      .eq("original_expense_id", expenseId)
+      .is("deleted_at", null)
+      .order("created_at")
+      .abortSignal(s),
+  );
+  if (error) throw new Error("Refunds unavailable");
+  return refund.array().parse(data);
+}
+
+export async function fetchExpenseHistory(
+  expenseId: string,
+  before: number | null,
+  limit: number,
+  signal: AbortSignal,
+) {
+  const query = supabase
+    .from("split_activity")
+    .select("id,actor_id,actor_alias,event_type,revision,created_at,changes")
+    .eq("expense_id", expenseId)
+    .order("revision", { ascending: false })
+    .limit(limit);
+  if (before) query.lt("revision", before);
+  const { data, error } = await request(signal, (s) => query.abortSignal(s));
+  if (error) throw new Error("Expense history unavailable");
+  return historyEvent.array().parse(data);
+}
+
+/** `outdated` means the expense itself changed. `locked` means a related entry blocks it. */
+export type ExpenseRejection = Rejection | "outdated" | "locked";
+export type SaveResult = { ok: true; id: string } | { ok: false; error: ExpenseRejection };
+
+function toExpenseRejection(code: string | undefined): ExpenseRejection | null {
+  if (code === "PT412") return "outdated";
+  if (code === "PT423") return "locked";
+  return toRejection(code);
+}
+
+function refuse(code: string | undefined): SaveResult {
+  const error = toExpenseRejection(code);
+  if (!error) throw new Error("Save not confirmed");
+  return { ok: false, error };
+}
+
 export async function saveExpense(
   userId: string,
   requestId: string,
   entry: Entry,
   signal: AbortSignal,
-): Promise<Result> {
+): Promise<SaveResult> {
   const { ledgerId, revision, ...payload } = entry;
   const { data, error } = await request(signal, (s) =>
     supabase
@@ -63,11 +120,50 @@ export async function saveExpense(
       })
       .abortSignal(s),
   );
-  if (error) {
-    if (error.code === "PT409" || error.code === "23505") return { error: "conflict" };
-    if (error.code === "42501") return { error: "unavailable" };
-    if (error.code?.startsWith("22") || error.code?.startsWith("23")) return { error: "invalid" };
-    return { error: "saveError" };
-  }
-  return { id: z.uuid().parse(data) };
+  if (error) return refuse(error.code);
+  return { ok: true, id: z.uuid().parse(data) };
+}
+
+export async function recordRefund(
+  userId: string,
+  requestId: string,
+  draft: RefundDraft,
+  signal: AbortSignal,
+): Promise<SaveResult> {
+  const { data, error } = await request(signal, (s) =>
+    supabase
+      .rpc("record_split_refund", {
+        p_user: userId,
+        p_request: requestId,
+        p_expense: draft.expenseId,
+        p_receiver: draft.receiverId,
+        p_date: draft.date,
+        p_shares: draft.shares,
+      })
+      .abortSignal(s),
+  );
+  if (error) return refuse(error.code);
+  return { ok: true, id: z.uuid().parse(data) };
+}
+
+export type DeletionChange = { expenseId: string; revision: number; deleted: boolean };
+
+export async function setExpenseDeleted(
+  userId: string,
+  _requestId: string,
+  { expenseId, revision, deleted }: DeletionChange,
+  signal: AbortSignal,
+): Promise<SaveResult> {
+  const { error } = await request(signal, (s) =>
+    supabase
+      .rpc("set_split_expense_deleted", {
+        p_user: userId,
+        p_expense: expenseId,
+        p_revision: revision,
+        p_deleted: deleted,
+      })
+      .abortSignal(s),
+  );
+  if (error) return refuse(error.code);
+  return { ok: true, id: expenseId };
 }

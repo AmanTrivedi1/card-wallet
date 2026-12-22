@@ -1,5 +1,6 @@
 import type { ExpenseDraft } from "@/features/split/expenses/expenses.types";
-import { useSaveExpense } from "@/features/split/expenses/hooks/use-save-expense";
+import { useSaveEntry } from "@/features/split/expenses/hooks/use-save-entry";
+import { saveExpense } from "@/features/split/expenses/services/expenses.service";
 import { supabase } from "@/lib/supabase";
 
 const mockInvalidate = jest.fn();
@@ -28,7 +29,11 @@ jest.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
 }));
 jest.mock("expo-crypto", () => ({
-  randomUUID: jest.fn().mockReturnValueOnce("request-1").mockReturnValueOnce("request-2"),
+  randomUUID: jest
+    .fn()
+    .mockReturnValueOnce("request-1")
+    .mockReturnValueOnce("request-2")
+    .mockReturnValueOnce("request-3"),
 }));
 // Exercise the save handler and its in-flight guard without mounting a native screen.
 jest.mock("react", () => ({
@@ -47,7 +52,7 @@ it("ignores a second tap and retries a lost response with the original request a
       },
     })
     .mockReturnValueOnce({ abortSignal: async () => ({ data: savedId, error: null }) });
-  const { save } = useSaveExpense();
+  const { save } = useSaveEntry(saveExpense);
   const first = save(entry);
   await save(entry);
   await first;
@@ -61,4 +66,17 @@ it("ignores a second tap and retries a lost response with the original request a
     p_revision: 2,
   });
   expect(mockInvalidate).toHaveBeenCalledWith({ queryKey: ["split", actor] });
+});
+
+it("starts a new request after the server refuses one", async () => {
+  const rpc = supabase.rpc as jest.Mock;
+  rpc.mockClear();
+  rpc
+    .mockReturnValueOnce({ abortSignal: async () => ({ data: null, error: { code: "PT412" } }) })
+    .mockReturnValueOnce({ abortSignal: async () => ({ data: savedId, error: null }) });
+  const { save } = useSaveEntry(saveExpense);
+  expect(await save(entry)).toBeUndefined();
+  expect(await save({ ...entry, revision: 3 })).toBe(savedId);
+  expect(rpc.mock.calls[1][1].p_revision).toBe(3);
+  expect(rpc.mock.calls[1][1].p_request).not.toBe(rpc.mock.calls[0][1].p_request);
 });

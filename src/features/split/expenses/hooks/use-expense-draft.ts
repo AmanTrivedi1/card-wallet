@@ -6,6 +6,7 @@ import { Alert, Keyboard } from "react-native";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import {
   expenseFormSchema,
+  type Expense,
   type ExpenseFormValues,
 } from "@/features/split/expenses/expenses.schemas";
 import type {
@@ -15,18 +16,15 @@ import type {
   Payers,
   SplitRule,
 } from "@/features/split/expenses/expenses.types";
-import {
-  allocateShares,
-  EQUAL_SPLIT,
-  needsReview,
-} from "@/features/split/expenses/utils/allocate-shares";
+import { saveExpense } from "@/features/split/expenses/services/expenses.service";
+import { allocateShares } from "@/features/split/expenses/utils/allocate-shares";
 import {
   checkParticipants,
   checkPayments,
   parsePaise,
 } from "@/features/split/expenses/utils/payments";
-import { toTripDate } from "@/features/split/groups/utils/trip-date";
-import { useSaveExpense } from "./use-save-expense";
+import { startEditDraft, startNewDraft } from "@/features/split/expenses/utils/start-draft";
+import { useSaveEntry } from "./use-save-entry";
 
 type Picker = "category" | "participants" | "payers" | "split";
 export type DraftOptions = {
@@ -35,6 +33,8 @@ export type DraftOptions = {
   members: Member[];
   direct: boolean;
   defaultRule: SplitRule | null;
+  /** The saved expense to edit. Leave out for a new one. */
+  original?: Expense;
   refreshMembers: () => Promise<{ ids: string[]; revision: number } | null>;
 };
 
@@ -44,7 +44,15 @@ export function useExpenseDraft({
   members,
   refreshMembers,
   defaultRule,
+  original,
 }: DraftOptions) {
+  const [start] = useState(() =>
+    original
+      ? startEditDraft(original, members, userId)
+      : startNewDraft(members, userId, defaultRule),
+  );
+  // Live updates must not move the version this edit is based on.
+  const [baseRevision, setBaseRevision] = useState(original?.revision);
   const {
     control,
     handleSubmit,
@@ -53,38 +61,36 @@ export function useExpenseDraft({
     formState: { isDirty, isSubmitting },
   } = useForm<ExpenseFormValues>({
     resolver: zodResolver(expenseFormSchema),
-    defaultValues: { title: "", amount: "", note: "", date: toTripDate(new Date()) },
+    defaultValues: start.values,
   });
-  const total = parsePaise(useWatch({ control, name: "amount", defaultValue: "" })) ?? 0;
-  const [participantIds, setParticipants] = useState(() => members.map((member) => member.id));
-  const [rule, setRule] = useState(defaultRule ?? EQUAL_SPLIT);
-  const [requiresReview, setRequiresReview] = useState(
-    () => !!defaultRule && needsReview(defaultRule, participantIds),
-  );
-  const [type, setType] = useState<"purchase" | "iou">("purchase");
-  const [lender, setLender] = useState(userId);
+  const total =
+    parsePaise(useWatch({ control, name: "amount", defaultValue: start.values.amount })) ?? 0;
+  const [participantIds, setParticipants] = useState(start.participantIds);
+  const [rule, setRule] = useState(start.rule);
+  const [requiresReview, setRequiresReview] = useState(start.requiresReview);
+  const [type, setType] = useState(start.type);
+  const [lender, setLender] = useState(start.lender);
   const borrower = members.find((member) => member.id !== lender);
   const [savedId, setSavedId] = useState("");
-  const write = useSaveExpense();
-  const [payers, setPayers] = useState<Payers>({ mode: "single", id: userId });
-  const [category, setCategory] = useState<Category>("other");
+  const write = useSaveEntry(saveExpense);
+  const [payers, setPayers] = useState(start.payers);
+  const [category, setCategory] = useState(start.category);
   const [picker, setPicker] = useState<Picker | null>(null);
   const [review, setReview] = useState<ExpenseDraft | null>(null);
   const [error, setIssue] = useState("");
   const [changed, setChanged] = useState(false);
   const [leaving, setLeaving] = useState(false);
-  usePreventRemove(
+  const allowLeaving = usePreventRemove(
     !leaving && !savedId && (isDirty || changed || !!picker || !!review),
     ({ repeat }) => {
       if (write.saving) return;
       if (picker || (review && !write.uncertain)) {
-        write.clearError();
         setPicker(null);
-        setReview(null);
+        closeReview();
         return;
       }
       Alert.alert(
-        messages.discardTitle,
+        original ? messages.discardChanges : messages.discardTitle,
         write.uncertain ? messages.saveError : messages.discardHint,
         [
           { text: messages.keep, style: "cancel" },
@@ -100,6 +106,10 @@ export function useExpenseDraft({
       );
     },
   );
+  function closeReview() {
+    write.clearRejection();
+    setReview(null);
+  }
   function open(next: Picker) {
     if (isSubmitting) return;
     Keyboard.dismiss();
@@ -123,6 +133,7 @@ export function useExpenseDraft({
     const current = await refreshMembers();
     if (!current) return setIssue(messages.failed);
     const { ids: activeIds, revision } = current;
+    const edited = original && { expenseId: original.id, expenseRevision: baseRevision };
     if (type === "iou") {
       if (
         !borrower ||
@@ -144,6 +155,7 @@ export function useExpenseDraft({
         method: "equal",
         payments: [{ id: lender, paise: totalPaise }],
         shares: [{ id: borrower.id, input: 1, paise: totalPaise }],
+        ...edited,
       });
       return;
     }
@@ -174,6 +186,7 @@ export function useExpenseDraft({
       method: rule.method,
       shares: allocation.shares,
       payments: result.payments,
+      ...edited,
     });
   });
   return {
@@ -187,6 +200,11 @@ export function useExpenseDraft({
     saving: write.saving,
     saveError: write.error,
     uncertain: write.uncertain,
+    hasConflict: write.rejection === "outdated",
+    continueFrom: (revision: number) => {
+      setBaseRevision(revision);
+      closeReview();
+    },
     save: async () => {
       if (!review) return;
       const id = await write.save(review);
@@ -216,9 +234,10 @@ export function useExpenseDraft({
     isSubmitting,
     submit,
     open,
-    edit: () => {
-      write.clearError();
-      setReview(null);
+    edit: closeReview,
+    discard: () => {
+      setLeaving(true);
+      allowLeaving();
     },
     chooseCategory: (value: Category) => {
       setCategory(value);

@@ -21,4 +21,12 @@ export type ExpenseDraft = {
   category: Category;
   note: string;
   payments: Payment[];
+  expenseId?: string;
+  expenseRevision?: number;
+};
+export type RefundDraft = {
+  expenseId: string;
+  receiverId: string;
+  date: string;
+  shares: Payment[];
 };

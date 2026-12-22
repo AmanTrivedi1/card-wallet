@@ -1,10 +1,31 @@
 # Split implementation tracker
 
-[Implementation plan](./split-impleentation.md) · [Build sequence](./split-impleentation.md#build-sequence) · [Verification requirements](./split-impleentation.md#verification)
+[Implementation plan](./split-impleentation.md) · [Splitwise rules](./split-impleentation.md#splitwise-rules) · [Build sequence](./split-impleentation.md#build-sequence) · [Verification requirements](./split-impleentation.md#verification)
 
-**Phase 7 is implemented locally.** Database rollout, automated tests and device checks are pending.
+**Phase 8 steps 8.1 to 8.3 are implemented locally.** The migration is live and the main flows passed on an emulator. The checks marked below are pending. Steps 8.4 to 8.7 are next.
 
-**Next step** — Apply [settlements](../../supabase/migrations/20261228080000_split_settlements.sql) once after the Phase 6 balances migration and before opening the updated Activity screen. Run `npm test -- --runInBand` and complete the checks below.
+**Product rule** — Split follows Splitwise. Check the [Splitwise rules](./split-impleentation.md#splitwise-rules) before starting any phase.
+
+**Next step** — Commit steps 8.1 to 8.3, then build 8.4. Release the app update to everyone using the live database. Older builds cannot read the new activity and refund entries.
+
+## Phase 8 — History and group lifecycle
+
+- [x] **8.1** Any active member can edit an expense, as in Splitwise. The server checks the version the edit started from. If someone else saved first, the app shows both versions and overwrites nothing. Edit history lists who changed what and when. Notes, payers and shares are only marked as updated.
+- [x] **8.2** Record full or partial refunds from the original purchase and choose who received the money. Each refund is divided by what is left of each share and can never exceed it. Amounts and people stay locked while a refund exists. Refunds after a settlement reopen the balance.
+- [x] **8.3** Delete and restore an entry. Balances update both ways. A deleted entry stays readable to members and offers Restore. Restoring is refused when members have left or a refund no longer fits its original.
+- [ ] **8.4** Comments on an expense. People delete only their own.
+- [ ] **8.5** Equal rights for every member. The app and database still limit some actions to the group creator: editing the group, inviting, the default split and simplified payments. Replace those checks and update the architecture diagram.
+- [ ] **8.6** Leave a group or remove a member, only when that person is settled.
+- [ ] **8.7** Delete a group for everyone and restore it.
+- Hide, archive and transfer ownership were dropped to match Splitwise.
+- [x] Reviewed designs 38, 39, 41, 42, 99, 100 and 101. Refund opens from the expense instead of a separate entry type screen, because it always needs an original purchase. Itemized receipts belong to Phase 10.
+- [x] The migration ran on a disposable in-memory PostgreSQL with simulated Auth and Realtime. Verified edits, retries, stale versions, refund limits, delete, restore, a payment left after its expense is deleted, departed members and denied access. No live database change.
+- [x] Emulator checks with one account on the live database. Verified add, edit, edit history, discard warning, a ₹600 refund across two people, an excessive refund, locked amounts, renaming with a refund, deletion blocked by a refund, offline delete with retry, and restore from Activity.
+- [ ] On two accounts, open Edit on both phones, save on one, then save on the other. Check both versions appear. Check the other person sees each new balance.
+- [ ] Refund ₹300 of a ₹3,600 dinner split three ways. Check each share drops by ₹100.
+- [ ] Record a payment, then delete the expense it was for. Check the paid amount shows as owed back.
+- [ ] Open a refund right after saving it and press Back. It should return to the expense. It once appeared to open the group and could not be repeated.
+- [ ] Check light and dark themes and larger text.
 
 ## Phase 7 — Settlements
 
@@ -21,13 +42,11 @@
 - [ ] Verify simultaneous submissions against one revision save only once, identical retries return the same receipt and a changed payload cannot reuse the request. Reject outsiders, self-payments, incorrect direction or currency and overpayments.
 - [ ] Verify payment history pagination, participant-only reversal, and reminder preview and cancellation on a device.
 
-Phase 8 covers changes to existing entries, refunds and recovery.
-
 ## Phase 6 — Balances
 
 - [x] **6.1** Derive member and pair balances from saved expenses. Check paid and owed totals per expense and reconcile each member against the suggested payments.
 - [x] **6.2** Show net, receivable and payable amounts per currency, with separate empty, settled and unavailable states. Expense entry still supports INR only.
-- [x] **6.3** Preview original and simplified payments. Owners can enable or restore suggestions for everyone. Activity records the change without editing expenses.
+- [x] **6.3** Preview original and simplified payments. Owners can enable or restore suggestions for everyone, until 8.5 opens this to all members. Activity records the change without editing expenses.
 - [x] **6.4** Tap a friend’s name for the combined balance, direct and shared group details, links to groups and paginated expense history.
 - [x] Disposable PostgreSQL with simulated Auth and Realtime checked a shared expense, friend history, owner-only changes and denied access for outsiders, spoofed identities and anonymous callers.
 - [ ] On two devices verify opposite amounts. Have a friend owe you ₹500 in Goa, owe them ₹300 in Home and ₹200 directly. Check that Show details retains all three even at zero net.
@@ -45,7 +64,7 @@ Phase 8 covers changes to existing entries, refunds and recovery.
 - [x] **5.2** Check access, revision, active members, payer totals and allocation on the server. Save the expense, contributions, shares and one activity event together. Only active ledger members can read them. As agreed for Split, these shared records are server-readable and separate from the private vault.
 - [x] **5.3** Review → Save → confirmation → expense details. Reopen saved entries through Activity, group history or the friend’s screen. A retry after a lost response uses the original request ID and payload while the review is open. If the app closes, check history before starting a new draft.
 - [x] **5.4** Equal, exact INR, percentages to two decimals, whole shares and extra costs with the remainder divided equally. The picker shows each allocation and flags shortages or excesses.
-- [x] **5.5** Group owners can save equal, percentage or weighted defaults for all members. Changed membership requires review. Existing expenses retain their original allocations. Friends can record direct IOUs with a named lender and borrower.
+- [x] **5.5** Group owners can save equal, percentage or weighted defaults for all members, until 8.5 opens this to everyone. Changed membership requires review. Existing expenses retain their original allocations. Friends can record direct IOUs with a named lender and borrower.
 
 ### Phase 5 verification
 
@@ -77,11 +96,11 @@ Database prerequisites are the [invitation migration](../../supabase/migrations/
 - [x] **3.1** Group owners and prospective friends can issue single-use invitations bound to a verified email. They expire after seven days and the sender can revoke them under Sent. Only the recipient address digest and token digest are stored alongside the sender's private label. The form never searches accounts.
 - [ ] **3.2** Implemented the system share sheet, received invitations, pasted links and an in-memory link handoff through login and unlock. The recipient sees the inviter, their own profile name and history disclosure before acceptance. Device checks are still pending.
 - [x] **3.3** Friends supports pending requests, acceptance, decline, blocking and unblocking. Each accepted pair has one direct ledger. Blocking stops invitations while preserving shared history.
-- [x] **3.4** Active members see the member list and earlier group activity. Only owners edit and invite. Invitation, revocation, decline and join events are recorded. Declines omit the recipient identity. Contact picking and a separate approval queue are deferred.
+- [x] **3.4** Active members see the member list and earlier group activity. Only owners edit and invite until 8.5. Invitation, revocation, decline and join events are recorded. Declines omit the recipient identity. Contact picking and a separate approval queue are deferred.
 
 ### Privacy and retention
 
-Only the verified recipient may use either the inbox or the link. The system share sheet sends the link through an app the sender chooses. No automatic email is sent. A group member can see participants' display names and group events. No personal vault data is shared. With account deletion, private groups are deleted and remaining members retain shared history with the deleted actor anonymized. If the owner is deleted, owner actions are unavailable until a future ownership policy is implemented.
+Only the verified recipient may use either the inbox or the link. The system share sheet sends the link through an app the sender chooses. No automatic email is sent. A group member can see participants' display names and group events. No personal vault data is shared. With account deletion, private groups are deleted and remaining members retain shared history with the deleted actor anonymized. If the creator's account is deleted, nobody can add or change its expenses until 8.5 gives every member the same rights.
 
 ### Verification log
 
@@ -143,7 +162,7 @@ Before enabling invitations, replace private-owner deletion with retention rules
 | 05    | Allocate and save an equal split, then advanced methods | In progress |
 | 06    | Balances, group totals and optional simplification      | In progress |
 | 07    | Record and verify settlements                           | In progress |
-| 08    | Edit, refund, restore, discuss and archive              | Planned     |
+| 08    | Edit, refund, restore, comment and manage groups        | In progress |
 | 09    | Share a purchase from a private statement               | Planned     |
 | 10    | Receipt capture and itemization                         | Planned     |
 | 11    | Recurring expenses and reminders                        | Planned     |
@@ -157,6 +176,6 @@ Before enabling invitations, replace private-owner deletion with retention rules
 
 ## Maintaining this tracker
 
-Use the step numbers from the plan. Add a checklist when starting each phase. Record what changed, test results, migration status, remaining device checks and the next action. Mark a step complete only after verifying its outcome. If blocked, record why and how to resume.
+Follow the [Splitwise rules](./split-impleentation.md#splitwise-rules) for product choices. Use the step numbers from the plan. Add a checklist when starting each phase. Record what changed, test results, migration status, remaining device checks and the next action. Mark a step complete only after verifying its outcome. If blocked, record why and how to resume.
 
 Update the plan only when scope, design or sequencing changes. Keep affected architecture diagrams current. Leave commits and deployments to the user.

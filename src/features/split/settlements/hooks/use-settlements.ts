@@ -3,11 +3,11 @@ import { useState } from "react";
 import {
   fetchPayment,
   fetchPayments,
-  type PaymentRejection,
   type PaymentResult,
 } from "@/features/split/settlements/services/settlements.service";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
 import type { Cursor, Scope } from "@/features/split/settlements/settlements.schemas";
+import type { Rejection } from "@/features/split/shared/rejection";
 import { useSplitAction } from "@/features/split/shared/use-split-action";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 
@@ -34,10 +34,9 @@ export function usePayment(paymentId: string) {
   });
 }
 
-/** `uncertain` means no answer arrived, so only the identical request is safe to retry. */
 export function usePaymentAction() {
   const { run, busy, failed: uncertain } = useSplitAction();
-  const [rejection, setRejection] = useState<PaymentRejection | null>(null);
+  const [rejection, setRejection] = useState<Rejection | null>(null);
 
   async function submit(action: (userId: string, signal: AbortSignal) => Promise<PaymentResult>) {
     setRejection(null);

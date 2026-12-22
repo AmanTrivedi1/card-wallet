@@ -12,7 +12,24 @@ export const expenseFormSchema = z.object({
 });
 export type ExpenseFormValues = z.infer<typeof expenseFormSchema>;
 
+export function refundFormSchema(limit: number) {
+  return z.object({
+    amount: z.string().refine((value) => (parsePaise(value, limit) ?? 0) > 0, messages.badRefund),
+  });
+}
+export type RefundFormValues = z.infer<ReturnType<typeof refundFormSchema>>;
+
 const method = z.enum(["equal", "exact", "percent", "shares", "adjust"]);
+const category = z.enum([
+  "dining",
+  "groceries",
+  "transport",
+  "accommodation",
+  "shopping",
+  "entertainment",
+  "utilities",
+  "other",
+]);
 export const settings = z.object({
   revision: z.number().int().positive(),
   kind: z.enum(["group", "direct"]),
@@ -24,32 +41,72 @@ export const settings = z.object({
     })
     .nullable(),
 });
-const contribution = z.object({
+export const contribution = z.object({
   id: z.uuid(),
   member_id: z.uuid().nullable(),
   amount_minor: z.number().int().nonnegative(),
 });
+export const entryType = z.enum(["purchase", "iou", "refund"]);
 export const expense = z.object({
   id: z.uuid(),
   ledger_id: z.uuid(),
   title: z.string(),
-  category: z.enum([
-    "dining",
-    "groceries",
-    "transport",
-    "accommodation",
-    "shopping",
-    "entertainment",
-    "utilities",
-    "other",
-  ]),
+  category,
   note: z.string(),
   currency: z.literal("INR"),
   occurred_on: z.iso.date(),
   total_minor: z.number().int().positive(),
   method,
-  type: z.enum(["purchase", "iou"]),
+  type: entryType,
+  revision: z.number().int().positive(),
+  deleted_at: z.string().nullable(),
+  original_expense_id: z.uuid().nullable(),
   split_expense_payers: contribution.array(),
-  split_expense_shares: contribution.array(),
+  split_expense_shares: contribution
+    .extend({ allocation_input: z.number().int().nonnegative() })
+    .array(),
+  split_ledgers: z.object({
+    name: z.string(),
+    kind: z.enum(["group", "direct"]),
+    creator_id: z.uuid().nullable(),
+  }),
 });
+export const refund = expense
+  .pick({ id: true, total_minor: true, occurred_on: true })
+  .extend({ split_expense_shares: contribution.array() });
+
+const flag = z.literal(true);
+const pair = <T extends z.ZodType>(value: T) => z.tuple([value, value]);
+export const historyEvent = z.object({
+  id: z.uuid(),
+  actor_id: z.uuid().nullable(),
+  actor_alias: z.string().nullable(),
+  event_type: z.enum([
+    "expense_added",
+    "expense_edited",
+    "expense_deleted",
+    "expense_restored",
+    "refund_added",
+  ]),
+  revision: z.number().int().positive(),
+  created_at: z.iso.datetime({ offset: true }),
+  changes: z
+    .object({
+      title: pair(z.string()),
+      total: pair(z.number().int().positive()),
+      date: pair(z.iso.date()),
+      category: pair(category),
+      method: pair(method),
+      note: flag,
+      payers: flag,
+      shares: flag,
+    })
+    .partial()
+    .nullable(),
+});
+
+export type Expense = z.infer<typeof expense>;
+export type Refund = z.infer<typeof refund>;
+export type EntryType = z.infer<typeof entryType>;
+export type HistoryEvent = z.infer<typeof historyEvent>;
 export type Settings = z.infer<typeof settings>;

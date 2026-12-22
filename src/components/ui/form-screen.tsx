@@ -15,7 +15,7 @@ import { getFormScrollTarget } from "@/utils/form-scroll";
 import { Button, type ButtonProps } from "./button";
 import { ScreenCaptureGuard } from "./screen-capture-guard";
 
-type FormAction = Pick<ButtonProps, "title" | "loading" | "disabled"> & {
+type FormAction = Pick<ButtonProps, "title" | "loading" | "disabled" | "variant"> & {
   onPress: () => void;
 };
 
@@ -23,6 +23,7 @@ export type FormScreenProps = PropsWithChildren<{
   sensitive?: boolean;
   contentClassName?: string;
   action?: FormAction;
+  secondaryAction?: Pick<FormAction, "title" | "onPress">;
   actionHint?: ReactNode;
 }>;
 
@@ -31,6 +32,7 @@ export function FormScreen({
   sensitive = false,
   contentClassName,
   action,
+  secondaryAction,
   actionHint,
 }: FormScreenProps) {
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -89,12 +91,24 @@ export function FormScreen({
         {action ? (
           <View className="gap-3 border-t border-border bg-background px-6 py-3">
             {actionHint}
-            <Button
-              title={action.title}
-              loading={action.loading}
-              disabled={action.disabled}
-              onPress={() => void action.onPress()}
-            />
+            <View className="flex-row gap-3">
+              {secondaryAction ? (
+                <Button
+                  className="flex-1"
+                  variant="secondary"
+                  title={secondaryAction.title}
+                  onPress={() => void secondaryAction.onPress()}
+                />
+              ) : null}
+              <Button
+                className="flex-1"
+                variant={action.variant}
+                title={action.title}
+                loading={action.loading}
+                disabled={action.disabled}
+                onPress={() => void action.onPress()}
+              />
+            </View>
           </View>
         ) : null}
       </KeyboardAvoidingView>

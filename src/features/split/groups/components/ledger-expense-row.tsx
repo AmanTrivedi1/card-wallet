@@ -2,7 +2,7 @@ import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { formatAmount } from "@/features/split/expenses/utils/payments";
+import { entryTitle, formatAmount, netEffect } from "@/features/split/expenses/utils/payments";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { LedgerExpense } from "@/features/split/groups/groups.schemas";
 import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
@@ -33,11 +33,15 @@ export function LedgerExpenseRow({ expense, userId, names }: LedgerExpenseRowPro
   const paid = payers.find((item) => item.member_id === userId)?.amount_minor ?? 0;
   const share =
     expense.split_expense_shares.find((item) => item.member_id === userId)?.amount_minor ?? 0;
-  const balance = paid - share;
+  const isRefund = expense.type === "refund";
+  const balance = netEffect(expense.type, paid, share);
   const name = payer === userId ? messages.you : payer ? names.get(payer) : messages.formerMember;
   const description =
     payers.length > 1 ? EXPENSE_MESSAGES.multiple : (name ?? INVITE_MESSAGES.member);
-  const direction = balance > 0 ? messages.lent : messages.borrowed;
+  const [positive, negative] = isRefund
+    ? [EXPENSE_MESSAGES.receive, EXPENSE_MESSAGES.owe]
+    : [messages.lent, messages.borrowed];
+  const direction = balance > 0 ? positive : negative;
   const tone = balance > 0 ? "text-success" : "text-destructive";
   return (
     <Pressable
@@ -65,10 +69,11 @@ export function LedgerExpenseRow({ expense, userId, names }: LedgerExpenseRowPro
       </View>
       <View className="flex-1">
         <Text numberOfLines={1} className="font-body-semibold text-md text-foreground">
-          {expense.title}
+          {entryTitle(expense.type, expense.title)}
         </Text>
         <Text className="font-body text-xs text-muted-foreground" numberOfLines={2}>
-          {description} {EXPENSE_MESSAGES.paidLabel} {formatAmount(expense.total_minor)}
+          {description} {isRefund ? EXPENSE_MESSAGES.receivedLabel : EXPENSE_MESSAGES.paidLabel}{" "}
+          {formatAmount(expense.total_minor)}
         </Text>
       </View>
       <View className="max-w-[38%] items-end">

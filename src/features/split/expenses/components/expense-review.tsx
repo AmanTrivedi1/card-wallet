@@ -40,6 +40,17 @@ export function ExpenseReview({
   const { colors } = useTheme();
   const names = new Map(members.map((member) => [member.id, member.name]));
   const iou = draft.type === "iou";
+  const editing = !!draft.expenseId;
+  const saveLabel = iou ? messages.saveIou : messages.save;
+  const subject = iou ? messages.iou : messages.splitTitle;
+  function viewSaved() {
+    const details = {
+      pathname: "/split/expenses/[expenseId]",
+      params: { expenseId: savedId },
+    } as const;
+    if (editing) router.dismissTo(details);
+    else router.replace(details);
+  }
   const summary = (
     <ExpenseSummary
       title={draft.title}
@@ -54,14 +65,7 @@ export function ExpenseReview({
       <FormScreen
         sensitive
         contentClassName="gap-5"
-        action={{
-          title: messages.view,
-          onPress: () =>
-            router.replace({
-              pathname: "/split/expenses/[expenseId]",
-              params: { expenseId: savedId },
-            }),
-        }}
+        action={{ title: messages.view, onPress: viewSaved }}
       >
         <ExpenseHeading title={messages.expense + " "} accent={messages.saved} />
         <View className="items-center gap-4 py-4">
@@ -82,10 +86,14 @@ export function ExpenseReview({
     <FormScreen
       sensitive
       contentClassName="gap-4"
-      action={{ title: iou ? messages.saveIou : messages.save, onPress: onSave, loading: saving }}
+      action={{
+        title: editing ? messages.saveChanges : saveLabel,
+        onPress: onSave,
+        loading: saving,
+      }}
       actionHint={error ? <Notice message={error} /> : null}
     >
-      <ExpenseHeading title={messages.review} accent={iou ? messages.iou : messages.splitTitle} />
+      <ExpenseHeading title={messages.review} accent={editing ? messages.changes : subject} />
       {summary}
       <Text className="font-body text-sm text-muted-foreground">
         {ledgerName} · {messages.categories[draft.category]} ·{" "}

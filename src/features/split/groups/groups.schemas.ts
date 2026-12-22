@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { expense } from "@/features/split/expenses/expenses.schemas";
+import { contribution, entryType, expense } from "@/features/split/expenses/expenses.schemas";
 import { GROUP_MESSAGES as messages } from "./groups.messages";
 
 export const groupType = z.enum(["trip", "home", "couple", "other"]);
@@ -65,15 +65,17 @@ export const groupRowSchema = z
     };
   });
 
-export const ledgerExpenseSchema = expense.pick({
-  id: true,
-  title: true,
-  occurred_on: true,
-  category: true,
-  total_minor: true,
-  split_expense_payers: true,
-  split_expense_shares: true,
-});
+export const ledgerExpenseSchema = expense
+  .pick({
+    id: true,
+    title: true,
+    type: true,
+    occurred_on: true,
+    category: true,
+    total_minor: true,
+    split_expense_payers: true,
+  })
+  .extend({ split_expense_shares: contribution.array() });
 export type LedgerExpense = z.infer<typeof ledgerExpenseSchema>;
 export type LedgerCursor = Pick<LedgerExpense, "id" | "occurred_on">;
 
@@ -84,7 +86,7 @@ export const eventSchema = z.object({
   expense_id: z.uuid().nullish(),
   settlement_id: z.uuid().nullish(),
   split_expenses: z
-    .object({ title: z.string(), total_minor: z.number().int().positive() })
+    .object({ title: z.string(), total_minor: z.number().int().positive(), type: entryType })
     .nullish(),
   event_type: z.enum([
     "created",
@@ -94,6 +96,10 @@ export const eventSchema = z.object({
     "joined",
     "declined",
     "expense_added",
+    "expense_edited",
+    "expense_deleted",
+    "expense_restored",
+    "refund_added",
     "payment_recorded",
     "payment_reversed",
     "default_changed",

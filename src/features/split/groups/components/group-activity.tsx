@@ -7,7 +7,7 @@ import { Notice } from "@/components/ui/notice";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { formatAmount } from "@/features/split/expenses/utils/payments";
+import { entryTitle, formatAmount } from "@/features/split/expenses/utils/payments";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
 import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
@@ -71,7 +71,7 @@ export function GroupActivity({ groupId, empty }: GroupActivityProps) {
             <Button
               title={
                 event.split_expenses
-                  ? event.split_expenses.title +
+                  ? entryTitle(event.split_expenses.type, event.split_expenses.title) +
                     " · " +
                     formatAmount(event.split_expenses.total_minor)
                   : EXPENSE_MESSAGES.view

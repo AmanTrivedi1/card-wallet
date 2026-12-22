@@ -1,0 +1,57 @@
+import type { Expense } from "@/features/split/expenses/expenses.schemas";
+import { allocateShares } from "@/features/split/expenses/utils/allocate-shares";
+import { startEditDraft } from "@/features/split/expenses/utils/start-draft";
+
+const members = ["a", "b"].map((id) => ({ id, name: id }));
+function saved(method: Expense["method"], inputs: number[], amounts: number[]): Expense {
+  return {
+    id: "expense",
+    ledger_id: "ledger",
+    title: "Dinner",
+    category: "dining",
+    note: "Window table",
+    currency: "INR",
+    occurred_on: "2026-12-14",
+    total_minor: 10001,
+    method,
+    type: "purchase",
+    revision: 3,
+    deleted_at: null,
+    original_expense_id: null,
+    split_expense_payers: [{ id: "p", member_id: "b", amount_minor: 10001 }],
+    split_expense_shares: amounts.map((amount, index) => ({
+      id: "s" + index,
+      member_id: ["a", "b"][index] ?? null,
+      amount_minor: amount,
+      allocation_input: inputs[index] ?? 0,
+    })),
+    split_ledgers: { name: "Goa", kind: "group", creator_id: "a" },
+  };
+}
+
+it.each([
+  ["equal", [1, 1], [5001, 5000]],
+  ["exact", [4001, 6000], [4001, 6000]],
+  ["percent", [3333, 6667], [3333, 6668]],
+  ["shares", [1, 3], [2500, 7501]],
+  ["adjust", [1001, 0], [5501, 4500]],
+] as const)("reopens a %s split with the same shares", (method, inputs, amounts) => {
+  const draft = startEditDraft(saved(method, [...inputs], [...amounts]), members, "a");
+  expect(draft.values).toEqual({
+    title: "Dinner",
+    amount: "100.01",
+    note: "Window table",
+    date: "2026-12-14",
+  });
+  expect(draft.payers).toEqual({ mode: "single", id: "b" });
+  expect(draft.requiresReview).toBe(false);
+  const { shares } = allocateShares(10001, draft.participantIds, draft.rule);
+  expect(shares?.map((share) => share.paise)).toEqual(amounts);
+  expect(shares?.map((share) => share.input)).toEqual(inputs);
+});
+
+it("asks for a review when someone on the expense has left", () => {
+  const draft = startEditDraft(saved("equal", [1, 1], [5001, 5000]), members.slice(1), "b");
+  expect(draft.participantIds).toEqual(["b"]);
+  expect(draft.requiresReview).toBe(true);
+});
