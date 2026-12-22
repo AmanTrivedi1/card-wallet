@@ -1,5 +1,6 @@
 import { useLocalSearchParams } from "expo-router";
 import { Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { BackButton } from "@/components/ui/back-button";
 import { Screen } from "@/components/ui/screen";
 import { StatementImportPanel } from "@/features/statements/components/statement-import-panel";
@@ -32,7 +33,7 @@ export default function ImportStatementScreen() {
         <BackButton fallback="/home" />
         <Text className="flex-1 font-display text-display-md tracking-display text-foreground">
           {heading.titleStart}
-          <Text className="font-display-italic text-accent">{heading.titleAccent}</Text>
+          <AccentText>{heading.titleAccent}</AccentText>
         </Text>
       </View>
       <Text className="mt-1.5 mb-6 font-body text-sm text-muted-foreground">

@@ -1,5 +1,6 @@
 import { Trash2 } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { useTheme } from "@/theme/use-theme";
 
 export type TrashBadgeProps = { title: string; accent: string; hint: string };
@@ -12,7 +13,7 @@ export function TrashBadge({ title, accent, hint }: TrashBadgeProps) {
       </View>
       <Text className="text-center font-display text-display-md text-foreground">
         {title}
-        <Text className="font-display-italic text-accent">{accent}</Text>
+        <AccentText>{accent}</AccentText>
       </Text>
       <Text className="text-center font-body text-sm text-muted-foreground">{hint}</Text>
     </View>

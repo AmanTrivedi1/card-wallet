@@ -1,6 +1,11 @@
+import { router } from "expo-router";
 import { Text, View } from "react-native";
+import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
-import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
+import {
+  ANALYTICS_MESSAGES,
+  SPLIT_SPENDING_MESSAGES,
+} from "@/features/analytics/analytics.messages";
 import type { MonthKey } from "@/features/analytics/analytics.types";
 import { summarizeSharedSpending } from "@/features/analytics/utils/shared-spending";
 import { useCardPurchases } from "@/features/split/purchases/hooks/use-card-purchases";
@@ -37,6 +42,12 @@ export function SharedSpending({ month }: SharedSpendingProps) {
           {ANALYTICS_MESSAGES.noShared}
         </Text>
       )}
+      <Button
+        className="mt-4"
+        title={SPLIT_SPENDING_MESSAGES.open}
+        variant="link"
+        onPress={() => router.navigate({ pathname: "/analytics/split", params: { month } })}
+      />
     </>
   );
 }

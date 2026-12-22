@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { Check } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
@@ -76,7 +77,7 @@ export function ExpenseReview({
           </View>
           <Text className="font-display text-display-md text-foreground">
             {messages.all}
-            <Text className="font-display-italic text-accent">{messages.set}</Text>
+            <AccentText>{messages.set}</AccentText>
           </Text>
           <Text className="font-body text-md text-muted-foreground">{ledgerName}</Text>
         </View>

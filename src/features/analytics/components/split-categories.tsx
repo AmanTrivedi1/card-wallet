@@ -1,0 +1,64 @@
+import { Text, View } from "react-native";
+import {
+  BREAKDOWN_MESSAGES,
+  SPLIT_SPENDING_MESSAGES as messages,
+} from "@/features/analytics/analytics.messages";
+import { useSplitCategoryColors } from "@/features/analytics/hooks/use-split-category-colors";
+import type { SplitSpendingState } from "@/features/analytics/hooks/use-split-spending";
+import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
+import { formatMoney } from "@/features/split/shared/money";
+import { BreakdownRow } from "./breakdown-row";
+import { DonutChart } from "./donut-chart";
+
+export type SplitCategoriesProps = { spending: SplitSpendingState };
+
+export function SplitCategories({ spending }: SplitCategoriesProps) {
+  const colorOf = useSplitCategoryColors();
+  const { categories, categoryShares, currency, totals } = spending;
+  const share = formatMoney(totals.share, currency);
+
+  if (!categories.length)
+    return (
+      <Text className="mt-8 font-body text-caption text-muted-foreground">{messages.noShare}</Text>
+    );
+  return (
+    <>
+      {categoryShares ? (
+        <View className="mt-6">
+          <DonutChart
+            slices={categoryShares.map((row) => ({
+              id: row.category,
+              share: row.share,
+              color: colorOf(row.category),
+            }))}
+            centerValue={share}
+            centerLabel={messages.yourShare}
+            accessibilityLabel={`${messages.yourShare} ${share}`}
+          />
+        </View>
+      ) : (
+        <>
+          <Text className="mt-6 font-display text-display-sm tracking-display text-foreground">
+            {share}
+          </Text>
+          <Text className="mt-2 font-body text-caption text-muted-foreground">
+            {BREAKDOWN_MESSAGES.sharesUnavailable}
+          </Text>
+        </>
+      )}
+      <View className="mt-6 rounded-xl border border-border bg-card">
+        {categories.map((row, index) => (
+          <BreakdownRow
+            key={row.category}
+            label={EXPENSE_MESSAGES.categories[row.category]}
+            amount={formatMoney(row.paise, currency)}
+            share={categoryShares?.[index]?.share ?? null}
+            color={colorOf(row.category)}
+            hasDivider={index > 0}
+            onPress={() => spending.openSearch(row.category)}
+          />
+        ))}
+      </View>
+    </>
+  );
+}

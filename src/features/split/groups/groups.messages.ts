@@ -4,6 +4,7 @@ export const GROUP_MESSAGES = {
   group: "group",
   settings: "Group settings",
   filter: "Choose ledger view",
+  totals: "Group totals",
   activity: "All activity",
   members: "members",
   member: "member",

@@ -9,8 +9,10 @@ export type LedgerExpenseRowProps = {
   expense: LedgerExpense;
   userId: string;
   names: Map<string, string>;
+  /** Where the expense belongs, when the list mixes several groups. */
+  context?: string;
 };
-export function LedgerExpenseRow({ expense, userId, names }: LedgerExpenseRowProps) {
+export function LedgerExpenseRow({ expense, userId, names, context }: LedgerExpenseRowProps) {
   const payers = expense.split_expense_payers;
   const payer = payers[0]?.member_id;
   const paid = payers.find((item) => item.member_id === userId)?.amount_minor ?? 0;
@@ -21,6 +23,7 @@ export function LedgerExpenseRow({ expense, userId, names }: LedgerExpenseRowPro
     <DatedExpenseRow
       expense={expense}
       payer={payers.length > 1 ? EXPENSE_MESSAGES.multiple : (name ?? INVITE_MESSAGES.member)}
+      context={context}
       balance={netEffect(expense.type, paid, share)}
       emptyLabel={paid ? messages.even : messages.excluded}
     />

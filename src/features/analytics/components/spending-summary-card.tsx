@@ -36,7 +36,12 @@ export function SpendingSummaryCard({
           {ANALYTICS_MESSAGES.partialMonth}
         </Text>
       ) : null}
-      <SpendTrendBars points={summary.trend} selected={summary.month} onSelect={onSelectMonth} />
+      <SpendTrendBars
+        points={summary.trend}
+        selected={summary.month}
+        formatAmount={formatPaise}
+        onSelect={onSelectMonth}
+      />
     </View>
   );
 }

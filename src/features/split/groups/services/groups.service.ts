@@ -7,6 +7,7 @@ import {
   type Group,
   type GroupFormValues,
 } from "@/features/split/groups/groups.schemas";
+import { LEDGER_EXPENSE_FIELDS, olderThan } from "@/features/split/shared/expense-query";
 import { request } from "@/features/split/shared/request";
 import { supabase } from "@/lib/supabase";
 
@@ -54,18 +55,13 @@ export async function fetchGroupExpenses(
 ) {
   const query = supabase
     .from("split_expenses")
-    .select(
-      "id,title,type,occurred_on,category,total_minor,currency,split_expense_payers(id,member_id,amount_minor),split_expense_shares(id,member_id,amount_minor)",
-    )
+    .select(LEDGER_EXPENSE_FIELDS)
     .eq("ledger_id", groupId)
     .is("deleted_at", null)
     .order("occurred_on", { ascending: false })
     .order("id", { ascending: false })
     .limit(limit);
-  if (before)
-    query.or(
-      `occurred_on.lt.${before.occurred_on},and(occurred_on.eq.${before.occurred_on},id.lt.${before.id})`,
-    );
+  if (before) query.or(olderThan(before));
   const { data, error } = await request(signal, (s) => query.abortSignal(s));
   if (error) throw new Error("Group expenses unavailable");
   return ledgerExpenseSchema.array().parse(data);

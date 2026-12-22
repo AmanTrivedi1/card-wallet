@@ -1,4 +1,5 @@
 import { Text, View } from "react-native";
+import { AccentText } from "./accent-text";
 
 export type ScreenHeadingProps = {
   start: string;
@@ -12,7 +13,7 @@ export function ScreenHeading({ start, accent, subtitle, className }: ScreenHead
     <View className={className}>
       <Text className="font-display text-display-md tracking-display text-foreground">
         {start}
-        <Text className="font-display-italic text-accent">{accent}</Text>
+        <AccentText>{accent}</AccentText>
       </Text>
       <Text className="mt-1.5 font-body text-sm text-muted-foreground">{subtitle}</Text>
     </View>

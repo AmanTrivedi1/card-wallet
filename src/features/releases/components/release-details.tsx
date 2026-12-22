@@ -2,6 +2,7 @@ import { router } from "expo-router";
 import { Check, Download } from "lucide-react-native";
 import { useState } from "react";
 import { Linking, Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -48,7 +49,7 @@ export function ReleaseDetails() {
       <BackButton fallback="/profile" />
       <Text className="mt-6 font-display text-display-md tracking-display text-foreground">
         {RELEASE_MESSAGES.titleStart}
-        <Text className="font-display-italic text-accent">{RELEASE_MESSAGES.titleAccent}</Text>
+        <AccentText>{RELEASE_MESSAGES.titleAccent}</AccentText>
       </Text>
       <View className="mt-5 gap-3 overflow-hidden rounded-2xl bg-primary p-6">
         {RINGS.map((size) => (

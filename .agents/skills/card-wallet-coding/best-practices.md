@@ -54,7 +54,7 @@ for context. Keep the rules here aligned with the code when a convention changes
 ## Mobile experience and performance
 
 - Reuse existing screens, sheets, buttons, fields and notices. Use `FormScreen` for keyboard-aware forms and its action slot for the primary action. Let parents control outer spacing with `className`. Preserve safe areas and scrolling with the keyboard open.
-- Use semantic theme classes and `useTheme().colors` for native values. Merge class names with `cn()` from `@/utils/cn`. Write NativeWind line heights as unitless `calc()` values. Check light, dark and custom accent contrast. Follow existing typography, radii and spacing. Keep original design references intact.
+- Use semantic theme classes and `useTheme().colors` for native values. Use `AccentText` for the coloured word in a heading; nested `text-accent` can keep an old accent. Merge class names with `cn()` from `@/utils/cn`. Write NativeWind line heights as unitless `calc()` values. Check light, dark and custom accent contrast. Follow existing typography, radii and spacing. Keep original design references intact.
 - Provide accessible labels, roles and states, usable touch targets, readable text at larger font sizes and non-color cues. Check long content, small screens, focus order, back navigation and disabled or loading actions.
 - In multi-step screens make Back close one step at a time with `usePreventRemove`. Block it while saving. Confirm before losing edits or leaving a save whose outcome is unknown.
 - Check device capability before native operations. Provide a manual fallback when hardware or permissions are unavailable. Test device-specific behavior on suitable hardware. Keep NFC reads user initiated and stop them on cancellation or backgrounding.

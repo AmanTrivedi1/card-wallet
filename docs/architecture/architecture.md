@@ -436,9 +436,11 @@ src/
 │   │   ├── split/groups/             # Group, member, leave, delete and past group routes behind vault unlock
 │   │   ├── split/expenses/           # Add, reopen, edit, refund, comment on, delete and restore an expense
 │   │   ├── split/settlements/        # Choose a debt, record, payment history and one receipt
+│   │   ├── split/search.tsx          # Find expenses by text and filters
 │   │   ├── analytics/
 │   │   │   ├── cards/[cardId].tsx    # One card: month or statement period, categories, recent
 │   │   │   ├── breakdown.tsx         # Category donut or top merchants for a month
+│   │   │   ├── split.tsx             # Shared spending: trend, categories and group totals
 │   │   │   └── transactions.tsx      # Searchable history filtered by period, card and category
 │   │   ├── cards/
 │   │   │   ├── add.tsx               # Add a card and live preview
@@ -509,6 +511,8 @@ src/
 │   ├── split/friends/                # Friend expenses, balances by group and invitation blocking
 │   ├── split/expenses/               # Currency choice, allocations, defaults, IOUs, edits, refunds, comments and edit history
 │   ├── split/recurring/              # Repeat choice, shared bill list and its reminders
+│   ├── split/search/                 # Expense search and its filters
+│   ├── split/spending/               # Shared spending totals, shown by analytics/
 │   ├── split/settlements/            # Repayment review, reminders, receipts and reversals
 │   ├── split/shared/                 # Currencies, exact money, unlocked user, requests and parts used by group and friend screens
 │   ├── statements/
@@ -695,6 +699,12 @@ flowchart TD
     SavedExpense --> ExpenseDetail["Read member-visible expense details"]
     Ledger -->|History| ExpenseDetail
     Split -->|Activity or friend history| ExpenseDetail
+    Split --> SearchExpenses["Search expenses through Row Level Security"]
+    Ledger -->|This group only| SearchExpenses
+    SearchExpenses --> ExpenseDetail
+    Pages -->|Analytics| SharedSpending["Shared spending from split_spending"]
+    Ledger -->|Group totals| SharedSpending
+    SharedSpending -->|Same filters| SearchExpenses
     ExpenseDetail -->|Edit, any active member| DraftExpense
     WriteExpense -->|Expense changed or deleted| CompareExpense["Show latest and own version"]
     CompareExpense -->|Continue with own version| DraftExpense
@@ -1071,6 +1081,9 @@ with the pure functions in `analytics/utils`.
   them. Shares are hidden when refunds make a total zero or negative.
 - **Shared spend** lists card purchases the user split and adds up their own
   share after refunds. Card spend always keeps the full amount.
+- **Shared spending** covers every Split expense, not only card purchases.
+  `split_spending` returns the caller's totals by ledger, month, category and
+  currency. The app adds them up, so trends, categories and totals always agree.
 - All analytics screens block screenshots; nothing is cached beyond the
   encrypted statement queries, which clear when the vault locks.
 

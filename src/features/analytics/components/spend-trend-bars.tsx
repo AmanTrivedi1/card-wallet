@@ -2,21 +2,21 @@ import { Pressable, Text, View } from "react-native";
 import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
 import type { MonthCoverage, MonthKey } from "@/features/analytics/analytics.types";
 import { formatMonth, formatMonthShort } from "@/features/analytics/utils/months";
-import { formatPaise } from "@/features/statements/utils/money";
 import { cn } from "@/utils/cn";
 
 export type TrendPoint = { month: MonthKey; paise: number; coverage: MonthCoverage };
 
 export type SpendTrendBarsProps = {
   points: TrendPoint[];
-  selected: MonthKey;
+  selected: MonthKey | null;
+  formatAmount: (amount: number) => string;
   onSelect: (month: MonthKey) => void;
 };
 
 const CHART_HEIGHT = 112;
 const MIN_BAR_HEIGHT = 4;
 
-export function SpendTrendBars({ points, selected, onSelect }: SpendTrendBarsProps) {
+export function SpendTrendBars({ points, selected, formatAmount, onSelect }: SpendTrendBarsProps) {
   const max = Math.max(...points.map((point) => point.paise), 1);
 
   return (
@@ -29,7 +29,7 @@ export function SpendTrendBars({ points, selected, onSelect }: SpendTrendBarsPro
           : Math.max(MIN_BAR_HEIGHT, (Math.max(point.paise, 0) / max) * CHART_HEIGHT);
         const label = isMissing
           ? ANALYTICS_MESSAGES.trendMissing(formatMonth(point.month))
-          : ANALYTICS_MESSAGES.trendLabel(formatMonth(point.month), formatPaise(point.paise));
+          : ANALYTICS_MESSAGES.trendLabel(formatMonth(point.month), formatAmount(point.paise));
 
         return (
           <Pressable

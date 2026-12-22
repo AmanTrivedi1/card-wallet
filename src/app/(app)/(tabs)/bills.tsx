@@ -1,4 +1,5 @@
 import { ActivityIndicator, Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
@@ -30,7 +31,7 @@ export default function BillsScreen() {
       <Text className="font-body text-caption text-muted-foreground">{monthLabel}</Text>
       <Text className="mt-1 font-display text-display-sm tracking-display text-foreground">
         {CARD_BILLS_MESSAGES.titleStart}
-        <Text className="font-display-italic text-accent">{CARD_BILLS_MESSAGES.titleAccent}</Text>
+        <AccentText>{CARD_BILLS_MESSAGES.titleAccent}</AccentText>
       </Text>
 
       {isRefetchError ? <CardRefreshNotice onRetry={retry} /> : null}

@@ -2,6 +2,7 @@ import { Flashlight, X } from "lucide-react-native";
 import { useRef, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { AccentText } from "@/components/ui/accent-text";
 import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
@@ -59,7 +60,7 @@ export function CardCameraScreen({ camera }: CardCameraScreenProps) {
         <View className="gap-2">
           <Text className="text-center font-display text-display-md text-foreground">
             {CAMERA_MESSAGES.title}
-            <Text className="font-display-italic text-accent">{CAMERA_MESSAGES.accent}</Text>
+            <AccentText>{CAMERA_MESSAGES.accent}</AccentText>
           </Text>
           <Text className="text-center font-body text-md text-muted-foreground">
             {vertical ? CAMERA_MESSAGES.verticalHelp : CAMERA_MESSAGES.help}

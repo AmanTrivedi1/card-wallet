@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { Button } from "@/components/ui/button";
 import { CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
 import { useTheme } from "@/theme/use-theme";
@@ -24,9 +25,7 @@ export function EmptyVault({ onAddPress }: EmptyVaultProps) {
       <View className="items-center gap-3">
         <Text className="text-center font-display text-display-md tracking-display text-foreground">
           {CARD_HOME_MESSAGES.emptyTitleStart}
-          <Text className="font-display-italic text-accent">
-            {CARD_HOME_MESSAGES.emptyTitleAccent}
-          </Text>
+          <AccentText>{CARD_HOME_MESSAGES.emptyTitleAccent}</AccentText>
         </Text>
         <Text className="text-center font-body text-md text-muted-foreground">
           {CARD_HOME_MESSAGES.emptyBody}

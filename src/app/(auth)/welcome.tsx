@@ -1,5 +1,6 @@
 import { router } from "expo-router";
 import { Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { Button } from "@/components/ui/button";
 import { FormScreen } from "@/components/ui/form-screen";
 import { CardSurface } from "@/theme/card-surface";
@@ -45,7 +46,7 @@ export default function WelcomeScreen() {
       <View className="flex-1 justify-end gap-3.5">
         <Text className="font-display text-display-lg tracking-hero text-foreground">
           all your cards.{"\n"}
-          <Text className="font-display-italic text-accent">one quiet vault.</Text>
+          <AccentText>one quiet vault.</AccentText>
         </Text>
         <Text className="mb-5 font-body text-md text-muted-foreground">
           Store every credit card securely, see bill dates at a glance and get nudged before a due

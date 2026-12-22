@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { Plus } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { Button } from "@/components/ui/button";
 import type { PaymentCard } from "@/features/cards/cards.types";
@@ -33,9 +34,7 @@ export function StatementCardPickerSheet({
     <BottomSheet isOpen={isOpen} onClose={onClose}>
       <Text className="font-display text-display-sm tracking-display text-foreground">
         {STATEMENT_REVIEW_MESSAGES.pickerTitleStart}
-        <Text className="font-display-italic text-accent">
-          {STATEMENT_REVIEW_MESSAGES.pickerTitleAccent}
-        </Text>
+        <AccentText>{STATEMENT_REVIEW_MESSAGES.pickerTitleAccent}</AccentText>
       </Text>
 
       {candidates.length > 0 ? (

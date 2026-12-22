@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FlatList, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { AccentText } from "@/components/ui/accent-text";
 import { BackButton } from "@/components/ui/back-button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { Input } from "@/components/ui/input";
@@ -56,9 +57,7 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
       </View>
       <Text className="mt-4 font-display text-display-md tracking-display text-foreground">
         {ANALYTICS_TRANSACTIONS_MESSAGES.titleStart}
-        <Text className="font-display-italic text-accent">
-          {ANALYTICS_TRANSACTIONS_MESSAGES.titleAccent}
-        </Text>
+        <AccentText>{ANALYTICS_TRANSACTIONS_MESSAGES.titleAccent}</AccentText>
       </Text>
       <Input
         className="mt-5"

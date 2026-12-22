@@ -1,6 +1,7 @@
 import { Eye, EyeOff, FileUp, Pencil, Trash2 } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
@@ -58,9 +59,7 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
         <BackButton fallback="/home" />
         <Text className="flex-1 font-display text-display-md tracking-display text-foreground">
           {CARD_DETAILS_MESSAGES.titleStart}
-          <Text className="font-display-italic text-accent">
-            {CARD_DETAILS_MESSAGES.titleAccent}
-          </Text>
+          <AccentText>{CARD_DETAILS_MESSAGES.titleAccent}</AccentText>
         </Text>
       </View>
 
@@ -183,9 +182,7 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
         title={
           <>
             {CARD_DETAILS_MESSAGES.removeTitleStart}
-            <Text className="font-display-italic text-accent">
-              {CARD_DETAILS_MESSAGES.removeTitleAccent}
-            </Text>
+            <AccentText>{CARD_DETAILS_MESSAGES.removeTitleAccent}</AccentText>
             {CARD_DETAILS_MESSAGES.removeTitleEnd}
           </>
         }

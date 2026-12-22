@@ -1,6 +1,7 @@
 import { LockKeyhole } from "lucide-react-native";
 import { Controller } from "react-hook-form";
 import { Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -42,9 +43,7 @@ export function StatementPasswordSheet({
       <LockKeyhole color={colors.accent} size={26} strokeWidth={1.8} />
       <Text className="mt-3 font-display text-display-sm tracking-display text-foreground">
         {STATEMENT_PASSWORD_MESSAGES.titleStart}
-        <Text className="font-display-italic text-accent">
-          {STATEMENT_PASSWORD_MESSAGES.titleAccent}
-        </Text>
+        <AccentText>{STATEMENT_PASSWORD_MESSAGES.titleAccent}</AccentText>
       </Text>
 
       <StatementFileRow className="mt-5" file={file} />

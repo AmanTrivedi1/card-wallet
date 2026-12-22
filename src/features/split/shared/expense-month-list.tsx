@@ -28,7 +28,7 @@ export type ExpenseMonthListProps<T extends DatedItem> = {
   renderExpense: (expense: T) => ReactElement;
 };
 
-/** Expenses of a group or friend, newest first, with a title for each later month. */
+/** Expenses, newest first, with a title for each later month. */
 export function ExpenseMonthList<T extends DatedItem>({
   header,
   query,
@@ -42,6 +42,10 @@ export function ExpenseMonthList<T extends DatedItem>({
       data={query ? expenses : []}
       ListHeaderComponent={header}
       contentContainerClassName="pb-28"
+      keyboardShouldPersistTaps="handled"
+      onEndReached={() => {
+        if (query?.hasNextPage && !query.isFetching && !query.isError) void query.fetchNextPage();
+      }}
       keyExtractor={(item) => item.id}
       renderItem={({ item, index }) => (
         <>

@@ -2,11 +2,23 @@
 
 [Implementation plan](./split-impleentation.md) · [Splitwise rules](./split-impleentation.md#splitwise-rules) · [Build sequence](./split-impleentation.md#build-sequence) · [Verification requirements](./split-impleentation.md#verification)
 
-**Phase 12 is implemented and its migration is live.** The app flows passed on an emulator with one account. Phase 11 is live too. The two-account checks of Phases 8, 9, 11 and 12 are pending.
+**Phase 13 is implemented and its migration is live.** The app flows passed on an emulator with one account. Phases 11 and 12 are live too. The two-account checks of Phases 8, 9, 11 and 12 are pending.
 
 **Product rule** — Split follows Splitwise. Check the [Splitwise rules](./split-impleentation.md#splitwise-rules) before starting any phase.
 
-**Next step** — Run the open checks of Phases 8, 9, 11 and 12.
+**Next step** — Run the open checks of Phases 8, 9, 11, 12 and 13.
+
+## Phase 13 — Search and charts
+
+- [x] **13.1** Search expenses by description from Split or from a group. Filter by month, category, group, payer, currency and minimum amount. The server searches and sends 30 at a time, newest first. A new search cancels the last one. An empty result offers to clear the filters.
+- [x] **13.2** Shared spending in Analytics shows your share by month and by category, and the totals of all groups or one: total expenses, what you paid, your share and what is still owed today. Each currency has its own charts. Refunds lower the month they were recorded in. Payments between people are not spending. IOUs count as expenses, as in Splitwise, where a loan is an ordinary expense.
+- [x] Tapping a category, or View these expenses, opens the search with the same filters.
+- [x] **13.3** Lists are virtualized and load the next page near the end. The charts read totals added up in the database, not every expense.
+- [x] Reviewed designs 06, 67–70, 72, 95 and 96. No export.
+- [x] No new tables. The migration ran on a disposable in-memory PostgreSQL. Verified refunds, a month with only refunds, payments, currencies, deleted entries and groups, leaving and denied access. 5,000 expenses took under 0.1 seconds.
+- [x] Emulator checks of the search with one account on the live database. Verified text, wildcard characters, payer, group, minimum amount, an empty result, clearing, Back, and opening it from Split and from a group.
+- [x] Emulator checks of the charts with one account on the live database. Verified the month and currency filters, trends, categories and totals. Months and categories add up to the same share, paid minus share equals the balance, a refund lowers the euro share, and a category opens the matching expenses.
+- [ ] On a device, scroll a group with more than 30 expenses.
 
 ## Phase 12 — Currencies
 
@@ -216,7 +228,7 @@ Before enabling invitations, replace private-owner deletion with retention rules
 | 09    | Share a purchase from a private statement               | In progress |
 | 11    | Recurring expenses and reminders                        | In progress |
 | 12    | Expenses, balances and payments in other currencies     | In progress |
-| 13    | Search and charts                                       | Planned     |
+| 13    | Search and charts                                       | In progress |
 | 14    | Preferences, permissions and notifications              | Planned     |
 | 18    | Cross-feature release review                            | Planned     |
 

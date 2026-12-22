@@ -1,12 +1,17 @@
+import { router } from "expo-router";
 import { Plus, Upload } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SelectSheet } from "@/components/ui/select-sheet";
-import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
+import {
+  ANALYTICS_MESSAGES,
+  SPLIT_SPENDING_MESSAGES,
+} from "@/features/analytics/analytics.messages";
 import type { AnalyticsDashboardState } from "@/features/analytics/hooks/use-analytics-dashboard";
 import { formatMonth } from "@/features/analytics/utils/months";
 import { StatementImportIntro } from "@/features/statements/components/statement-import-intro";
@@ -51,7 +56,7 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
         )}
         <Text className="mt-1 font-display text-display-md tracking-display text-foreground">
           {ANALYTICS_MESSAGES.titleStart}
-          <Text className="font-display-italic text-accent">{ANALYTICS_MESSAGES.titleAccent}</Text>
+          <AccentText>{ANALYTICS_MESSAGES.titleAccent}</AccentText>
         </Text>
       </View>
       {summary ? (
@@ -90,6 +95,11 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
             icon={Upload}
             title={ANALYTICS_MESSAGES.choosePdf}
             onPress={dashboard.openImport}
+          />
+          <Button
+            title={SPLIT_SPENDING_MESSAGES.open}
+            variant="link"
+            onPress={() => router.navigate("/analytics/split")}
           />
           <StatementPrivacyNote />
         </View>

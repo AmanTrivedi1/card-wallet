@@ -1,4 +1,5 @@
 import { Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { BackButton } from "@/components/ui/back-button";
 import { Notice } from "@/components/ui/notice";
 import { CARD_FORM_MESSAGES } from "@/features/cards/cards.messages";
@@ -20,7 +21,7 @@ export function EditCardForm({ card }: EditCardFormProps) {
         <BackButton fallback="/home" />
         <Text className="flex-1 font-display text-display-md tracking-display text-foreground">
           {CARD_FORM_MESSAGES.editTitleStart}
-          <Text className="font-display-italic text-accent">{CARD_FORM_MESSAGES.titleAccent}</Text>
+          <AccentText>{CARD_FORM_MESSAGES.titleAccent}</AccentText>
         </Text>
       </View>
 

@@ -1,13 +1,12 @@
 import { ChevronRight } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { BREAKDOWN_MESSAGES } from "@/features/analytics/analytics.messages";
-import { formatPaise } from "@/features/statements/utils/money";
 import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
 
 export type BreakdownRowProps = {
   label: string;
-  paise: number;
+  amount: string;
   share: number | null;
   color?: string;
   detail?: string;
@@ -17,7 +16,7 @@ export type BreakdownRowProps = {
 
 export function BreakdownRow({
   label,
-  paise,
+  amount,
   share,
   color,
   detail,
@@ -26,7 +25,6 @@ export function BreakdownRow({
 }: BreakdownRowProps) {
   const { colors } = useTheme();
   const percent = share === null ? null : BREAKDOWN_MESSAGES.share(Math.round(share * 100));
-  const amount = formatPaise(paise);
   const className = cn(
     "min-h-15 flex-row items-center gap-3 px-4 py-3",
     hasDivider && "border-t border-border",

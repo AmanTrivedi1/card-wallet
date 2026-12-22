@@ -1,6 +1,7 @@
 import { ChevronRight, CreditCard } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { BackButton } from "@/components/ui/back-button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { Screen } from "@/components/ui/screen";
@@ -66,9 +67,7 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
       </View>
       <Text className="mt-4 font-display text-display-md tracking-display text-foreground">
         {CARD_ANALYTICS_MESSAGES.titleStart}
-        <Text className="font-display-italic text-accent">
-          {CARD_ANALYTICS_MESSAGES.titleAccent}
-        </Text>
+        <AccentText>{CARD_ANALYTICS_MESSAGES.titleAccent}</AccentText>
       </Text>
 
       <View className="mt-5 rounded-2xl border border-border bg-card p-5">

@@ -1,6 +1,7 @@
 import { Check, Split } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -47,7 +48,7 @@ export function StatementCategorySheet({
     <BottomSheet isOpen onClose={onClose}>
       <Text className="font-display text-display-sm tracking-display text-foreground">
         {CATEGORY_MESSAGES.titleStart}
-        <Text className="font-display-italic text-accent">{CATEGORY_MESSAGES.titleAccent}</Text>
+        <AccentText>{CATEGORY_MESSAGES.titleAccent}</AccentText>
       </Text>
       <Text numberOfLines={1} className="mt-2 font-body text-md text-muted-foreground">
         {transaction.description}

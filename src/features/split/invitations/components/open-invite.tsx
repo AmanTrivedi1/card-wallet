@@ -2,6 +2,7 @@ import * as Clipboard from "expo-clipboard";
 import { Clipboard as ClipboardIcon, X } from "lucide-react-native";
 import { useState } from "react";
 import { Keyboard, Pressable, ScrollView, Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
@@ -58,7 +59,7 @@ export function OpenInvite({ onClose }: OpenInviteProps) {
             className="flex-1 font-display text-display-sm text-foreground"
           >
             {messages.open}
-            <Text className="font-display-italic text-accent">{messages.linkAccent}</Text>
+            <AccentText>{messages.linkAccent}</AccentText>
           </Text>
           <Pressable
             accessibilityRole="button"

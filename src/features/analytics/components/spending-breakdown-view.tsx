@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { BackButton } from "@/components/ui/back-button";
 import { Screen } from "@/components/ui/screen";
 import { SegmentedControl } from "@/components/ui/segmented-control";
@@ -56,7 +57,7 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
       </Text>
       <Text className="mt-1 font-display text-display-md tracking-display text-foreground">
         {BREAKDOWN_MESSAGES.titleStart}
-        <Text className="font-display-italic text-accent">{BREAKDOWN_MESSAGES.titleAccent}</Text>
+        <AccentText>{BREAKDOWN_MESSAGES.titleAccent}</AccentText>
       </Text>
 
       <PeriodButton
@@ -112,7 +113,7 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
                   <BreakdownRow
                     key={row.category}
                     label={APP_CATEGORY_LABELS[row.category]}
-                    paise={row.paise}
+                    amount={formatPaise(row.paise)}
                     share={breakdown.categoryShares?.[index]?.share ?? null}
                     color={colorOf(row.category)}
                     hasDivider={index > 0}
@@ -124,7 +125,7 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
                     key={row.merchant}
                     label={row.name}
                     detail={BREAKDOWN_MESSAGES.merchantCount(row.count)}
-                    paise={row.paise}
+                    amount={formatPaise(row.paise)}
                     share={breakdown.merchantShares?.[index]?.share ?? null}
                     hasDivider={index > 0}
                   />

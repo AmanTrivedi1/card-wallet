@@ -1,8 +1,9 @@
 import { router } from "expo-router";
-import { History, Link2, Plus, UserPlus, UsersRound } from "lucide-react-native";
+import { History, Link2, Plus, Search, UserPlus, UsersRound } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { AccentText } from "@/components/ui/accent-text";
 import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
 import { SegmentedControl } from "@/components/ui/segmented-control";
@@ -19,6 +20,7 @@ import { InvitationList } from "@/features/split/invitations/components/invitati
 import { InviteButton } from "@/features/split/invitations/components/invite-button";
 import { OpenInvite } from "@/features/split/invitations/components/open-invite";
 import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
+import { SEARCH_MESSAGES } from "@/features/split/search/search.messages";
 import { useTheme } from "@/theme/use-theme";
 
 const segments = [
@@ -51,7 +53,7 @@ export function SplitDashboard() {
       </View>
       <Text className="mt-5 text-center font-display text-display-sm tracking-display text-foreground">
         {empty.title}
-        <Text className="font-display-italic text-accent">{empty.accent}</Text>
+        <AccentText>{empty.accent}</AccentText>
       </Text>
       <Text className="mt-2 max-w-xs text-center font-body text-sm text-muted-foreground">
         {empty.description}
@@ -67,8 +69,16 @@ export function SplitDashboard() {
             className="flex-1 font-display text-display-md tracking-display text-foreground"
           >
             {messages.title}
-            <Text className="font-display-italic text-accent">{messages.titleAccent}</Text>
+            <AccentText>{messages.titleAccent}</AccentText>
           </Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={SEARCH_MESSAGES.open}
+            className="size-12 items-center justify-center rounded-full border border-border-strong bg-card active:opacity-70"
+            onPress={() => router.navigate("/split/search")}
+          >
+            <Search color={colors.accent} size={22} />
+          </Pressable>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={INVITE_MESSAGES.paste}

@@ -1,4 +1,5 @@
-import { SlidersHorizontal } from "lucide-react-native";
+import { router } from "expo-router";
+import { ChartPie, Search, SlidersHorizontal } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -11,6 +12,7 @@ import type { Group } from "@/features/split/groups/groups.schemas";
 import { useGroupExpenses } from "@/features/split/groups/hooks/use-groups";
 import { InviteSheet } from "@/features/split/invitations/components/invite-sheet";
 import { useAllMembers } from "@/features/split/invitations/hooks/use-invitations";
+import { SEARCH_MESSAGES } from "@/features/split/search/search.messages";
 import { formatMonth } from "@/features/split/shared/expense-month";
 import { ExpenseMonthList } from "@/features/split/shared/expense-month-list";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
@@ -57,6 +59,29 @@ export function GroupLedger({ group }: GroupLedgerProps) {
         <Text accessibilityRole="header" className="flex-1 font-display text-xl text-foreground">
           {activity ? messages.activity : title}
         </Text>
+        <Pressable
+          accessibilityLabel={SEARCH_MESSAGES.open}
+          accessibilityRole="button"
+          className="size-12 items-center justify-center active:opacity-70"
+          onPress={() =>
+            router.navigate({ pathname: "/split/search", params: { group: group.id } })
+          }
+        >
+          <Search color={colors.mutedForeground} size={21} />
+        </Pressable>
+        <Pressable
+          accessibilityLabel={messages.totals}
+          accessibilityRole="button"
+          className="size-12 items-center justify-center active:opacity-70"
+          onPress={() =>
+            router.navigate({
+              pathname: "/analytics/split",
+              params: { group: group.id, view: "totals" },
+            })
+          }
+        >
+          <ChartPie color={colors.mutedForeground} size={21} />
+        </Pressable>
         <Pressable
           accessibilityLabel={messages.filter}
           accessibilityRole="button"

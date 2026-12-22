@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { BackButton } from "@/components/ui/back-button";
 
 export type ExpenseHeadingProps = { title: string; accent?: string; action?: ReactNode };
@@ -12,7 +13,7 @@ export function ExpenseHeading({ title, accent, action }: ExpenseHeadingProps) {
         className="flex-1 font-display text-display-sm tracking-display text-foreground"
       >
         {title}
-        {accent && <Text className="font-display-italic text-accent">{accent}</Text>}
+        {accent && <AccentText>{accent}</AccentText>}
       </Text>
       {action}
     </View>

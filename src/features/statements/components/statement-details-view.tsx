@@ -1,6 +1,7 @@
 import { Trash2 } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { AccentText } from "@/components/ui/accent-text";
 import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
@@ -36,9 +37,7 @@ export function StatementDetailsView({ content, details }: StatementDetailsViewP
         <BackButton fallback="/home" />
         <Text className="flex-1 font-display text-display-md tracking-display text-foreground">
           {STATEMENT_DETAILS_MESSAGES.titleStart}
-          <Text className="font-display-italic text-accent">
-            {STATEMENT_DETAILS_MESSAGES.titleAccent}
-          </Text>
+          <AccentText>{STATEMENT_DETAILS_MESSAGES.titleAccent}</AccentText>
         </Text>
       </View>
       <Text className="mt-1.5 mb-6 font-body text-sm text-muted-foreground">{period}</Text>
@@ -106,9 +105,7 @@ export function StatementDetailsView({ content, details }: StatementDetailsViewP
         title={
           <>
             {STATEMENT_DETAILS_MESSAGES.deleteTitleStart}
-            <Text className="font-display-italic text-accent">
-              {STATEMENT_DETAILS_MESSAGES.deleteTitleAccent}
-            </Text>
+            <AccentText>{STATEMENT_DETAILS_MESSAGES.deleteTitleAccent}</AccentText>
             {STATEMENT_DETAILS_MESSAGES.deleteTitleEnd}
           </>
         }

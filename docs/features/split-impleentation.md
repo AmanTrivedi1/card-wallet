@@ -19,7 +19,7 @@ Split follows Splitwise. When this plan leaves a product choice open, do what Sp
 | Comments                   | Members of the ledger can read and write them. People delete only their own.                                                                                                                                                                                   | Our choice. No help page found.                                                                                                                                                                                                                                              |
 | Recurring expenses         | Any expense can repeat weekly, every 2 weeks, monthly or yearly. The server adds a copy on each date. Editing the latest one changes the later ones, never the earlier ones. Set it to not repeat to stop.                                                     | [Splitwise help](https://kb.splitwise.com/balances-and-expenses/how-can-i-manage-recurring-expenses). No pause, skip or end date, same as Splitwise. Reminders are phone notifications instead of email.                                                                     |
 | Currencies                 | Choose a currency for each expense. It stays in that currency. New expenses start with the last one used there. Balances are kept separately per currency and settled in that currency. Refunds and repeats keep the currency of their expense. No conversion. | [Splitwise help](https://kb.splitwise.com/balances-and-expenses/how-can-i-manage-a-friendship-or-group-with-multiple-currencies). Conversion is a Splitwise Pro tool. Leaving it out is a user decision, December 2026. The payment, refund and repeat rules are our choice. |
-| Charts                     | Spending by category and month. Available to everyone here, although Splitwise charges for charts. No export.                                                                                                                                                  | [Splitwise Pro](https://www.splitwise.com/pro). No export is a user decision, December 2026.                                                                                                                                                                                 |
+| Charts                     | Spending by category and month, and group totals. IOUs count as expenses and refunds lower the month they were recorded in. Payments are not spending. Available to everyone here, although Splitwise charges for charts. No export.                           | [Splitwise Pro](https://www.splitwise.com/pro). No export is a user decision, December 2026. The IOU and refund rules are our choice.                                                                                                                                        |
 
 Differences we keep on purpose:
 
@@ -95,10 +95,11 @@ src/app/(app)/split/                      Detail routes added as needed
   expenses/new.tsx                        Draft and review flow
   expenses/[expenseId].tsx                Saved expense
   settlements/new.tsx                     Record payment
-  reports.tsx                             Shared spending
+  search.tsx                              Find expenses
+src/app/(app)/analytics/split.tsx         Shared spending
 src/features/split/
   dashboard/  groups/  friends/  expenses/  balances/  settlements/
-  activity/  recurring/  reports/  preferences/
+  activity/  recurring/  search/  spending/  preferences/
   shared/                                 Only proven cross-module Split contracts
 supabase/migrations/                      Versioned schema, grants, policies and functions
 ```

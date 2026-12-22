@@ -1,5 +1,6 @@
 import { LogOut } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { Button } from "@/components/ui/button";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { FieldLabel } from "@/components/ui/field-label";
@@ -100,9 +101,7 @@ export default function ProfileScreen() {
         title={
           <>
             {PROFILE_MESSAGES.logOutTitleStart}
-            <Text className="font-display-italic text-accent">
-              {PROFILE_MESSAGES.logOutTitleAccent}
-            </Text>
+            <AccentText>{PROFILE_MESSAGES.logOutTitleAccent}</AccentText>
             {PROFILE_MESSAGES.logOutTitleEnd}
           </>
         }

@@ -1,6 +1,7 @@
 import { KeyRound } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { Notice } from "@/components/ui/notice";
 import {
@@ -71,9 +72,7 @@ export function StatementPasswordSetting({ cardId, className }: StatementPasswor
         title={
           <>
             {STATEMENT_PASSWORD_SETTING_MESSAGES.forgetTitleStart}
-            <Text className="font-display-italic text-accent">
-              {STATEMENT_PASSWORD_SETTING_MESSAGES.forgetTitleAccent}
-            </Text>
+            <AccentText>{STATEMENT_PASSWORD_SETTING_MESSAGES.forgetTitleAccent}</AccentText>
             {STATEMENT_PASSWORD_SETTING_MESSAGES.forgetTitleEnd}
           </>
         }

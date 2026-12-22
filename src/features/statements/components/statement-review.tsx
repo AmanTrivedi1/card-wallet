@@ -1,7 +1,7 @@
 import { RefreshCw } from "lucide-react-native";
 import type { ReactElement } from "react";
-import { Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { AccentText } from "@/components/ui/accent-text";
 import { Button } from "@/components/ui/button";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { Notice } from "@/components/ui/notice";
@@ -139,9 +139,7 @@ export function StatementReview({
         title={
           <>
             {STATEMENT_REVIEW_MESSAGES.replaceTitleStart}
-            <Text className="font-display-italic text-accent">
-              {STATEMENT_REVIEW_MESSAGES.replaceTitleAccent}
-            </Text>
+            <AccentText>{STATEMENT_REVIEW_MESSAGES.replaceTitleAccent}</AccentText>
             {STATEMENT_REVIEW_MESSAGES.replaceTitleEnd}
           </>
         }

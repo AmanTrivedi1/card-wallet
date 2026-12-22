@@ -1,0 +1,58 @@
+import { ChevronDown } from "lucide-react-native";
+import { useState } from "react";
+import { Pressable, Text, View } from "react-native";
+import { useTheme } from "@/theme/use-theme";
+import { cn } from "@/utils/cn";
+import { FieldLabel } from "./field-label";
+import { SelectSheet } from "./select-sheet";
+
+const ANY_ID = "";
+
+export type SelectFieldProps<T extends string> = {
+  label: string;
+  anyLabel?: string;
+  options: readonly { id: T; label: string }[];
+  value: T | null;
+  onChange: (value: T | null) => void;
+  className?: string;
+};
+
+export function SelectField<T extends string>({
+  label,
+  anyLabel,
+  options,
+  value,
+  onChange,
+  className,
+}: SelectFieldProps<T>) {
+  const { colors } = useTheme();
+  const [isOpen, setIsOpen] = useState(false);
+  const find = (id: string | null) => options.find((option) => option.id === id);
+  const selected = find(value)?.label ?? anyLabel;
+
+  return (
+    <View className={cn("gap-2", className)}>
+      <FieldLabel label={label} />
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        accessibilityValue={{ text: selected }}
+        className="min-h-13 flex-row items-center gap-2 rounded-md border border-border bg-card px-4 active:opacity-70"
+        onPress={() => setIsOpen(true)}
+      >
+        <Text numberOfLines={1} className="flex-1 font-body-medium text-md text-foreground">
+          {selected}
+        </Text>
+        <ChevronDown color={colors.mutedForeground} size={18} />
+      </Pressable>
+      <SelectSheet
+        isOpen={isOpen}
+        title={label}
+        options={anyLabel ? [{ id: ANY_ID, label: anyLabel }, ...options] : options}
+        selectedId={value ?? ANY_ID}
+        onSelect={(id) => onChange(find(id)?.id ?? null)}
+        onClose={() => setIsOpen(false)}
+      />
+    </View>
+  );
+}

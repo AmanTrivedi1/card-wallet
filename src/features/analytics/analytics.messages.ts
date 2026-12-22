@@ -64,3 +64,33 @@ export const ANALYTICS_TRANSACTIONS_MESSAGES = {
   chooseCategory: "Choose category",
   empty: "No transactions match these filters.",
 } as const;
+
+export const SPLIT_SPENDING_MESSAGES = {
+  open: "See all shared spending",
+  titleStart: "shared ",
+  titleAccent: "spending",
+  trends: "Trends",
+  categories: "Categories",
+  totals: "Totals",
+  group: "Group",
+  allGroups: "All groups and friends",
+  month: "Month",
+  allTime: "All time",
+  currency: "Currency",
+  yourShare: "Your share",
+  compare: (change: number, amount: string, month: string) =>
+    change === 0 ? `Same as ${month}` : `${amount} ${change > 0 ? "more" : "less"} than ${month}`,
+  total: "Total expenses",
+  paid: "You paid",
+  owed: "Still owed to you",
+  owe: "You still owe",
+  unavailable: "Unavailable",
+  note: "Refunds are taken off. Payments between people don’t count as spending, but they lower what is still owed today.",
+  noShare: "You have no share in these expenses.",
+  empty: "No shared expenses yet.",
+  viewExpenses: "View these expenses",
+  loading: "Loading shared spending…",
+  failed: "Couldn’t load shared spending. Check your connection and try again.",
+  refreshFailed: "Couldn’t refresh. Showing the last available amounts.",
+  retry: "Try again",
+} as const;

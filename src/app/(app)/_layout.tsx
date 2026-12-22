@@ -65,6 +65,7 @@ export default function AppLayout() {
           <Stack.Screen name="split/settlements/new" />
           <Stack.Screen name="split/settlements/history" />
           <Stack.Screen name="split/settlements/[paymentId]" />
+          <Stack.Screen name="split/search" />
           <Stack.Screen name="split/groups/balances/[groupId]" />
           <Stack.Screen name="split/groups/new" />
           <Stack.Screen name="split/groups/[groupId]" />
@@ -82,6 +83,7 @@ export default function AppLayout() {
           <Stack.Screen name="analytics/cards/[cardId]" />
           <Stack.Screen name="analytics/breakdown" />
           <Stack.Screen name="analytics/transactions" />
+          <Stack.Screen name="analytics/split" />
         </Stack.Protected>
       </Stack>
       {status === "unlocked" && <InvitationHost />}
