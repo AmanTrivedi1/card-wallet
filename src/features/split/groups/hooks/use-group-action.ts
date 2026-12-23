@@ -6,8 +6,8 @@ import type {
 } from "@/features/split/groups/services/group-lifecycle.service";
 import { useSplitAction } from "@/features/split/shared/use-split-action";
 
-export function useGroupAction() {
-  const { run, busy, failed } = useSplitAction();
+export function useGroupAction(refetch?: () => Promise<unknown>) {
+  const { run, busy, failed } = useSplitAction(refetch);
   const [rejection, setRejection] = useState<GroupRejection | null>(null);
 
   async function submit(action: (userId: string, signal: AbortSignal) => Promise<GroupResult>) {

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSplitUser } from "./use-split-user";
 
 // Keep invitation secrets out of the mutation cache and cancel on lock or account change.
-export function useSplitAction() {
+export function useSplitAction(refetch?: () => Promise<unknown>) {
   const userId = useSplitUser()?.id;
   const client = useQueryClient();
   const [failed, setFailed] = useState(false);
@@ -18,6 +18,7 @@ export function useSplitAction() {
     setFailed(false);
     try {
       const result = await action(userId, controller.signal);
+      await refetch?.();
       if (controller.signal.aborted) return;
       void client.invalidateQueries({ queryKey: ["split", userId] });
       return result;

@@ -117,6 +117,7 @@
 ## Live refresh
 
 - [x] Refresh Split on private change notifications and reconnect. Cancel pending refreshes and leave the channel on lock or sign-out.
+- [x] After deleting or restoring a group or expense, the button keeps loading until the new status has loaded from the server.
 - [x] Local PostgreSQL with simulated Auth and Realtime verified invitation delivery, active member updates, private blocks and denial for unrelated and anonymous users.
 - [ ] On two signed-in devices, keep Split open. Send and accept an invite, rename a group and save a shared expense. Verify both screens update without reopening. Disconnect one phone, make another change and verify it catches up on reconnect.
 

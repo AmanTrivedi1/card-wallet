@@ -14,8 +14,8 @@ type Send<T> = (
   signal: AbortSignal,
 ) => Promise<SaveResult>;
 
-export function useSaveEntry<T>(send: Send<T>) {
-  const { run, busy: saving, failed: uncertain } = useSplitAction();
+export function useSaveEntry<T>(send: Send<T>, refetch?: () => Promise<unknown>) {
+  const { run, busy: saving, failed: uncertain } = useSplitAction(refetch);
   const attempt = useRef<{ requestId: string; entry: T } | null>(null);
   const [rejection, setRejection] = useState<ExpenseRejection | null>(null);
 
