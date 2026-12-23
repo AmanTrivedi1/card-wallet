@@ -12,7 +12,7 @@ export function GroupCover({ type, name }: GroupCoverProps) {
       <View className="absolute inset-0" pointerEvents="none">
         <CoverPicture art={GROUP_ART[type]} />
       </View>
-      <Text className="bg-black/50 px-space-md py-space-sm type-title text-white">
+      <Text className="bg-scrim/50 px-space-md py-space-sm type-title text-on-artwork">
         {name || GROUP_MESSAGES.types[type]}
       </Text>
     </View>

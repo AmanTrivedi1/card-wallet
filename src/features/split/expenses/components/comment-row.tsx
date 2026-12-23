@@ -1,3 +1,5 @@
+import { ICON_SIZE } from "@/theme/icons";
+import { Card } from "@/components/ui/card";
 import { Trash2 } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
 import { getInitials } from "@/utils/format";
@@ -30,7 +32,7 @@ export function CommentRow({ comment, isMine, refetch }: CommentRowProps) {
     ]);
   }
   return (
-    <View className="gap-space-sm rounded-xl border border-border bg-card p-card">
+    <Card className="gap-space-sm">
       <View className="flex-row items-center gap-space-sm">
         <View className="size-10 items-center justify-center rounded-full bg-secondary">
           <Text className="type-small-strong text-accent">{getInitials(author)}</Text>
@@ -50,12 +52,12 @@ export function CommentRow({ comment, isMine, refetch }: CommentRowProps) {
             disabled={busy}
             onPress={confirmDelete}
           >
-            <Trash2 color={colors.mutedForeground} size={18} />
+            <Trash2 color={colors.mutedForeground} size={ICON_SIZE.md} />
           </Pressable>
         )}
       </View>
       <Text className="type-body text-foreground">{comment.body}</Text>
       {failed && <Notice message={messages.deleteCommentFailed} />}
-    </View>
+    </Card>
   );
 }

@@ -18,14 +18,17 @@ export function LedgerCover({ title, art, titleClassName, action, children }: Le
     <View className="min-h-40 justify-between overflow-hidden bg-card px-space-md pt-space-2xs pb-space-sm">
       <View className="absolute inset-0" pointerEvents="none">
         <CoverPicture art={art} />
-        <View className="absolute inset-0 bg-black/20" />
+        <View className="absolute inset-0 bg-scrim/20" />
       </View>
       <View className="-mx-space-xs flex-row justify-between">
         <BackButton fallback="/split" />
         {action}
       </View>
       <View>
-        <Text accessibilityRole="header" className={cn("type-title-lg text-white", titleClassName)}>
+        <Text
+          accessibilityRole="header"
+          className={cn("type-title-lg text-on-artwork", titleClassName)}
+        >
           {title}
         </Text>
         {children}

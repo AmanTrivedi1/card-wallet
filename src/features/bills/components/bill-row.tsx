@@ -1,8 +1,10 @@
 import { cn } from "@/utils/cn";
+import { ICON_SIZE } from "@/theme/icons";
+import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { useTheme } from "@/theme/use-theme";
 import { formatDayMonth } from "@/utils/date";
 import { CreditCard } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
 import { type UpcomingBill } from "@/features/bills/bill-schedule";
 import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
 import { NetworkMark } from "@/features/cards/components/network-mark";
@@ -20,18 +22,14 @@ export function BillRow({ bill, isNext, onPress }: BillRowProps) {
   const dayMonth = formatDayMonth(dueDate);
 
   return (
-    <Pressable
+    <Card
       accessibilityLabel={CARD_BILLS_MESSAGES.openBill(cardTitle, dayMonth)}
-      accessibilityRole="button"
       onPress={onPress}
-      className={cn(
-        "flex-row items-center gap-space-md rounded-xl border bg-card px-space-md py-space-md active:opacity-80",
-        isNext ? "border-destructive/30" : "border-border",
-      )}
+      className={cn("flex-row items-center gap-space-md", isNext && "border-destructive/30")}
     >
       <View className="h-9 w-13 items-center justify-center rounded-sm border border-border">
         {card.network === "other" ? (
-          <CreditCard color={colors.mutedForeground} size={22} />
+          <CreditCard color={colors.mutedForeground} size={ICON_SIZE.xl} />
         ) : (
           <NetworkMark network={card.network} width={48} />
         )}
@@ -59,6 +57,6 @@ export function BillRow({ bill, isNext, onPress }: BillRowProps) {
           {CARD_BILLS_MESSAGES.daysLeft(daysUntil)}
         </Text>
       </View>
-    </Pressable>
+    </Card>
   );
 }

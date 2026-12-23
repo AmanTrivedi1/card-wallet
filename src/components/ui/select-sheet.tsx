@@ -2,6 +2,7 @@ import { cn } from "@/utils/cn";
 import { Check } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
 import { BottomSheet } from "./bottom-sheet";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { Pressable, ScrollView, Text } from "react-native";
 
 export type SelectOption = {
@@ -51,7 +52,9 @@ export function SelectSheet({
               )}
             >
               <Text className="flex-1 type-body text-foreground">{option.label}</Text>
-              {isSelected ? <Check color={colors.accent} size={18} strokeWidth={2.4} /> : null}
+              {isSelected ? (
+                <Check color={colors.accent} size={ICON_SIZE.md} strokeWidth={ICON_STROKE.tick} />
+              ) : null}
             </Pressable>
           );
         })}

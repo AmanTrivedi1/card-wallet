@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { Text } from "react-native";
 import { router } from "expo-router";
-import { Text, View } from "react-native";
 import { ExpenseRow } from "./expense-row";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { CreditCard } from "lucide-react-native";
@@ -33,14 +34,14 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
     <FormScreen sensitive contentClassName="gap-space-md">
       <ScreenHeader back="/split" title={messages.split} accent={messages.with} />
       {!purchase && (
-        <View className="rounded-xl border border-border bg-card px-card">
+        <Card variant="list">
           <ExpenseRow
             title={messages.fromCard}
             detail={messages.fromCardHint}
             icon={CreditCard}
             onPress={() => router.navigate("/split/purchases/choose")}
           />
-        </View>
+        </Card>
       )}
       <FieldLabel label={messages.search} />
       <Input accessibilityLabel={messages.search} value={search} onChangeText={setSearch} />
@@ -71,7 +72,7 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
       {groups.length > 0 && (
         <>
           <FieldLabel label={messages.groups} />
-          <View className="rounded-xl border border-border bg-card px-card">
+          <Card variant="list">
             {groups.map((group) => (
               <ExpenseRow
                 key={group.id}
@@ -80,7 +81,7 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
                 onPress={() => startExpense({ groupId: group.id })}
               />
             ))}
-          </View>
+          </Card>
         </>
       )}
       {choices.hasMoreGroups && (
@@ -94,7 +95,7 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
       {friends.length > 0 && (
         <>
           <FieldLabel label={messages.friends} />
-          <View className="rounded-xl border border-border bg-card px-card">
+          <Card variant="list">
             {friends.map((friend) => (
               <ExpenseRow
                 key={friend.id}
@@ -102,7 +103,7 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
                 onPress={() => startExpense({ friendLedgerId: friend.ledger_id })}
               />
             ))}
-          </View>
+          </Card>
         </>
       )}
     </FormScreen>

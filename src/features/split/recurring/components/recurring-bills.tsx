@@ -1,6 +1,7 @@
 import { cn } from "@/utils/cn";
 import { router } from "expo-router";
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { RecurringBillRow } from "./recurring-bill-row";
 import { FieldLabel } from "@/components/ui/field-label";
 import { RetryNotice } from "@/components/ui/retry-notice";
@@ -26,7 +27,7 @@ export function RecurringBills({ className }: RecurringBillsProps) {
       {!!bills?.length && (
         <>
           <ScreenCaptureGuard />
-          <View className="rounded-xl border border-border bg-card px-card">
+          <Card variant="list">
             {bills.map((bill, index) => (
               <RecurringBillRow
                 key={bill.expense_id}
@@ -40,7 +41,7 @@ export function RecurringBills({ className }: RecurringBillsProps) {
                 }
               />
             ))}
-          </View>
+          </Card>
           <Text className="type-description text-muted-foreground">{messages.hint}</Text>
         </>
       )}

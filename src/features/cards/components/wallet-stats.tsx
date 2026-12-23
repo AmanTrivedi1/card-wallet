@@ -1,5 +1,6 @@
 import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { FieldLabel } from "@/components/ui/field-label";
 import { CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
 
@@ -12,14 +13,14 @@ type WalletStatsProps = {
 export function WalletStats({ cardsCount, nextBillLabel, className }: WalletStatsProps) {
   return (
     <View className={cn("flex-row gap-space-sm", className)}>
-      <View className="flex-1 gap-space-xs rounded-xl border border-border bg-card p-card">
+      <Card className="flex-1 gap-space-xs">
         <FieldLabel label={CARD_HOME_MESSAGES.cardsSaved} />
         <Text className="type-amount-sm text-foreground">{cardsCount}</Text>
-      </View>
-      <View
+      </Card>
+      <Card
         className={cn(
-          "flex-1 gap-space-xs rounded-xl border p-space-md",
-          nextBillLabel ? "border-destructive/25 bg-destructive/10" : "border-border bg-card",
+          "flex-1 gap-space-xs",
+          nextBillLabel && "border-destructive/25 bg-destructive/10",
         )}
       >
         <FieldLabel
@@ -35,7 +36,7 @@ export function WalletStats({ cardsCount, nextBillLabel, className }: WalletStat
         >
           {nextBillLabel ?? CARD_HOME_MESSAGES.noBills}
         </Text>
-      </View>
+      </Card>
     </View>
   );
 }

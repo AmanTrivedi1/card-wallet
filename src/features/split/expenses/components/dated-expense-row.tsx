@@ -2,6 +2,7 @@ import { cn } from "@/utils/cn";
 import { router } from "expo-router";
 import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text, View } from "react-native";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { formatMoney } from "@/features/split/shared/money";
 import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
@@ -12,12 +13,12 @@ import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messa
 const month = new Intl.DateTimeFormat("en-GB", { month: "short" });
 const CATEGORY_TINTS = {
   dining: "bg-success/15",
-  transport: "bg-orange-400/15",
+  transport: "bg-tint-orange/15",
   groceries: "bg-success/15",
-  shopping: "bg-purple-400/15",
-  entertainment: "bg-pink-400/15",
-  accommodation: "bg-rose-400/15",
-  utilities: "bg-blue-400/15",
+  shopping: "bg-tint-purple/15",
+  entertainment: "bg-tint-pink/15",
+  accommodation: "bg-tint-rose/15",
+  utilities: "bg-tint-blue/15",
   other: "bg-secondary",
 };
 
@@ -70,7 +71,9 @@ export function DatedExpenseRow({
           CATEGORY_TINTS[expense.category],
         )}
       >
-        {Icon && <Icon size={20} color={colors.foreground} strokeWidth={1.6} />}
+        {Icon && (
+          <Icon size={ICON_SIZE.lg} color={colors.foreground} strokeWidth={ICON_STROKE.line} />
+        )}
       </View>
       <View className="flex-1">
         <Text numberOfLines={1} className="type-row-title text-foreground">

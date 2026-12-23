@@ -1,6 +1,7 @@
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { ScrollView, Text, View } from "react-native";
+import { ScrollView, Text } from "react-native";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { LoadingState } from "@/components/ui/loading-state";
@@ -29,7 +30,7 @@ export function InvitationReview({ target }: InvitationReviewProps) {
             {result.group_type && result.group_name && (
               <GroupCover type={result.group_type} name={result.group_name} />
             )}
-            <View className="gap-space-xs rounded-xl border border-border bg-card p-card">
+            <Card className="gap-space-xs">
               <Text className="type-row-title text-foreground">
                 {messages.from} {result.inviter}
               </Text>
@@ -40,7 +41,7 @@ export function InvitationReview({ target }: InvitationReviewProps) {
                 {messages.joinAs} {result.identity}
               </Text>
               <Text className="type-description text-muted-foreground">{messages.privacy}</Text>
-            </View>
+            </Card>
             <Button
               title={result.group_name ? messages.join : messages.accept}
               loading={busy}

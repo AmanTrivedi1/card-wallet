@@ -1,3 +1,5 @@
+import { ICON_SIZE } from "@/theme/icons";
+import { Card } from "@/components/ui/card";
 import { useTheme } from "@/theme/use-theme";
 import { CardSpendRow } from "./card-spend-row";
 import { ChevronRight } from "lucide-react-native";
@@ -52,10 +54,10 @@ export function CardSpending({ dashboard, summary }: CardSpendingProps) {
               className="flex-row items-center gap-space-2xs active:opacity-70"
             >
               <Text className="type-medium text-accent">{ANALYTICS_MESSAGES.viewAll}</Text>
-              <ChevronRight color={colors.accent} size={16} strokeWidth={2} />
+              <ChevronRight color={colors.accent} size={ICON_SIZE.sm} />
             </Pressable>
           </View>
-          <View className="gap-space-lg rounded-xl border border-border bg-card p-card">
+          <Card className="gap-space-lg">
             {dashboard.topCategories.map((spend) => (
               <CategorySpendRow
                 key={spend.category}
@@ -64,7 +66,7 @@ export function CardSpending({ dashboard, summary }: CardSpendingProps) {
                 maxPaise={maxCategory}
               />
             ))}
-          </View>
+          </Card>
         </>
       ) : null}
     </>

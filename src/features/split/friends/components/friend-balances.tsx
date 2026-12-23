@@ -1,5 +1,5 @@
-import { View } from "react-native";
 import { router } from "expo-router";
+import { Card } from "@/components/ui/card";
 import { Screen } from "@/components/ui/screen";
 import type { FriendView } from "./friend-loader";
 import { ScreenHeader } from "@/components/ui/screen-header";
@@ -18,7 +18,7 @@ export function FriendBalances({ friend }: FriendBalancesProps) {
       <ScreenHeader back="/split" title={friend.name + " "} accent={messages.balances} />
       <BalanceSummary friendId={friend.id} />
       {!!rows?.length && (
-        <View className="rounded-xl border border-border bg-card px-card">
+        <Card variant="list">
           {rows.map((row) => (
             <ExpenseRow
               key={row.ledger.id + row.ledger.currency}
@@ -35,7 +35,7 @@ export function FriendBalances({ friend }: FriendBalancesProps) {
               }
             />
           ))}
-        </View>
+        </Card>
       )}
     </Screen>
   );

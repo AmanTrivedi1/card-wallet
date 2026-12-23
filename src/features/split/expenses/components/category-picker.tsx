@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { View } from "react-native";
 import { ExpenseRow } from "./expense-row";
+import { Card } from "@/components/ui/card";
 import { FormScreen } from "@/components/ui/form-screen";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import type { Category } from "@/features/split/expenses/expenses.types";
@@ -17,7 +17,7 @@ export function CategoryPicker({ category, onApply }: CategoryPickerProps) {
       action={{ title: messages.useCategory, onPress: () => onApply(selected) }}
     >
       <ScreenHeader back="/split" title={messages.choose} accent={messages.category} />
-      <View className="rounded-xl border border-border bg-card px-card">
+      <Card variant="list">
         {CATEGORIES.map(({ key, icon }) => (
           <ExpenseRow
             key={key}
@@ -27,7 +27,7 @@ export function CategoryPicker({ category, onApply }: CategoryPickerProps) {
             onPress={() => setSelected(key)}
           />
         ))}
-      </View>
+      </Card>
     </FormScreen>
   );
 }

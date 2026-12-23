@@ -1,7 +1,9 @@
 import { cn } from "@/utils/cn";
+import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { useTheme } from "@/theme/use-theme";
 import { formatDayMonth } from "@/utils/date";
-import { Pressable, Text, View } from "react-native";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { formatPaise } from "@/features/statements/utils/money";
 import { CATEGORY_ICONS, KIND_ICONS } from "./transaction-icons";
 import { toLocalDate } from "@/features/statements/utils/statement-date";
@@ -39,15 +41,16 @@ export function StatementTransactionRow({
     .join(" · ");
   const amount = `${isCredit ? "+" : ""}${formatPaise(transaction.amountPaise)}`;
   const label = `${transaction.description}, ${detail}, ${amount}`;
-  const rowClassName = cn(
-    "flex-row items-center gap-space-md rounded-xl border border-border bg-card p-card",
-    className,
-  );
-
-  const content = (
-    <>
+  return (
+    <Card
+      accessible
+      accessibilityLabel={label}
+      accessibilityHint={onPress ? CATEGORY_MESSAGES.changeCategory : undefined}
+      onPress={onPress}
+      className={cn("flex-row items-center gap-space-md", className)}
+    >
       <View className="size-11 items-center justify-center rounded-lg border border-border bg-background">
-        <Icon color={colors.accent} size={20} strokeWidth={1.8} />
+        <Icon color={colors.accent} size={ICON_SIZE.lg} strokeWidth={ICON_STROKE.line} />
       </View>
       <View className="flex-1">
         <Text numberOfLines={1} className="type-item text-foreground">
@@ -58,26 +61,6 @@ export function StatementTransactionRow({
       <Text className={cn("type-item", isCredit ? "text-success" : "text-foreground")}>
         {amount}
       </Text>
-    </>
-  );
-
-  if (!onPress) {
-    return (
-      <View accessible accessibilityLabel={label} className={rowClassName}>
-        {content}
-      </View>
-    );
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityHint={CATEGORY_MESSAGES.changeCategory}
-      onPress={onPress}
-      className={cn(rowClassName, "active:opacity-70")}
-    >
-      {content}
-    </Pressable>
+    </Card>
   );
 }

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { ExpenseRow } from "./expense-row";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { FormScreen } from "@/components/ui/form-screen";
@@ -58,7 +59,7 @@ export function PayerPicker({
         </Text>
       </View>
       <SegmentedControl segments={PAYER_MODES} value={mode} onChange={setMode} />
-      <View className="rounded-xl border border-border bg-card px-card">
+      <Card variant="list">
         {members.map((member) =>
           mode === "single" ? (
             <ExpenseRow
@@ -86,7 +87,7 @@ export function PayerPicker({
             </View>
           ),
         )}
-      </View>
+      </Card>
       {mode === "single" ? (
         <Text className="rounded-lg bg-accent/10 p-space-md type-description text-foreground">
           {messages.payerHint}

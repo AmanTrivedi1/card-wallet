@@ -1,5 +1,6 @@
 import { View } from "react-native";
 import { GroupCover } from "./group-cover";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -53,7 +54,7 @@ export function GroupForm({ group }: GroupFormProps) {
       </View>
       <GroupCover type={type} name={name.trim()} />
       {type === "trip" && (
-        <View className="gap-space-sm rounded-xl border border-border bg-card p-card">
+        <Card className="gap-space-sm">
           <FieldLabel label={messages.tripDates} />
           <FormField control={control} name="start" label={messages.start}>
             {(input) => (
@@ -83,7 +84,7 @@ export function GroupForm({ group }: GroupFormProps) {
               disabled={isLocked}
             />
           ) : null}
-        </View>
+        </Card>
       )}
     </FormScreen>
   );

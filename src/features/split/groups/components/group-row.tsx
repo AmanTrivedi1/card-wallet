@@ -1,4 +1,5 @@
 import { router } from "expo-router";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { CompactRow } from "@/features/split/shared/compact-row";
 import type { Group } from "@/features/split/groups/groups.schemas";
@@ -16,7 +17,7 @@ export function GroupRow({ group, balances, hasDivider }: GroupRowProps) {
   const Icon = GROUP_ICONS[group.type];
   return (
     <CompactRow
-      badge={<Icon color={colors.accent} size={18} />}
+      badge={<Icon color={colors.accent} size={ICON_SIZE.md} />}
       title={group.name}
       detail={messages.types[group.type]}
       hasDivider={hasDivider}

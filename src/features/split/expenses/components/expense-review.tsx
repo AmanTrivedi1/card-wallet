@@ -1,6 +1,7 @@
+import { Text } from "react-native";
 import { router } from "expo-router";
-import { Text, View } from "react-native";
 import { ExpenseRow } from "./expense-row";
+import { Card } from "@/components/ui/card";
 import { Check } from "lucide-react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -98,7 +99,7 @@ export function ExpenseReview({
       </Text>
       {draft.note ? <Text className="type-body text-foreground">{draft.note}</Text> : null}
       <FieldLabel label={iou ? messages.lender : messages.payers} />
-      <View className="rounded-xl border border-border bg-card px-card">
+      <Card variant="list">
         {draft.payments.map((payment) => (
           <ExpenseRow
             key={payment.id}
@@ -106,9 +107,9 @@ export function ExpenseReview({
             detail={formatMoney(payment.paise, draft.currency)}
           />
         ))}
-      </View>
+      </Card>
       <FieldLabel label={iou ? messages.borrower : messages.participants} />
-      <View className="rounded-xl border border-border bg-card px-card">
+      <Card variant="list">
         {draft.shares.map((share) => (
           <ExpenseRow
             key={share.id}
@@ -116,7 +117,7 @@ export function ExpenseReview({
             detail={formatMoney(share.paise, draft.currency)}
           />
         ))}
-      </View>
+      </Card>
       <Text className="type-description text-muted-foreground">{messages.disclosure}</Text>
       {!uncertain && (
         <Button variant="link" disabled={saving} title={messages.edit} onPress={onEdit} />

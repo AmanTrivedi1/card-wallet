@@ -2,6 +2,7 @@ import { cn } from "@/utils/cn";
 import type { ReactNode } from "react";
 import { FriendRow } from "./friend-row";
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { FriendInitials } from "./friend-initials";
@@ -25,7 +26,7 @@ export function FriendsList({ empty, balances }: FriendsListProps) {
       {active.length > 0 && (
         <>
           <FieldLabel label={messages.friends} />
-          <View className="overflow-hidden rounded-xl border border-border bg-card px-space-sm">
+          <Card variant="list">
             {active.map((friend, index) => (
               <FriendRow
                 key={friend.id}
@@ -34,13 +35,13 @@ export function FriendsList({ empty, balances }: FriendsListProps) {
                 hasDivider={index > 0}
               />
             ))}
-          </View>
+          </Card>
         </>
       )}
       {blocked.length > 0 && (
         <>
           <FieldLabel label={messages.blocked} />
-          <View className="overflow-hidden rounded-xl border border-border bg-card px-space-sm">
+          <Card variant="list">
             {blocked.map((person, index) => (
               <View
                 key={person.id}
@@ -63,7 +64,7 @@ export function FriendsList({ empty, balances }: FriendsListProps) {
                 />
               </View>
             ))}
-          </View>
+          </Card>
         </>
       )}
     </View>

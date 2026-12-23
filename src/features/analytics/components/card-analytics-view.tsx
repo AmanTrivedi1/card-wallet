@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { Card } from "@/components/ui/card";
 import { useTheme } from "@/theme/use-theme";
 import { PeriodButton } from "./period-button";
 import { Screen } from "@/components/ui/screen";
 import { Pressable, Text, View } from "react-native";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { CategorySpendRow } from "./category-spend-row";
 import { FieldLabel } from "@/components/ui/field-label";
 import { SelectSheet } from "@/components/ui/select-sheet";
@@ -76,13 +78,17 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
         onPress={() => setIsPeriodSheetOpen(true)}
       />
 
-      <View className="mt-space-sm rounded-2xl border border-border bg-card p-space-lg">
+      <Card variant="summary" className="mt-space-sm">
         <View className="flex-row items-center gap-space-md">
           <View className="h-12 w-16 items-center justify-center rounded-lg border border-border bg-background">
             {card.network !== "other" ? (
               <NetworkMark network={card.network} width={34} />
             ) : (
-              <CreditCard color={colors.accent} size={22} strokeWidth={1.8} />
+              <CreditCard
+                color={colors.accent}
+                size={ICON_SIZE.xl}
+                strokeWidth={ICON_STROKE.line}
+              />
             )}
           </View>
           <View className="flex-1">
@@ -100,7 +106,7 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
         <Text className="type-description text-muted-foreground">
           {CARD_ANALYTICS_MESSAGES.transactionCount(analytics.spendingCount)}
         </Text>
-      </View>
+      </Card>
 
       {analytics.byCategory.length > 0 ? (
         <>
@@ -108,7 +114,7 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
             className="mt-space-3xl mb-space-sm"
             label={CARD_ANALYTICS_MESSAGES.byCategory}
           />
-          <View className="gap-space-lg rounded-xl border border-border bg-card p-card">
+          <Card className="gap-space-lg">
             {analytics.byCategory.map((spend) => (
               <CategorySpendRow
                 key={spend.category}
@@ -117,7 +123,7 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
                 maxPaise={maxCategory}
               />
             ))}
-          </View>
+          </Card>
         </>
       ) : (
         <Text className="mt-space-3xl type-caption text-muted-foreground">
@@ -136,7 +142,7 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
               className="flex-row items-center gap-space-2xs active:opacity-70"
             >
               <Text className="type-medium text-accent">{CARD_ANALYTICS_MESSAGES.viewAll}</Text>
-              <ChevronRight color={colors.accent} size={16} strokeWidth={2} />
+              <ChevronRight color={colors.accent} size={ICON_SIZE.sm} />
             </Pressable>
           </View>
           <View className="gap-space-sm pb-space-md">

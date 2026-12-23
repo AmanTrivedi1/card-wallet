@@ -2,6 +2,7 @@ import { cn } from "@/utils/cn";
 import { Check } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text, View } from "react-native";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 
 export type CheckboxProps = {
   checked: boolean;
@@ -42,7 +43,13 @@ export function Checkbox({
           checked ? "border-primary bg-primary" : "border-border-strong bg-card",
         )}
       >
-        {checked ? <Check color={colors.primaryForeground} size={16} strokeWidth={2.6} /> : null}
+        {checked ? (
+          <Check
+            color={colors.primaryForeground}
+            size={ICON_SIZE.sm}
+            strokeWidth={ICON_STROKE.tick}
+          />
+        ) : null}
       </View>
       <View className="flex-1 gap-space-3xs">
         <Text className="type-value-lg text-foreground">{label}</Text>

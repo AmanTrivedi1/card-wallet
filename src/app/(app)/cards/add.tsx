@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Pressable, View } from "react-native";
 import { Notice } from "@/components/ui/notice";
@@ -47,7 +48,7 @@ export default function AddCardScreen() {
                 disabled={cameraDisabled}
                 className={cn(SCAN_BUTTON_CLASS, cameraDisabled && "opacity-60")}
               >
-                <Camera color={colors.foreground} size={22} strokeWidth={2} />
+                <Camera color={colors.foreground} size={ICON_SIZE.xl} />
               </Pressable>
             )}
             {nfc.supported && (
@@ -59,7 +60,7 @@ export default function AddCardScreen() {
                 disabled={nfcDisabled}
                 className={cn(SCAN_BUTTON_CLASS, nfcDisabled && "opacity-60")}
               >
-                <Nfc color={colors.foreground} size={22} strokeWidth={2} />
+                <Nfc color={colors.foreground} size={ICON_SIZE.xl} />
               </Pressable>
             )}
           </View>

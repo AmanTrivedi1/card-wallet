@@ -58,6 +58,18 @@ export const GROUP_MESSAGES = {
     repeat_stopped: "stopped a repeating expense",
     bill_added: "Repeating expense added",
   },
+  /** Used instead of `events` when the name of the expense is known. */
+  namedEvents: {
+    expense_added: (name: string) => `added ${name}`,
+    expense_edited: (name: string) => `edited ${name}`,
+    expense_deleted: (name: string) => `deleted ${name}`,
+    expense_restored: (name: string) => `restored ${name}`,
+    refund_added: (name: string) => `recorded a refund for ${name}`,
+    comment_added: (name: string) => `commented on ${name}`,
+    repeat_set: (name: string) => `set ${name} to repeat`,
+    repeat_stopped: (name: string) => `stopped repeating ${name}`,
+    bill_added: (name: string) => `${name} repeated`,
+  },
   rejections: {
     changed: "This group changed. Check the latest balances and try again.",
     invalid: "The last member can’t leave. Delete the group instead.",

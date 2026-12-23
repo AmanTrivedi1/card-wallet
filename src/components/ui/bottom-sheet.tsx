@@ -24,7 +24,7 @@ export function BottomSheet({ isOpen, onClose, children }: BottomSheetProps) {
           accessibilityLabel="Close"
           accessibilityRole="button"
           onPress={onClose}
-          className="absolute inset-0 bg-black/60"
+          className="absolute inset-0 bg-scrim/60"
         />
         <View
           className="rounded-t-3xl border border-b-0 border-border-strong bg-card px-screen pt-space-sm"

@@ -42,6 +42,13 @@
   --color-raised: var(--raised);
   --color-track: var(--track);
   --color-track-strong: var(--track-strong);
+  --color-on-artwork: var(--on-artwork);
+  --color-scrim: var(--scrim);
+  --color-tint-orange: var(--tint-orange);
+  --color-tint-purple: var(--tint-purple);
+  --color-tint-pink: var(--tint-pink);
+  --color-tint-rose: var(--tint-rose);
+  --color-tint-blue: var(--tint-blue);
   --color-card-gold: var(--card-gold);
   --color-card-jade: var(--card-jade);
   --color-card-graphite: var(--card-graphite);

@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { ICON_SIZE } from "@/theme/icons";
 import { Ban } from "lucide-react-native";
+import { useTheme } from "@/theme/use-theme";
 import type { FriendView } from "./friend-loader";
 import { Pressable, Text, View } from "react-native";
 import { BlockFriendSheet } from "./block-friend-sheet";
@@ -23,6 +25,7 @@ import { useBalances, useFriendHistory } from "@/features/split/balances/hooks/u
 
 export type FriendLedgerProps = { friend: FriendView };
 export function FriendLedger({ friend }: FriendLedgerProps) {
+  const { colors } = useTheme();
   const user = useSplitUser();
   const rows = useBalances().data?.friends.get(friend.id);
   const query = useFriendHistory(friend.id);
@@ -45,12 +48,15 @@ export function FriendLedger({ friend }: FriendLedgerProps) {
               className="size-touch items-center justify-center active:opacity-70"
               onPress={() => setIsBlocking(true)}
             >
-              <Ban color="white" size={23} />
+              <Ban color={colors.onArtwork} size={ICON_SIZE.xxl} />
             </Pressable>
           )
         }
       >
-        <Text numberOfLines={1} className="min-h-10 max-w-1/2 py-space-xs type-strong text-white">
+        <Text
+          numberOfLines={1}
+          className="min-h-10 max-w-1/2 py-space-xs type-strong text-on-artwork"
+        >
           {rows ? sharedGroupsLabel(rows) : INVITE_MESSAGES.friends}
         </Text>
       </LedgerCover>

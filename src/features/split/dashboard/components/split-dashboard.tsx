@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { router } from "expo-router";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Pressable, View } from "react-native";
 import { Button } from "@/components/ui/button";
@@ -85,7 +86,7 @@ export function SplitDashboard() {
                 className="size-touch items-center justify-center rounded-full border border-border-strong bg-card active:opacity-70"
                 onPress={() => router.navigate("/split/search")}
               >
-                <Search color={colors.accent} size={22} />
+                <Search color={colors.accent} size={ICON_SIZE.xl} />
               </Pressable>
               <Pressable
                 accessibilityRole="button"
@@ -93,7 +94,7 @@ export function SplitDashboard() {
                 className="size-touch items-center justify-center rounded-full border border-border-strong bg-card active:opacity-70"
                 onPress={() => setInviteOpen(true)}
               >
-                <Link2 color={colors.accent} size={24} />
+                <Link2 color={colors.accent} size={ICON_SIZE.xxl} />
               </Pressable>
               <Pressable
                 accessibilityRole="button"
@@ -101,7 +102,7 @@ export function SplitDashboard() {
                 className="size-touch items-center justify-center rounded-full bg-primary active:opacity-70"
                 onPress={() => router.navigate("/split/expenses/choose")}
               >
-                <Plus color={colors.primaryForeground} size={24} />
+                <Plus color={colors.primaryForeground} size={ICON_SIZE.xxl} />
               </Pressable>
             </View>
           }

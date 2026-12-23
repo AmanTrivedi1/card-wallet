@@ -5,6 +5,7 @@ import { Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
 import { BottomSheet } from "./bottom-sheet";
 import type { LucideIcon } from "lucide-react-native";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 
 export type ConfirmSheetProps = {
   isOpen: boolean;
@@ -36,7 +37,7 @@ export function ConfirmSheet({
     <BottomSheet isOpen={isOpen} onClose={onClose}>
       <View className="items-center">
         <View className="size-18 items-center justify-center rounded-full border border-destructive/40 bg-destructive/10">
-          <Icon color={colors.destructive} size={26} strokeWidth={1.8} />
+          <Icon color={colors.destructive} size={ICON_SIZE.badge} strokeWidth={ICON_STROKE.line} />
         </View>
         <Text
           accessibilityRole="header"

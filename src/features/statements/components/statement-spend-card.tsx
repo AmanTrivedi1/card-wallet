@@ -1,5 +1,5 @@
-import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { FieldLabel } from "@/components/ui/field-label";
 import { formatPaise } from "@/features/statements/utils/money";
 import type { StatementSpend } from "@/features/statements/utils/statement-spend";
@@ -12,7 +12,7 @@ export type StatementSpendCardProps = {
 
 export function StatementSpendCard({ spend, className }: StatementSpendCardProps) {
   return (
-    <View className={cn("rounded-xl border border-border bg-card p-space-lg", className)}>
+    <Card variant="summary" className={className}>
       <FieldLabel label={STATEMENT_REVIEW_MESSAGES.netSpend} />
       <Text className="mt-space-xs type-amount text-foreground">
         {formatPaise(spend.netSpendPaise)}
@@ -34,6 +34,6 @@ export function StatementSpendCard({ spend, className }: StatementSpendCardProps
       <Text className="mt-space-md border-t border-border pt-space-sm type-caption text-muted-foreground">
         {STATEMENT_REVIEW_MESSAGES.paymentsExcluded}
       </Text>
-    </View>
+    </Card>
   );
 }

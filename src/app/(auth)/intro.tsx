@@ -2,6 +2,7 @@ import { router } from "expo-router";
 import { Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { CreditCard, ShieldCheck } from "lucide-react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { INTRO_MESSAGES } from "@/features/auth/auth.messages";
@@ -15,7 +16,11 @@ export default function IntroScreen() {
         <View className="absolute size-54 rounded-full border border-border" />
 
         <View className="size-24 items-center justify-center rounded-3xl border border-border-strong bg-card shadow-card">
-          <CreditCard color={colors.accent} size={34} strokeWidth={1.8} />
+          <CreditCard
+            color={colors.accent}
+            size={ICON_SIZE.status}
+            strokeWidth={ICON_STROKE.line}
+          />
         </View>
         <Text accessibilityRole="header" className="mt-space-2xl type-hero text-foreground">
           {INTRO_MESSAGES.appName}
@@ -31,7 +36,7 @@ export default function IntroScreen() {
       <View className="gap-space-md pb-space-md">
         <Button title={INTRO_MESSAGES.getStarted} onPress={() => router.navigate("/welcome")} />
         <View className="flex-row items-center justify-center gap-space-xs">
-          <ShieldCheck color={colors.success} size={14} strokeWidth={2} />
+          <ShieldCheck color={colors.success} size={ICON_SIZE.xs} />
           <Text className="type-caption text-muted-foreground">{INTRO_MESSAGES.securityNote}</Text>
         </View>
       </View>

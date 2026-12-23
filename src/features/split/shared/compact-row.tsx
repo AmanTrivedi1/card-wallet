@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { ChevronRight } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
@@ -42,7 +43,7 @@ export function CompactRow({
         ) : null}
       </View>
       <View className="max-w-[42%] items-end">{children}</View>
-      <ChevronRight color={colors.mutedForeground} size={18} />
+      <ChevronRight color={colors.mutedForeground} size={ICON_SIZE.md} />
     </Pressable>
   );
 }

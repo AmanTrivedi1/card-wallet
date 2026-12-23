@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Input } from "@/components/ui/input";
 import { formatDayMonth } from "@/utils/date";
@@ -66,7 +67,7 @@ export function TripDateField({ input, label, minimum, maximum, disabled }: Trip
         onPress={open}
         className="min-h-input flex-row items-center gap-space-sm rounded-md border border-border bg-card px-space-md py-space-sm active:opacity-70"
       >
-        <CalendarDays color={colors.accent} size={20} />
+        <CalendarDays color={colors.accent} size={ICON_SIZE.lg} />
         <Text className="flex-1 type-value text-foreground">{display}</Text>
       </Pressable>
       {draft && Platform.OS === "android" && (

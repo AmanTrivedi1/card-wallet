@@ -1,3 +1,4 @@
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text, View } from "react-native";
 import { ChevronRight, Circle, CircleCheck, type LucideIcon } from "lucide-react-native";
@@ -22,7 +23,7 @@ export function ExpenseRow({ title, detail, icon: Icon, selected, onPress }: Exp
     >
       <View className="size-10 items-center justify-center rounded-lg bg-secondary">
         {Icon ? (
-          <Icon size={20} color={colors.accent} />
+          <Icon size={ICON_SIZE.lg} color={colors.accent} />
         ) : (
           <Text className="type-strong text-accent">{title.slice(0, 1).toUpperCase()}</Text>
         )}
@@ -31,7 +32,9 @@ export function ExpenseRow({ title, detail, icon: Icon, selected, onPress }: Exp
         <Text className="type-row-title text-foreground">{title}</Text>
         {detail ? <Text className="type-description text-muted-foreground">{detail}</Text> : null}
       </View>
-      {onPress && <Indicator color={selected ? colors.accent : colors.foreground} size={20} />}
+      {onPress && (
+        <Indicator color={selected ? colors.accent : colors.foreground} size={ICON_SIZE.lg} />
+      )}
     </Pressable>
   );
 }

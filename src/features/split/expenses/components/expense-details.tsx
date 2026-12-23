@@ -1,6 +1,7 @@
+import { Text } from "react-native";
 import { router } from "expo-router";
-import { Text, View } from "react-native";
 import { ExpenseRow } from "./expense-row";
+import { Card } from "@/components/ui/card";
 import { ExpenseLinks } from "./expense-links";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -78,16 +79,16 @@ export function ExpenseDetails(props: ExpenseDetailsProps) {
       </Text>
       {entry.note ? <Text className="type-body text-foreground">{entry.note}</Text> : null}
       {repeat && (
-        <View className="rounded-xl border border-border bg-card px-card">
+        <Card variant="list">
           <ExpenseRow
             icon={Repeat}
             title={RECURRING_MESSAGES.frequencies[repeat.frequency]}
             detail={RECURRING_MESSAGES.nextOn(formatBillDate(repeat.next_on))}
           />
-        </View>
+        </Card>
       )}
       <FieldLabel label={LABELS[entry.type].payers} />
-      <View className="rounded-xl border border-border bg-card px-card">
+      <Card variant="list">
         {payments.map((item) => (
           <ExpenseRow
             key={item.id}
@@ -95,9 +96,9 @@ export function ExpenseDetails(props: ExpenseDetailsProps) {
             detail={formatMoney(item.amount_minor, entry.currency)}
           />
         ))}
-      </View>
+      </Card>
       <FieldLabel label={LABELS[entry.type].shares} />
-      <View className="rounded-xl border border-border bg-card px-card">
+      <Card variant="list">
         {shares.map((item) => (
           <ExpenseRow
             key={item.id}
@@ -105,11 +106,11 @@ export function ExpenseDetails(props: ExpenseDetailsProps) {
             detail={formatMoney(item.amount_minor, entry.currency)}
           />
         ))}
-      </View>
+      </Card>
       {actions.refunds.length > 0 && (
         <>
           <FieldLabel label={messages.refunds} />
-          <View className="rounded-xl border border-border bg-card px-card">
+          <Card variant="list">
             {actions.refunds.map((refund) => (
               <ExpenseRow
                 key={refund.id}
@@ -124,7 +125,7 @@ export function ExpenseDetails(props: ExpenseDetailsProps) {
                 }
               />
             ))}
-          </View>
+          </Card>
         </>
       )}
       <ExpenseLinks entry={entry} canRefund={actions.canRefund} />

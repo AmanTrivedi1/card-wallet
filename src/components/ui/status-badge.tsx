@@ -2,6 +2,7 @@ import { Text, View } from "react-native";
 import { AccentText } from "./accent-text";
 import { useTheme } from "@/theme/use-theme";
 import type { LucideIcon } from "lucide-react-native";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 
 export type StatusBadgeProps = {
   icon: LucideIcon;
@@ -16,7 +17,7 @@ export function StatusBadge({ icon: Icon, title, accent, message }: StatusBadgeP
   return (
     <View className="items-center gap-space-sm py-space-md">
       <View className="size-20 items-center justify-center rounded-full border border-accent bg-accent/10">
-        <Icon color={colors.accent} size={34} strokeWidth={1.8} />
+        <Icon color={colors.accent} size={ICON_SIZE.status} strokeWidth={ICON_STROKE.line} />
       </View>
       {title ? (
         <Text accessibilityRole="header" className="text-center type-title-lg text-foreground">

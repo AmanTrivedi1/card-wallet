@@ -1,4 +1,5 @@
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { FieldLabel } from "@/components/ui/field-label";
 import { formatMoney } from "@/features/split/shared/money";
 import type { Currency } from "@/features/split/shared/currencies";
@@ -15,7 +16,7 @@ export function PaymentList({ title, debts, names, currency }: PaymentListProps)
   return (
     <View className="gap-space-xs">
       <FieldLabel label={title} hint={String(debts.length)} />
-      <View className="gap-space-md rounded-xl border border-border bg-card p-card">
+      <Card className="gap-space-md">
         {!debts.length && (
           <Text className="type-description text-muted-foreground">{messages.noPayments}</Text>
         )}
@@ -30,7 +31,7 @@ export function PaymentList({ title, debts, names, currency }: PaymentListProps)
             <Text className="type-strong text-foreground">{formatMoney(amount, currency)}</Text>
           </View>
         ))}
-      </View>
+      </Card>
     </View>
   );
 }

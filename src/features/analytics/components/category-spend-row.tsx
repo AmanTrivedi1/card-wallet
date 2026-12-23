@@ -1,6 +1,7 @@
 import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { formatPaise } from "@/features/statements/utils/money";
 import type { AppCategory } from "@/features/statements/statements.types";
 import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
@@ -29,7 +30,7 @@ export function CategorySpendRow({ category, paise, maxPaise, className }: Categ
       className={cn("flex-row items-center gap-space-md", className)}
     >
       <View className="size-11 items-center justify-center rounded-lg border border-border bg-background">
-        <Icon color={colors.accent} size={20} strokeWidth={1.8} />
+        <Icon color={colors.accent} size={ICON_SIZE.lg} strokeWidth={ICON_STROKE.line} />
       </View>
       <View className="flex-1 gap-space-xs">
         <View className="flex-row justify-between gap-space-sm">

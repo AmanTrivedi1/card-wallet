@@ -1,4 +1,5 @@
-import { Text, View } from "react-native";
+import { Text } from "react-native";
+import { Card } from "@/components/ui/card";
 import { SpendTrendBars } from "./spend-trend-bars";
 import { FieldLabel } from "@/components/ui/field-label";
 import { formatMoney } from "@/features/split/shared/money";
@@ -11,7 +12,7 @@ export type SplitTrendProps = { spending: SplitSpendingState };
 export function SplitTrend({ spending }: SplitTrendProps) {
   const { currency, month, changeFromLastMonth, totals, trend } = spending;
   return (
-    <View className="mt-space-md rounded-2xl border border-border bg-card p-space-lg">
+    <Card variant="summary" className="mt-space-md">
       <FieldLabel label={messages.yourShare} hint={month ? formatMonth(month) : messages.allTime} />
       <Text className="mt-space-xs type-amount text-foreground">
         {formatMoney(totals.share, currency)}
@@ -31,6 +32,6 @@ export function SplitTrend({ spending }: SplitTrendProps) {
         formatAmount={(amount) => formatMoney(amount, currency)}
         onSelect={spending.selectMonth}
       />
-    </View>
+    </Card>
   );
 }

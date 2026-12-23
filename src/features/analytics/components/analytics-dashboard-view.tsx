@@ -9,6 +9,7 @@ import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { Plus, Upload } from "lucide-react-native";
 import { SharedSpending } from "./shared-spending";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SelectSheet } from "@/components/ui/select-sheet";
 import { AnalyticsLoadState } from "./analytics-load-state";
@@ -65,7 +66,7 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
             onPress={dashboard.openImport}
             className="size-touch items-center justify-center rounded-full border border-border bg-card active:opacity-70"
           >
-            <Plus color={colors.foreground} size={22} strokeWidth={1.8} />
+            <Plus color={colors.foreground} size={ICON_SIZE.xl} strokeWidth={ICON_STROKE.line} />
           </Pressable>
         ) : null
       }

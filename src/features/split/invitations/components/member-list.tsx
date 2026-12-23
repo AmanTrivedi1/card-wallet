@@ -1,6 +1,8 @@
+import { ICON_SIZE } from "@/theme/icons";
+import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { useTheme } from "@/theme/use-theme";
 import { ChevronRight } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { LoadingState } from "@/components/ui/loading-state";
@@ -25,12 +27,11 @@ export function MemberList({ groupId, onSelect }: MemberListProps) {
         />
       )}
       {query.data?.map((member) => (
-        <Pressable
+        <Card
           key={member.user_id}
-          accessibilityRole={member.user_id === user?.id ? "text" : "button"}
-          disabled={member.user_id === user?.id}
-          className="flex-row items-center gap-space-sm rounded-xl border border-border bg-card p-card active:opacity-70"
-          onPress={() => onSelect(member.user_id)}
+          accessible
+          className="flex-row items-center gap-space-sm"
+          onPress={member.user_id === user?.id ? undefined : () => onSelect(member.user_id)}
         >
           <View className="size-10 items-center justify-center rounded-full bg-accent/10">
             <Text className="type-strong text-accent">
@@ -40,8 +41,10 @@ export function MemberList({ groupId, onSelect }: MemberListProps) {
           <Text className="flex-1 type-row-title text-foreground">
             {member.user_id === user?.id ? messages.you : member.display_alias}
           </Text>
-          {member.user_id !== user?.id && <ChevronRight color={colors.mutedForeground} size={18} />}
-        </Pressable>
+          {member.user_id !== user?.id && (
+            <ChevronRight color={colors.mutedForeground} size={ICON_SIZE.md} />
+          )}
+        </Card>
       ))}
     </View>
   );

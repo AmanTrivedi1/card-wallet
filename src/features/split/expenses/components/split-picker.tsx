@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { ExpenseRow } from "./expense-row";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { FormScreen } from "@/components/ui/form-screen";
@@ -100,7 +101,7 @@ export function SplitPicker({
         }}
       />
       <Text className="type-description text-muted-foreground">{messages.hints[method]}</Text>
-      <View className="rounded-xl border border-border bg-card px-card">
+      <Card variant="list">
         {members.map((member, index) => {
           const share = result.shares?.[index];
           const amount = share ? formatMoney(share.paise, currency) : "";
@@ -134,7 +135,7 @@ export function SplitPicker({
             </View>
           );
         })}
-      </View>
+      </Card>
       {result.shares && (
         <Text
           accessibilityLiveRegion="polite"

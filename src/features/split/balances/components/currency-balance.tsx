@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { OtherCurrency } from "./other-currency";
 import { FieldLabel } from "@/components/ui/field-label";
 import { formatMoney } from "@/features/split/shared/money";
@@ -20,7 +21,7 @@ export function CurrencyBalance({ total, others, isFriend, action }: CurrencyBal
   const direction = net > 0 ? messages.receive : messages.owe;
   const status = net ? direction : receive ? messages.even : messages.settled;
   return (
-    <View className="gap-space-xs rounded-xl border border-border bg-card p-card">
+    <Card className="gap-space-xs">
       <View className="flex-row flex-wrap items-center justify-between">
         <FieldLabel label={messages.net} hint={currency} />
         {action}
@@ -61,6 +62,6 @@ export function CurrencyBalance({ total, others, isFriend, action }: CurrencyBal
           ))}
         </View>
       )}
-    </View>
+    </Card>
   );
 }

@@ -1,5 +1,6 @@
 import { router } from "expo-router";
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { PrivacyLine } from "./privacy-line";
 import { Button } from "@/components/ui/button";
 import { ShieldCheck } from "lucide-react-native";
@@ -42,15 +43,15 @@ export function PurchaseDetails({ purchase }: PurchaseDetailsProps) {
       }}
     >
       <ScreenHeader back="/split" title={messages.card} accent={messages.purchase} />
-      <View className="rounded-xl border border-border bg-card p-card">
+      <Card>
         <FieldLabel label={purchase.name} />
         <Text className="mt-space-2xs type-amount text-foreground">{amount}</Text>
         {card && (
           <Text className="type-description text-muted-foreground">{getCardLabel(card)}</Text>
         )}
-      </View>
+      </Card>
       <FieldLabel label={messages.shareTitle} />
-      <View className="rounded-xl border border-border bg-card px-card">
+      <Card variant="list">
         {sharedDetails.map(({ label, value }) => (
           <View
             key={label}
@@ -61,7 +62,7 @@ export function PurchaseDetails({ purchase }: PurchaseDetailsProps) {
             <Text className="flex-1 text-right type-body text-foreground">{value}</Text>
           </View>
         ))}
-      </View>
+      </Card>
       <Text className="type-description text-muted-foreground">{messages.editHint}</Text>
       <PrivacyLine icon={ShieldCheck} message={messages.privacy} />
       <Button variant="link" title={messages.keepPrivate} onPress={() => router.back()} />

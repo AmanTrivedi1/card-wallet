@@ -1,6 +1,7 @@
 import { View } from "react-native";
 import { router } from "expo-router";
 import { ExpenseRow } from "./expense-row";
+import { Card } from "@/components/ui/card";
 import { retryPage } from "@/lib/query-client";
 import { Button } from "@/components/ui/button";
 import type { SavedExpenseView } from "./saved-expense";
@@ -28,18 +29,18 @@ export function ExpenseHistory({ entry, userId }: ExpenseHistoryProps) {
       action={{ title: messages.viewCurrent, onPress: () => router.back() }}
     >
       <ScreenHeader back="/split" title={messages.historyTitle} accent={messages.historyAccent} />
-      <View className="rounded-xl border border-border bg-card px-card">
+      <Card variant="list">
         <ExpenseRow
           icon={CATEGORIES.find((item) => item.key === entry.category)?.icon}
           title={entryTitle(entry.type, entry.title)}
           detail={entry.occurred_on + " · " + formatMoney(entry.total_minor, entry.currency)}
         />
-      </View>
+      </Card>
       {query.isPending && <LoadingState />}
       {days.map((day) => (
         <View key={day.key} className="gap-space-sm">
           <FieldLabel label={day.label} />
-          <View className="rounded-xl border border-border bg-card px-card">
+          <Card variant="list">
             {day.items.map((event, index) => (
               <ExpenseHistoryRow
                 key={event.id}
@@ -48,7 +49,7 @@ export function ExpenseHistory({ entry, userId }: ExpenseHistoryProps) {
                 hasDivider={index > 0}
               />
             ))}
-          </View>
+          </Card>
         </View>
       ))}
       {query.isError && (

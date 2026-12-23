@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Input } from "@/components/ui/input";
 import { usePreventRemove } from "expo-router";
@@ -72,9 +73,12 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
         className="min-h-touch flex-row items-center gap-space-sm rounded-md border border-border bg-card px-space-md py-space-xs active:opacity-70"
         onPress={() => setIsFiltering(true)}
       >
-        <SlidersHorizontal color={summary ? colors.accent : colors.mutedForeground} size={20} />
+        <SlidersHorizontal
+          color={summary ? colors.accent : colors.mutedForeground}
+          size={ICON_SIZE.lg}
+        />
         <Text className="flex-1 type-value text-foreground">{summary ?? messages.allExpenses}</Text>
-        <ChevronRight color={colors.mutedForeground} size={18} />
+        <ChevronRight color={colors.mutedForeground} size={ICON_SIZE.md} />
       </Pressable>
       {summary && (latest || !query.isSuccess) && (
         <Button title={messages.clear} variant="link" onPress={() => setFilters(NO_FILTERS)} />

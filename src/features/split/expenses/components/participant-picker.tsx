@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { View } from "react-native";
 import { ExpenseRow } from "./expense-row";
+import { Card } from "@/components/ui/card";
 import { Notice } from "@/components/ui/notice";
 import { FormScreen } from "@/components/ui/form-screen";
 import { ScreenHeader } from "@/components/ui/screen-header";
@@ -28,7 +28,7 @@ export function ParticipantPicker({ members, selected, onApply }: ParticipantPic
       action={{ title: messages.usePeople, disabled: !ids.length, onPress: () => onApply(ids) }}
     >
       <ScreenHeader back="/split" title={messages.split} accent={messages.with} />
-      <View className="rounded-xl border border-border bg-card px-card">
+      <Card variant="list">
         {members.map((member) => (
           <ExpenseRow
             key={member.id}
@@ -37,7 +37,7 @@ export function ParticipantPicker({ members, selected, onApply }: ParticipantPic
             onPress={() => toggle(member.id)}
           />
         ))}
-      </View>
+      </Card>
       {!ids.length && <Notice message={messages.invalidParticipants} />}
     </FormScreen>
   );

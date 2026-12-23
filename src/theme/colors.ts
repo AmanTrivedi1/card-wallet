@@ -40,6 +40,19 @@ const bases = {
   },
 };
 
+/** The same in both modes. */
+const FIXED_COLORS = {
+  // Group covers, sheet backdrops and other artwork stay dark in light mode too.
+  onArtwork: "#ffffff",
+  scrim: "#000000",
+  // Circles behind expense category icons. Use them at 15% opacity.
+  tintOrange: "#ff8904",
+  tintPurple: "#c27aff",
+  tintPink: "#fb64b6",
+  tintRose: "#ff637e",
+  tintBlue: "#51a2ff",
+};
+
 export const ACCENT_COLORS = {
   dark: {
     lime: "#c6f36a",
@@ -86,6 +99,7 @@ export function getColors({ mode, accent, customColor }: ThemePreference) {
   const primaryForeground = customColor ? readableText(highlight) : base.primaryForeground;
   return {
     ...base,
+    ...FIXED_COLORS,
     cardForeground: base.foreground,
     popoverForeground: base.foreground,
     muted: base.popover,

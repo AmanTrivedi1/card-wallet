@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { Text, View } from "react-native";
 import { ExpenseRow } from "./expense-row";
+import { Card } from "@/components/ui/card";
 import { AmountField } from "./amount-field";
 import { PayerPicker } from "./payer-picker";
 import { SplitPicker } from "./split-picker";
@@ -151,7 +152,7 @@ export function ExpenseForm(props: ExpenseFormProps) {
       </FormField>
       <FieldLabel label={draft.type === "iou" ? messages.lender : messages.participants} />
       {draft.type === "purchase" && draft.requiresReview && <Notice message={messages.staleRule} />}
-      <View className="rounded-xl border border-border bg-card px-card">
+      <Card variant="list">
         {draft.type === "iou" ? (
           members.map((member) => (
             <ExpenseRow
@@ -194,7 +195,7 @@ export function ExpenseForm(props: ExpenseFormProps) {
           icon={categoryIcon}
           onPress={() => draft.open("category")}
         />
-      </View>
+      </Card>
       <FormField control={control} name="date" label={messages.date}>
         {(input) => <TripDateField input={input} label={messages.date} disabled={isSubmitting} />}
       </FormField>

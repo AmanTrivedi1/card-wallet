@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { Text, View } from "react-native";
 import { Copy } from "lucide-react-native";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FormScreen } from "@/components/ui/form-screen";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -31,7 +32,7 @@ export function PurchaseShared({ shared }: PurchaseSharedProps) {
     >
       <ScreenHeader back="/split" title={messages.already} accent={messages.shared} />
       <StatusBadge icon={Copy} message={shared.can_open ? messages.linked : messages.left} />
-      <View className="flex-row items-center gap-space-md rounded-xl border border-border bg-card p-card">
+      <Card className="flex-row items-center gap-space-md">
         <View className="flex-1">
           <Text className="type-row-title text-foreground">{shared.title}</Text>
           {shared.group_name && (
@@ -44,7 +45,7 @@ export function PurchaseShared({ shared }: PurchaseSharedProps) {
             {formatMoney(shared.share_minor, shared.currency)}
           </Text>
         </View>
-      </View>
+      </Card>
       <Button variant="link" title={messages.back} onPress={() => router.back()} />
     </FormScreen>
   );

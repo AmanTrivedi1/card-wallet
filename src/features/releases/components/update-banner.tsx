@@ -1,4 +1,5 @@
 import { Link } from "expo-router";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text, View } from "react-native";
 import { ChevronRight, Download } from "lucide-react-native";
@@ -16,14 +17,14 @@ export function UpdateBanner() {
         accessibilityRole="link"
         className="mt-space-md flex-row items-center gap-space-md rounded-xl border border-accent/20 bg-accent/10 p-space-md active:opacity-70"
       >
-        <Download size={24} color={colors.accent} />
+        <Download size={ICON_SIZE.xxl} color={colors.accent} />
         <View className="min-w-0 flex-1 gap-space-2xs">
           <Text className="type-item text-foreground">
             {RELEASE_MESSAGES.ready(release.versionLabel)}
           </Text>
           <Text className="type-caption text-muted-foreground">{RELEASE_MESSAGES.seeChanges}</Text>
         </View>
-        <ChevronRight size={20} color={colors.mutedForeground} />
+        <ChevronRight size={ICON_SIZE.lg} color={colors.mutedForeground} />
       </Pressable>
     </Link>
   );

@@ -1,4 +1,5 @@
 import { Tabs } from "expo-router/js-tabs";
+import { ICON_STROKE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { TabBar } from "@/components/ui/tab-bar";
 import { TAB_LABELS } from "@/lib/navigation.messages";
@@ -22,7 +23,7 @@ export default function TabsLayout() {
         options={{
           title: TAB_LABELS.cards,
           tabBarIcon: ({ color, size }) => (
-            <CreditCard color={color} size={size} strokeWidth={1.8} />
+            <CreditCard color={color} size={size} strokeWidth={ICON_STROKE.line} />
           ),
         }}
       />
@@ -31,7 +32,7 @@ export default function TabsLayout() {
         options={{
           title: TAB_LABELS.bills,
           tabBarIcon: ({ color, size }) => (
-            <CalendarDays color={color} size={size} strokeWidth={1.8} />
+            <CalendarDays color={color} size={size} strokeWidth={ICON_STROKE.line} />
           ),
         }}
       />
@@ -40,7 +41,7 @@ export default function TabsLayout() {
         options={{
           title: TAB_LABELS.split,
           tabBarIcon: ({ color, size }) => (
-            <UsersRound color={color} size={size} strokeWidth={1.8} />
+            <UsersRound color={color} size={size} strokeWidth={ICON_STROKE.line} />
           ),
         }}
       />
@@ -49,7 +50,7 @@ export default function TabsLayout() {
         options={{
           title: TAB_LABELS.analytics,
           tabBarIcon: ({ color, size }) => (
-            <ChartNoAxesColumn color={color} size={size} strokeWidth={1.8} />
+            <ChartNoAxesColumn color={color} size={size} strokeWidth={ICON_STROKE.line} />
           ),
         }}
       />
@@ -58,7 +59,7 @@ export default function TabsLayout() {
         options={{
           title: TAB_LABELS.profile,
           tabBarIcon: ({ color, size }) => (
-            <UserRound color={color} size={size} strokeWidth={1.8} />
+            <UserRound color={color} size={size} strokeWidth={ICON_STROKE.line} />
           ),
         }}
       />

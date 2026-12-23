@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { ChevronRight } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
@@ -40,7 +41,7 @@ export function BreakdownRow({
       </View>
       {percent ? <Text className="type-description text-muted-foreground">{percent}</Text> : null}
       <Text className="min-w-24 text-right type-row-title text-foreground">{amount}</Text>
-      {onPress ? <ChevronRight color={colors.mutedForeground} size={18} strokeWidth={2} /> : null}
+      {onPress ? <ChevronRight color={colors.mutedForeground} size={ICON_SIZE.md} /> : null}
     </>
   );
   const accessibilityLabel = [label, detail, percent, amount].filter(Boolean).join(", ");

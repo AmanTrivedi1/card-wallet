@@ -1,6 +1,6 @@
-import { View } from "react-native";
 import { router } from "expo-router";
 import { ExpenseRow } from "./expense-row";
+import { Card } from "@/components/ui/card";
 import type { Expense } from "@/features/split/expenses/expenses.schemas";
 import { History, MessageCircle, ReceiptText, Undo2 } from "lucide-react-native";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
@@ -10,7 +10,7 @@ export function ExpenseLinks({ entry, canRefund }: ExpenseLinksProps) {
   const params = { expenseId: entry.id };
   const originalId = entry.original_expense_id;
   return (
-    <View className="rounded-xl border border-border bg-card px-card">
+    <Card variant="list">
       {originalId && (
         <ExpenseRow
           icon={ReceiptText}
@@ -46,6 +46,6 @@ export function ExpenseLinks({ entry, canRefund }: ExpenseLinksProps) {
         title={messages.editHistory}
         onPress={() => router.navigate({ pathname: "/split/expenses/history/[expenseId]", params })}
       />
-    </View>
+    </Card>
   );
 }

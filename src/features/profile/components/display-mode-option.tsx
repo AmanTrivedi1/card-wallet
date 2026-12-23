@@ -3,6 +3,7 @@ import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text } from "react-native";
 import { Moon, Sun } from "lucide-react-native";
 import type { ThemeMode } from "@/theme/theme.types";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { PROFILE_MESSAGES as messages } from "@/features/profile/profile.messages";
 
 type DisplayModeOptionProps = {
@@ -27,7 +28,11 @@ export function DisplayModeOption({ mode, selected, disabled, onSelect }: Displa
         selected ? "border-accent bg-accent/10" : "border-border bg-muted",
       )}
     >
-      <Icon color={selected ? colors.accent : colors.foreground} size={26} strokeWidth={1.8} />
+      <Icon
+        color={selected ? colors.accent : colors.foreground}
+        size={ICON_SIZE.badge}
+        strokeWidth={ICON_STROKE.line}
+      />
       <Text className="type-row-title text-foreground">{messages.modes[mode]}</Text>
     </Pressable>
   );

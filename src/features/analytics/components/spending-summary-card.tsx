@@ -1,5 +1,5 @@
-import { cn } from "@/utils/cn";
-import { Text, View } from "react-native";
+import { Text } from "react-native";
+import { Card } from "@/components/ui/card";
 import { SpendTrendBars } from "./spend-trend-bars";
 import { FieldLabel } from "@/components/ui/field-label";
 import { formatMonth } from "@/features/analytics/utils/months";
@@ -22,7 +22,7 @@ export function SpendingSummaryCard({
   const { changePercent } = summary;
 
   return (
-    <View className={cn("rounded-2xl border border-border bg-card p-space-lg", className)}>
+    <Card variant="summary" className={className}>
       <FieldLabel label={ANALYTICS_MESSAGES.allCards} />
       <Text className="mt-space-xs type-amount text-foreground">
         {formatPaise(summary.totalPaise)}
@@ -42,6 +42,6 @@ export function SpendingSummaryCard({
         formatAmount={formatPaise}
         onSelect={onSelectMonth}
       />
-    </View>
+    </Card>
   );
 }

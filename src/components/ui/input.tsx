@@ -2,6 +2,7 @@ import { cn } from "@/utils/cn";
 import { useTheme } from "@/theme/use-theme";
 import { Eye, EyeOff } from "lucide-react-native";
 import { useState, type ComponentProps } from "react";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { Pressable, TextInput, View } from "react-native";
 
 type TextInputProps = ComponentProps<typeof TextInput>;
@@ -69,7 +70,11 @@ export function Input({ type = "text", className, ...props }: InputProps) {
         onPress={() => setIsPasswordVisible((current) => !current)}
         className="absolute top-0.5 right-0.5 size-touch items-center justify-center active:opacity-70"
       >
-        <ToggleIcon color={colors.mutedForeground} size={20} strokeWidth={1.8} />
+        <ToggleIcon
+          color={colors.mutedForeground}
+          size={ICON_SIZE.lg}
+          strokeWidth={ICON_STROKE.line}
+        />
       </Pressable>
     </View>
   );

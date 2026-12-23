@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { copySensitiveText } from "@/lib/clipboard";
@@ -23,7 +24,7 @@ export function RecoveryKeyCard({ recoveryKey }: RecoveryKeyCardProps) {
   const rows = [groups.slice(0, 4).join("  "), groups.slice(4).join("  ")];
 
   return (
-    <View className="gap-space-md rounded-xl border border-border bg-card p-space-lg">
+    <Card variant="summary" className="gap-space-md">
       <Text className="type-label text-muted-foreground">Recovery key</Text>
       <View accessible accessibilityLabel={`Recovery key ${recoveryKey}`} className="gap-space-2xs">
         {rows.map((row) => (
@@ -41,6 +42,6 @@ export function RecoveryKeyCard({ recoveryKey }: RecoveryKeyCardProps) {
         onPress={() => void copyKey()}
       />
       {copyStatus === "failed" ? <Notice message={VAULT_ERROR_MESSAGES.copyFailed} /> : null}
-    </View>
+    </Card>
   );
 }

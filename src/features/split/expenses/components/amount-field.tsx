@@ -1,3 +1,4 @@
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Input } from "@/components/ui/input";
 import type { Control } from "react-hook-form";
@@ -28,7 +29,7 @@ export function AmountField({ control, currency, disabled, onChooseCurrency }: A
             className="min-h-touch min-w-touch flex-row items-center justify-end gap-space-2xs active:opacity-70"
             onPress={onChooseCurrency}
           >
-            <ChevronDown color={colors.accent} size={18} />
+            <ChevronDown color={colors.accent} size={ICON_SIZE.md} />
             <Text className="type-amount text-foreground">{symbol}</Text>
           </Pressable>
           <Input

@@ -1,9 +1,11 @@
 import { cn } from "@/utils/cn";
 import { useState } from "react";
+import { Card } from "@/components/ui/card";
 import { useTheme } from "@/theme/use-theme";
 import { KeyRound } from "lucide-react-native";
 import { Notice } from "@/components/ui/notice";
 import { Pressable, Text, View } from "react-native";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { AccentText } from "@/components/ui/accent-text";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { STATEMENT_PASSWORD_SETTING_MESSAGES } from "@/features/statements/statements.messages";
@@ -34,8 +36,8 @@ export function StatementPasswordSetting({ cardId, className }: StatementPasswor
 
   return (
     <View className={cn("gap-space-sm", className)}>
-      <View className="flex-row items-center gap-space-sm rounded-xl border border-border bg-card px-space-lg py-space-md">
-        <KeyRound color={colors.accent} size={18} strokeWidth={1.8} />
+      <Card className="flex-row items-center gap-space-sm">
+        <KeyRound color={colors.accent} size={ICON_SIZE.md} strokeWidth={ICON_STROKE.line} />
         <View className="flex-1">
           <Text className="type-body text-foreground">
             {STATEMENT_PASSWORD_SETTING_MESSAGES.label}
@@ -54,7 +56,7 @@ export function StatementPasswordSetting({ cardId, className }: StatementPasswor
             {STATEMENT_PASSWORD_SETTING_MESSAGES.forget}
           </Text>
         </Pressable>
-      </View>
+      </Card>
       {hasFailed ? <Notice message={STATEMENT_PASSWORD_SETTING_MESSAGES.forgetFailed} /> : null}
 
       <ConfirmSheet

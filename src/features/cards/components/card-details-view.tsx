@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { CardFace } from "./card-face";
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { formatOrdinal } from "@/utils/date";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -87,7 +88,7 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
 
       {error ? <Notice className="mt-space-md" message={error} /> : null}
 
-      <View className="mt-space-lg rounded-xl border border-border bg-card">
+      <Card variant="flush" className="mt-space-lg">
         <CardDetailRow
           hasDivider={false}
           isNumeric
@@ -116,7 +117,7 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
           label={CARD_DETAILS_MESSAGES.nameOnCard}
           value={face.nameOnCard || CARD_DETAILS_MESSAGES.notSet}
         />
-      </View>
+      </Card>
       {copiedField ? (
         <Text
           accessibilityLiveRegion="polite"
@@ -126,7 +127,7 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
         </Text>
       ) : null}
 
-      <View className="mt-space-md rounded-xl border border-border bg-card">
+      <Card variant="flush" className="mt-space-md">
         <CardDetailRow
           hasDivider={false}
           label={CARD_DETAILS_MESSAGES.cardType}
@@ -145,7 +146,7 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
             <CardDetailRow label={CARD_DETAILS_MESSAGES.reminder} value={reminderText} />
           </>
         ) : null}
-      </View>
+      </Card>
 
       {extraSections}
 

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { LockKeyhole } from "lucide-react-native";
 import { Checkbox } from "@/components/ui/checkbox";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { FormField } from "@/components/ui/form-field";
 import { StatementFileRow } from "./statement-file-row";
 import { AccentText } from "@/components/ui/accent-text";
@@ -40,7 +41,7 @@ export function StatementPasswordSheet({
 
   return (
     <BottomSheet isOpen={isOpen} onClose={cancel}>
-      <LockKeyhole color={colors.accent} size={26} strokeWidth={1.8} />
+      <LockKeyhole color={colors.accent} size={ICON_SIZE.badge} strokeWidth={ICON_STROKE.line} />
       <Text accessibilityRole="header" className="mt-space-sm type-title text-foreground">
         {STATEMENT_PASSWORD_MESSAGES.titleStart}
         <AccentText>{STATEMENT_PASSWORD_MESSAGES.titleAccent}</AccentText>

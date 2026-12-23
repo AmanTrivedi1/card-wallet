@@ -1,3 +1,4 @@
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Camera, X } from "lucide-react-native";
 import { Button } from "@/components/ui/button";
@@ -31,7 +32,7 @@ export function CardCameraSheet({ camera }: CardCameraSheetProps) {
     <BottomSheet isOpen onClose={close}>
       <View className="flex-row items-center justify-between">
         <View className="size-14 items-center justify-center rounded-lg bg-accent/10">
-          <Camera size={26} color={colors.primary} />
+          <Camera size={ICON_SIZE.badge} color={colors.primary} />
         </View>
         <Pressable
           accessibilityRole="button"
@@ -39,7 +40,7 @@ export function CardCameraSheet({ camera }: CardCameraSheetProps) {
           onPress={close}
           className="size-touch items-center justify-center"
         >
-          <X color={colors.foreground} size={24} />
+          <X color={colors.foreground} size={ICON_SIZE.xxl} />
         </Pressable>
       </View>
       <Text accessibilityRole="header" className="mt-space-lg type-title text-foreground">

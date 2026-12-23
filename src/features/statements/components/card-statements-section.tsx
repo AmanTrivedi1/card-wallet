@@ -1,5 +1,6 @@
 import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { FieldLabel } from "@/components/ui/field-label";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { LoadingState } from "@/components/ui/loading-state";
@@ -70,7 +71,7 @@ export function CardStatementsSection({ cardId, className }: CardStatementsSecti
       {history.isRefetchError ? (
         <CardRefreshNotice isRetrying={history.isRetrying} onRetry={history.retry} />
       ) : null}
-      <View className="rounded-xl border border-border bg-card">{renderBody()}</View>
+      <Card variant="flush">{renderBody()}</Card>
       <StatementPasswordSetting cardId={cardId} />
     </View>
   );

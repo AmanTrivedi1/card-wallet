@@ -1,5 +1,6 @@
 import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { formatShortMonth } from "@/utils/date";
 import { type UpcomingBill } from "@/features/bills/bill-schedule";
 import { CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
@@ -14,12 +15,7 @@ export function UpcomingBillBanner({ bill, className }: UpcomingBillBannerProps)
   const cardTitle = [card.issuerName, card.cardName].filter(Boolean).join(" ");
 
   return (
-    <View
-      className={cn(
-        "flex-row items-center gap-space-md rounded-xl border border-border bg-card p-card",
-        className,
-      )}
-    >
+    <Card className={cn("flex-row items-center gap-space-md", className)}>
       <View className="size-14 items-center justify-center rounded-md bg-raised">
         <Text className="type-item text-foreground">{dueDate.getDate()}</Text>
         <Text className="type-micro text-muted-foreground uppercase">
@@ -36,6 +32,6 @@ export function UpcomingBillBanner({ bill, className }: UpcomingBillBannerProps)
             : CARD_HOME_MESSAGES.noReminder}
         </Text>
       </View>
-    </View>
+    </Card>
   );
 }

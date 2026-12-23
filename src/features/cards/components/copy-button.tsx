@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text } from "react-native";
 import { Check, Copy } from "lucide-react-native";
@@ -31,7 +32,7 @@ export function CopyButton({
         hasDivider && "border-l border-border",
       )}
     >
-      <Icon color={isCopied ? colors.success : colors.mutedForeground} size={15} strokeWidth={2} />
+      <Icon color={isCopied ? colors.success : colors.mutedForeground} size={ICON_SIZE.sm} />
       <Text className={cn("type-medium", isCopied ? "text-success" : "text-muted-foreground")}>
         {label}
       </Text>

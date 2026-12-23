@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { CommentRow } from "./comment-row";
 import { ExpenseRow } from "./expense-row";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { usePreventRemove } from "expo-router";
 import { retryPage } from "@/lib/query-client";
@@ -81,13 +82,13 @@ export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
       actionHint={error ? <Notice message={error} /> : null}
     >
       <ScreenHeader back="/split" title={messages.commentsTitle} />
-      <View className="rounded-xl border border-border bg-card px-card">
+      <Card variant="list">
         <ExpenseRow
           icon={CATEGORIES.find((item) => item.key === entry.category)?.icon}
           title={entryTitle(entry.type, entry.title)}
           detail={entry.occurred_on + " · " + formatMoney(entry.total_minor, entry.currency)}
         />
-      </View>
+      </Card>
       {query.isPending && <LoadingState />}
       {query.isError && (
         <RetryNotice

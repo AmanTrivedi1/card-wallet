@@ -1,5 +1,6 @@
 import { cn } from "@/utils/cn";
 import { useState } from "react";
+import { ICON_SIZE } from "@/theme/icons";
 import { FieldLabel } from "./field-label";
 import { useTheme } from "@/theme/use-theme";
 import { SelectSheet } from "./select-sheet";
@@ -43,7 +44,7 @@ export function SelectField<T extends string>({
         <Text numberOfLines={1} className="flex-1 type-value text-foreground">
           {selected}
         </Text>
-        <ChevronDown color={colors.mutedForeground} size={18} />
+        <ChevronDown color={colors.mutedForeground} size={ICON_SIZE.md} />
       </Pressable>
       <SelectSheet
         isOpen={isOpen}

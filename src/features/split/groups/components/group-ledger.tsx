@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { router } from "expo-router";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { ActivityRow } from "./activity-row";
 import { LedgerHeader } from "./ledger-header";
@@ -72,7 +73,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
             router.navigate({ pathname: "/split/search", params: { group: group.id } })
           }
         >
-          <Search color={colors.mutedForeground} size={21} />
+          <Search color={colors.mutedForeground} size={ICON_SIZE.lg} />
         </Pressable>
         <Pressable
           accessibilityLabel={messages.totals}
@@ -85,7 +86,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
             })
           }
         >
-          <ChartPie color={colors.mutedForeground} size={21} />
+          <ChartPie color={colors.mutedForeground} size={ICON_SIZE.lg} />
         </Pressable>
         <Pressable
           accessibilityLabel={messages.filter}
@@ -95,7 +96,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
           onPress={() => setFilters(!filters)}
         >
           <SlidersHorizontal
-            size={21}
+            size={ICON_SIZE.lg}
             color={filters || activity ? colors.accent : colors.mutedForeground}
           />
         </Pressable>

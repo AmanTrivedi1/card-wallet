@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import { ICON_SIZE } from "@/theme/icons";
 import { Text, View } from "react-native";
 import { Repeat } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
@@ -26,7 +27,7 @@ export function ExpenseHistoryRow({ event, isMine, hasDivider }: ExpenseHistoryR
     >
       <View className="size-9 items-center justify-center rounded-full bg-secondary">
         {isAutomatic ? (
-          <Repeat color={colors.accent} size={16} />
+          <Repeat color={colors.accent} size={ICON_SIZE.sm} />
         ) : (
           <Text className="type-small-strong text-accent">
             {getInitials(event.actor_alias ?? actor)}

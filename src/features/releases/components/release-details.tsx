@@ -1,4 +1,5 @@
 import { router } from "expo-router";
+import { ICON_SIZE } from "@/theme/icons";
 import { Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
@@ -35,7 +36,7 @@ export function ReleaseDetails() {
         title={RELEASE_MESSAGES.titleStart}
         accent={RELEASE_MESSAGES.titleAccent}
       />
-      <View className="mt-space-lg gap-space-sm overflow-hidden rounded-2xl bg-primary p-space-xl">
+      <View className="mt-space-lg gap-space-sm overflow-hidden rounded-xl bg-primary p-space-xl">
         {RINGS.map((size) => (
           <View
             key={size}
@@ -52,7 +53,7 @@ export function ReleaseDetails() {
       {release.notes.map((note, index) => (
         <View key={index} className="mt-space-xl flex-row items-start gap-space-sm">
           <View className="size-8 items-center justify-center rounded-lg bg-accent/10">
-            <Check color={colors.accent} size={18} />
+            <Check color={colors.accent} size={ICON_SIZE.md} />
           </View>
           <Text className="flex-1 pt-space-2xs type-body text-foreground">{note}</Text>
         </View>

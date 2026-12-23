@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Check, Copy } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
@@ -49,11 +50,7 @@ export function CardDetailRow({
           onPress={onCopy}
           className="size-11 items-center justify-center rounded-md border border-border active:opacity-70"
         >
-          <Icon
-            color={isCopied ? colors.success : colors.mutedForeground}
-            size={18}
-            strokeWidth={2}
-          />
+          <Icon color={isCopied ? colors.success : colors.mutedForeground} size={ICON_SIZE.md} />
         </Pressable>
       ) : null}
     </View>

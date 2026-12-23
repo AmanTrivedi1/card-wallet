@@ -211,6 +211,7 @@ src/
 │       ├── back-button.tsx
 │       ├── empty-state.tsx           # Picture, heading, description and actions
 │       ├── illustrations.ts          # Themed SVG pictures for empty states
+│       ├── card.tsx                  # Bordered box: content, summary, list, flush; tappable with onPress
 │       ├── button.tsx                # variants: primary, secondary, link; optional icon
 │       ├── chip.tsx                  # Generic selectable pill
 │       ├── field-label.tsx           # Uppercase label (with optional hint) for fields and option groups
@@ -305,7 +306,7 @@ supabase/
   feature types, validation schemas, constants and copy at the feature root.
   Place tests in the feature's `__tests__/` folder.
 - `src/lib/` holds infrastructure such as Supabase, storage and notifications.
-- `src/theme/` owns appearance preferences, palettes, font names and navigation styling.
+- `src/theme/` owns appearance preferences, palettes, font names, icon sizes and navigation styling.
 - `src/utils/` holds helpers shared across features.
 - `src/providers/`: Composition of app-wide providers only. A provider that
   belongs to a feature lives in that feature's `providers/` folder.

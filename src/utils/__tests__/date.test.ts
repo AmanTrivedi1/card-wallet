@@ -1,4 +1,4 @@
-import { formatOrdinal } from "@/utils/date";
+import { formatDateTime, formatOrdinal } from "@/utils/date";
 
 describe("formatOrdinal", () => {
   it.each([
@@ -16,4 +16,10 @@ describe("formatOrdinal", () => {
   ])("formats %i as %s", (day, expected) => {
     expect(formatOrdinal(day)).toBe(expected);
   });
+});
+
+it("shows the year only for dates in another year", () => {
+  const date = new Date(2026, 11, 24, 4, 34);
+  expect(formatDateTime(date, new Date(2026, 11, 25))).toMatch(/^24 Dec, .*4:34/);
+  expect(formatDateTime(date, new Date(2027, 0, 1))).toMatch(/^24 Dec 2026, .*4:34/);
 });

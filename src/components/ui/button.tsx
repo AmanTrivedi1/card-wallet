@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import type { LucideIcon } from "lucide-react-native";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -77,9 +78,7 @@ export function Button({
         <ActivityIndicator color={iconColors[variant ?? "primary"]} />
       ) : (
         <>
-          {Icon ? (
-            <Icon color={iconColors[variant ?? "primary"]} size={20} strokeWidth={2} />
-          ) : null}
+          {Icon ? <Icon color={iconColors[variant ?? "primary"]} size={ICON_SIZE.lg} /> : null}
           <Text className={labelVariants({ variant })}>{title}</Text>
         </>
       )}

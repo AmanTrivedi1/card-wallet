@@ -1,3 +1,4 @@
+import { ICON_SIZE } from "@/theme/icons";
 import { Text, View } from "react-native";
 import { Lock } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
@@ -27,7 +28,7 @@ export function CardFormScreen({ form, children }: CardFormScreenProps) {
         <>
           {form.submitError ? <Notice message={form.submitError} /> : null}
           <View className="flex-row items-center justify-center gap-space-xs">
-            <Lock color={colors.success} size={14} strokeWidth={2} />
+            <Lock color={colors.success} size={ICON_SIZE.xs} />
             <Text className="type-caption text-muted-foreground">
               {CARD_SCREEN_MESSAGES.encryptedBeforeSave}
             </Text>

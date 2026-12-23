@@ -1,5 +1,7 @@
 import { cn } from "@/utils/cn";
+import { ICON_SIZE } from "@/theme/icons";
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { useTheme } from "@/theme/use-theme";
 import { TriangleAlert } from "lucide-react-native";
 import { STATEMENT_WARNING_MESSAGES } from "@/features/statements/statements.messages";
@@ -17,15 +19,15 @@ export function StatementWarnings({ warnings, className }: StatementWarningsProp
   }
 
   return (
-    <View className={cn("gap-space-sm rounded-xl border border-border bg-card p-card", className)}>
+    <Card className={cn("gap-space-sm", className)}>
       {warnings.map((warning) => (
         <View key={warning} className="flex-row gap-space-sm">
-          <TriangleAlert color={colors.accent} size={16} strokeWidth={2} />
+          <TriangleAlert color={colors.accent} size={ICON_SIZE.sm} />
           <Text className="flex-1 type-caption text-foreground">
             {STATEMENT_WARNING_MESSAGES[warning]}
           </Text>
         </View>
       ))}
-    </View>
+    </Card>
   );
 }

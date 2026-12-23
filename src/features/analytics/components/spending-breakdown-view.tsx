@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { DonutChart } from "./donut-chart";
+import { Card } from "@/components/ui/card";
 import { BreakdownRow } from "./breakdown-row";
 import { PeriodButton } from "./period-button";
 import { Screen } from "@/components/ui/screen";
@@ -110,7 +111,7 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
             </Text>
           ) : null}
 
-          <View className="mt-space-xl mb-space-md rounded-xl border border-border bg-card">
+          <Card variant="flush" className="mt-space-xl mb-space-md">
             {isCategories
               ? breakdown.categories.map((row, index) => (
                   <BreakdownRow
@@ -133,7 +134,7 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
                     hasDivider={index > 0}
                   />
                 ))}
-          </View>
+          </Card>
         </>
       )}
 

@@ -1,5 +1,6 @@
 import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { FieldLabel } from "@/components/ui/field-label";
 import { formatMoney } from "@/features/split/shared/money";
 import { formatMonth } from "@/features/analytics/utils/months";
@@ -22,13 +23,13 @@ export function SplitTotals({ spending }: SplitTotalsProps) {
   ];
   return (
     <>
-      <View className="mt-space-md rounded-2xl border border-border bg-card p-space-lg">
+      <Card variant="summary" className="mt-space-md">
         <FieldLabel label={messages.total} hint={month ? formatMonth(month) : messages.allTime} />
         <Text className="mt-space-xs type-amount text-foreground">
           {formatMoney(totals.total, currency)}
         </Text>
-      </View>
-      <View className="mt-space-sm rounded-xl border border-border bg-card px-card">
+      </Card>
+      <Card variant="list" className="mt-space-sm">
         {lines.map(({ label, value, tone }, index) => (
           <View
             key={label}
@@ -42,7 +43,7 @@ export function SplitTotals({ spending }: SplitTotalsProps) {
             <Text className={cn("type-row-title text-foreground", tone)}>{value}</Text>
           </View>
         ))}
-      </View>
+      </Card>
       <Text className="mt-space-sm type-caption text-muted-foreground">{messages.note}</Text>
     </>
   );

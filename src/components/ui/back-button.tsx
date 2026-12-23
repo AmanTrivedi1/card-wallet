@@ -1,4 +1,5 @@
 import { Pressable } from "react-native";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { router, type Href } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
@@ -22,7 +23,7 @@ export function BackButton({ fallback }: BackButtonProps) {
       }}
       className="size-touch items-center justify-center rounded-md border border-border bg-card active:opacity-70"
     >
-      <ChevronLeft color={colors.foreground} size={22} strokeWidth={2} />
+      <ChevronLeft color={colors.foreground} size={ICON_SIZE.xl} />
     </Pressable>
   );
 }

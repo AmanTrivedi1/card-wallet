@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { Text } from "react-native";
 import { ExpenseRow } from "./expense-row";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
@@ -29,7 +30,7 @@ export function CurrencyPicker({ currency, onApply }: CurrencyPickerProps) {
         onChangeText={setSearch}
       />
       {codes.length ? (
-        <View className="rounded-xl border border-border bg-card px-card">
+        <Card variant="list">
           {codes.map((code) => (
             <ExpenseRow
               key={code}
@@ -38,7 +39,7 @@ export function CurrencyPicker({ currency, onApply }: CurrencyPickerProps) {
               onPress={() => setSelected(code)}
             />
           ))}
-        </View>
+        </Card>
       ) : (
         <Text className="type-description text-muted-foreground">{messages.noCurrency}</Text>
       )}

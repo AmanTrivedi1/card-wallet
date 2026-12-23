@@ -1,3 +1,4 @@
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text, View } from "react-native";
 import { CompactBalanceText } from "./compact-balance-text";
@@ -17,7 +18,7 @@ export function BalanceStrip({ balance, isPending, onPress }: BalanceStripProps)
     <View className="min-h-touch flex-row items-center justify-between gap-space-xs border-b border-border bg-card px-space-md">
       <ScreenCaptureGuard />
       <View className="flex-1 flex-row items-center gap-space-xs py-space-xs">
-        {balance?.state === "settled" && <CircleCheck color={colors.success} size={20} />}
+        {balance?.state === "settled" && <CircleCheck color={colors.success} size={ICON_SIZE.lg} />}
         {balance ? (
           <CompactBalanceText isInline balance={balance} />
         ) : (
@@ -32,7 +33,7 @@ export function BalanceStrip({ balance, isPending, onPress }: BalanceStripProps)
         onPress={onPress}
       >
         <Text className="type-strong text-accent">{messages.view}</Text>
-        <ChevronRight color={colors.accent} size={16} />
+        <ChevronRight color={colors.accent} size={ICON_SIZE.sm} />
       </Pressable>
     </View>
   );

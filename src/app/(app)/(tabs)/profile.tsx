@@ -1,4 +1,5 @@
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { LogOut } from "lucide-react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -34,7 +35,7 @@ export default function ProfileScreen() {
 
   return (
     <Screen contentClassName="pb-tab-bar">
-      <View className="flex-row items-center gap-space-md rounded-2xl border border-border bg-card p-space-lg">
+      <Card variant="summary" className="flex-row items-center gap-space-md">
         <View className="size-16 items-center justify-center rounded-full border border-accent/50 bg-raised">
           <Text className="type-item text-accent">{initials}</Text>
         </View>
@@ -46,25 +47,25 @@ export default function ProfileScreen() {
             {email}
           </Text>
         </View>
-      </View>
+      </Card>
       <UpdateBanner />
       <FieldLabel className="mt-space-2xl mb-space-sm" label={PROFILE_MESSAGES.preferences} />
-      <View className="overflow-hidden rounded-xl border border-border bg-card">
+      <Card variant="flush">
         <SettingsRow
           label={PROFILE_MESSAGES.appearance}
           onPress={appearance.open}
           value={`${PROFILE_MESSAGES.modes[mode]} · ${customColor ?? PROFILE_MESSAGES.accents[accent]}`}
         />
-      </View>
+      </Card>
       <FieldLabel className="mt-space-2xl mb-space-sm" label={PROFILE_MESSAGES.security} />
-      <View className="overflow-hidden rounded-xl border border-border bg-card">
+      <Card variant="flush">
         <SettingsRow label={PROFILE_MESSAGES.lockVault} onPress={lockVault} />
         <SettingsRow
           hasDivider
           label={PROFILE_MESSAGES.autoLock}
           value={PROFILE_MESSAGES.autoLockValue}
         />
-      </View>
+      </Card>
 
       <Button
         className="mt-space-2xl"

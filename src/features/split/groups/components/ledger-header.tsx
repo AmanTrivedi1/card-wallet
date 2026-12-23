@@ -1,3 +1,5 @@
+import { ICON_SIZE } from "@/theme/icons";
+import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text, View } from "react-native";
 import { LedgerCover } from "@/features/split/shared/ledger-cover";
 import { ChevronRight, Settings, Users } from "lucide-react-native";
@@ -14,6 +16,7 @@ export type LedgerHeaderProps = {
   onSettings: () => void;
 };
 export function LedgerHeader({ group, count, onMembers, onSettings }: LedgerHeaderProps) {
+  const { colors } = useTheme();
   const dates = formatTripRange(group.start, group.end);
   const members =
     count === undefined
@@ -31,7 +34,7 @@ export function LedgerHeader({ group, count, onMembers, onSettings }: LedgerHead
           className="size-touch items-center justify-center active:opacity-70"
           onPress={onSettings}
         >
-          <Settings color="white" size={23} />
+          <Settings color={colors.onArtwork} size={ICON_SIZE.xxl} />
         </Pressable>
       }
     >
@@ -42,11 +45,13 @@ export function LedgerHeader({ group, count, onMembers, onSettings }: LedgerHead
           hitSlop={4}
           onPress={onMembers}
         >
-          <Users color="white" size={16} />
-          <Text className="type-strong text-white">{members}</Text>
-          <ChevronRight color="white" size={14} />
+          <Users color={colors.onArtwork} size={ICON_SIZE.sm} />
+          <Text className="type-strong text-on-artwork">{members}</Text>
+          <ChevronRight color={colors.onArtwork} size={ICON_SIZE.xs} />
         </Pressable>
-        <Text className="type-description text-white">· {dates || messages.types[group.type]}</Text>
+        <Text className="type-description text-on-artwork">
+          · {dates || messages.types[group.type]}
+        </Text>
       </View>
     </LedgerCover>
   );

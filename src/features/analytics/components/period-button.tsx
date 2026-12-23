@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text } from "react-native";
 import { ChevronDown } from "lucide-react-native";
@@ -43,7 +44,7 @@ export function PeriodButton({
       >
         {label}
       </Text>
-      <ChevronDown color={colors.mutedForeground} size={16} strokeWidth={2} />
+      <ChevronDown color={colors.mutedForeground} size={ICON_SIZE.sm} />
     </Pressable>
   );
 }

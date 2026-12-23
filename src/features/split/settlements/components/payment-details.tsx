@@ -1,8 +1,9 @@
+import { Alert, Text } from "react-native";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { isOutdated } from "@/lib/query-client";
-import { Alert, Text, View } from "react-native";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { formatMoney } from "@/features/split/shared/money";
 import { ScreenHeader } from "@/components/ui/screen-header";
@@ -51,7 +52,7 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
         />
       )}
       {error && <Notice message={error} />}
-      <View className="gap-space-xs rounded-xl border border-border bg-card p-card">
+      <Card className="gap-space-xs">
         <Text className="type-strong text-foreground">{receiptTitle(payment, userId)}</Text>
         <Text className="type-amount text-foreground">
           {formatMoney(payment.amount_minor, payment.currency)}
@@ -65,7 +66,7 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
         <Text className="type-strong text-accent">
           {payment.status === "reversed" ? messages.reversed : messages.saved}
         </Text>
-      </View>
+      </Card>
       {canReverse && (
         <Button
           title={messages.reverse}

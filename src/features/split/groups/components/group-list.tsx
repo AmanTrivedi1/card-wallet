@@ -2,6 +2,7 @@ import { View } from "react-native";
 import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { GroupRow } from "./group-row";
+import { Card } from "@/components/ui/card";
 import { retryPage } from "@/lib/query-client";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
@@ -36,7 +37,7 @@ export function GroupList({ empty, balances, isPast = false }: GroupListProps) {
           {hasGroups ? (
             <>
               <FieldLabel label={isPast ? messages.pastList : messages.list} />
-              <View className="overflow-hidden rounded-xl border border-border bg-card px-space-sm">
+              <Card variant="list">
                 {groups.map((group, index) => (
                   <GroupRow
                     key={group.id}
@@ -45,7 +46,7 @@ export function GroupList({ empty, balances, isPast = false }: GroupListProps) {
                     hasDivider={index > 0}
                   />
                 ))}
-              </View>
+              </Card>
             </>
           ) : (
             empty

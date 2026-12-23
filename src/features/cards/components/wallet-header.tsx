@@ -1,3 +1,4 @@
+import { ICON_SIZE } from "@/theme/icons";
 import { Plus } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text, View } from "react-native";
@@ -38,7 +39,7 @@ export function WalletHeader({
             onPress={onAddPress}
             className="size-14 items-center justify-center rounded-full bg-primary active:opacity-70"
           >
-            <Plus color={colors.primaryForeground} size={24} strokeWidth={2} />
+            <Plus color={colors.primaryForeground} size={ICON_SIZE.xxl} />
           </Pressable>
         ) : null}
         <Pressable

@@ -1,5 +1,6 @@
+import { Text } from "react-native";
 import { router } from "expo-router";
-import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { PrivacyLine } from "./privacy-line";
 import { Button } from "@/components/ui/button";
 import { FormScreen } from "@/components/ui/form-screen";
@@ -20,13 +21,13 @@ export function PurchaseCards({ purchases }: PurchaseCardsProps) {
   return (
     <FormScreen sensitive contentClassName="gap-space-md">
       <ScreenHeader back="/split" title={messages.importTitle} accent={messages.purchase} />
-      <View className="rounded-xl border border-border bg-card p-card">
+      <Card>
         <Text className="type-title text-foreground">{messages.walletTitle}</Text>
         <Text className="mt-space-2xs type-description text-muted-foreground">
           {messages.walletHint}
         </Text>
-      </View>
-      <View className="rounded-xl border border-border bg-card px-card">
+      </Card>
+      <Card variant="list">
         {cards.map((card) => {
           const count = counts.get(card.id);
           if (!count) return null;
@@ -51,7 +52,7 @@ export function PurchaseCards({ purchases }: PurchaseCardsProps) {
           icon={FileText}
           onPress={() => router.navigate("/statements/import")}
         />
-      </View>
+      </Card>
       <PrivacyLine icon={Lock} message={messages.onlyConfirmed} />
       <Button variant="link" title={messages.manual} onPress={() => router.back()} />
     </FormScreen>

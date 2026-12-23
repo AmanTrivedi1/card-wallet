@@ -50,22 +50,22 @@ Semantic and component tokens refer to primitives instead of repeating their val
 
 Use these for new UI. They are what most of the app already uses.
 
-| Thing                      | Value                                                                                                            |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Screen horizontal padding  | `px-screen`, already set by `Screen` and `FormScreen`. Edge-to-edge Split lists use `px-space-md`                |
-| Gap between sections       | `gap-space-lg` or `gap-space-xl`. Inside a group `gap-space-sm` or `gap-space-md`. Label to field `gap-space-xs` |
-| Card                       | `rounded-xl border border-border bg-card p-card`. Hero summary `rounded-2xl p-space-lg`                          |
-| Bottom sheet               | `BottomSheet`, `rounded-t-3xl`                                                                                   |
-| Button, input, icon button | `h-button` 56, `h-input` 52, `size-touch` 48                                                                     |
-| List row                   | `min-h-row` 64, or `min-h-row-compact` 56                                                                        |
-| Screen title               | `ScreenHeader` picks the style: 34 without Back, 30 with it. `type-section` inside a screen                      |
-| Money in large type        | `type-amount` or `type-amount-sm`, never a title style                                                           |
-| Item, row, body, detail    | `type-item`, `type-row-title`, `type-body`, `type-description`, `type-caption`, `type-small`                     |
-| Section label              | `FieldLabel`                                                                                                     |
-| Icon size                  | 16 inline, 18 trailing, 20 in rows and buttons, 22 in headers, 24–26 in badges                                   |
-| Icon stroke                | 1.8, or 2 for chevrons and small icons                                                                           |
-| Pressed, disabled          | `active:opacity-70`, `opacity-60`                                                                                |
-| Divider and border         | 1 px `border-border`, `border-border-strong` for emphasis                                                        |
+| Thing                      | Value                                                                                                                                                 |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Screen horizontal padding  | `px-screen`, already set by `Screen` and `FormScreen`. Edge-to-edge Split lists use `px-space-md`                                                     |
+| Gap between sections       | `gap-space-lg` or `gap-space-xl`. Inside a group `gap-space-sm` or `gap-space-md`. Label to field `gap-space-xs`                                      |
+| Card                       | `Card`: `content` for text, `summary` for a main figure, `list` for rows, `flush` for rows with their own padding. Pass `onPress` to make it a button |
+| Bottom sheet               | `BottomSheet`, `rounded-t-3xl`                                                                                                                        |
+| Button, input, icon button | `h-button` 56, `h-input` 52, `size-touch` 48                                                                                                          |
+| List row                   | `min-h-row` 64, or `min-h-row-compact` 56                                                                                                             |
+| Screen title               | `ScreenHeader` picks the style: 34 without Back, 30 with it. `type-section` inside a screen                                                           |
+| Money in large type        | `type-amount` or `type-amount-sm`, never a title style                                                                                                |
+| Item, row, body, detail    | `type-item`, `type-row-title`, `type-body`, `type-description`, `type-caption`, `type-small`                                                          |
+| Section label              | `FieldLabel`                                                                                                                                          |
+| Icon size                  | `ICON_SIZE` in `src/theme/icons.ts`: `sm` inline, `md` trailing, `lg` in rows and buttons, `xl` and `xxl` in headers, `badge` and `status` alone      |
+| Icon stroke                | `ICON_STROKE.line`, or `ICON_STROKE.tick` for ticks. Leave it out for chevrons and small icons                                                        |
+| Pressed, disabled          | `active:opacity-70`, `opacity-60`                                                                                                                     |
+| Divider and border         | 1 px `border-border`, `border-border-strong` for emphasis                                                                                             |
 
 ### Adding or changing a token
 
@@ -78,7 +78,7 @@ Use these for new UI. They are what most of the app already uses.
 
 ### Known gaps
 
-These shared values have no token yet and repeat in the code: icon sizes and strokes, the card shell, category tints in `dated-expense-row.tsx`, and white text over artwork. In normal work, use the standard values above and do not add new variants. Consolidate them only when asked, one kind at a time, with no visual change.
+The scrolling list in `SelectSheet` still writes its own card shell. Leave one-off sizes of large artwork icons, charts and illustrations where they are used.
 
 ## Must: components
 
@@ -114,7 +114,7 @@ These shared values have no token yet and repeat in the code: icon sizes and str
 
 Do not write these in feature code: colour codes, raw palette classes such as `bg-blue-400`, arbitrary font sizes or spacing such as `text-[13px]`, a repeated fixed height, a new radius or icon size, or inline styles that repeat a design value.
 
-These are fine when needed: safe-area and window calculations, chart and SVG geometry, animated values, percentages for a specific layout, colours that come from data such as an accent swatch, and `black` overlays or `white` text on artwork that stays dark in both modes.
+These are fine when needed: safe-area and window calculations, chart and SVG geometry, animated values, percentages for a specific layout, colours that come from data such as an accent swatch, and the shades mixed in `cover-shades.ts`. Over artwork that stays dark in both modes, use `text-on-artwork` and `bg-scrim`.
 
 ## Must: screen layouts
 
@@ -250,7 +250,7 @@ Design every state that can occur, with these patterns:
 
 // Native props read the same tokens as the classes.
 const { colors } = useTheme();
-<Bell color={colors.accent} size={20} strokeWidth={1.8} />;
+<Bell color={colors.accent} size={ICON_SIZE.lg} strokeWidth={ICON_STROKE.line} />;
 ```
 
 ## Reviewing UI

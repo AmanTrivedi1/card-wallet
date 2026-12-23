@@ -1,5 +1,6 @@
-import { Text, View } from "react-native";
+import { Text } from "react-native";
 import { ExpenseRow } from "./expense-row";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { FormField } from "@/components/ui/form-field";
@@ -32,12 +33,12 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
     >
       <ScreenHeader back="/split" title={messages.refundTitle} accent={messages.refundAccent} />
       <FieldLabel label={messages.original} />
-      <View className="rounded-xl border border-border bg-card px-card">
+      <Card variant="list">
         <ExpenseRow
           title={original.title}
           detail={formatMoney(original.total_minor, currency) + " · " + original.occurred_on}
         />
-      </View>
+      </Card>
       <FormField control={control} name="amount" label={messages.refunded}>
         {(input) => (
           <Input
@@ -53,7 +54,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
         {formatMoney(limit, currency)} {messages.remainingRefund}
       </Text>
       <FieldLabel label={messages.receiver} />
-      <View className="rounded-xl border border-border bg-card px-card">
+      <Card variant="list">
         {members.map((member) => (
           <ExpenseRow
             key={member.id}
@@ -62,11 +63,11 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
             onPress={() => form.selectReceiver(member.id)}
           />
         ))}
-      </View>
+      </Card>
       {shares.length > 0 && (
         <>
           <FieldLabel label={messages.shareCuts} />
-          <View className="rounded-xl border border-border bg-card px-card">
+          <Card variant="list">
             {shares.map((share) => (
               <ExpenseRow
                 key={share.id}
@@ -74,7 +75,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
                 detail={formatMoney(share.paise, currency)}
               />
             ))}
-          </View>
+          </Card>
         </>
       )}
       <Text className="rounded-lg bg-accent/10 p-space-md type-description text-foreground">

@@ -69,6 +69,13 @@ export function formatDayMonth(date: Date): string {
   return `${date.getDate()} ${MONTHS[date.getMonth()]}`;
 }
 
+/** For example "24 Dec, 4:34 AM". Adds the year when it is not the current one. */
+export function formatDateTime(date: Date, now = new Date()): string {
+  const year = date.getFullYear() === now.getFullYear() ? "" : ` ${date.getFullYear()}`;
+  const time = date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  return `${formatDayMonth(date)}${year}, ${time}`;
+}
+
 export function formatShortMonth(date: Date): string {
   return MONTHS[date.getMonth()]!;
 }

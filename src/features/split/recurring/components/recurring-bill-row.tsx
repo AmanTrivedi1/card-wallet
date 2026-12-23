@@ -1,4 +1,5 @@
 import { Text } from "react-native";
+import { ICON_SIZE } from "@/theme/icons";
 import { Repeat } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
 import { formatMoney } from "@/features/split/shared/money";
@@ -22,7 +23,7 @@ export function RecurringBillRow({ bill, hasDivider, onPress }: RecurringBillRow
   if (ledger.kind === "group") details.push(ledger.name);
   return (
     <CompactRow
-      badge={<Icon color={colors.accent} size={18} />}
+      badge={<Icon color={colors.accent} size={ICON_SIZE.md} />}
       title={entry.title}
       detail={details.join(" · ")}
       hasDivider={hasDivider}

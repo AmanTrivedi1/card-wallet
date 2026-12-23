@@ -1,5 +1,6 @@
 import { cn } from "@/utils/cn";
 import { useState } from "react";
+import { Card } from "@/components/ui/card";
 import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -7,6 +8,7 @@ import { Check, Split } from "lucide-react-native";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Pressable, Text, View } from "react-native";
 import { CATEGORY_ICONS } from "./transaction-icons";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { AccentText } from "@/components/ui/accent-text";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { APP_CATEGORIES } from "@/features/statements/statements.constants";
@@ -53,7 +55,7 @@ export function StatementCategorySheet({
         {transaction.description}
       </Text>
 
-      <View className="mt-space-lg rounded-xl border border-border bg-card">
+      <Card variant="flush" className="mt-space-lg">
         {APP_CATEGORIES.map((option, index) => {
           const Icon = CATEGORY_ICONS[option];
           const isSelected = option === category;
@@ -68,15 +70,17 @@ export function StatementCategorySheet({
                 index > 0 && "border-t border-border",
               )}
             >
-              <Icon color={colors.accent} size={18} strokeWidth={1.8} />
+              <Icon color={colors.accent} size={ICON_SIZE.md} strokeWidth={ICON_STROKE.line} />
               <Text className="flex-1 type-body text-foreground">
                 {APP_CATEGORY_LABELS[option]}
               </Text>
-              {isSelected ? <Check color={colors.accent} size={18} strokeWidth={2.4} /> : null}
+              {isSelected ? (
+                <Check color={colors.accent} size={ICON_SIZE.md} strokeWidth={ICON_STROKE.tick} />
+              ) : null}
             </Pressable>
           );
         })}
-      </View>
+      </Card>
 
       {merchant ? (
         <Checkbox

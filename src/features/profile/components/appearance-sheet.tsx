@@ -1,4 +1,5 @@
 import { X } from "lucide-react-native";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { ACCENT_COLORS } from "@/theme/colors";
 import { Button } from "@/components/ui/button";
@@ -50,7 +51,7 @@ export function AppearanceSheet({ appearance }: AppearanceSheetProps) {
             onPress={close}
             className="size-touch items-center justify-center active:opacity-70"
           >
-            <X color={colors.foreground} size={24} />
+            <X color={colors.foreground} size={ICON_SIZE.xxl} />
           </Pressable>
         </View>
         <FieldLabel className="mt-space-lg mb-space-sm" label={messages.displayMode} />

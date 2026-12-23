@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { Text } from "react-native";
 import { router } from "expo-router";
-import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { formatDayMonth } from "@/utils/date";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -67,7 +68,7 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
         }
       >
         <ScreenHeader back="/split" title={name} />
-        <View className="gap-space-2xs rounded-xl border border-border bg-card p-card">
+        <Card className="gap-space-2xs">
           {balances.map((row) => (
             <Text key={row.ledger.currency} className="type-amount-sm text-foreground">
               {balanceLabel(row)}
@@ -77,7 +78,7 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
           <Text className="type-description text-muted-foreground">
             {messages.memberSince} {formatDayMonth(joined)} {joined.getFullYear()}
           </Text>
-        </View>
+        </Card>
         {status === "open" && (
           <Text className="rounded-lg bg-accent/10 p-space-md type-description text-foreground">
             {messages.memberUnsettled}

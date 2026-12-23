@@ -1,3 +1,4 @@
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import type { CardNfc } from "./use-card-nfc";
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,7 @@ export function CardNfcSheet({ nfc }: { nfc: CardNfc }) {
           onPress={close}
           className="absolute top-0 right-0 size-touch items-center justify-center"
         >
-          <X size={24} color={colors.foreground} />
+          <X size={ICON_SIZE.xxl} color={colors.foreground} />
         </Pressable>
         <View className="size-40 items-center justify-center">
           {state === "scanning" && (

@@ -4,6 +4,7 @@ import { Check } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
 import { Pressable, View } from "react-native";
 import { CARD_COLOR_CLASSES } from "./card-face";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import type { CardColor } from "@/features/cards/cards.types";
 import { CARD_COLORS } from "@/features/cards/cards.constants";
 import { CARD_COLOR_LABELS } from "@/features/cards/cards.messages";
@@ -34,7 +35,9 @@ export function CardColorPicker({ value, onChange, className }: CardColorPickerP
               isSelected && "border-accent",
             )}
           >
-            {isSelected ? <Check color={checkColor} size={18} strokeWidth={2.5} /> : null}
+            {isSelected ? (
+              <Check color={checkColor} size={ICON_SIZE.md} strokeWidth={ICON_STROKE.tick} />
+            ) : null}
           </Pressable>
         );
       })}

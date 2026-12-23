@@ -1,4 +1,5 @@
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { Controller } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -51,7 +52,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
         title={preview ? messages.review : messages.record}
         accent={messages.payment}
       />
-      <View className="gap-space-xs rounded-xl border border-border bg-card p-card">
+      <Card className="gap-space-xs">
         <FieldLabel label={paymentDirection(payment)} />
         <Text className="type-amount text-foreground">
           {formatMoney(editor.amount, payment.currency)}
@@ -60,7 +61,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
           {payment.groupName ?? balances.direct} ·{" "}
           {preview ? messages.methods[preview.method] : messages.partial}
         </Text>
-      </View>
+      </Card>
       {!preview && (
         <>
           <FieldLabel label={messages.amount} />
@@ -84,7 +85,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
             control={control}
             name="method"
             render={({ field }) => (
-              <View className="rounded-xl border border-border bg-card px-card">
+              <Card variant="list">
                 {methodSchema.options.map((method) => (
                   <ExpenseRow
                     key={method}
@@ -94,7 +95,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
                     onPress={() => field.onChange(method)}
                   />
                 ))}
-              </View>
+              </Card>
             )}
           />
         </>

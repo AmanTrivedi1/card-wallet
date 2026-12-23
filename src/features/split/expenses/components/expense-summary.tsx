@@ -1,4 +1,5 @@
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { FieldLabel } from "@/components/ui/field-label";
 import { formatMoney } from "@/features/split/shared/money";
 import type { Currency } from "@/features/split/shared/currencies";
@@ -28,7 +29,7 @@ export function ExpenseSummary({
 }: ExpenseSummaryProps) {
   const net = netEffect(type, paid, owed);
   return (
-    <View className="gap-space-xs rounded-xl border border-border bg-card p-card">
+    <Card className="gap-space-xs">
       <FieldLabel label={label} />
       <Text adjustsFontSizeToFit numberOfLines={1} className="type-amount text-foreground">
         {formatMoney(total, currency)}
@@ -53,6 +54,6 @@ export function ExpenseSummary({
           </Text>
         </View>
       )}
-    </View>
+    </Card>
   );
 }

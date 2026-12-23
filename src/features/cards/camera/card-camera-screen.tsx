@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
 import { Flashlight, X } from "lucide-react-native";
@@ -42,7 +43,7 @@ export function CardCameraScreen({ camera }: CardCameraScreenProps) {
           onPress={camera.close}
           className="size-touch items-center justify-center rounded-md border border-border bg-card"
         >
-          <X size={22} color={colors.foreground} />
+          <X size={ICON_SIZE.xl} color={colors.foreground} />
         </Pressable>
         {hasFlash && (
           <Pressable
@@ -52,7 +53,7 @@ export function CardCameraScreen({ camera }: CardCameraScreenProps) {
             onPress={() => setTorch(!torch)}
             className="size-touch items-center justify-center rounded-md border border-border bg-card"
           >
-            <Flashlight size={22} color={torch ? colors.primary : colors.foreground} />
+            <Flashlight size={ICON_SIZE.xl} color={torch ? colors.primary : colors.foreground} />
           </Pressable>
         )}
       </View>

@@ -1,5 +1,6 @@
 import { router } from "expo-router";
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { PaymentList } from "./payment-list";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -58,7 +59,7 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
         if (!ledger.available) return <Notice key={currency} message={messages.unavailable} />;
         return (
           <View key={currency} className="gap-space-lg">
-            <View className="gap-space-md rounded-xl border border-border bg-card p-card">
+            <Card className="gap-space-md">
               {members.map((member) => (
                 <View key={member.id} className="flex-row flex-wrap justify-between gap-space-xs">
                   <Text className="shrink type-strong text-foreground">{names.get(member.id)}</Text>
@@ -72,7 +73,7 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
                   </Text>
                 </View>
               ))}
-            </View>
+            </Card>
             {!ledger.expense_count ? (
               <Text className="type-description text-muted-foreground">{messages.empty}</Text>
             ) : (

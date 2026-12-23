@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ICON_SIZE } from "@/theme/icons";
 import * as Clipboard from "expo-clipboard";
 import { useTheme } from "@/theme/use-theme";
 import { Input } from "@/components/ui/input";
@@ -64,7 +65,7 @@ export function OpenInvite({ onClose }: OpenInviteProps) {
             className="size-touch items-center justify-center active:opacity-70"
             onPress={onClose}
           >
-            <X color={colors.mutedForeground} size={22} />
+            <X color={colors.mutedForeground} size={ICON_SIZE.xl} />
           </Pressable>
         </View>
         <Text className="type-body text-muted-foreground">{messages.pasteHint}</Text>

@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
+import { ICON_SIZE } from "@/theme/icons";
 import { Text, View } from "react-native";
 import { Mail } from "lucide-react-native";
+import { Card } from "@/components/ui/card";
 import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -38,12 +40,9 @@ export function InvitationList({ groups, children }: InvitationListProps) {
         />
       )}
       {incoming.map((item) => (
-        <View
-          key={item.id}
-          className="mt-space-xs flex-row items-center gap-space-sm rounded-xl border border-border bg-card p-space-sm"
-        >
+        <Card key={item.id} className="mt-space-xs flex-row items-center gap-space-sm">
           <View className="size-10 items-center justify-center rounded-full bg-accent/10">
-            <Mail color={colors.accent} size={20} />
+            <Mail color={colors.accent} size={ICON_SIZE.lg} />
           </View>
           <View className="flex-1">
             <Text className="type-row-title text-foreground">
@@ -58,16 +57,13 @@ export function InvitationList({ groups, children }: InvitationListProps) {
             title={messages.review}
             onPress={() => showInvite({ id: item.id })}
           />
-        </View>
+        </Card>
       ))}
       {children}
       {failed && <Notice className="mt-space-sm" message={messages.failed} />}
       {outgoing.length > 0 && <FieldLabel className="mt-space-md" label={messages.outgoing} />}
       {outgoing.map((item) => (
-        <View
-          key={item.id}
-          className="mt-space-sm flex-row items-center gap-space-xs rounded-xl border border-border bg-card p-space-sm"
-        >
+        <Card key={item.id} className="mt-space-sm flex-row items-center gap-space-xs">
           <View className="flex-1">
             <Text className="type-row-title text-foreground">{item.name}</Text>
             {item.group_name && (
@@ -83,7 +79,7 @@ export function InvitationList({ groups, children }: InvitationListProps) {
             disabled={busy}
             onPress={() => void revoke(item.id)}
           />
-        </View>
+        </Card>
       ))}
     </>
   );

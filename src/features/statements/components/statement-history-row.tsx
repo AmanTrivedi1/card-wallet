@@ -1,6 +1,7 @@
 import { cn } from "@/utils/cn";
 import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text, View } from "react-native";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { ChevronRight, FileText } from "lucide-react-native";
 import { formatPaise } from "@/features/statements/utils/money";
 import { formatStatementCoverage } from "@/features/statements/utils/statement-date";
@@ -28,12 +29,12 @@ export function StatementHistoryRow({ item, onPress, hasDivider }: StatementHist
         hasDivider && "border-t border-border",
       )}
     >
-      <FileText color={colors.accent} size={20} strokeWidth={1.8} />
+      <FileText color={colors.accent} size={ICON_SIZE.lg} strokeWidth={ICON_STROKE.line} />
       <View className="flex-1">
         <Text className="type-row-title text-foreground">{period}</Text>
         <Text className="mt-space-3xs type-caption text-muted-foreground">{detail}</Text>
       </View>
-      <ChevronRight color={colors.mutedForeground} size={18} strokeWidth={2} />
+      <ChevronRight color={colors.mutedForeground} size={ICON_SIZE.md} />
     </Pressable>
   );
 }

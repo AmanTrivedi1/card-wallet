@@ -1,4 +1,5 @@
 import { router } from "expo-router";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
 import { Pressable, Text, View } from "react-native";
@@ -36,7 +37,7 @@ export function SettlementList({ scope }: SettlementListProps) {
           rows.length > 0 && (
             <View key={label} className="gap-space-xs">
               <FieldLabel label={label} />
-              <View className="rounded-xl border border-border bg-card px-card">
+              <Card variant="list">
                 {rows.map(({ ledgerId, friendId, name, groupName, currency, amount }) => (
                   <Pressable
                     key={ledgerId + friendId + currency}
@@ -69,7 +70,7 @@ export function SettlementList({ scope }: SettlementListProps) {
                     </Text>
                   </Pressable>
                 ))}
-              </View>
+              </Card>
             </View>
           ),
       )}

@@ -1,6 +1,7 @@
 import { cn } from "@/utils/cn";
 import { Check } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import type { ThemeAccent } from "@/theme/theme.types";
 import { PROFILE_MESSAGES as messages } from "@/features/profile/profile.messages";
 
@@ -40,7 +41,9 @@ export function AccentColorOption({
           className="size-9 items-center justify-center rounded-full"
           style={{ backgroundColor: color }}
         >
-          {selected ? <Check color={checkColor} size={20} strokeWidth={2.5} /> : null}
+          {selected ? (
+            <Check color={checkColor} size={ICON_SIZE.lg} strokeWidth={ICON_STROKE.tick} />
+          ) : null}
         </View>
       </View>
       <Text

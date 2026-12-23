@@ -1,5 +1,6 @@
 import { router } from "expo-router";
 import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SharedSpendRow } from "./shared-spend-row";
 import { FieldLabel } from "@/components/ui/field-label";
@@ -23,13 +24,13 @@ export function SharedSpending({ month }: SharedSpendingProps) {
   return (
     <>
       {isRefetchError ? <CardRefreshNotice isRetrying={isRetrying} onRetry={retry} /> : null}
-      <View className="mt-space-xl rounded-2xl border border-border bg-card p-space-lg">
+      <Card variant="summary" className="mt-space-xl">
         <FieldLabel label={ANALYTICS_MESSAGES.yourShare} />
         <Text className="mt-space-xs type-amount text-foreground">{formatPaise(sharePaise)}</Text>
         <Text className="mt-space-2xs type-caption text-muted-foreground">
           {ANALYTICS_MESSAGES.shareHint(formatPaise(chargedPaise))}
         </Text>
-      </View>
+      </Card>
       <FieldLabel className="mt-space-3xl mb-space-sm" label={ANALYTICS_MESSAGES.sharedPurchases} />
       {items.length > 0 ? (
         <View className="gap-space-sm">

@@ -1,5 +1,6 @@
 import { Text, View } from "react-native";
 import { DonutChart } from "./donut-chart";
+import { Card } from "@/components/ui/card";
 import { BreakdownRow } from "./breakdown-row";
 import { formatMoney } from "@/features/split/shared/money";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
@@ -44,7 +45,7 @@ export function SplitCategories({ spending }: SplitCategoriesProps) {
           </Text>
         </>
       )}
-      <View className="mt-space-xl rounded-xl border border-border bg-card">
+      <Card variant="flush" className="mt-space-xl">
         {categories.map((row, index) => (
           <BreakdownRow
             key={row.category}
@@ -56,7 +57,7 @@ export function SplitCategories({ spending }: SplitCategoriesProps) {
             onPress={() => spending.openSearch(row.category)}
           />
         ))}
-      </View>
+      </Card>
     </>
   );
 }

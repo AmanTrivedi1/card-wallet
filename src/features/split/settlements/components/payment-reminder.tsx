@@ -1,6 +1,7 @@
+import { Share, Text } from "react-native";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { Share, Text, View } from "react-native";
 import { useMutation } from "@tanstack/react-query";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
@@ -23,10 +24,10 @@ export function PaymentReminder({ payment, onClose }: PaymentReminderProps) {
     >
       <ScreenHeader back="/split" title={messages.send} accent={messages.reminder} />
       <FieldLabel label={messages.to} />
-      <View className="gap-space-sm rounded-xl border border-border bg-card p-card">
+      <Card className="gap-space-sm">
         <Text className="type-strong text-foreground">{payment.name}</Text>
         <Text className="type-description text-foreground">{message}</Text>
-      </View>
+      </Card>
       {share.isError && <Notice message={messages.shareFailed} />}
       <Button title={messages.cancel} variant="link" onPress={onClose} />
     </FormScreen>

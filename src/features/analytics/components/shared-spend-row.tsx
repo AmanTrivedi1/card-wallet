@@ -1,6 +1,8 @@
 import { router } from "expo-router";
+import { Text, View } from "react-native";
+import { Card } from "@/components/ui/card";
 import { useTheme } from "@/theme/use-theme";
-import { Pressable, Text, View } from "react-native";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { formatPaise } from "@/features/statements/utils/money";
 import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
 import type { SharedSpend } from "@/features/analytics/utils/shared-spending";
@@ -13,13 +15,12 @@ export function SharedSpendRow({ item }: SharedSpendRowProps) {
   const { shared, source } = item;
   const Icon = CATEGORY_ICONS[item.category];
   return (
-    <Pressable
-      accessibilityRole="button"
+    <Card
       onPress={() => router.navigate({ pathname: "/split/purchases/[source]", params: { source } })}
-      className="flex-row items-center gap-space-md rounded-xl border border-border bg-card p-card active:opacity-70"
+      className="flex-row items-center gap-space-md"
     >
       <View className="size-11 items-center justify-center rounded-lg border border-border bg-background">
-        <Icon color={colors.accent} size={20} strokeWidth={1.8} />
+        <Icon color={colors.accent} size={ICON_SIZE.lg} strokeWidth={ICON_STROKE.line} />
       </View>
       <View className="flex-1">
         <Text numberOfLines={1} className="type-item text-foreground">
@@ -32,6 +33,6 @@ export function SharedSpendRow({ item }: SharedSpendRowProps) {
         </Text>
       </View>
       <Text className="type-item text-foreground">{formatPaise(shared.share_minor)}</Text>
-    </Pressable>
+    </Card>
   );
 }
