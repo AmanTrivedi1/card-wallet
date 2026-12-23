@@ -1,20 +1,18 @@
-import type { PropsWithChildren, ReactNode } from "react";
-import { Text, View } from "react-native";
-import { BackButton } from "@/components/ui/back-button";
 import { cn } from "@/utils/cn";
+import { Text, View } from "react-native";
 import { CoverPicture } from "./cover-picture";
 import type { CoverArt } from "./cover-shades";
+import { BackButton } from "@/components/ui/back-button";
+import type { PropsWithChildren, ReactNode } from "react";
 
 export type LedgerCoverProps = PropsWithChildren<{
   title: string;
   /** Drawn behind the title. Text on top of it must be white. */
   art: CoverArt;
-  /** Keeps a long title clear of the drawing. */
   titleClassName?: string;
   action?: ReactNode;
 }>;
 
-/** Top of a group or friend screen. Children go under the title. */
 export function LedgerCover({ title, art, titleClassName, action, children }: LedgerCoverProps) {
   return (
     <View className="min-h-40 justify-between overflow-hidden bg-card px-4 pt-1 pb-3">

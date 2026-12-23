@@ -1,10 +1,11 @@
-import { skipToken, useQuery } from "@tanstack/react-query";
-import { nativeApplicationVersion, nativeBuildVersion } from "expo-application";
-import { Platform } from "react-native";
+import { useState } from "react";
+import { Linking, Platform } from "react-native";
 import { useAuth } from "@/features/auth/hooks/use-auth";
-import { fetchLatestRelease } from "@/features/releases/services/releases.service";
-import { isNewerVersion } from "@/features/releases/utils/compare-version";
+import { skipToken, useQuery } from "@tanstack/react-query";
 import { useVault } from "@/features/vault/hooks/use-vault";
+import { isNewerVersion } from "@/features/releases/utils/compare-version";
+import { nativeApplicationVersion, nativeBuildVersion } from "expo-application";
+import { fetchLatestRelease } from "@/features/releases/services/releases.service";
 
 const RELEASE_CHECK_MS = 5 * 60_000;
 
@@ -38,4 +39,24 @@ export function useAppUpdate() {
     isLoading,
     isError: isError || !nativeApplicationVersion,
   };
+}
+
+export function useReleaseDownload(url: string | undefined) {
+  const [isOpening, setIsOpening] = useState(false);
+  const [hasFailed, setHasFailed] = useState(false);
+
+  const download = async () => {
+    if (!url || isOpening) return;
+    setIsOpening(true);
+    setHasFailed(false);
+    try {
+      await Linking.openURL(url);
+    } catch {
+      setHasFailed(true);
+    } finally {
+      setIsOpening(false);
+    }
+  };
+
+  return { download, isOpening, hasFailed };
 }

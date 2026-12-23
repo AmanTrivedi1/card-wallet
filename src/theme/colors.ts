@@ -1,5 +1,5 @@
-import { adjustAccent, readableText } from "@/theme/utils/custom-color";
 import type { ThemePreference } from "./theme.types";
+import { adjustAccent, readableText } from "@/theme/utils/custom-color";
 
 const bases = {
   dark: {

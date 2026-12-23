@@ -1,13 +1,13 @@
+import { cn } from "@/utils/cn";
 import { router } from "expo-router";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
-import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
+import { formatMoney } from "@/features/split/shared/money";
 import { entryTitle } from "@/features/split/expenses/utils/payments";
 import type { GroupEvent } from "@/features/split/groups/groups.schemas";
 import { describeEvent } from "@/features/split/groups/utils/describe-event";
+import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
-import { formatMoney } from "@/features/split/shared/money";
-import { cn } from "@/utils/cn";
 
 export type ActivityRowProps = {
   event: GroupEvent;

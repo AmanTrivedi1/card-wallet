@@ -1,4 +1,7 @@
+import type { Currency } from "@/features/split/shared/currencies";
 import type { Ledger } from "@/features/split/balances/balances.schemas";
+import { simplifyDebts } from "@/features/split/balances/utils/simplify-debts";
+import { sharedGroupsLabel, totalDetail } from "@/features/split/balances/utils/format-balance";
 import {
   buildBalances,
   isMemberSettled,
@@ -7,9 +10,6 @@ import {
   summarize,
   type Total,
 } from "@/features/split/balances/utils/balances";
-import { sharedGroupsLabel, totalDetail } from "@/features/split/balances/utils/format-balance";
-import { simplifyDebts } from "@/features/split/balances/utils/simplify-debts";
-import type { Currency } from "@/features/split/shared/currencies";
 
 function ledger(id: string, amount: number, currency: Currency = "INR"): Ledger {
   return {

@@ -1,22 +1,22 @@
-import { Ban } from "lucide-react-native";
 import { useState } from "react";
+import { Ban } from "lucide-react-native";
+import type { FriendView } from "./friend-loader";
 import { Pressable, Text, View } from "react-native";
+import { BlockFriendSheet } from "./block-friend-sheet";
+import { FriendExpenseRow } from "./friend-expense-row";
+import { FriendBalanceLink } from "./friend-balance-link";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
-import { useBalances, useFriendHistory } from "@/features/split/balances/hooks/use-balances";
-import { sharedGroupsLabel } from "@/features/split/balances/utils/format-balance";
-import { AddExpenseButton } from "@/features/split/expenses/components/add-expense-button";
-import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { friendArt } from "@/features/split/friends/assets/friend-art";
-import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
-import { formatMonth } from "@/features/split/shared/expense-month";
 import { HistoryList } from "@/features/split/shared/history-list";
 import { LedgerCover } from "@/features/split/shared/ledger-cover";
+import { formatMonth } from "@/features/split/shared/expense-month";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
-import { BlockFriendSheet } from "./block-friend-sheet";
-import { FriendBalanceLink } from "./friend-balance-link";
-import { FriendExpenseRow } from "./friend-expense-row";
-import type { FriendView } from "./friend-loader";
+import { friendArt } from "@/features/split/friends/assets/friend-art";
+import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
+import { sharedGroupsLabel } from "@/features/split/balances/utils/format-balance";
+import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
+import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
+import { AddExpenseButton } from "@/features/split/expenses/components/add-expense-button";
+import { useBalances, useFriendHistory } from "@/features/split/balances/hooks/use-balances";
 
 export type FriendLedgerProps = { friend: FriendView };
 export function FriendLedger({ friend }: FriendLedgerProps) {

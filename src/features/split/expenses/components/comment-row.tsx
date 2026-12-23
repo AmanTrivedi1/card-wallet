@@ -1,12 +1,12 @@
 import { Trash2 } from "lucide-react-native";
-import { Alert, Pressable, Text, View } from "react-native";
-import { Notice } from "@/components/ui/notice";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import type { Comment } from "@/features/split/expenses/expenses.schemas";
-import { useDeleteComment } from "@/features/split/expenses/hooks/use-comments";
-import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { useTheme } from "@/theme/use-theme";
 import { getInitials } from "@/utils/format";
+import { Notice } from "@/components/ui/notice";
+import { Alert, Pressable, Text, View } from "react-native";
+import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
+import type { Comment } from "@/features/split/expenses/expenses.schemas";
+import { useDeleteComment } from "@/features/split/expenses/hooks/use-comments";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 const time = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit" });
 

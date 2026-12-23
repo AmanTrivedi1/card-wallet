@@ -1,26 +1,28 @@
-import { router } from "expo-router";
 import { useState } from "react";
+import { router } from "expo-router";
 import { Text, View } from "react-native";
+import { formatDayMonth } from "@/utils/date";
 import { Button } from "@/components/ui/button";
-import { FormScreen } from "@/components/ui/form-screen";
 import { Notice } from "@/components/ui/notice";
+import { FormScreen } from "@/components/ui/form-screen";
+import { RemoveMemberSheet } from "./remove-member-sheet";
 import { StatusScreen } from "@/components/ui/status-screen";
-import { BALANCE_MESSAGES } from "@/features/split/balances/balances.messages";
-import { useBalances, useSettledStatus } from "@/features/split/balances/hooks/use-balances";
-import { openRows } from "@/features/split/balances/utils/balances";
-import { balanceLabel } from "@/features/split/balances/utils/format-balance";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
+import { balanceLabel } from "@/features/split/balances/utils/format-balance";
+import { BALANCE_MESSAGES } from "@/features/split/balances/balances.messages";
 import { useAllMembers } from "@/features/split/invitations/hooks/use-invitations";
 import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
-import { formatDayMonth } from "@/utils/date";
-import { RemoveMemberSheet } from "./remove-member-sheet";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
+import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
+import {
+  useFriendRowsInGroup,
+  useSettledStatus,
+} from "@/features/split/balances/hooks/use-balances";
 
 export type MemberDetailsProps = { group: Group; memberId: string };
 export function MemberDetails({ group, memberId }: MemberDetailsProps) {
   const query = useAllMembers(group.id);
-  const balances = useBalances();
+  const balances = useFriendRowsInGroup(memberId, group.id);
   const { status, retry } = useSettledStatus(group.id, memberId);
   const [isRemoving, setIsRemoving] = useState(false);
   const member = query.data?.find((person) => person.user_id === memberId);
@@ -37,8 +39,6 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
     );
   const name = member.display_alias;
   const joined = new Date(member.joined_at);
-  const withYou =
-    balances.data?.friends.get(memberId)?.filter(({ ledger }) => ledger.id === group.id) ?? [];
   return (
     <>
       <FormScreen
@@ -69,7 +69,7 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
       >
         <ExpenseHeading title={name} />
         <View className="gap-1 rounded-xl border border-border bg-card p-4">
-          {openRows(withYou).map((row) => (
+          {balances.map((row) => (
             <Text
               key={row.ledger.currency}
               className="font-display text-display-sm text-foreground"

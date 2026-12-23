@@ -1,5 +1,5 @@
-import type { MonthKey } from "@/features/analytics/analytics.types";
 import { formatMonthYear, formatShortMonth } from "@/utils/date";
+import type { MonthKey } from "@/features/analytics/analytics.types";
 
 const MONTH_KEY = /^(\d{4})-(0[1-9]|1[0-2])$/;
 

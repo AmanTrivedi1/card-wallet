@@ -1,46 +1,37 @@
 import { router } from "expo-router";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
-import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
-import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
-import { useBalances } from "@/features/split/balances/hooks/use-balances";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
-import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
-import type { Scope } from "@/features/split/settlements/settlements.schemas";
-import { outstandingPayments } from "@/features/split/settlements/utils/settlements";
+import { FieldLabel } from "@/components/ui/field-label";
 import { formatMoney } from "@/features/split/shared/money";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import type { Scope } from "@/features/split/settlements/settlements.schemas";
+import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
+import { useSettlementList } from "@/features/split/settlements/hooks/use-settlements";
+import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
+import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
 
 export type SettlementListProps = { scope: Scope };
 export function SettlementList({ scope }: SettlementListProps) {
   useSensitiveScreen();
-  const query = useBalances();
-  const payments = query.data ? outstandingPayments(query.data.friends, scope) : [];
-  const totals = scope.groupId
-    ? query.data?.groups.get(scope.groupId)
-    : scope.friendId
-      ? query.data?.friends.get(scope.friendId)
-      : query.data?.totals;
-  const unavailable =
-    !totals || totals.some((row) => ("ledger" in row ? !row.ledger.available : !row.available));
+  const { toPay, toReceive, isEmpty, isPending, hasFailed, retry } = useSettlementList(scope);
   return (
     <Screen contentClassName="gap-5">
       <ExpenseHeading title={messages.title} accent={messages.up} />
-      {query.isPending ? (
+      {isPending ? (
         <ActivityIndicator className="text-accent" />
-      ) : query.isError || unavailable ? (
+      ) : hasFailed ? (
         <>
           <Notice message={balances.unavailable} />
-          <Button title={balances.retry} variant="link" onPress={() => void query.refetch()} />
+          <Button title={balances.retry} variant="link" onPress={retry} />
         </>
-      ) : !payments.length ? (
+      ) : isEmpty ? (
         <Text className="font-body text-muted-foreground">{balances.noPayments}</Text>
       ) : null}
       {[
-        { label: balances.owe, rows: payments.filter((p) => p.amount < 0) },
-        { label: balances.receive, rows: payments.filter((p) => p.amount > 0) },
+        { label: balances.owe, rows: toPay },
+        { label: balances.receive, rows: toReceive },
       ].map(
         ({ label, rows }) =>
           rows.length > 0 && (

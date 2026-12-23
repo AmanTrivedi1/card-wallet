@@ -1,3 +1,5 @@
+import { monthCoverage } from "./coverage";
+import { shiftMonth, trailingMonths } from "./months";
 import type {
   AnalyticsTransaction,
   MonthKey,
@@ -10,8 +12,6 @@ import {
   spendByCategory,
   totalSpend,
 } from "./aggregate";
-import { monthCoverage } from "./coverage";
-import { shiftMonth, trailingMonths } from "./months";
 
 type SummaryInput = {
   transactions: AnalyticsTransaction[];

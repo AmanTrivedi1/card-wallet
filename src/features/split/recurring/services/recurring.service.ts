@@ -1,6 +1,6 @@
-import { type RecurringBill, recurringBill } from "@/features/split/recurring/recurring.schemas";
-import { request } from "@/features/split/shared/request";
 import { supabase } from "@/lib/supabase";
+import { request } from "@/features/split/shared/request";
+import { type RecurringBill, recurringBill } from "@/features/split/recurring/recurring.schemas";
 
 export async function fetchRecurringBills(
   userId: string,

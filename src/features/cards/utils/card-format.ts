@@ -1,8 +1,8 @@
+import { formatExpiry } from "./card-expiry";
+import { normalizeCardNumber } from "./card-number";
 import { CARD_COLORS } from "@/features/cards/cards.constants";
 import { CARD_TYPE_LABELS } from "@/features/cards/cards.messages";
 import type { CardColor, CardSecrets, CardType, PaymentCard } from "@/features/cards/cards.types";
-import { formatExpiry } from "./card-expiry";
-import { normalizeCardNumber } from "./card-number";
 
 export function getCardSubtitle(cardName: string | null, cardType: CardType): string {
   const name = cardName?.trim();

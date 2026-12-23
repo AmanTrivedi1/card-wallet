@@ -1,11 +1,11 @@
+import { coveredMonths } from "./coverage";
+import { formatMonth, isMonthKey } from "./months";
+import { formatStatementPeriod } from "@/features/statements/utils/statement-date";
 import type {
   AnalyticsPeriod,
   MonthKey,
   StatementSpan,
 } from "@/features/analytics/analytics.types";
-import { formatStatementPeriod } from "@/features/statements/utils/statement-date";
-import { coveredMonths } from "./coverage";
-import { formatMonth, isMonthKey } from "./months";
 
 export type PeriodOption = { id: string; label: string; period: AnalyticsPeriod };
 

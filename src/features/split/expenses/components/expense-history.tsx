@@ -1,19 +1,20 @@
 import { router } from "expo-router";
-import { ActivityIndicator, View } from "react-native";
+import { ExpenseRow } from "./expense-row";
+import { retryPage } from "@/lib/query-client";
 import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { ExpenseHeading } from "./expense-heading";
+import { ActivityIndicator, View } from "react-native";
+import type { SavedExpenseView } from "./saved-expense";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
-import { Notice } from "@/components/ui/notice";
-import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import { useExpenseHistory } from "@/features/split/expenses/hooks/use-expenses";
-import { groupByDay } from "@/features/split/expenses/utils/expense-history";
-import { entryTitle } from "@/features/split/expenses/utils/payments";
-import { formatMoney } from "@/features/split/shared/money";
-import { ExpenseHeading } from "./expense-heading";
 import { ExpenseHistoryRow } from "./expense-history-row";
-import { ExpenseRow } from "./expense-row";
-import type { SavedExpenseView } from "./saved-expense";
+import { formatMoney } from "@/features/split/shared/money";
+import { entryTitle } from "@/features/split/expenses/utils/payments";
+import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
+import { groupByDay } from "@/features/split/expenses/utils/expense-history";
+import { useExpenseHistory } from "@/features/split/expenses/hooks/use-expenses";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type ExpenseHistoryProps = Pick<SavedExpenseView, "entry" | "userId">;
 export function ExpenseHistory({ entry, userId }: ExpenseHistoryProps) {
@@ -56,9 +57,7 @@ export function ExpenseHistory({ entry, userId }: ExpenseHistoryProps) {
             variant="link"
             title={messages.retry}
             loading={query.isFetching}
-            onPress={() =>
-              void (query.isFetchNextPageError ? query.fetchNextPage() : query.refetch())
-            }
+            onPress={() => retryPage(query)}
           />
         </>
       )}

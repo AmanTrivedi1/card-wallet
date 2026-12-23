@@ -1,11 +1,11 @@
+import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
+import { useTheme } from "@/theme/use-theme";
+import { formatPaise } from "@/features/statements/utils/money";
+import type { AppCategory } from "@/features/statements/statements.types";
+import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
 import { useCategoryColors } from "@/features/analytics/hooks/use-category-colors";
 import { CATEGORY_ICONS } from "@/features/statements/components/transaction-icons";
-import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
-import type { AppCategory } from "@/features/statements/statements.types";
-import { formatPaise } from "@/features/statements/utils/money";
-import { useTheme } from "@/theme/use-theme";
-import { cn } from "@/utils/cn";
 
 export type CategorySpendRowProps = {
   category: AppCategory;

@@ -1,18 +1,18 @@
-import { router } from "expo-router";
 import { useState } from "react";
+import { router } from "expo-router";
 import { useCards } from "@/features/cards/hooks/use-cards";
+import { useVault } from "@/features/vault/hooks/use-vault";
+import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import { useDeleteStatement, useStatement } from "./use-statements";
+import { purchaseSources } from "@/features/statements/utils/purchase-source";
+import { readStatementPayload } from "@/features/statements/utils/statement-history";
+import { STATEMENT_DETAILS_MESSAGES } from "@/features/statements/statements.messages";
+import { summarizeSpend, type StatementSpend } from "@/features/statements/utils/statement-spend";
 import {
   decryptStatementPayload,
   type SavedStatement,
   type StatementPayload,
 } from "@/features/statements/services/statements.service";
-import { STATEMENT_DETAILS_MESSAGES } from "@/features/statements/statements.messages";
-import { purchaseSources } from "@/features/statements/utils/purchase-source";
-import { readStatementPayload } from "@/features/statements/utils/statement-history";
-import { summarizeSpend, type StatementSpend } from "@/features/statements/utils/statement-spend";
-import { useVault } from "@/features/vault/hooks/use-vault";
-import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
-import { useDeleteStatement, useStatement } from "./use-statements";
 
 export type StatementDetailsStatus = "loading" | "error" | "missing" | "unreadable";
 

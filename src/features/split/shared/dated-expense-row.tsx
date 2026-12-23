@@ -1,13 +1,13 @@
-import { router } from "expo-router";
-import { Pressable, Text, View } from "react-native";
-import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
-import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { entryTitle } from "@/features/split/expenses/utils/payments";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
-import type { LedgerExpense } from "@/features/split/groups/groups.schemas";
-import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
+import { router } from "expo-router";
 import { formatMoney } from "./money";
+import { useTheme } from "@/theme/use-theme";
+import { Pressable, Text, View } from "react-native";
+import { entryTitle } from "@/features/split/expenses/utils/payments";
+import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
+import type { LedgerExpense } from "@/features/split/groups/groups.schemas";
+import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 
 const month = new Intl.DateTimeFormat("en-GB", { month: "short" });
 const CATEGORY_TINTS = {
@@ -27,11 +27,9 @@ export type DatedExpenseRowProps = {
     "id" | "title" | "type" | "occurred_on" | "category" | "total_minor" | "currency"
   >;
   payer: string;
-  /** Where the expense belongs, when the list mixes several groups. */
   context?: string;
   /** Positive when the user gets money back. */
   balance: number;
-  /** Shown instead of an amount when the balance is zero. */
   emptyLabel: string;
 };
 export function DatedExpenseRow({

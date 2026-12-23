@@ -1,7 +1,6 @@
 import { MAX_AMOUNT_PAISE } from "@/features/statements/statements.constants";
 import type { TransactionDirection } from "@/features/statements/statements.types";
 
-/** A printed amount with exactly two decimals: "1,299.00", "1,20,000.50" or "18062.61". */
 export const AMOUNT_SOURCE = String.raw`(?:\d{1,3}(?:,\d{2,3})+|\d+)\.\d{2}`;
 
 const PLAIN_AMOUNT = new RegExp(`^${AMOUNT_SOURCE}$`);
@@ -15,7 +14,6 @@ const AMOUNTS_IN_TEXT = new RegExp(
   "gi",
 );
 
-/** Unsigned paise plus the side printed next to it, if any. */
 export type SignedAmount = {
   paise: number;
   side: TransactionDirection | null;
@@ -62,7 +60,6 @@ export function parseSignedAmount(text: string): SignedAmount | null {
   return { paise, side: match[1] ? "credit" : toSide(match[3]) };
 }
 
-/** Every amount in a line of text, left to right, with its Dr/Cr marker when printed. */
 export function findAmounts(text: string): SignedAmount[] {
   const amounts: SignedAmount[] = [];
   for (const match of text.matchAll(AMOUNTS_IN_TEXT)) {
@@ -74,7 +71,6 @@ export function findAmounts(text: string): SignedAmount[] {
   return amounts;
 }
 
-/** Positive for amounts owed to the bank (Dr or unmarked), negative for credit balances. */
 export function toBalancePaise({ paise, side }: SignedAmount): number {
   return side === "credit" ? -paise : paise;
 }

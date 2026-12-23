@@ -1,13 +1,12 @@
-import { ChevronRight, CircleCheck } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
-import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
-import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
-import type { CompactBalance } from "@/features/split/balances/utils/compact-balance";
 import { useTheme } from "@/theme/use-theme";
+import { Pressable, Text, View } from "react-native";
 import { CompactBalanceText } from "./compact-balance-text";
+import { ChevronRight, CircleCheck } from "lucide-react-native";
+import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
+import type { CompactBalance } from "@/features/split/balances/utils/compact-balance";
+import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 
 export type BalanceStripProps = {
-  /** Leave out while the balances are missing. */
   balance?: CompactBalance;
   isPending: boolean;
   onPress: () => void;

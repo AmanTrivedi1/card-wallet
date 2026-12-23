@@ -1,14 +1,14 @@
 import { View } from "react-native";
-import { BackButton } from "@/components/ui/back-button";
-import { Button } from "@/components/ui/button";
-import { FormField } from "@/components/ui/form-field";
-import { FormScreen } from "@/components/ui/form-screen";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
+import { FormField } from "@/components/ui/form-field";
+import { BackButton } from "@/components/ui/back-button";
+import { FormScreen } from "@/components/ui/form-screen";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { ScreenHeading } from "@/components/ui/screen-heading";
-import { useVaultRecoveryForm } from "@/features/vault/hooks/use-vault-recovery-form";
 import { MIN_PASSPHRASE_LENGTH } from "@/features/vault/vault.constants";
+import { useVaultRecoveryForm } from "@/features/vault/hooks/use-vault-recovery-form";
 
 export default function VaultRecoverScreen() {
   const {

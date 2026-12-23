@@ -1,11 +1,11 @@
-import { ChevronDown, Repeat } from "lucide-react-native";
 import { useState } from "react";
+import { useTheme } from "@/theme/use-theme";
 import { Keyboard, Pressable, Text } from "react-native";
+import { ChevronDown, Repeat } from "lucide-react-native";
 import { SelectSheet } from "@/components/ui/select-sheet";
 import type { Frequency } from "@/features/split/expenses/expenses.schemas";
 import { FREQUENCIES } from "@/features/split/recurring/recurring.constants";
 import { RECURRING_MESSAGES as messages } from "@/features/split/recurring/recurring.messages";
-import { useTheme } from "@/theme/use-theme";
 
 const NEVER = "never";
 const OPTIONS = [

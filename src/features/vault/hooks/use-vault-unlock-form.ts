@@ -1,9 +1,9 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useVault } from "./use-vault";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { VAULT_ERROR_MESSAGES } from "@/features/vault/vault.messages";
 import { vaultUnlockSchema, type VaultUnlockFormValues } from "@/features/vault/vault.schemas";
-import { useVault } from "./use-vault";
 
 export function useVaultUnlockForm() {
   const { unlockWithPassphrase, unlockWithBiometrics, canUnlockWithBiometrics } = useVault();
@@ -35,6 +35,15 @@ export function useVaultUnlockForm() {
       setIsBiometricPending(false);
     }
   };
+
+  const hasPrompted = useRef(false);
+  const promptFingerprint = useEffectEvent(unlockWithFingerprint);
+  useEffect(() => {
+    if (canUnlockWithBiometrics && !hasPrompted.current) {
+      hasPrompted.current = true;
+      void promptFingerprint();
+    }
+  }, [canUnlockWithBiometrics]);
 
   return {
     control: form.control,

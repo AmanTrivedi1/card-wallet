@@ -1,25 +1,23 @@
+import { findMaskedLastFour } from "./statement-summary";
+import { normalizeText, type TextLine } from "./text-lines";
 import type { PdfTextItem } from "@/features/statements/pdf/pdf.types";
-import { MAX_STATEMENT_TRANSACTIONS } from "@/features/statements/statements.constants";
+import { STATEMENT_END_MARKERS, TABLE_HEADER_WORDS } from "./statement-labels";
 import type { StatementTransaction } from "@/features/statements/statements.types";
+import { MAX_STATEMENT_TRANSACTIONS } from "@/features/statements/statements.constants";
 import { AMOUNT_SOURCE, findAmounts, parseSignedAmount } from "@/features/statements/utils/money";
 import {
   DATE_SOURCE,
   findDates,
   parseStatementDate,
 } from "@/features/statements/utils/statement-date";
-import { STATEMENT_END_MARKERS, TABLE_HEADER_WORDS } from "./statement-labels";
-import { findMaskedLastFour } from "./statement-summary";
-import { normalizeText, type TextLine } from "./text-lines";
 
 export type StatementRow = Omit<StatementTransaction, "kind">;
 
-/** `skippedCount` counts dated lines that could not be read as a transaction. */
 export type StatementRows = {
   rows: StatementRow[];
   skippedCount: number;
 };
 
-/** Column boundaries from the table heading, in PDF units. */
 type Columns = {
   categoryStart: number | null;
   amountStart: number;
@@ -30,7 +28,6 @@ type TableLine = {
   columns: Columns | null;
 };
 
-/** One transaction: its date line plus the wrapped lines printed above or below it. */
 type RowBlock = {
   anchor: TableLine;
   dateText: string;
@@ -93,7 +90,6 @@ function columnsFrom(header: TextLine): Columns | null {
   };
 }
 
-/** Lines inside transaction tables: after a heading, before the end marker, minus card separators. */
 function collectTableLines(lines: TextLine[]): TableLine[] {
   const tableLines: TableLine[] = [];
   const firstHeader = lines.findIndex(isTableHeader);
@@ -155,7 +151,6 @@ function groupRows(tableLines: TableLine[]): RowBlock[] {
   return blocks;
 }
 
-/** The block's items in reading order, with the date removed from its anchor line. */
 function blockItems({ anchor, dateText, lines }: RowBlock): PdfTextItem[] {
   return [...lines]
     .sort((a, b) => a.y - b.y)
@@ -209,10 +204,6 @@ function toRow(block: RowBlock): StatementRow | null {
   };
 }
 
-/**
- * Finds transaction rows in any bank's table. Reading starts at the first
- * table heading when there is one and stops at an end-of-statement marker.
- */
 export function readStatementRows(lines: TextLine[]): StatementRows | "tooMany" {
   const blocks = groupRows(collectTableLines(lines));
   if (blocks.length > MAX_STATEMENT_TRANSACTIONS) {

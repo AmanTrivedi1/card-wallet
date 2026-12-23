@@ -1,19 +1,19 @@
 import { Text, View } from "react-native";
+import { GroupCover } from "./group-cover";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { TripDateField } from "./trip-date-field";
+import { FormField } from "@/components/ui/form-field";
 import { AccentText } from "@/components/ui/accent-text";
 import { BackButton } from "@/components/ui/back-button";
-import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
-import { FormField } from "@/components/ui/form-field";
 import { FormScreen } from "@/components/ui/form-screen";
-import { Input } from "@/components/ui/input";
-import { Notice } from "@/components/ui/notice";
+import type { Group } from "@/features/split/groups/groups.schemas";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { GROUP_TYPES } from "@/features/split/groups/groups.constants";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
-import type { Group } from "@/features/split/groups/groups.schemas";
 import { useGroupForm } from "@/features/split/groups/hooks/use-group-form";
-import { GroupCover } from "./group-cover";
-import { TripDateField } from "./trip-date-field";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 
 export type GroupFormProps = { group?: Group };
 

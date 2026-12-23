@@ -1,5 +1,5 @@
-import type { StatementLedger, StatementTransaction } from "@/features/statements/statements.types";
 import { isStatementReconciled } from "@/features/statements/utils/reconcile-statement";
+import type { StatementLedger, StatementTransaction } from "@/features/statements/statements.types";
 
 const ledger: StatementLedger = {
   openingPaise: 500_000,

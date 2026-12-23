@@ -1,3 +1,8 @@
+import type { Currency } from "@/features/split/shared/currencies";
+import { toTripDate } from "@/features/split/groups/utils/trip-date";
+import { toAmountInput, toDecimalText } from "@/features/split/shared/money";
+import { EQUAL_SPLIT, needsReview, PERCENT_DIGITS } from "./allocate-shares";
+import type { PurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
 import type {
   Expense,
   ExpenseFormValues,
@@ -11,13 +16,7 @@ import type {
   Payers,
   SplitRule,
 } from "@/features/split/expenses/expenses.types";
-import { toTripDate } from "@/features/split/groups/utils/trip-date";
-import type { PurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
-import type { Currency } from "@/features/split/shared/currencies";
-import { toAmountInput, toDecimalText } from "@/features/split/shared/money";
-import { EQUAL_SPLIT, needsReview, PERCENT_DIGITS } from "./allocate-shares";
 
-/** The text originally typed for a share. */
 function toRuleInput(method: Method, input: number, currency: Currency) {
   if (method === "shares") return String(input);
   if (method === "percent") return toDecimalText(input, PERCENT_DIGITS);

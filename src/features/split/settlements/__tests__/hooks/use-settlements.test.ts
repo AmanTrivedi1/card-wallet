@@ -9,6 +9,7 @@ jest.mock("@/features/split/shared/use-split-user", () => ({
   useSplitUser: () => ({ id: actor }),
 }));
 jest.mock("@tanstack/react-query", () => ({
+  ...jest.requireActual("@tanstack/react-query"),
   useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
 }));
 // Exercise the submit handler and its in-flight guard without mounting a native screen.

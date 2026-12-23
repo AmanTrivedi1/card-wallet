@@ -1,5 +1,5 @@
-import type { Expense } from "@/features/split/expenses/expenses.schemas";
 import { ExpenseSummary } from "./expense-summary";
+import type { Expense } from "@/features/split/expenses/expenses.schemas";
 
 export type SavedExpenseSummaryProps = { entry: Expense; userId: string; label?: string };
 

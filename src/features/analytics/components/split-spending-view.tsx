@@ -1,12 +1,12 @@
-import { ActivityIndicator, Text } from "react-native";
-import { AccentText } from "@/components/ui/accent-text";
-import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
-import { SPLIT_SPENDING_MESSAGES as messages } from "@/features/analytics/analytics.messages";
-import type { SplitSpendingState } from "@/features/analytics/hooks/use-split-spending";
+import { ActivityIndicator, Text } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
+import { BackButton } from "@/components/ui/back-button";
 import { SplitSpendingContent } from "./split-spending-content";
+import type { SplitSpendingState } from "@/features/analytics/hooks/use-split-spending";
+import { SPLIT_SPENDING_MESSAGES as messages } from "@/features/analytics/analytics.messages";
 
 export type SplitSpendingViewProps = { spending: SplitSpendingState };
 

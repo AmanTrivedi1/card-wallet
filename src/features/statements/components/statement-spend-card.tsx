@@ -1,9 +1,9 @@
+import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
-import { STATEMENT_REVIEW_MESSAGES } from "@/features/statements/statements.messages";
 import { formatPaise } from "@/features/statements/utils/money";
 import type { StatementSpend } from "@/features/statements/utils/statement-spend";
-import { cn } from "@/utils/cn";
+import { STATEMENT_REVIEW_MESSAGES } from "@/features/statements/statements.messages";
 
 export type StatementSpendCardProps = {
   spend: StatementSpend;

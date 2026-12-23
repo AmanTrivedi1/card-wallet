@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { FormScreen } from "@/components/ui/form-screen";
-import { Notice } from "@/components/ui/notice";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import type { Member } from "@/features/split/expenses/expenses.types";
-import { ExpenseHeading } from "./expense-heading";
 import { ExpenseRow } from "./expense-row";
+import { Notice } from "@/components/ui/notice";
+import { ExpenseHeading } from "./expense-heading";
+import { FormScreen } from "@/components/ui/form-screen";
+import type { Member } from "@/features/split/expenses/expenses.types";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type ParticipantPickerProps = {
   members: Member[];

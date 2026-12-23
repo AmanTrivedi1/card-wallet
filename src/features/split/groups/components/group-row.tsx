@@ -1,12 +1,12 @@
 import { router } from "expo-router";
-import { CompactBalanceText } from "@/features/split/balances/components/compact-balance-text";
-import type { Breakdown } from "@/features/split/balances/utils/balances";
-import { compactGroupBalance } from "@/features/split/balances/utils/compact-balance";
-import { GROUP_ICONS } from "@/features/split/groups/groups.constants";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
-import type { Group } from "@/features/split/groups/groups.schemas";
-import { CompactRow } from "@/features/split/shared/compact-row";
 import { useTheme } from "@/theme/use-theme";
+import { CompactRow } from "@/features/split/shared/compact-row";
+import type { Group } from "@/features/split/groups/groups.schemas";
+import { GROUP_ICONS } from "@/features/split/groups/groups.constants";
+import type { Breakdown } from "@/features/split/balances/utils/balances";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
+import { compactGroupBalance } from "@/features/split/balances/utils/compact-balance";
+import { CompactBalanceText } from "@/features/split/balances/components/compact-balance-text";
 
 export type GroupRowProps = { group: Group; balances?: Breakdown[]; hasDivider: boolean };
 

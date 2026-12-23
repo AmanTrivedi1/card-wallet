@@ -1,6 +1,6 @@
 import * as SecureStore from "expo-secure-store";
-import { loadTheme, saveTheme } from "@/theme/theme-storage";
 import { DEFAULT_THEME } from "@/theme/theme.types";
+import { loadTheme, saveTheme } from "@/theme/theme-storage";
 
 jest.mock("expo-secure-store", () => ({ getItemAsync: jest.fn(), setItemAsync: jest.fn() }));
 

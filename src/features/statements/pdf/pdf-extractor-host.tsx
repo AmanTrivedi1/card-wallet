@@ -1,9 +1,9 @@
-import type { RefCallback } from "react";
 import { View } from "react-native";
+import type { RefCallback } from "react";
 import { WebView } from "react-native-webview";
-import type { ShouldStartLoadRequest } from "react-native-webview/lib/WebViewTypes";
-import { PDF_HOST_ORIGIN } from "@/features/statements/statements.constants";
 import { PDF_HOST_HTML } from "./pdf-host.generated";
+import { PDF_HOST_ORIGIN } from "@/features/statements/statements.constants";
+import type { ShouldStartLoadRequest } from "react-native-webview/lib/WebViewTypes";
 
 // The library types WebView<undefined> props as never; any object type argument keeps them intact.
 export type PdfHostWebView = WebView<object>;
@@ -22,7 +22,6 @@ const ALL_ORIGINS = ["*"];
 const allowOnlyHostPage = ({ url }: ShouldStartLoadRequest) =>
   url === "about:blank" || url.startsWith(PDF_HOST_ORIGIN);
 
-/** Invisible WebView that runs pdf.js offline. It cannot navigate, store data or open windows. */
 export function PdfExtractorHost({ ref, onMessage, onHostLost }: PdfExtractorHostProps) {
   return (
     <View

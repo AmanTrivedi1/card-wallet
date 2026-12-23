@@ -1,6 +1,6 @@
-import type { Debt, Ledger } from "@/features/split/balances/balances.schemas";
-import type { Currency } from "@/features/split/shared/currencies";
 import { simplifyDebts } from "./simplify-debts";
+import type { Currency } from "@/features/split/shared/currencies";
+import type { Debt, Ledger } from "@/features/split/balances/balances.schemas";
 
 export type Total = {
   currency: Currency;
@@ -38,6 +38,11 @@ export function isMemberSettled(rows: Breakdown[], memberId: string) {
   });
 }
 
+export function suggestedDebts({ available, simplify_debts, debts }: Ledger) {
+  if (!available) return [];
+  return simplify_debts ? simplifyDebts(debts) : debts;
+}
+
 export function summarize(rows: Breakdown[]) {
   const totals = new Map<Currency, Total>();
   for (const { ledger, amount } of rows) {
@@ -61,7 +66,6 @@ export function summarize(rows: Breakdown[]) {
   return used.length ? used : all;
 }
 
-/** One line per open currency for compact rows, or a single line when nothing is open. */
 function keepOpen<T>(rows: T[], isOpen: (row: T) => boolean) {
   const open = rows.filter(isOpen);
   return open.length ? open : rows.slice(0, 1);
@@ -93,8 +97,7 @@ export function buildBalances(ledgers: Ledger[], userId: string) {
     const amounts = new Map<string, number>();
     if (ledger.available) {
       verifyDebts(ledger, ledger.debts);
-      const debts = ledger.simplify_debts ? simplifyDebts(ledger.debts) : ledger.debts;
-      for (const { from, to, amount } of debts) {
+      for (const { from, to, amount } of suggestedDebts(ledger)) {
         if (to === userId) amounts.set(from, amount);
         if (from === userId) amounts.set(to, -amount);
       }

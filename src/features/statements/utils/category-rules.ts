@@ -6,7 +6,6 @@ import type { AppCategory } from "@/features/statements/statements.types";
  */
 export type CategoryRule = readonly [pattern: RegExp, category: AppCategory];
 
-/** Well-known merchants and words in a transaction description. Checked first. */
 export const MERCHANT_KEYWORD_RULES: readonly CategoryRule[] = [
   [
     /\b(SWIGGY|ZOMATO|DOMINOS?|PIZZA|KFC|MCDONALD|STARBUCKS|RESTAURANT|CAFE|CHAI|BHAVAN|BAKERY|DHABA)\b/,
@@ -31,7 +30,6 @@ export const MERCHANT_KEYWORD_RULES: readonly CategoryRule[] = [
   ],
 ];
 
-/** The bank's printed merchant category. Used when no keyword matches. */
 export const BANK_CATEGORY_RULES: readonly CategoryRule[] = [
   [/RESTAURANT|EATING|FOOD|DINING|BAKER|CAFE|FAST FOOD/, "dining"],
   [/HOTEL|LODGING|AIRLINE|AIR CARRIER|TRAVEL|RAILWAY|TAXI|TRANSPORT|CAR RENTAL/, "travel"],

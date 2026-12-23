@@ -1,6 +1,6 @@
+import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
 import type { CompactBalance } from "@/features/split/balances/utils/compact-balance";
-import { cn } from "@/utils/cn";
 
 export type CompactBalanceTextProps = {
   balance: CompactBalance;

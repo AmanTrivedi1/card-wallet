@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
-import type { PaymentCard } from "@/features/cards/cards.types";
-import { getCardDetailValue, type CardDetailField } from "@/features/cards/utils/card-format";
 import { copySensitiveText } from "@/lib/clipboard";
 import { useCardSecrets } from "./use-card-secrets";
+import type { PaymentCard } from "@/features/cards/cards.types";
+import { CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
+import { getCardDetailValue, type CardDetailField } from "@/features/cards/utils/card-format";
 
 const COPIED_MESSAGE_MS = 2500;
 

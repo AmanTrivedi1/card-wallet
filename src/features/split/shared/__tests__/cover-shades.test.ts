@@ -1,6 +1,6 @@
-import { getCoverShades } from "@/features/split/shared/cover-shades";
 import { THEME_ACCENTS } from "@/theme/theme.types";
 import { contrastRatio, mixColor } from "@/theme/utils/custom-color";
+import { getCoverShades } from "@/features/split/shared/cover-shades";
 
 // Matches the bg-black/20 layer over the picture in LedgerCover.
 const OVERLAY = 0.2;

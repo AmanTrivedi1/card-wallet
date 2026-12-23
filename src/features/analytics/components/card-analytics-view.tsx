@@ -1,26 +1,27 @@
-import { ChevronRight, CreditCard } from "lucide-react-native";
 import { useState } from "react";
+import { useTheme } from "@/theme/use-theme";
+import { PeriodButton } from "./period-button";
+import { Screen } from "@/components/ui/screen";
 import { Pressable, Text, View } from "react-native";
+import { CategorySpendRow } from "./category-spend-row";
 import { AccentText } from "@/components/ui/accent-text";
 import { BackButton } from "@/components/ui/back-button";
 import { FieldLabel } from "@/components/ui/field-label";
-import { Screen } from "@/components/ui/screen";
 import { SelectSheet } from "@/components/ui/select-sheet";
+import { AnalyticsLoadState } from "./analytics-load-state";
 import { StatusScreen } from "@/components/ui/status-screen";
+import { ChevronRight, CreditCard } from "lucide-react-native";
+import { formatPaise } from "@/features/statements/utils/money";
+import { getCardTitle } from "@/features/cards/utils/card-format";
+import { NetworkMark } from "@/features/cards/components/network-mark";
+import { periodId, periodLabel } from "@/features/analytics/utils/periods";
+import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
+import type { CardAnalyticsState } from "@/features/analytics/hooks/use-card-analytics";
+import { StatementTransactionRow } from "@/features/statements/components/statement-transaction-row";
 import {
   ANALYTICS_MESSAGES,
   CARD_ANALYTICS_MESSAGES,
 } from "@/features/analytics/analytics.messages";
-import type { CardAnalyticsState } from "@/features/analytics/hooks/use-card-analytics";
-import { periodId, periodLabel } from "@/features/analytics/utils/periods";
-import { NetworkMark } from "@/features/cards/components/network-mark";
-import { getCardTitle } from "@/features/cards/utils/card-format";
-import { StatementTransactionRow } from "@/features/statements/components/statement-transaction-row";
-import { formatPaise } from "@/features/statements/utils/money";
-import { useTheme } from "@/theme/use-theme";
-import { AnalyticsLoadState } from "./analytics-load-state";
-import { CategorySpendRow } from "./category-spend-row";
-import { PeriodButton } from "./period-button";
 
 const BACK_TO_ANALYTICS = { label: CARD_ANALYTICS_MESSAGES.back, href: "/analytics" } as const;
 
@@ -37,7 +38,7 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
     return (
       <Screen contentClassName="pt-6">
         <BackButton fallback="/analytics" />
-        <AnalyticsLoadState isLoading={analytics.isLoading} />
+        <AnalyticsLoadState isLoading={analytics.isLoading} onRetry={analytics.retry} />
       </Screen>
     );
   }
@@ -69,6 +70,7 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
         {CARD_ANALYTICS_MESSAGES.titleStart}
         <AccentText>{CARD_ANALYTICS_MESSAGES.titleAccent}</AccentText>
       </Text>
+      {analytics.isRefetchError ? <CardRefreshNotice onRetry={analytics.retry} /> : null}
 
       <View className="mt-5 rounded-2xl border border-border bg-card p-5">
         <View className="flex-row items-center gap-4">

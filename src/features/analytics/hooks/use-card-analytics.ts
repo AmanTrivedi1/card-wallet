@@ -1,16 +1,16 @@
-import { router } from "expo-router";
 import { useState } from "react";
-import { RECENT_TRANSACTION_COUNT } from "@/features/analytics/analytics.constants";
+import { router } from "expo-router";
+import { useAnalyticsData } from "./use-analytics-data";
+import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import type { AnalyticsPeriod } from "@/features/analytics/analytics.types";
+import { initialMonth, periodOptions } from "@/features/analytics/utils/periods";
+import { RECENT_TRANSACTION_COUNT } from "@/features/analytics/analytics.constants";
 import {
   filterTransactions,
   isSpending,
   spendByCategory,
   totalSpend,
 } from "@/features/analytics/utils/aggregate";
-import { initialMonth, periodOptions } from "@/features/analytics/utils/periods";
-import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
-import { useAnalyticsData } from "./use-analytics-data";
 
 export function useCardAnalytics(cardId: string, monthParam: unknown) {
   useSensitiveScreen();
@@ -32,6 +32,8 @@ export function useCardAnalytics(cardId: string, monthParam: unknown) {
   return {
     isLoading: data.isLoading,
     hasFailed: data.hasFailed,
+    isRefetchError: data.isRefetchError,
+    retry: data.retry,
     card,
     period,
     options,

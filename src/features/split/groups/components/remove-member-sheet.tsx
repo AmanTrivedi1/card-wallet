@@ -1,7 +1,7 @@
 import { UserMinus } from "lucide-react-native";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import { useRemoveMember } from "@/features/split/groups/hooks/use-group-action";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 
 export type RemoveMemberSheetProps = {
   groupId: string;

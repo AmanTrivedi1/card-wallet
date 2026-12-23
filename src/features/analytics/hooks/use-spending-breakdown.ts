@@ -1,5 +1,9 @@
-import { router } from "expo-router";
 import { useState } from "react";
+import { router } from "expo-router";
+import { useAnalyticsData } from "./use-analytics-data";
+import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import { initialMonth } from "@/features/analytics/utils/periods";
+import type { AppCategory } from "@/features/statements/statements.types";
 import { TOP_MERCHANT_COUNT } from "@/features/analytics/analytics.constants";
 import {
   filterTransactions,
@@ -8,10 +12,6 @@ import {
   spendByMerchant,
   totalSpend,
 } from "@/features/analytics/utils/aggregate";
-import { initialMonth } from "@/features/analytics/utils/periods";
-import type { AppCategory } from "@/features/statements/statements.types";
-import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
-import { useAnalyticsData } from "./use-analytics-data";
 
 export type BreakdownView = "categories" | "merchants";
 
@@ -33,6 +33,8 @@ export function useSpendingBreakdown(monthParam: unknown, cardParam: unknown) {
   return {
     isLoading: data.isLoading,
     hasFailed: data.hasFailed,
+    isRefetchError: data.isRefetchError,
+    retry: data.retry,
     month,
     cards: data.cards,
     cardId,

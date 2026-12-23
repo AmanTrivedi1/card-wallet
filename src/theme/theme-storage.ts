@@ -1,5 +1,5 @@
-import * as SecureStore from "expo-secure-store";
 import { z } from "zod";
+import * as SecureStore from "expo-secure-store";
 import { normalizeHex } from "@/theme/utils/custom-color";
 import { DEFAULT_THEME, THEME_ACCENTS, THEME_MODES, type ThemePreference } from "./theme.types";
 

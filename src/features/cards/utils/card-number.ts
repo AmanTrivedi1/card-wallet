@@ -62,7 +62,7 @@ export function getCvvLength(number: string): number {
   return cardInfo(number)?.code.size ?? DEFAULT_CVV_LENGTH;
 }
 
-export function getMaxCardNumberLength(number: string): number {
+function getMaxCardNumberLength(number: string): number {
   const lengths = cardInfo(number)?.lengths;
   return lengths ? Math.max(...lengths) : MAX_CARD_NUMBER_LENGTH;
 }

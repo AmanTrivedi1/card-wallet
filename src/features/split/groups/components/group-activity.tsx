@@ -1,17 +1,16 @@
 import type { ReactNode } from "react";
-import { ActivityIndicator, View } from "react-native";
-import { Button } from "@/components/ui/button";
-import { FieldLabel } from "@/components/ui/field-label";
-import { Notice } from "@/components/ui/notice";
-import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
-import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
-import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { ActivityRow } from "./activity-row";
+import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { ActivityIndicator, View } from "react-native";
+import { FieldLabel } from "@/components/ui/field-label";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
+import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
+import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 
 export type GroupActivityProps = { empty: ReactNode };
 
-/** The latest activity across all groups. */
 export function GroupActivity({ empty }: GroupActivityProps) {
   const query = useGroupActivity();
   const user = useSplitUser();

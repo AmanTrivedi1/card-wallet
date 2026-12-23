@@ -1,10 +1,10 @@
+import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
-import { SPLIT_SPENDING_MESSAGES as messages } from "@/features/analytics/analytics.messages";
-import type { SplitSpendingState } from "@/features/analytics/hooks/use-split-spending";
-import { formatMonth } from "@/features/analytics/utils/months";
 import { formatMoney } from "@/features/split/shared/money";
-import { cn } from "@/utils/cn";
+import { formatMonth } from "@/features/analytics/utils/months";
+import type { SplitSpendingState } from "@/features/analytics/hooks/use-split-spending";
+import { SPLIT_SPENDING_MESSAGES as messages } from "@/features/analytics/analytics.messages";
 
 export type SplitTotalsProps = { spending: SplitSpendingState };
 

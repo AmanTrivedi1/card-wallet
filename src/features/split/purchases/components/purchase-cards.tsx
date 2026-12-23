@@ -1,15 +1,15 @@
 import { router } from "expo-router";
-import { CreditCard, FileText, Lock } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { PrivacyLine } from "./privacy-line";
 import { Button } from "@/components/ui/button";
 import { FormScreen } from "@/components/ui/form-screen";
 import { useCards } from "@/features/cards/hooks/use-cards";
+import { CreditCard, FileText, Lock } from "lucide-react-native";
 import { getCardTitle } from "@/features/cards/utils/card-format";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
-import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
 import type { CardPurchase } from "@/features/split/purchases/purchases.types";
-import { PrivacyLine } from "./privacy-line";
+import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
+import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
 
 export type PurchaseCardsProps = { purchases: CardPurchase[] };
 

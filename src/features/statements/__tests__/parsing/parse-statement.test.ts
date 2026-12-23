@@ -1,8 +1,5 @@
-import {
-  buildColumnPages,
-  DEFAULT_COLUMN_FIXTURE,
-  type ColumnRow,
-} from "@/features/statements/__tests__/fixtures/column-statement.fixture";
+import type { ParsedStatement } from "@/features/statements/statements.types";
+import { parseStatement } from "@/features/statements/parsing/parse-statement";
 import {
   buildInlinePages,
   DEFAULT_INLINE_ROWS,
@@ -11,8 +8,11 @@ import {
   buildStackedPages,
   DEFAULT_STACKED_ROWS,
 } from "@/features/statements/__tests__/fixtures/stacked-statement.fixture";
-import { parseStatement } from "@/features/statements/parsing/parse-statement";
-import type { ParsedStatement } from "@/features/statements/statements.types";
+import {
+  buildColumnPages,
+  DEFAULT_COLUMN_FIXTURE,
+  type ColumnRow,
+} from "@/features/statements/__tests__/fixtures/column-statement.fixture";
 
 const parseOk = (pages: Parameters<typeof parseStatement>[0]): ParsedStatement => {
   const result = parseStatement(pages);

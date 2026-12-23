@@ -1,5 +1,5 @@
-import { ExpenseLoader } from "@/features/split/expenses/components/expense-loader";
 import { ExpenseRoute } from "@/features/split/expenses/components/expense-route";
+import { ExpenseLoader } from "@/features/split/expenses/components/expense-loader";
 
 export default function EditExpenseScreen() {
   return (

@@ -1,19 +1,18 @@
 import "../../global.css";
-
+import { useEffect } from "react";
+import { useFonts } from "expo-font";
+import { Text, View } from "react-native";
+import { FONT_FAMILY } from "@/theme/typography";
+import * as SplashScreen from "expo-splash-screen";
+import { AppProviders } from "@/providers/app-providers";
+import { RootNavigator } from "@/navigation/root-navigator";
+import { configureNotifications } from "@/lib/notifications";
+import { Inter_500Medium } from "@expo-google-fonts/inter/500Medium";
+import { Inter_400Regular } from "@expo-google-fonts/inter/400Regular";
+import { Inter_600SemiBold } from "@expo-google-fonts/inter/600SemiBold";
+import { CARD_REMINDER_MESSAGES } from "@/features/bills/bills.messages";
 import { Fraunces_400Regular } from "@expo-google-fonts/fraunces/400Regular";
 import { Fraunces_400Regular_Italic } from "@expo-google-fonts/fraunces/400Regular_Italic";
-import { Inter_400Regular } from "@expo-google-fonts/inter/400Regular";
-import { Inter_500Medium } from "@expo-google-fonts/inter/500Medium";
-import { Inter_600SemiBold } from "@expo-google-fonts/inter/600SemiBold";
-import { useFonts } from "expo-font";
-import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
-import { Text, View } from "react-native";
-import { CARD_REMINDER_MESSAGES } from "@/features/bills/bills.messages";
-import { configureNotifications } from "@/lib/notifications";
-import { RootNavigator } from "@/navigation/root-navigator";
-import { AppProviders } from "@/providers/app-providers";
-import { FONT_FAMILY } from "@/theme/typography";
 
 void SplashScreen.preventAutoHideAsync();
 configureNotifications(CARD_REMINDER_MESSAGES.title);

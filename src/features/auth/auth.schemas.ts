@@ -1,11 +1,6 @@
 import { z } from "zod";
-import { MIN_PASSWORD_LENGTH } from "./auth.constants";
 import { VALIDATION_MESSAGES } from "./auth.messages";
-
-/*
- * Form validation rules. Each form hook passes its schema to react-hook-form,
- * so screens never validate by hand. The auth service trusts this input.
- */
+import { MIN_PASSWORD_LENGTH } from "./auth.constants";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

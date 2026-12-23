@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from "expo-router";
-import { GroupBalances } from "@/features/split/balances/components/group-balances";
 import { GroupLoader } from "@/features/split/groups/components/group-loader";
+import { GroupBalances } from "@/features/split/balances/components/group-balances";
 export default function GroupBalancesScreen() {
   const { groupId, review } = useLocalSearchParams<{ groupId: string; review?: string }>();
   return (

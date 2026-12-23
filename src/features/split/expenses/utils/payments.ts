@@ -1,8 +1,8 @@
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
+import { parseAmount } from "@/features/split/shared/money";
+import type { Currency } from "@/features/split/shared/currencies";
 import type { EntryType } from "@/features/split/expenses/expenses.schemas";
 import type { Payers, Payment } from "@/features/split/expenses/expenses.types";
-import type { Currency } from "@/features/split/shared/currencies";
-import { parseAmount } from "@/features/split/shared/money";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export function checkPayments(
   total: number,

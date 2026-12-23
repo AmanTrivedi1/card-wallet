@@ -1,6 +1,6 @@
 import type { PaymentCard } from "@/features/cards/cards.types";
-import type { ParsedStatement } from "@/features/statements/statements.types";
 import { summarizeSpend } from "@/features/statements/utils/statement-spend";
+import type { ParsedStatement } from "@/features/statements/statements.types";
 import {
   canChooseStatementCard,
   matchStatementCards,

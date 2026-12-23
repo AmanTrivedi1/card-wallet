@@ -14,8 +14,6 @@ export const GROUP_MESSAGES = {
   excluded: "Not involved",
   earlier: "Show earlier expenses",
   expenseError: "Unable to load group expenses.",
-  ledgerTitle: "group ",
-  ledgerAccent: "ledger",
   create: "Create group",
   save: "Save changes",
   editGroup: "Edit group",

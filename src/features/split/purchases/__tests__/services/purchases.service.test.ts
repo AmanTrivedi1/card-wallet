@@ -1,5 +1,5 @@
-import { fetchSharedPurchases } from "@/features/split/purchases/services/purchases.service";
 import { supabase } from "@/lib/supabase";
+import { fetchSharedPurchases } from "@/features/split/purchases/services/purchases.service";
 
 jest.mock("@/lib/supabase", () => ({ supabase: { rpc: jest.fn() } }));
 const signal = new AbortController().signal;

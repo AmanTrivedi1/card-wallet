@@ -1,8 +1,8 @@
-import { Text } from "react-native";
-import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
-import type { Total } from "@/features/split/balances/utils/balances";
-import { formatMoney } from "@/features/split/shared/money";
 import { cn } from "@/utils/cn";
+import { Text } from "react-native";
+import { formatMoney } from "@/features/split/shared/money";
+import type { Total } from "@/features/split/balances/utils/balances";
+import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 
 export type OtherCurrencyProps = { total: Total };
 

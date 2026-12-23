@@ -1,7 +1,7 @@
+import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
 import { CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
-import { cn } from "@/utils/cn";
 
 type WalletStatsProps = {
   cardsCount: number;

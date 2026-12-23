@@ -1,14 +1,14 @@
-import {
-  MAX_STATEMENT_FILE_BYTES,
-  MAX_STATEMENT_PAGES,
-  MAX_STATEMENT_PASSWORD_LENGTH,
-} from "./statements.constants";
 import type {
   AppCategory,
   StatementFileError,
   StatementImportError,
   TransactionKind,
 } from "./statements.types";
+import {
+  MAX_STATEMENT_FILE_BYTES,
+  MAX_STATEMENT_PAGES,
+  MAX_STATEMENT_PASSWORD_LENGTH,
+} from "./statements.constants";
 
 const MAX_FILE_MEGABYTES = MAX_STATEMENT_FILE_BYTES / (1024 * 1024);
 

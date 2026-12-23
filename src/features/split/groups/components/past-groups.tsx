@@ -1,8 +1,8 @@
 import { Text } from "react-native";
-import { Screen } from "@/components/ui/screen";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import { GroupList } from "./group-list";
+import { Screen } from "@/components/ui/screen";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
+import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 
 export function PastGroups() {
   return (

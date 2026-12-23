@@ -1,13 +1,13 @@
-import { Text, View } from "react-native";
-import { getNextDueDate } from "@/features/bills/bill-schedule";
-import { CARD_COPY_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
-import type { PaymentCard } from "@/features/cards/cards.types";
-import { useCardFaceDetails } from "@/features/cards/hooks/use-card-face-details";
-import { getCardSubtitle, type CardDetailField } from "@/features/cards/utils/card-format";
-import { maskCardNumberLong } from "@/features/cards/utils/card-number";
-import { formatDayMonth } from "@/utils/date";
 import { CardFace } from "./card-face";
+import { Text, View } from "react-native";
 import { CopyButton } from "./copy-button";
+import { formatDayMonth } from "@/utils/date";
+import { getNextDueDate } from "@/features/bills/bill-schedule";
+import type { PaymentCard } from "@/features/cards/cards.types";
+import { maskCardNumberLong } from "@/features/cards/utils/card-number";
+import { useCardFaceDetails } from "@/features/cards/hooks/use-card-face-details";
+import { CARD_COPY_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
+import { getCardSubtitle, type CardDetailField } from "@/features/cards/utils/card-format";
 
 const COPY_FIELDS: CardDetailField[] = ["number", "cvv", "expiry"];
 

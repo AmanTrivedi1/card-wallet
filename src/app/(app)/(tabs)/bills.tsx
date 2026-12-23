@@ -1,17 +1,17 @@
-import { ActivityIndicator, Text, View } from "react-native";
-import { AccentText } from "@/components/ui/accent-text";
 import { Button } from "@/components/ui/button";
-import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
+import { AccentText } from "@/components/ui/accent-text";
+import { FieldLabel } from "@/components/ui/field-label";
+import { useBills } from "@/features/bills/hooks/use-bills";
+import { ActivityIndicator, Text, View } from "react-native";
+import { BillRow } from "@/features/bills/components/bill-row";
 import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
 import { BillReminderNote } from "@/features/bills/components/bill-reminder-note";
-import { BillRow } from "@/features/bills/components/bill-row";
-import { useBills } from "@/features/bills/hooks/use-bills";
-import { CARD_ERROR_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
 import { RecurringBills } from "@/features/split/recurring/components/recurring-bills";
 import { useRecurringBills } from "@/features/split/recurring/hooks/use-recurring-bills";
+import { CARD_ERROR_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
 
 export default function BillsScreen() {
   const {

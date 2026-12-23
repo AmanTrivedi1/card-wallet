@@ -1,9 +1,9 @@
+import { cn } from "@/utils/cn";
 import type { ReactNode } from "react";
+import { NetworkMark } from "./network-mark";
+import { CardSurface } from "@/theme/card-surface";
 import { Pressable, Text, View } from "react-native";
 import type { CardColor, CardNetwork } from "@/features/cards/cards.types";
-import { CardSurface } from "@/theme/card-surface";
-import { cn } from "@/utils/cn";
-import { NetworkMark } from "./network-mark";
 
 export const CARD_COLOR_CLASSES: Record<CardColor, string> = {
   graphite: "bg-card-graphite border-card-graphite-edge",

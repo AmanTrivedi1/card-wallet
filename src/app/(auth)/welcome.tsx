@@ -1,10 +1,10 @@
+import { cn } from "@/utils/cn";
 import { router } from "expo-router";
 import { Text, View } from "react-native";
-import { AccentText } from "@/components/ui/accent-text";
 import { Button } from "@/components/ui/button";
-import { FormScreen } from "@/components/ui/form-screen";
 import { CardSurface } from "@/theme/card-surface";
-import { cn } from "@/utils/cn";
+import { AccentText } from "@/components/ui/accent-text";
+import { FormScreen } from "@/components/ui/form-screen";
 
 const SHOWCASE_CARD_CLASSES = "absolute h-42 w-4/5 rounded-xl border shadow-card";
 

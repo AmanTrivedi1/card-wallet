@@ -1,17 +1,17 @@
-import * as Clipboard from "expo-clipboard";
-import { Clipboard as ClipboardIcon, X } from "lucide-react-native";
 import { useState } from "react";
-import { Keyboard, Pressable, ScrollView, Text, View } from "react-native";
-import { AccentText } from "@/components/ui/accent-text";
-import { BottomSheet } from "@/components/ui/bottom-sheet";
-import { Button } from "@/components/ui/button";
-import { FieldLabel } from "@/components/ui/field-label";
-import { Input } from "@/components/ui/input";
-import { Notice } from "@/components/ui/notice";
-import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
-import { parseInviteLink, showInvite } from "@/features/split/invitations/utils/invite-link";
-import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import * as Clipboard from "expo-clipboard";
 import { useTheme } from "@/theme/use-theme";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { AccentText } from "@/components/ui/accent-text";
+import { FieldLabel } from "@/components/ui/field-label";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
+import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import { Clipboard as ClipboardIcon, X } from "lucide-react-native";
+import { Keyboard, Pressable, ScrollView, Text, View } from "react-native";
+import { parseInviteLink, showInvite } from "@/features/split/invitations/utils/invite-link";
+import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 
 export type OpenInviteProps = { onClose: () => void };
 

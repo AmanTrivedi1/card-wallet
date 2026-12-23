@@ -1,9 +1,9 @@
-import { Heart, House, TreePalm, UsersRound } from "lucide-react-native";
-import { coupleArt } from "./assets/couple-art";
 import { homeArt } from "./assets/home-art";
-import { otherArt } from "./assets/other-art";
 import { tripArt } from "./assets/trip-art";
+import { otherArt } from "./assets/other-art";
+import { coupleArt } from "./assets/couple-art";
 import { GROUP_MESSAGES } from "./groups.messages";
+import { Heart, House, TreePalm, UsersRound } from "lucide-react-native";
 
 export const GROUP_ICONS = { trip: TreePalm, home: House, couple: Heart, other: UsersRound };
 export const GROUP_ART = { trip: tripArt, home: homeArt, couple: coupleArt, other: otherArt };

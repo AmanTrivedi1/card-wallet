@@ -1,12 +1,23 @@
-import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/features/auth/hooks/use-auth";
-import type { PaymentCard } from "@/features/cards/cards.types";
 import { useCards } from "@/features/cards/hooks/use-cards";
+import { useVault } from "@/features/vault/hooks/use-vault";
+import { statementQueryKeys } from "./statement-query-keys";
+import type { PaymentCard } from "@/features/cards/cards.types";
+import { summarizeSpend } from "@/features/statements/utils/statement-spend";
+import type { ParsedStatement } from "@/features/statements/statements.types";
+import { SAVE_RETRY_DELAYS_MS } from "@/features/statements/statements.constants";
+import { retrySave, SaveCancelledError } from "@/features/statements/utils/retry-save";
 import {
   saveStatementSettings,
   toStatementSettingsRow,
 } from "@/features/statements/services/statement-settings.service";
+import {
+  canChooseStatementCard,
+  matchStatementCards,
+  statementWarnings,
+} from "@/features/statements/utils/validate-statement";
 import {
   findStatementConflict,
   insertStatement,
@@ -15,17 +26,6 @@ import {
   toStatementRow,
   type SavedStatement,
 } from "@/features/statements/services/statements.service";
-import { SAVE_RETRY_DELAYS_MS } from "@/features/statements/statements.constants";
-import type { ParsedStatement } from "@/features/statements/statements.types";
-import { retrySave, SaveCancelledError } from "@/features/statements/utils/retry-save";
-import { summarizeSpend } from "@/features/statements/utils/statement-spend";
-import {
-  canChooseStatementCard,
-  matchStatementCards,
-  statementWarnings,
-} from "@/features/statements/utils/validate-statement";
-import { useVault } from "@/features/vault/hooks/use-vault";
-import { statementQueryKeys } from "./statement-query-keys";
 
 export type StatementSaveError = "network" | "overlap" | "savedOnAnotherCard" | "stale" | "failed";
 
@@ -47,7 +47,6 @@ type ReviewInput = {
   statement: ParsedStatement;
   fingerprint: string;
   preferredCardId: string | null;
-  /** The password typed with "Remember in my vault" ticked, if any. */
   takeRememberedPassword: () => string | null;
 };
 
@@ -238,7 +237,6 @@ export function useStatementReview({
       }
     },
     cancelReplacement: () => setState({ step: "review" }),
-    backToReview: () => setState({ step: "review" }),
     retryPassword: () => {
       if (card) {
         void rememberPassword(card.id);

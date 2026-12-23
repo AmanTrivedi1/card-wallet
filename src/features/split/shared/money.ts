@@ -29,7 +29,6 @@ export function parseAmount(input: string, currency: Currency, limit?: number) {
   return parseDecimal(input, CURRENCIES[currency].digits, limit);
 }
 
-/** Leaves out the decimals of a whole amount, such as ₹500 or KWD 1.250. */
 export function formatMoney(amount: number, currency: Currency) {
   const { symbol, digits } = CURRENCIES[currency];
   const [whole, fraction = ""] = toDecimalText(Math.abs(amount), digits).split(".");

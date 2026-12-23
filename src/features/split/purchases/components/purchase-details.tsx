@@ -1,23 +1,22 @@
 import { router } from "expo-router";
-import { ShieldCheck } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { PrivacyLine } from "./privacy-line";
 import { Button } from "@/components/ui/button";
+import { ShieldCheck } from "lucide-react-native";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { useCards } from "@/features/cards/hooks/use-cards";
-import { getCardLabel } from "@/features/cards/utils/card-format";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
-import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
-import type { CardPurchase } from "@/features/split/purchases/purchases.types";
-import { toPurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
 import { formatMoney } from "@/features/split/shared/money";
+import { getCardLabel } from "@/features/cards/utils/card-format";
+import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
+import type { CardPurchase } from "@/features/split/purchases/purchases.types";
 import { formatStatementDate } from "@/features/statements/utils/statement-date";
-import { PrivacyLine } from "./privacy-line";
+import { toPurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
+import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
+import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
 
 export type PurchaseDetailsProps = { purchase: CardPurchase };
 
-/** Shows what others will see before anything is shared. */
 export function PurchaseDetails({ purchase }: PurchaseDetailsProps) {
   const { data: cards } = useCards();
   const card = cards?.find((item) => item.id === purchase.cardId);

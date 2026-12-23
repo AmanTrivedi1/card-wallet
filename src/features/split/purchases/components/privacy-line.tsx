@@ -1,6 +1,6 @@
-import type { LucideIcon } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
+import type { LucideIcon } from "lucide-react-native";
 
 export type PrivacyLineProps = { icon: LucideIcon; message: string };
 

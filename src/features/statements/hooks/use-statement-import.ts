@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { parseStatement } from "@/features/statements/parsing/parse-statement";
+import { useStatementFile } from "./use-statement-file";
+import { useVault } from "@/features/vault/hooks/use-vault";
+import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import { useSavedStatementPassword } from "./use-saved-statement-password";
 import { usePdfExtractor } from "@/features/statements/pdf/use-pdf-extractor";
-import { decryptStatementPassword } from "@/features/statements/services/statement-settings.service";
+import { parseStatement } from "@/features/statements/parsing/parse-statement";
+import { readStatementBase64 } from "@/features/statements/utils/statement-file";
 import type { StatementPasswordValues } from "@/features/statements/statements.schemas";
+import { fingerprintStatement } from "@/features/statements/utils/statement-fingerprint";
+import { decryptStatementPassword } from "@/features/statements/services/statement-settings.service";
 import type {
   ParsedStatement,
   StatementFile,
   StatementImportError,
 } from "@/features/statements/statements.types";
-import { readStatementBase64 } from "@/features/statements/utils/statement-file";
-import { fingerprintStatement } from "@/features/statements/utils/statement-fingerprint";
-import { useVault } from "@/features/vault/hooks/use-vault";
-import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
-import { useSavedStatementPassword } from "./use-saved-statement-password";
-import { useStatementFile } from "./use-statement-file";
 
 export type StatementPasswordError = "wrong" | "savedWrong";
 

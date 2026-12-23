@@ -1,7 +1,7 @@
-import type { PropsWithChildren } from "react";
-import { ScrollView } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { cn } from "@/utils/cn";
+import { ScrollView } from "react-native";
+import type { PropsWithChildren } from "react";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export type ScreenProps = PropsWithChildren<{
   contentClassName?: string;

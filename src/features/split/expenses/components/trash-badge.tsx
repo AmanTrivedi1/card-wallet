@@ -1,7 +1,7 @@
-import { Trash2 } from "lucide-react-native";
 import { Text, View } from "react-native";
-import { AccentText } from "@/components/ui/accent-text";
+import { Trash2 } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
+import { AccentText } from "@/components/ui/accent-text";
 
 export type TrashBadgeProps = { title: string; accent: string; hint: string };
 export function TrashBadge({ title, accent, hint }: TrashBadgeProps) {

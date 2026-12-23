@@ -1,11 +1,11 @@
-import { ChevronRight, FileText } from "lucide-react-native";
+import { cn } from "@/utils/cn";
+import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text, View } from "react-native";
-import { STATEMENT_HISTORY_MESSAGES } from "@/features/statements/statements.messages";
+import { ChevronRight, FileText } from "lucide-react-native";
 import { formatPaise } from "@/features/statements/utils/money";
 import { formatStatementCoverage } from "@/features/statements/utils/statement-date";
+import { STATEMENT_HISTORY_MESSAGES } from "@/features/statements/statements.messages";
 import type { StatementHistoryItem } from "@/features/statements/utils/statement-history";
-import { useTheme } from "@/theme/use-theme";
-import { cn } from "@/utils/cn";
 
 export type StatementHistoryRowProps = {
   item: Extract<StatementHistoryItem, { isReadable: true }>;

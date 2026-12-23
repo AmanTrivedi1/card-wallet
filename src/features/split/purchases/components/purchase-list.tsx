@@ -1,16 +1,16 @@
-import { ListFilter } from "lucide-react-native";
-import { FlatList, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { FieldLabel } from "@/components/ui/field-label";
-import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
-import { useCards } from "@/features/cards/hooks/use-cards";
-import { getCardLabel } from "@/features/cards/utils/card-format";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
-import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
-import type { CardPurchase } from "@/features/split/purchases/purchases.types";
-import { formatStatementDate } from "@/features/statements/utils/statement-date";
 import { PrivacyLine } from "./privacy-line";
 import { PurchaseRow } from "./purchase-row";
+import { ListFilter } from "lucide-react-native";
+import { FlatList, Text, View } from "react-native";
+import { FieldLabel } from "@/components/ui/field-label";
+import { useCards } from "@/features/cards/hooks/use-cards";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { getCardLabel } from "@/features/cards/utils/card-format";
+import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
+import type { CardPurchase } from "@/features/split/purchases/purchases.types";
+import { formatStatementDate } from "@/features/statements/utils/statement-date";
+import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
+import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
 
 export type PurchaseListProps = { cardId: unknown; purchases: CardPurchase[] };
 

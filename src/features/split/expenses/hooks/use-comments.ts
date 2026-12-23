@@ -1,13 +1,13 @@
+import { useSaveEntry } from "./use-save-entry";
 import { skipToken, useInfiniteQuery } from "@tanstack/react-query";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
+import { useSplitAction } from "@/features/split/shared/use-split-action";
 import type { CommentCursor } from "@/features/split/expenses/expenses.schemas";
 import {
   addComment,
   deleteComment,
   fetchComments,
 } from "@/features/split/expenses/services/comments.service";
-import { useSplitAction } from "@/features/split/shared/use-split-action";
-import { useSplitUser } from "@/features/split/shared/use-split-user";
-import { useSaveEntry } from "./use-save-entry";
 
 const PAGE_SIZE = 30;
 

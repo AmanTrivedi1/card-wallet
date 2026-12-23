@@ -1,7 +1,7 @@
-import { Check } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
-import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
+import { Check } from "lucide-react-native";
+import { useTheme } from "@/theme/use-theme";
+import { Pressable, Text, View } from "react-native";
 
 export type CheckboxProps = {
   checked: boolean;

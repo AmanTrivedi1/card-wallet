@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { lookupBin } from "@/features/cards/services/bin-lookup.service";
-import { getBinPrefix } from "@/features/cards/utils/card-number";
 import { useVault } from "@/features/vault/hooks/use-vault";
 import { useDebouncedValue } from "@/utils/use-debounced-value";
+import { getBinPrefix } from "@/features/cards/utils/card-number";
+import { lookupBin } from "@/features/cards/services/bin-lookup.service";
 
 const MISS_RETRY_MS = 60_000;
 

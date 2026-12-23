@@ -1,3 +1,4 @@
+import type { PaymentCard } from "@/features/cards/cards.types";
 import { CARD_VALIDATION_MESSAGES } from "@/features/cards/cards.messages";
 import {
   cardFormSchema,
@@ -5,7 +6,6 @@ import {
   toPaymentCardInput,
   type CardFormValues,
 } from "@/features/cards/cards.schemas";
-import type { PaymentCard } from "@/features/cards/cards.types";
 
 const validCredit: CardFormValues = {
   cardType: "credit",

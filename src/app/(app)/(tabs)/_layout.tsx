@@ -1,4 +1,7 @@
 import { Tabs } from "expo-router/js-tabs";
+import { useTheme } from "@/theme/use-theme";
+import { TabBar } from "@/components/ui/tab-bar";
+import { TAB_LABELS } from "@/lib/navigation.messages";
 import {
   CalendarDays,
   ChartNoAxesColumn,
@@ -6,11 +9,7 @@ import {
   UserRound,
   UsersRound,
 } from "lucide-react-native";
-import { TabBar } from "@/components/ui/tab-bar";
-import { TAB_LABELS } from "@/lib/navigation.messages";
-import { useTheme } from "@/theme/use-theme";
 
-/** The signed-in, unlocked app. */
 export default function TabsLayout() {
   const { colors } = useTheme();
   return (

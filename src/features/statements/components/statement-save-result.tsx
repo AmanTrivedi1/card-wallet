@@ -2,11 +2,11 @@ import { router } from "expo-router";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
+import { STATEMENT_REVIEW_MESSAGES } from "@/features/statements/statements.messages";
 import type {
   PasswordSaveStatus,
   StatementSaveState,
 } from "@/features/statements/hooks/use-statement-review";
-import { STATEMENT_REVIEW_MESSAGES } from "@/features/statements/statements.messages";
 
 export type StatementSaveResultProps = {
   outcome: Extract<StatementSaveState, { step: "saved" }>["outcome"];

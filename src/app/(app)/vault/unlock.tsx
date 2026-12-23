@@ -1,10 +1,9 @@
 import { router } from "expo-router";
-import { useEffect, useRef } from "react";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
 import { FormField } from "@/components/ui/form-field";
 import { FormScreen } from "@/components/ui/form-screen";
-import { Input } from "@/components/ui/input";
-import { Notice } from "@/components/ui/notice";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { ScreenHeading } from "@/components/ui/screen-heading";
 import { useSignOut } from "@/features/auth/hooks/use-sign-out";
@@ -21,14 +20,6 @@ export default function VaultUnlockScreen() {
     unlockWithFingerprint,
     isBiometricPending,
   } = useVaultUnlockForm();
-
-  const hasPromptedRef = useRef(false);
-  useEffect(() => {
-    if (canUnlockWithBiometrics && !hasPromptedRef.current) {
-      hasPromptedRef.current = true;
-      void unlockWithFingerprint();
-    }
-  }, [canUnlockWithBiometrics, unlockWithFingerprint]);
 
   return (
     <FormScreen sensitive action={{ title: "Unlock", loading: isSubmitting, onPress: submit }}>

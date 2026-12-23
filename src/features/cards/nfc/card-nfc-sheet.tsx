@@ -1,10 +1,10 @@
-import { SmartphoneNfc, X } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
-import { BottomSheet } from "@/components/ui/bottom-sheet";
-import { Button } from "@/components/ui/button";
-import { NFC_MESSAGES } from "@/features/cards/cards.messages";
 import { useTheme } from "@/theme/use-theme";
 import type { CardNfc } from "./use-card-nfc";
+import { Button } from "@/components/ui/button";
+import { Pressable, Text, View } from "react-native";
+import { SmartphoneNfc, X } from "lucide-react-native";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
+import { NFC_MESSAGES } from "@/features/cards/cards.messages";
 
 export function CardNfcSheet({ nfc }: { nfc: CardNfc }) {
   const { colors } = useTheme();

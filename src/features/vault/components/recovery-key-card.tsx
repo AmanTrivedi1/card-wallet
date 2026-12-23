@@ -2,14 +2,13 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { VAULT_ERROR_MESSAGES } from "@/features/vault/vault.messages";
 import { copySensitiveText } from "@/lib/clipboard";
+import { VAULT_ERROR_MESSAGES } from "@/features/vault/vault.messages";
 
 type RecoveryKeyCardProps = {
   recoveryKey: string;
 };
 
-/** Shows the recovery key in two readable rows, with a copy button. */
 export function RecoveryKeyCard({ recoveryKey }: RecoveryKeyCardProps) {
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
   const copyKey = async () => {

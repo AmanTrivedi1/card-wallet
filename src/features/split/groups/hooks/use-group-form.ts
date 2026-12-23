@@ -1,21 +1,19 @@
-import { zodResolver } from "@hookform/resolvers/zod";
+import { useGroup } from "./use-groups";
 import { randomUUID } from "expo-crypto";
-import { router, usePreventRemove } from "expo-router";
 import { useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { Alert } from "react-native";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { router, usePreventRemove } from "expo-router";
+import type { Rejection } from "@/features/split/shared/rejection";
+import { saveGroup } from "@/features/split/groups/services/groups.service";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
+import { confirmLeave, useSplitAction } from "@/features/split/shared/use-split-action";
 import {
   groupFormSchema,
   type Group,
   type GroupFormValues,
   type GroupType,
 } from "@/features/split/groups/groups.schemas";
-import { saveGroup } from "@/features/split/groups/services/groups.service";
-import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
-import type { Rejection } from "@/features/split/shared/rejection";
-import { useSplitAction } from "@/features/split/shared/use-split-action";
-import { useGroup } from "./use-groups";
 
 const EMPTY_GROUP: GroupFormValues = { name: "", type: "trip", start: "", end: "" };
 
@@ -41,17 +39,10 @@ export function useGroupForm(group?: Group) {
 
   const allowLeaving = usePreventRemove(!leaving && isLocked, ({ repeat }) => {
     if (saving) return;
-    Alert.alert(SETTLEMENT_MESSAGES.leaveTitle, messages.uncertainHint, [
-      { text: SETTLEMENT_MESSAGES.stay, style: "cancel" },
-      {
-        text: SETTLEMENT_MESSAGES.leave,
-        style: "destructive",
-        onPress: () => {
-          setLeaving(true);
-          repeat();
-        },
-      },
-    ]);
+    confirmLeave(messages.uncertainHint, () => {
+      setLeaving(true);
+      repeat();
+    });
   });
 
   const changeType = (value: GroupType) => setValue("type", value, { shouldValidate: true });

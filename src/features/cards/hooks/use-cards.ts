@@ -1,7 +1,7 @@
-import { skipToken, useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/features/auth/hooks/use-auth";
-import { fetchCards } from "@/features/cards/services/cards.service";
+import { skipToken, useQuery } from "@tanstack/react-query";
 import { useVault } from "@/features/vault/hooks/use-vault";
+import { fetchCards } from "@/features/cards/services/cards.service";
 
 export function cardsQueryKey(userId: string | null) {
   return ["cards", userId] as const;

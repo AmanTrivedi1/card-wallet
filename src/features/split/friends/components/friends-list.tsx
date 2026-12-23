@@ -1,21 +1,21 @@
-import type { ReactNode } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
-import { Button } from "@/components/ui/button";
-import { FieldLabel } from "@/components/ui/field-label";
-import { Notice } from "@/components/ui/notice";
-import type { Breakdown } from "@/features/split/balances/utils/balances";
-import { useConnections, useSetBlock } from "@/features/split/invitations/hooks/use-invitations";
-import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 import { cn } from "@/utils/cn";
-import { FriendInitials } from "./friend-initials";
+import type { ReactNode } from "react";
 import { FriendRow } from "./friend-row";
+import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { FriendInitials } from "./friend-initials";
+import { FieldLabel } from "@/components/ui/field-label";
+import { ActivityIndicator, Text, View } from "react-native";
+import type { Breakdown } from "@/features/split/balances/utils/balances";
+import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
+import { useConnections, useSetBlock } from "@/features/split/invitations/hooks/use-invitations";
 
 export type FriendsListProps = { empty: ReactNode; balances?: Map<string, Breakdown[]> };
 export function FriendsList({ empty, balances }: FriendsListProps) {
   const query = useConnections();
   const { save, busy, failed } = useSetBlock();
   const { friends = [], blocked = [] } = query.data ?? {};
-  const active = friends.filter((friend) => !blocked.some((item) => item.id === friend.id));
+  const active = friends.filter((friend) => !friend.isBlocked);
   return (
     <View className="mt-4 gap-3">
       {query.isPending && <ActivityIndicator className="text-accent" />}

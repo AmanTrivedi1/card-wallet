@@ -1,8 +1,8 @@
-import { Bell } from "lucide-react-native";
-import { Text, View } from "react-native";
-import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
-import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
+import { Text, View } from "react-native";
+import { Bell } from "lucide-react-native";
+import { useTheme } from "@/theme/use-theme";
+import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
 
 export type BillReminderNoteProps = {
   reminderDays: number | "mixed" | null;

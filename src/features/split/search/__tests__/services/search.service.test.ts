@@ -1,6 +1,6 @@
-import { searchExpenses } from "@/features/split/search/services/search.service";
-import { NO_FILTERS } from "@/features/split/search/utils/search-options";
 import { supabase } from "@/lib/supabase";
+import { NO_FILTERS } from "@/features/split/search/utils/search-options";
+import { searchExpenses } from "@/features/split/search/services/search.service";
 
 jest.mock("@/lib/supabase", () => ({ supabase: { from: jest.fn() } }));
 const signal = new AbortController().signal;

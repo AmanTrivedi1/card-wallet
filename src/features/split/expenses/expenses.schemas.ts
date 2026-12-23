@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { FREQUENCIES } from "@/features/split/recurring/recurring.constants";
-import { currencySchema, type Currency } from "@/features/split/shared/currencies";
 import { parseAmount } from "@/features/split/shared/money";
 import { EXPENSE_MESSAGES as messages } from "./expenses.messages";
+import { FREQUENCIES } from "@/features/split/recurring/recurring.constants";
+import { currencySchema, type Currency } from "@/features/split/shared/currencies";
 
 export const expenseFormSchema = z
   .object({

@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
 import { AppState } from "react-native";
+import { useEffect, useState } from "react";
 
 function localMidnight() {
   return new Date().setHours(0, 0, 0, 0);

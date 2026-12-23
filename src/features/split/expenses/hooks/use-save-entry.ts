@@ -1,11 +1,11 @@
 import { randomUUID } from "expo-crypto";
 import { useRef, useState } from "react";
+import { useSplitAction } from "@/features/split/shared/use-split-action";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import type {
   ExpenseRejection,
   SaveResult,
 } from "@/features/split/expenses/services/expenses.service";
-import { useSplitAction } from "@/features/split/shared/use-split-action";
 
 type Send<T> = (
   userId: string,

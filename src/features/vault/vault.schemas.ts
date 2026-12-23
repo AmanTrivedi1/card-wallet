@@ -1,9 +1,8 @@
 import { z } from "zod";
-import { isRecoveryKeyFormat } from "@/features/vault/security/vault-crypto";
 import { MIN_PASSPHRASE_LENGTH } from "./vault.constants";
 import { VAULT_VALIDATION_MESSAGES } from "./vault.messages";
+import { isRecoveryKeyFormat } from "@/features/vault/security/vault-crypto";
 
-/** A new passphrase plus its confirmation: vault setup and passphrase reset. */
 export const newPassphraseSchema = z
   .object({
     passphrase: z

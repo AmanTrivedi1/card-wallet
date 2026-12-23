@@ -1,5 +1,5 @@
-import type { AppCategory } from "@/features/statements/statements.types";
 import type { SharedPurchase } from "./purchases.schemas";
+import type { AppCategory } from "@/features/statements/statements.types";
 
 export type CardPurchase = {
   /** Private identity, the same after importing the statement again. */

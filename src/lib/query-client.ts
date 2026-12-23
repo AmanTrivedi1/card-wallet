@@ -1,5 +1,5 @@
-import { focusManager, QueryClient, type QueryObserverResult } from "@tanstack/react-query";
 import { AppState, Platform } from "react-native";
+import { focusManager, QueryClient, type QueryObserverResult } from "@tanstack/react-query";
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -18,6 +18,16 @@ queryClient.setQueryDefaults(["split"], {
 
 export function isOutdated(query: Pick<QueryObserverResult, "isStale" | "isFetchedAfterMount">) {
   return query.isStale && !query.isFetchedAfterMount;
+}
+
+type PagedQuery = {
+  isFetchNextPageError: boolean;
+  fetchNextPage: () => Promise<unknown>;
+  refetch: () => Promise<unknown>;
+};
+
+export function retryPage(query: PagedQuery) {
+  void (query.isFetchNextPageError ? query.fetchNextPage() : query.refetch());
 }
 
 if (Platform.OS !== "web") {

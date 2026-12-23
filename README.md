@@ -170,7 +170,7 @@ Go for the full experience: `npx expo run:android` locally, or
 | `npm run lint`         | Lint with ESLint (`lint:fix` to auto-fix) |
 | `npm run typecheck`    | Type-check with TypeScript                |
 | `npm test`             | Run unit tests with Jest (`test:watch`)   |
-| `npm run format`       | Format every file with Prettier           |
+| `npm run format`       | Sort imports and format every file        |
 | `npm run format:check` | Check formatting without changing files   |
 | `npm run check`        | Run all of the checks above               |
 

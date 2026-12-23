@@ -1,10 +1,10 @@
+import { supabase } from "@/lib/supabase";
 import {
   respondToInvite,
   fetchConnections,
   fetchMembers,
   issueInvite,
 } from "@/features/split/invitations/services/invitations.service";
-import { supabase } from "@/lib/supabase";
 
 jest.mock("@/lib/supabase", () => ({ supabase: { rpc: jest.fn() } }));
 const signal = new AbortController().signal;

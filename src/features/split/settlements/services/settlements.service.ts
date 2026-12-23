@@ -1,14 +1,14 @@
 import { z } from "zod";
+import { supabase } from "@/lib/supabase";
+import { request } from "@/features/split/shared/request";
+import { toRejection, type Rejection } from "@/features/split/shared/rejection";
+import { paymentParties, type Outstanding } from "@/features/split/settlements/utils/settlements";
 import {
   receiptSchema,
   type Cursor,
   type Method,
   type Scope,
 } from "@/features/split/settlements/settlements.schemas";
-import { paymentParties, type Outstanding } from "@/features/split/settlements/utils/settlements";
-import { toRejection, type Rejection } from "@/features/split/shared/rejection";
-import { request } from "@/features/split/shared/request";
-import { supabase } from "@/lib/supabase";
 
 export type PaymentEntry = {
   payment: Outstanding;

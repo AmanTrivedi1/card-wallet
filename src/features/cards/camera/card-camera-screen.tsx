@@ -1,15 +1,15 @@
-import { Flashlight, X } from "lucide-react-native";
 import { useRef, useState } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { AccentText } from "@/components/ui/accent-text";
-import { Button } from "@/components/ui/button";
-import { SegmentedControl } from "@/components/ui/segmented-control";
-import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { useTheme } from "@/theme/use-theme";
+import { Button } from "@/components/ui/button";
+import { Flashlight, X } from "lucide-react-native";
 import { CAMERA_MESSAGES } from "./camera.messages";
-import { CardCameraView, type CameraHandle } from "./card-camera-view";
 import type { CardCamera } from "./use-card-camera";
+import { AccentText } from "@/components/ui/accent-text";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { CardCameraView, type CameraHandle } from "./card-camera-view";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
 
 export type CardCameraScreenProps = { camera: CardCamera };
 

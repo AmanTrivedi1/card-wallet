@@ -1,12 +1,12 @@
 import { z } from "zod";
+import { supabase } from "@/lib/supabase";
+import type { EncryptedData } from "@/features/vault/vault.types";
+import type { MerchantPreferences } from "@/features/statements/utils/categories";
+import { decryptText, encryptText } from "@/features/vault/security/vault-crypto";
 import {
   APP_CATEGORIES,
   MERCHANT_PREFERENCES_PAYLOAD_VERSION,
 } from "@/features/statements/statements.constants";
-import type { MerchantPreferences } from "@/features/statements/utils/categories";
-import { decryptText, encryptText } from "@/features/vault/security/vault-crypto";
-import type { EncryptedData } from "@/features/vault/vault.types";
-import { supabase } from "@/lib/supabase";
 
 type PreferencesRecord = {
   encrypted_payload: string;

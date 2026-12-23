@@ -1,16 +1,16 @@
-import { Mail } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
+import { Mail } from "lucide-react-native";
+import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
-import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
+import { FieldLabel } from "@/components/ui/field-label";
+import { showInvite } from "@/features/split/invitations/utils/invite-link";
+import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 import {
   useConnections,
   useRevokeInvite,
 } from "@/features/split/invitations/hooks/use-invitations";
-import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
-import { showInvite } from "@/features/split/invitations/utils/invite-link";
-import { useTheme } from "@/theme/use-theme";
 
 export type InvitationListProps = { groups: boolean; children: ReactNode };
 export function InvitationList({ groups, children }: InvitationListProps) {

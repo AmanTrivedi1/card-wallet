@@ -1,10 +1,10 @@
 import { useIsFocused } from "expo-router";
-import { useEffect, useRef, useState } from "react";
-import { AppState, BackHandler, Keyboard, Linking, PermissionsAndroid } from "react-native";
-import type { ScannedCard } from "@/features/cards/cards.types";
 import type { ScanMode } from "./camera.types";
-import { CardCameraView, type CameraHandle } from "./card-camera-view";
 import { parseCardText } from "./parse-card-text";
+import { useEffect, useRef, useState } from "react";
+import type { ScannedCard } from "@/features/cards/cards.types";
+import { CardCameraView, type CameraHandle } from "./card-camera-view";
+import { AppState, BackHandler, Keyboard, Linking, PermissionsAndroid } from "react-native";
 
 type CameraState =
   "closed" | "permission" | "blocked" | "starting" | "ready" | "reading" | "failed" | "unavailable";

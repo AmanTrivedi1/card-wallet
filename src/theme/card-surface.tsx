@@ -1,7 +1,7 @@
 import { VariableContextProvider } from "nativewind";
+import { ThemeContext, useTheme } from "./use-theme";
 import { useMemo, type PropsWithChildren } from "react";
 import { getColors, getThemeVariables } from "./colors";
-import { ThemeContext, useTheme } from "./use-theme";
 
 // Payment card artwork always uses dark surfaces, including the copy controls.
 export function CardSurface({ children }: PropsWithChildren) {

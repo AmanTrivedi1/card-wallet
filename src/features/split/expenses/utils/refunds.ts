@@ -1,5 +1,5 @@
-import type { Expense, Refund } from "@/features/split/expenses/expenses.schemas";
 import type { Payment } from "@/features/split/expenses/expenses.types";
+import type { Expense, Refund } from "@/features/split/expenses/expenses.schemas";
 
 type RefundShares = Pick<Refund, "split_expense_shares">;
 

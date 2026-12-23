@@ -1,24 +1,24 @@
-import { Trash2 } from "lucide-react-native";
 import { Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Trash2 } from "lucide-react-native";
+import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { StatementCardRow } from "./statement-card-row";
 import { AccentText } from "@/components/ui/accent-text";
 import { BackButton } from "@/components/ui/back-button";
-import { Button } from "@/components/ui/button";
+import { StatementSpendCard } from "./statement-spend-card";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
-import { Notice } from "@/components/ui/notice";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { ScreenActions } from "@/components/ui/screen-actions";
+import { StatementCategorySheet } from "./statement-category-sheet";
+import { StatementTransactionList } from "./statement-transaction-list";
+import { isPurchase } from "@/features/statements/utils/purchase-source";
+import { formatStatementCoverage } from "@/features/statements/utils/statement-date";
+import { STATEMENT_DETAILS_MESSAGES } from "@/features/statements/statements.messages";
 import { useCategoryOverride } from "@/features/statements/hooks/use-category-override";
 import type {
   StatementDetailsContent,
   StatementDetailsState,
 } from "@/features/statements/hooks/use-statement-details";
-import { STATEMENT_DETAILS_MESSAGES } from "@/features/statements/statements.messages";
-import { isPurchase } from "@/features/statements/utils/purchase-source";
-import { formatStatementCoverage } from "@/features/statements/utils/statement-date";
-import { StatementCardRow } from "./statement-card-row";
-import { StatementCategorySheet } from "./statement-category-sheet";
-import { StatementSpendCard } from "./statement-spend-card";
-import { StatementTransactionList } from "./statement-transaction-list";
 
 export type StatementDetailsViewProps = {
   content: Extract<StatementDetailsContent, { status: "ready" }>;

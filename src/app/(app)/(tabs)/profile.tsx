@@ -1,17 +1,17 @@
-import { LogOut } from "lucide-react-native";
 import { Text, View } from "react-native";
-import { AccentText } from "@/components/ui/accent-text";
+import { LogOut } from "lucide-react-native";
 import { Button } from "@/components/ui/button";
-import { ConfirmSheet } from "@/components/ui/confirm-sheet";
-import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
+import { AccentText } from "@/components/ui/accent-text";
+import { FieldLabel } from "@/components/ui/field-label";
 import { SettingsRow } from "@/components/ui/settings-row";
-import { AppearanceSheet } from "@/features/profile/components/appearance-sheet";
-import { useAppearance } from "@/features/profile/hooks/use-appearance";
+import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { useProfile } from "@/features/profile/hooks/use-profile";
 import { PROFILE_MESSAGES } from "@/features/profile/profile.messages";
+import { useAppearance } from "@/features/profile/hooks/use-appearance";
 import { UpdateBanner } from "@/features/releases/components/update-banner";
+import { AppearanceSheet } from "@/features/profile/components/appearance-sheet";
 
 export default function ProfileScreen() {
   const appearance = useAppearance();

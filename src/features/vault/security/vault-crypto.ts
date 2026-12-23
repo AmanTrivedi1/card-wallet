@@ -5,7 +5,7 @@ const { Buffer } = QuickCrypto;
 
 export const KDF_ID = "argon2id-v1";
 
-export const DEFAULT_KDF_COST = { memoryKiB: 65_536, passes: 3, parallelism: 1 } as const;
+const DEFAULT_KDF_COST = { memoryKiB: 65_536, passes: 3, parallelism: 1 } as const;
 
 const KEY_BYTES = 32;
 const NONCE_BYTES = 12;

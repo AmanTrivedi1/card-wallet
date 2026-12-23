@@ -1,13 +1,13 @@
+import { supabase } from "@/lib/supabase";
+import { request } from "@/features/split/shared/request";
+import { buildBalances } from "@/features/split/balances/utils/balances";
+import { toRejection, type Rejection } from "@/features/split/shared/rejection";
 import {
   balancesSchema,
   historySchema,
   type HistoryCursor,
   type Ledger,
 } from "@/features/split/balances/balances.schemas";
-import { buildBalances } from "@/features/split/balances/utils/balances";
-import { toRejection, type Rejection } from "@/features/split/shared/rejection";
-import { request } from "@/features/split/shared/request";
-import { supabase } from "@/lib/supabase";
 
 export async function fetchBalances(userId: string, signal: AbortSignal) {
   const { data, error } = await request(signal, (s) =>

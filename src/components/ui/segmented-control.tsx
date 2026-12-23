@@ -1,5 +1,5 @@
-import { Pressable, Text, View } from "react-native";
 import { cn } from "@/utils/cn";
+import { Pressable, Text, View } from "react-native";
 
 export type SegmentedControlProps<T extends string> = {
   segments: readonly { value: T; label: string }[];

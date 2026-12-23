@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { contribution, entryType, expense } from "@/features/split/expenses/expenses.schemas";
-import { currencySchema } from "@/features/split/shared/currencies";
 import { GROUP_MESSAGES as messages } from "./groups.messages";
+import { currencySchema } from "@/features/split/shared/currencies";
+import { contribution, entryType, expense } from "@/features/split/expenses/expenses.schemas";
 
 export const groupType = z.enum(["trip", "home", "couple", "other"]);
 const name = z.string().trim().min(1, messages.invalidName).max(60, messages.invalidName);

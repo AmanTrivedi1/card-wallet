@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { View } from "react-native";
+import { ExpenseRow } from "./expense-row";
+import { ExpenseHeading } from "./expense-heading";
 import { FormScreen } from "@/components/ui/form-screen";
+import type { Category } from "@/features/split/expenses/expenses.types";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import type { Category } from "@/features/split/expenses/expenses.types";
-import { ExpenseHeading } from "./expense-heading";
-import { ExpenseRow } from "./expense-row";
 
 export type CategoryPickerProps = { category: Category; onApply: (category: Category) => void };
 export function CategoryPicker({ category, onApply }: CategoryPickerProps) {

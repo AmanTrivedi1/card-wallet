@@ -1,9 +1,9 @@
-import { ScrollView, Text } from "react-native";
-import { BottomSheet } from "@/components/ui/bottom-sheet";
-import { Button } from "@/components/ui/button";
-import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
+import { ScrollView, Text } from "react-native";
+import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
+import { FormField } from "@/components/ui/form-field";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { useIssueInvite } from "@/features/split/invitations/hooks/use-issue-invite";
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 

@@ -1,13 +1,13 @@
 import { router } from "expo-router";
-import { Copy } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { Copy } from "lucide-react-native";
+import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
 import { FormScreen } from "@/components/ui/form-screen";
+import { formatMoney } from "@/features/split/shared/money";
+import type { SharedPurchase } from "@/features/split/purchases/purchases.schemas";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
-import type { SharedPurchase } from "@/features/split/purchases/purchases.schemas";
-import { formatMoney } from "@/features/split/shared/money";
-import { useTheme } from "@/theme/use-theme";
 
 export type PurchaseSharedProps = { shared: SharedPurchase };
 

@@ -1,22 +1,22 @@
-import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/features/auth/hooks/use-auth";
-import {
-  replaceStatement,
-  toStatementPayloadUpdate,
-  type SavedStatement,
-  type StatementPayload,
-} from "@/features/statements/services/statements.service";
+import { useVault } from "@/features/vault/hooks/use-vault";
+import { statementQueryKeys } from "./statement-query-keys";
 import { CATEGORY_MESSAGES } from "@/features/statements/statements.messages";
+import { useMerchantPreferences, useSetMerchantCategory } from "./use-merchant-preferences";
 import type { AppCategory, StatementTransaction } from "@/features/statements/statements.types";
 import {
   merchantKey,
   resolveCategory,
   withCategoryOverride,
 } from "@/features/statements/utils/categories";
-import { useVault } from "@/features/vault/hooks/use-vault";
-import { statementQueryKeys } from "./statement-query-keys";
-import { useMerchantPreferences, useSetMerchantCategory } from "./use-merchant-preferences";
+import {
+  replaceStatement,
+  toStatementPayloadUpdate,
+  type SavedStatement,
+  type StatementPayload,
+} from "@/features/statements/services/statements.service";
 
 export type CategoryChoice = {
   category: AppCategory;

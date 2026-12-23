@@ -1,5 +1,5 @@
-import { planBillReminders } from "@/features/bills/bill-reminders";
 import type { PaymentCard } from "@/features/cards/cards.types";
+import { planBillReminders } from "@/features/bills/bill-reminders";
 
 function makeCard(overrides: Partial<PaymentCard> = {}): PaymentCard {
   return {

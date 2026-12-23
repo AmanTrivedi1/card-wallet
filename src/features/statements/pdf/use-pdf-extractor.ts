@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import type { PdfExtractorHostProps } from "./pdf-extractor-host";
+import { createPdfExtractionSession, type ExtractRequest } from "./pdf-extraction-session";
 import {
   MAX_PAGE_TEXT_ITEMS,
   MAX_STATEMENT_PAGES,
@@ -6,13 +8,7 @@ import {
   PDF_EXTRACTION_TIMEOUT_MS,
   PDF_TRANSFER_CHUNK_LENGTH,
 } from "@/features/statements/statements.constants";
-import { createPdfExtractionSession, type ExtractRequest } from "./pdf-extraction-session";
-import type { PdfExtractorHostProps } from "./pdf-extractor-host";
 
-/**
- * Owns the hidden PDF page. It mounts on the first request so opening the
- * screen stays instant, and remounts if Android kills its process.
- */
 export function usePdfExtractor() {
   const [session] = useState(() =>
     createPdfExtractionSession({

@@ -1,15 +1,11 @@
-import type { BottomTabBarProps } from "expo-router/js-tabs";
-import { Pressable, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
+import { useTheme } from "@/theme/use-theme";
+import { Pressable, Text, View } from "react-native";
+import type { BottomTabBarProps } from "expo-router/js-tabs";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export const TAB_BAR_HEIGHT = 68;
 
-/**
- * Fixed bottom tab bar. Each screen gives its label
- * (`title`) and icon (`tabBarIcon`) in its Tabs.Screen options.
- */
 export function TabBar({ state, descriptors, navigateToTab }: BottomTabBarProps) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();

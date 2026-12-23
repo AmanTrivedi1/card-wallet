@@ -1,28 +1,29 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { usePreventRemove } from "expo-router";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, Alert, Keyboard, Text, View } from "react-native";
-import { Button } from "@/components/ui/button";
-import { FieldLabel } from "@/components/ui/field-label";
-import { FormField } from "@/components/ui/form-field";
-import { FormScreen } from "@/components/ui/form-screen";
+import { CommentRow } from "./comment-row";
+import { ExpenseRow } from "./expense-row";
 import { Input } from "@/components/ui/input";
+import { usePreventRemove } from "expo-router";
+import { retryPage } from "@/lib/query-client";
+import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
+import { ExpenseHeading } from "./expense-heading";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { FormField } from "@/components/ui/form-field";
+import type { SavedExpenseView } from "./saved-expense";
+import { FieldLabel } from "@/components/ui/field-label";
+import { FormScreen } from "@/components/ui/form-screen";
+import { formatMoney } from "@/features/split/shared/money";
+import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
+import { groupByDay } from "@/features/split/expenses/utils/expense-history";
+import { ActivityIndicator, Alert, Keyboard, Text, View } from "react-native";
+import { useAddComment, useComments } from "@/features/split/expenses/hooks/use-comments";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import {
   commentFormSchema,
   type CommentFormValues,
 } from "@/features/split/expenses/expenses.schemas";
-import { useAddComment, useComments } from "@/features/split/expenses/hooks/use-comments";
-import { groupByDay } from "@/features/split/expenses/utils/expense-history";
-import { entryTitle } from "@/features/split/expenses/utils/payments";
-import { formatMoney } from "@/features/split/shared/money";
-import { CommentRow } from "./comment-row";
-import { ExpenseHeading } from "./expense-heading";
-import { ExpenseRow } from "./expense-row";
-import type { SavedExpenseView } from "./saved-expense";
 
 export type ExpenseCommentsProps = Pick<SavedExpenseView, "entry" | "userId">;
 export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
@@ -93,9 +94,7 @@ export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
             variant="link"
             title={messages.retry}
             loading={query.isFetching}
-            onPress={() =>
-              void (query.isFetchNextPageError ? query.fetchNextPage() : query.refetch())
-            }
+            onPress={() => retryPage(query)}
           />
         </>
       )}

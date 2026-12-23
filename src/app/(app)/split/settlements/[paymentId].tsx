@@ -1,10 +1,10 @@
-import { useLocalSearchParams } from "expo-router";
 import { z } from "zod";
+import { useLocalSearchParams } from "expo-router";
 import { StatusScreen } from "@/components/ui/status-screen";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { PaymentDetails } from "@/features/split/settlements/components/payment-details";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
-import { useSplitUser } from "@/features/split/shared/use-split-user";
 
 export default function PaymentScreen() {
   const user = useSplitUser();

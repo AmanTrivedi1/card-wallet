@@ -1,27 +1,27 @@
-import { router } from "expo-router";
-import { ChartPie, Search, SlidersHorizontal } from "lucide-react-native";
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
-import { SegmentedControl } from "@/components/ui/segmented-control";
-import { GroupBalanceLink } from "@/features/split/balances/components/group-balance-link";
-import { AddExpenseButton } from "@/features/split/expenses/components/add-expense-button";
-import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
-import type { Group } from "@/features/split/groups/groups.schemas";
-import { useGroupActivity, useGroupExpenses } from "@/features/split/groups/hooks/use-groups";
-import { InviteSheet } from "@/features/split/invitations/components/invite-sheet";
-import { useAllMembers } from "@/features/split/invitations/hooks/use-invitations";
-import { SEARCH_MESSAGES } from "@/features/split/search/search.messages";
-import { formatMonth } from "@/features/split/shared/expense-month";
-import { HistoryList } from "@/features/split/shared/history-list";
-import { useSplitUser } from "@/features/split/shared/use-split-user";
+import { router } from "expo-router";
 import { useTheme } from "@/theme/use-theme";
 import { ActivityRow } from "./activity-row";
-import { LedgerExpenseRow } from "./ledger-expense-row";
 import { LedgerHeader } from "./ledger-header";
 import { LedgerSettings } from "./ledger-settings";
+import { Pressable, Text, View } from "react-native";
+import { LedgerExpenseRow } from "./ledger-expense-row";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { HistoryList } from "@/features/split/shared/history-list";
+import type { Group } from "@/features/split/groups/groups.schemas";
+import { formatMonth } from "@/features/split/shared/expense-month";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
+import { ChartPie, Search, SlidersHorizontal } from "lucide-react-native";
+import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
+import { SEARCH_MESSAGES } from "@/features/split/search/search.messages";
+import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
+import { InviteSheet } from "@/features/split/invitations/components/invite-sheet";
+import { useAllMembers } from "@/features/split/invitations/hooks/use-invitations";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
+import { GroupBalanceLink } from "@/features/split/balances/components/group-balance-link";
+import { AddExpenseButton } from "@/features/split/expenses/components/add-expense-button";
+import { useGroupActivity, useGroupExpenses } from "@/features/split/groups/hooks/use-groups";
 
 const views = [
   { value: "expenses", label: EXPENSE_MESSAGES.history },

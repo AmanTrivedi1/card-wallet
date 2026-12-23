@@ -1,5 +1,5 @@
-import { MAX_STATEMENT_PASSWORD_LENGTH } from "@/features/statements/statements.constants";
 import { statementPasswordSchema } from "@/features/statements/statements.schemas";
+import { MAX_STATEMENT_PASSWORD_LENGTH } from "@/features/statements/statements.constants";
 
 describe("statementPasswordSchema", () => {
   it("keeps the password exactly as typed", () => {

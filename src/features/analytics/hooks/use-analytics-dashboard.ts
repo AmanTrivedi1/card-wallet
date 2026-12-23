@@ -1,10 +1,10 @@
-import { router } from "expo-router";
 import { useState } from "react";
-import { TOP_CATEGORY_COUNT, TREND_MONTHS } from "@/features/analytics/analytics.constants";
+import { router } from "expo-router";
+import { useAnalyticsData } from "./use-analytics-data";
+import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import type { MonthKey } from "@/features/analytics/analytics.types";
 import { summarizeMonth } from "@/features/analytics/utils/month-summary";
-import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
-import { useAnalyticsData } from "./use-analytics-data";
+import { TOP_CATEGORY_COUNT, TREND_MONTHS } from "@/features/analytics/analytics.constants";
 
 export function useAnalyticsDashboard() {
   useSensitiveScreen();
@@ -24,6 +24,7 @@ export function useAnalyticsDashboard() {
   return {
     isLoading: data.isLoading,
     hasFailed: data.hasFailed,
+    isRefetchError: data.isRefetchError,
     retry: data.retry,
     hasStatements: data.statements.length > 0,
     unreadableCount: data.unreadableCount,

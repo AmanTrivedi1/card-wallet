@@ -1,11 +1,11 @@
 import { useEffect } from "react";
+import { useBillDate } from "./use-bill-date";
 import type { BillReminder } from "@/features/bills/bill-reminders";
 import {
   ensureNotificationPermission,
   type ReminderKind,
   replaceScheduledNotifications,
 } from "@/lib/notifications";
-import { useBillDate } from "./use-bill-date";
 
 const RETRY_DELAY_MS = 30_000;
 

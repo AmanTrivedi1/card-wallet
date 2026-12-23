@@ -1,3 +1,19 @@
+import { AppState } from "react-native";
+import { queryClient } from "@/lib/query-client";
+import { useAuth } from "@/features/auth/hooks/use-auth";
+import { VAULT_ERROR_MESSAGES } from "@/features/vault/vault.messages";
+import { createVaultSession } from "@/features/vault/security/vault-session";
+import type { VaultRecord, VaultStatus } from "@/features/vault/vault.types";
+import {
+  fetchVault,
+  insertVault,
+  updateVaultPassphrase,
+} from "@/features/vault/services/vault.service";
+import {
+  VaultContext,
+  type VaultContextValue,
+  type VaultResult,
+} from "@/features/vault/hooks/use-vault";
 import {
   useCallback,
   useEffect,
@@ -6,13 +22,13 @@ import {
   useState,
   type PropsWithChildren,
 } from "react";
-import { AppState } from "react-native";
-import { useAuth } from "@/features/auth/hooks/use-auth";
 import {
-  VaultContext,
-  type VaultContextValue,
-  type VaultResult,
-} from "@/features/vault/hooks/use-vault";
+  canUseBiometricUnlock,
+  forgetBiometricKey,
+  hasBiometricVaultKey,
+  readBiometricVaultKey,
+  storeBiometricKey,
+} from "@/features/vault/security/vault-key-storage";
 import {
   createKdfParams,
   decodeKey,
@@ -25,22 +41,6 @@ import {
   VaultDecryptError,
   wrapKey,
 } from "@/features/vault/security/vault-crypto";
-import {
-  canUseBiometricUnlock,
-  forgetBiometricKey,
-  hasBiometricVaultKey,
-  readBiometricVaultKey,
-  storeBiometricKey,
-} from "@/features/vault/security/vault-key-storage";
-import { createVaultSession } from "@/features/vault/security/vault-session";
-import {
-  fetchVault,
-  insertVault,
-  updateVaultPassphrase,
-} from "@/features/vault/services/vault.service";
-import { VAULT_ERROR_MESSAGES } from "@/features/vault/vault.messages";
-import type { VaultRecord, VaultStatus } from "@/features/vault/vault.types";
-import { queryClient } from "@/lib/query-client";
 
 type LoadedVault = {
   token: symbol;
@@ -144,7 +144,6 @@ export function VaultProvider({ children }: PropsWithChildren) {
     queryClient.clear();
   }, [getVaultSession]);
 
-  // Auto-lock after the app has been in the background too long.
   useEffect(() => {
     const subscription = AppState.addEventListener("change", (state) => {
       if (getVaultSession().shouldLock(state)) lock();
@@ -191,14 +190,26 @@ export function VaultProvider({ children }: PropsWithChildren) {
         return { ok: false, error: VAULT_ERROR_MESSAGES.createFailed };
       }
       const vaultKey = generateVaultKey();
+      const recoveryWrappingKey = deriveKeyFromRecoveryKey(recoveryKey);
       const record = await insertVault({
         userId,
         kdf: KDF_ID,
         kdfParams,
         wrappedVaultKey: wrapKey(passphraseKey, vaultKey),
-        recoveryWrappedVaultKey: wrapKey(deriveKeyFromRecoveryKey(recoveryKey), vaultKey),
+        recoveryWrappedVaultKey: wrapKey(recoveryWrappingKey, vaultKey),
+      }).catch(() => null);
+      if (record) return await finishUnlock(vaultKey, true, record);
+
+      // An earlier attempt may have been saved without an answer. Finish that vault instead.
+      const saved = await fetchVault(userId);
+      if (!saved) return { ok: false, error: VAULT_ERROR_MESSAGES.createFailed };
+      const savedKey = unwrapKey(recoveryWrappingKey, saved.recoveryWrappedVaultKey);
+      const updated = await updateVaultPassphrase({
+        userId,
+        kdfParams,
+        wrappedVaultKey: wrapKey(passphraseKey, savedKey),
       });
-      return await finishUnlock(vaultKey, true, record);
+      return await finishUnlock(savedKey, true, updated);
     } catch {
       return { ok: false, error: VAULT_ERROR_MESSAGES.createFailed };
     }

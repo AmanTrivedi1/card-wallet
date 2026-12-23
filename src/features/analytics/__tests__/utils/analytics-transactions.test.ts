@@ -1,5 +1,5 @@
-import { toAnalyticsTransactions } from "@/features/analytics/utils/analytics-transactions";
 import type { StatementTransaction } from "@/features/statements/statements.types";
+import { toAnalyticsTransactions } from "@/features/analytics/utils/analytics-transactions";
 
 const row: StatementTransaction = {
   id: "row-1",

@@ -1,5 +1,5 @@
-import { transaction } from "@/features/analytics/__tests__/fixtures/analytics.fixture";
 import { groupByDate } from "@/features/analytics/utils/group-by-date";
+import { transaction } from "@/features/analytics/__tests__/fixtures/analytics.fixture";
 
 describe("groupByDate", () => {
   it("sorts newest first with one heading per date", () => {

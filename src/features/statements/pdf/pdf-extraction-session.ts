@@ -37,7 +37,6 @@ type ActiveJob = {
  * Talks to the PDF page: queues work until it is connected and ready, runs one
  * job at a time, drops replies from older jobs and gives up after a timeout.
  */
-/** Splits the file into small messages so no single bridge call carries the whole PDF. */
 export function splitIntoChunks(data: string, chunkLength: number): string[] {
   const chunks: string[] = [];
   for (let start = 0; start < data.length; start += chunkLength) {
@@ -148,13 +147,11 @@ export function createPdfExtractionSession({ timeoutMs, limits, chunkLength }: S
     }
   };
 
-  /** Connects the WebView, or disconnects it with `null`. */
   const attach = (next: Send | null) => {
     send = next;
     flushPending();
   };
 
-  /** The page is gone or being replaced: wait for the next one to report ready. */
   const handleHostLost = () => {
     isReady = false;
     isUnavailable = false;

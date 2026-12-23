@@ -1,6 +1,5 @@
 import type { Session, User } from "@supabase/supabase-js";
 
-/** Every auth operation resolves to one of these instead of throwing. */
 export type AuthResult<T> = { ok: true; data: T } | { ok: false; error: string };
 
 export type SignUpInput = {

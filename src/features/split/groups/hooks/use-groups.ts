@@ -1,14 +1,14 @@
-import { skipToken, useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
 import type { LedgerCursor } from "@/features/split/groups/groups.schemas";
+import { skipToken, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import {
   fetchActivity,
   fetchGroupExpenses,
   fetchGroup,
   fetchGroups,
 } from "@/features/split/groups/services/groups.service";
-import { useSplitUser } from "@/features/split/shared/use-split-user";
 
-export function splitGroupsKey(userId: string | null) {
+function splitGroupsKey(userId: string | null) {
   return ["split", userId, "groups"] as const;
 }
 

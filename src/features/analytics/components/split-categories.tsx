@@ -1,14 +1,14 @@
 import { Text, View } from "react-native";
+import { DonutChart } from "./donut-chart";
+import { BreakdownRow } from "./breakdown-row";
+import { formatMoney } from "@/features/split/shared/money";
+import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
+import type { SplitSpendingState } from "@/features/analytics/hooks/use-split-spending";
+import { useSplitCategoryColors } from "@/features/analytics/hooks/use-split-category-colors";
 import {
   BREAKDOWN_MESSAGES,
   SPLIT_SPENDING_MESSAGES as messages,
 } from "@/features/analytics/analytics.messages";
-import { useSplitCategoryColors } from "@/features/analytics/hooks/use-split-category-colors";
-import type { SplitSpendingState } from "@/features/analytics/hooks/use-split-spending";
-import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { formatMoney } from "@/features/split/shared/money";
-import { BreakdownRow } from "./breakdown-row";
-import { DonutChart } from "./donut-chart";
 
 export type SplitCategoriesProps = { spending: SplitSpendingState };
 

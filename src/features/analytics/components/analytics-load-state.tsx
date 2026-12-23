@@ -1,8 +1,8 @@
-import { ActivityIndicator, Text, View } from "react-native";
+import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
+import { ActivityIndicator, Text, View } from "react-native";
 import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
-import { useTheme } from "@/theme/use-theme";
 
 export type AnalyticsLoadStateProps = {
   isLoading: boolean;

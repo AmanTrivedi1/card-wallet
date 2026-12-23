@@ -1,6 +1,6 @@
 import { getColors } from "@/theme/colors";
-import type { ThemePreference } from "@/theme/theme.types";
 import { mixColor } from "@/theme/utils/custom-color";
+import type { ThemePreference } from "@/theme/theme.types";
 
 /** Shades of the selected theme color, dark enough behind the title for white text. */
 export function getCoverShades(preference: ThemePreference) {
@@ -21,5 +21,4 @@ export function getCoverShades(preference: ThemePreference) {
 }
 
 export type CoverShades = ReturnType<typeof getCoverShades>;
-/** Returns the SVG markup of a picture in the given shades. */
 export type CoverArt = (shades: CoverShades) => string;

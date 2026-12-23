@@ -1,11 +1,11 @@
-import { ChevronRight, Settings, Users } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { GROUP_ART } from "@/features/split/groups/groups.constants";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
+import { LedgerCover } from "@/features/split/shared/ledger-cover";
+import { ChevronRight, Settings, Users } from "lucide-react-native";
 import type { Group } from "@/features/split/groups/groups.schemas";
+import { GROUP_ART } from "@/features/split/groups/groups.constants";
 import { formatTripRange } from "@/features/split/groups/utils/trip-date";
 import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
-import { LedgerCover } from "@/features/split/shared/ledger-cover";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 
 export type LedgerHeaderProps = {
   group: Group;

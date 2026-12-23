@@ -1,10 +1,10 @@
-import { useLocalSearchParams } from "expo-router";
-import { Fragment, type ReactNode } from "react";
 import { z } from "zod";
+import { Fragment, type ReactNode } from "react";
+import { useLocalSearchParams } from "expo-router";
 import { StatusScreen } from "@/components/ui/status-screen";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { SavedExpense, type SavedExpenseView } from "./saved-expense";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type ExpenseRouteProps = { children: (view: SavedExpenseView) => ReactNode };
 

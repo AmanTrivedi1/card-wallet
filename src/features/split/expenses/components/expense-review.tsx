@@ -1,19 +1,19 @@
 import { router } from "expo-router";
-import { Check } from "lucide-react-native";
 import { Text, View } from "react-native";
-import { AccentText } from "@/components/ui/accent-text";
+import { ExpenseRow } from "./expense-row";
+import { Check } from "lucide-react-native";
+import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { ExpenseHeading } from "./expense-heading";
+import { ExpenseSummary } from "./expense-summary";
+import { AccentText } from "@/components/ui/accent-text";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
-import { Notice } from "@/components/ui/notice";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import type { ExpenseDraft, Member } from "@/features/split/expenses/expenses.types";
-import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
 import { formatMoney } from "@/features/split/shared/money";
-import { useTheme } from "@/theme/use-theme";
-import { ExpenseHeading } from "./expense-heading";
-import { ExpenseRow } from "./expense-row";
-import { ExpenseSummary } from "./expense-summary";
+import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
+import type { ExpenseDraft, Member } from "@/features/split/expenses/expenses.types";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type ExpenseReviewProps = {
   draft: ExpenseDraft;

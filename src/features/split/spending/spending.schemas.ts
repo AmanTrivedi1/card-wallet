@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { expense } from "@/features/split/expenses/expenses.schemas";
 import { currencySchema } from "@/features/split/shared/currencies";
+import { expense } from "@/features/split/expenses/expenses.schemas";
 
 export const monthSchema = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
 

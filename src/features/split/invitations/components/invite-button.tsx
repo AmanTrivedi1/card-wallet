@@ -1,8 +1,8 @@
-import { Link2, UserPlus } from "lucide-react-native";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 import { InviteSheet } from "./invite-sheet";
+import { Button } from "@/components/ui/button";
+import { Link2, UserPlus } from "lucide-react-native";
+import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 
 export type InviteButtonProps = { groupId?: string; className?: string };
 export function InviteButton({ groupId, className }: InviteButtonProps) {

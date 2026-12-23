@@ -1,6 +1,6 @@
-import type { PropsWithChildren } from "react";
 import { Text } from "react-native";
 import { useTheme } from "@/theme/use-theme";
+import type { PropsWithChildren } from "react";
 
 export type AccentTextProps = PropsWithChildren;
 

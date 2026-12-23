@@ -1,8 +1,8 @@
+import { generateVaultKey, VaultDecryptError } from "@/features/vault/security/vault-crypto";
 import {
   decryptStatementPassword,
   toStatementSettingsRow,
 } from "@/features/statements/services/statement-settings.service";
-import { generateVaultKey, VaultDecryptError } from "@/features/vault/security/vault-crypto";
 
 jest.mock("@/lib/supabase", () => ({}));
 

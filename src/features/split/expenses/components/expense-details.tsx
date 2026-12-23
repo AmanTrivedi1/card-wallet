@@ -1,22 +1,21 @@
 import { router } from "expo-router";
-import { Repeat, Undo2 } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { ExpenseRow } from "./expense-row";
+import { ExpenseLinks } from "./expense-links";
 import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { ExpenseHeading } from "./expense-heading";
+import { Repeat, Undo2 } from "lucide-react-native";
+import type { SavedExpenseView } from "./saved-expense";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
-import { Notice } from "@/components/ui/notice";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import { useRefunds } from "@/features/split/expenses/hooks/use-expenses";
-import { refundableShares } from "@/features/split/expenses/utils/refunds";
-import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
-import { formatBillDate } from "@/features/split/recurring/utils/bill-dates";
-import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
 import { formatMoney } from "@/features/split/shared/money";
-import { ExpenseHeading } from "./expense-heading";
-import { ExpenseLinks } from "./expense-links";
-import { ExpenseRow } from "./expense-row";
-import type { SavedExpenseView } from "./saved-expense";
 import { SavedExpenseSummary } from "./saved-expense-summary";
+import { formatBillDate } from "@/features/split/recurring/utils/bill-dates";
+import { useExpenseActions } from "@/features/split/expenses/hooks/use-expenses";
+import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
+import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 const LABELS = {
   purchase: { payers: messages.payers, shares: messages.participants },
@@ -25,55 +24,36 @@ const LABELS = {
 };
 
 export type ExpenseDetailsProps = SavedExpenseView;
-export function ExpenseDetails({
-  entry,
-  userId,
-  members,
-  hasDeparted,
-  nameOf,
-  isStale,
-  retry,
-}: ExpenseDetailsProps) {
+export function ExpenseDetails(props: ExpenseDetailsProps) {
+  const { entry, userId, hasDeparted, nameOf, isStale, retry } = props;
+  const actions = useExpenseActions(props);
   const isRefund = entry.type === "refund";
-  const refunds = useRefunds(entry.type === "purchase" ? entry.id : undefined);
   const {
     split_expense_payers: payments,
     split_expense_shares: shares,
     split_recurring: repeat,
   } = entry;
-  const { kind, archived_at: deletedGroupAt } = entry.split_ledgers;
-  const isOpen = !deletedGroupAt && (kind === "group" || members.length === 2);
-  const canChange = isOpen && !hasDeparted;
-  const refundable =
-    refunds.data &&
-    refundableShares(
-      entry,
-      refunds.data,
-      members.map((member) => member.id),
-    );
   const method = isRefund ? messages.refund : messages.labels[entry.method];
   const params = { expenseId: entry.id };
-  const friend = members.find((member) => member.id !== userId);
 
   return (
     <FormScreen
       sensitive
       contentClassName="gap-4"
       action={
-        isOpen
+        actions.canSettle
           ? {
               title: SETTLEMENT_MESSAGES.settle,
               onPress: () =>
                 router.navigate({
                   pathname: "/split/settlements/choose",
-                  params:
-                    kind === "group" ? { groupId: entry.ledger_id } : { friendId: friend?.id },
+                  params: actions.settleScope,
                 }),
             }
           : undefined
       }
       secondaryAction={
-        canChange && !isRefund
+        actions.canEdit
           ? {
               title: messages.editAction,
               onPress: () =>
@@ -92,7 +72,7 @@ export function ExpenseDetails({
           <Button variant="link" title={messages.retry} onPress={retry} />
         </>
       )}
-      {isOpen && hasDeparted && <Notice message={messages.rejections.departed} />}
+      {actions.canSettle && hasDeparted && <Notice message={messages.rejections.departed} />}
       <SavedExpenseSummary entry={entry} userId={userId} />
       <Text className="font-body text-sm text-muted-foreground">
         {messages.categories[entry.category]} · {entry.type === "iou" ? messages.iou : method}
@@ -127,11 +107,11 @@ export function ExpenseDetails({
           />
         ))}
       </View>
-      {!!refunds.data?.length && (
+      {actions.refunds.length > 0 && (
         <>
           <FieldLabel label={messages.refunds} />
           <View className="rounded-xl border border-border bg-card px-4">
-            {refunds.data.map((refund) => (
+            {actions.refunds.map((refund) => (
               <ExpenseRow
                 key={refund.id}
                 icon={Undo2}
@@ -148,8 +128,8 @@ export function ExpenseDetails({
           </View>
         </>
       )}
-      <ExpenseLinks entry={entry} canRefund={canChange && !!refundable?.length} />
-      {isRefund && canChange && (
+      <ExpenseLinks entry={entry} canRefund={actions.canRefund} />
+      {actions.canDeleteRefund && (
         <Button
           variant="destructive"
           title={messages.deleteRefund}

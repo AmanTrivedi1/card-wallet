@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { Text, View } from "react-native";
+import { FieldLabel } from "./field-label";
 import {
   useController,
   type Control,
@@ -6,8 +8,6 @@ import {
   type FieldValues,
   type RefCallBack,
 } from "react-hook-form";
-import { Text, View } from "react-native";
-import { FieldLabel } from "./field-label";
 
 export type FormFieldInputProps = {
   value: string;

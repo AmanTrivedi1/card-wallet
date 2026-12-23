@@ -1,14 +1,14 @@
-import { LockKeyhole, RotateCw, Upload } from "lucide-react-native";
 import { View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { ScreenActions } from "@/components/ui/screen-actions";
-import type { StatementImportController } from "@/features/statements/hooks/use-statement-import";
-import { STATEMENT_IMPORT_MESSAGES } from "@/features/statements/statements.messages";
 import { StatementFileRow } from "./statement-file-row";
+import { ScreenActions } from "@/components/ui/screen-actions";
 import { StatementImportIntro } from "./statement-import-intro";
-import { StatementImportStatus } from "./statement-import-status";
 import { StatementPrivacyNote } from "./statement-privacy-note";
+import { StatementImportStatus } from "./statement-import-status";
+import { LockKeyhole, RotateCw, Upload } from "lucide-react-native";
+import { STATEMENT_IMPORT_MESSAGES } from "@/features/statements/statements.messages";
+import type { StatementImportController } from "@/features/statements/hooks/use-statement-import";
 
 export type StatementImportPanelProps = {
   statementImport: StatementImportController;

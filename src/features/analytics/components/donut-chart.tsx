@@ -1,6 +1,6 @@
 import { Text, View } from "react-native";
-import Svg, { G, Path, Text as SvgText } from "react-native-svg";
 import { readableText } from "@/theme/utils/custom-color";
+import Svg, { G, Path, Text as SvgText } from "react-native-svg";
 
 export type DonutSlice = {
   id: string;

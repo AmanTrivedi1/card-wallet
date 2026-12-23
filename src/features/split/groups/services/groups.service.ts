@@ -1,4 +1,8 @@
 import { z } from "zod";
+import { supabase } from "@/lib/supabase";
+import { request } from "@/features/split/shared/request";
+import { toRejection, type Rejection } from "@/features/split/shared/rejection";
+import { LEDGER_EXPENSE_FIELDS, olderThan } from "@/features/split/shared/expense-query";
 import {
   eventSchema,
   groupRowSchema,
@@ -7,10 +11,6 @@ import {
   type Group,
   type GroupFormValues,
 } from "@/features/split/groups/groups.schemas";
-import { LEDGER_EXPENSE_FIELDS, olderThan } from "@/features/split/shared/expense-query";
-import { toRejection, type Rejection } from "@/features/split/shared/rejection";
-import { request } from "@/features/split/shared/request";
-import { supabase } from "@/lib/supabase";
 
 const GROUP_FIELDS =
   "id, archived_at, name, group_type, start_date, end_date, revision, split_members!inner(user_id)";

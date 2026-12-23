@@ -1,8 +1,8 @@
-import { ChevronRight } from "lucide-react-native";
-import type { PropsWithChildren, ReactNode } from "react";
-import { Pressable, Text, View } from "react-native";
-import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
+import { useTheme } from "@/theme/use-theme";
+import { ChevronRight } from "lucide-react-native";
+import { Pressable, Text, View } from "react-native";
+import type { PropsWithChildren, ReactNode } from "react";
 
 export type CompactRowProps = PropsWithChildren<{
   badge: ReactNode;

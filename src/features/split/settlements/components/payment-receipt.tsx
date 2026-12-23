@@ -1,11 +1,11 @@
 import { router } from "expo-router";
-import { Check } from "lucide-react-native";
 import { Text, View } from "react-native";
+import { Check } from "lucide-react-native";
+import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
 import { FormScreen } from "@/components/ui/form-screen";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
-import { useTheme } from "@/theme/use-theme";
 
 export type PaymentReceiptProps = { paymentId: string; onDone: () => void };
 export function PaymentReceipt({ paymentId, onDone }: PaymentReceiptProps) {

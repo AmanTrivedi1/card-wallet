@@ -1,5 +1,5 @@
-import { Pressable, Text } from "react-native";
 import { cn } from "@/utils/cn";
+import { Pressable, Text } from "react-native";
 
 export type ChipProps = {
   label: string;

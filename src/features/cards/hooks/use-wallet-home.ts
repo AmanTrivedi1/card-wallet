@@ -1,15 +1,15 @@
 import { router } from "expo-router";
 import { Alert } from "react-native";
-import { useUserIdentity } from "@/features/auth/hooks/use-user-identity";
+import { useCards } from "./use-cards";
+import { getGreeting } from "@/utils/format";
+import { useCopyCardDetail } from "./use-copy-card-detail";
+import { formatDayMonth, formatDaysUntil } from "@/utils/date";
 import { getUpcomingBill } from "@/features/bills/bill-schedule";
-import { CARD_REMINDER_MESSAGES } from "@/features/bills/bills.messages";
 import { useBillDate } from "@/features/bills/hooks/use-bill-date";
 import { CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
+import { CARD_REMINDER_MESSAGES } from "@/features/bills/bills.messages";
+import { useUserIdentity } from "@/features/auth/hooks/use-user-identity";
 import { ensureNotificationPermission, scheduleTestNotification } from "@/lib/notifications";
-import { formatDayMonth, formatDaysUntil } from "@/utils/date";
-import { getGreeting } from "@/utils/format";
-import { useCards } from "./use-cards";
-import { useCopyCardDetail } from "./use-copy-card-detail";
 
 export function useWalletHome() {
   const { firstName, initials } = useUserIdentity();

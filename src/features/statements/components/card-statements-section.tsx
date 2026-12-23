@@ -1,12 +1,13 @@
-import { ActivityIndicator, Text, View } from "react-native";
+import { cn } from "@/utils/cn";
+import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
-import { useStatementHistory } from "@/features/statements/hooks/use-statement-history";
-import { STATEMENT_HISTORY_MESSAGES } from "@/features/statements/statements.messages";
-import { useTheme } from "@/theme/use-theme";
-import { cn } from "@/utils/cn";
+import { ActivityIndicator, Text, View } from "react-native";
 import { StatementHistoryRow } from "./statement-history-row";
 import { StatementPasswordSetting } from "./statement-password-setting";
+import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
+import { STATEMENT_HISTORY_MESSAGES } from "@/features/statements/statements.messages";
+import { useStatementHistory } from "@/features/statements/hooks/use-statement-history";
 
 export type CardStatementsSectionProps = {
   cardId: string;
@@ -70,6 +71,7 @@ export function CardStatementsSection({ cardId, className }: CardStatementsSecti
   return (
     <View className={cn("gap-3", className)}>
       <FieldLabel label={STATEMENT_HISTORY_MESSAGES.title} />
+      {history.isRefetchError ? <CardRefreshNotice onRetry={history.retry} /> : null}
       <View className="rounded-xl border border-border bg-card">{renderBody()}</View>
       <StatementPasswordSetting cardId={cardId} />
     </View>

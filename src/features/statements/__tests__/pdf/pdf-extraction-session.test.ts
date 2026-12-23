@@ -1,8 +1,8 @@
+import type { PdfHostCommand } from "@/features/statements/pdf/pdf.types";
 import {
   createPdfExtractionSession,
   splitIntoChunks,
 } from "@/features/statements/pdf/pdf-extraction-session";
-import type { PdfHostCommand } from "@/features/statements/pdf/pdf.types";
 
 const limits = { maxPages: 50, maxItemsPerPage: 5000, maxItemLength: 1000 };
 const page = {

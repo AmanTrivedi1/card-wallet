@@ -1,4 +1,5 @@
 import QuickCrypto from "react-native-quick-crypto";
+import type { KdfParams } from "@/features/vault/vault.types";
 import {
   createKdfParams,
   decrypt,
@@ -17,7 +18,6 @@ import {
   VaultDecryptError,
   wrapKey,
 } from "@/features/vault/security/vault-crypto";
-import type { KdfParams } from "@/features/vault/vault.types";
 
 const { Buffer } = QuickCrypto;
 

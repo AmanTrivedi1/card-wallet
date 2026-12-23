@@ -1,14 +1,14 @@
 import { router } from "expo-router";
 import { Button } from "@/components/ui/button";
-import { FormScreen } from "@/components/ui/form-screen";
 import { Notice } from "@/components/ui/notice";
-import { StatusScreen } from "@/components/ui/status-screen";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import type { ExpenseDraft } from "@/features/split/expenses/expenses.types";
-import { useExpense } from "@/features/split/expenses/hooks/use-expenses";
 import { ExpenseHeading } from "./expense-heading";
 import { ExpenseSummary } from "./expense-summary";
+import { FormScreen } from "@/components/ui/form-screen";
+import { StatusScreen } from "@/components/ui/status-screen";
 import { SavedExpenseSummary } from "./saved-expense-summary";
+import { useExpense } from "@/features/split/expenses/hooks/use-expenses";
+import type { ExpenseDraft } from "@/features/split/expenses/expenses.types";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type ExpenseConflictProps = {
   draft: ExpenseDraft;

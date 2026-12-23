@@ -1,5 +1,5 @@
-import { fingerprintStatement } from "@/features/statements/utils/statement-fingerprint";
 import { generateVaultKey } from "@/features/vault/security/vault-crypto";
+import { fingerprintStatement } from "@/features/statements/utils/statement-fingerprint";
 
 describe("fingerprintStatement", () => {
   it("is stable for the same file and vault, and differs across vaults and files", () => {

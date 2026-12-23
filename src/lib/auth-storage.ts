@@ -1,7 +1,7 @@
-import type { SupportedStorage } from "@supabase/supabase-js";
 import * as Crypto from "expo-crypto";
-import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
+import * as SecureStore from "expo-secure-store";
+import type { SupportedStorage } from "@supabase/supabase-js";
 
 /*
  * Where Supabase keeps the signed-in session.

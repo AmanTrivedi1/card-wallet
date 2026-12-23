@@ -1,5 +1,5 @@
-import { summarizeSharedSpending } from "@/features/analytics/utils/shared-spending";
 import type { CardPurchase } from "@/features/split/purchases/purchases.types";
+import { summarizeSharedSpending } from "@/features/analytics/utils/shared-spending";
 
 function purchase(source: string, date: string, share: number | null): CardPurchase {
   return {

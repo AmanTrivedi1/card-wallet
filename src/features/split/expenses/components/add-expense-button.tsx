@@ -4,11 +4,9 @@ import { Button } from "@/components/ui/button";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 
 export type AddExpenseButtonProps = {
-  /** The group or friend the new expense starts with. */
   params: { groupId: string } | { friendLedgerId: string };
 };
 
-/** Floats over the bottom corner of a group or friend screen. */
 export function AddExpenseButton({ params }: AddExpenseButtonProps) {
   return (
     <Button

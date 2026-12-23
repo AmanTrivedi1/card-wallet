@@ -1,8 +1,8 @@
+import { cn } from "@/utils/cn";
 import { Check } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { PROFILE_MESSAGES as messages } from "@/features/profile/profile.messages";
 import type { ThemeAccent } from "@/theme/theme.types";
-import { cn } from "@/utils/cn";
+import { PROFILE_MESSAGES as messages } from "@/features/profile/profile.messages";
 
 type AccentColorOptionProps = {
   accent: ThemeAccent;

@@ -1,6 +1,6 @@
+import { deriveSubkey, keyedHash } from "@/features/vault/security/vault-crypto";
 import { PURCHASE_SOURCE_PURPOSE } from "@/features/statements/statements.constants";
 import type { ParsedStatement, StatementTransaction } from "@/features/statements/statements.types";
-import { deriveSubkey, keyedHash } from "@/features/vault/security/vault-crypto";
 
 /** Card repayments, transfers, fees and refunds are not purchases. */
 export function isPurchase({ kind, direction, amountPaise }: StatementTransaction): boolean {

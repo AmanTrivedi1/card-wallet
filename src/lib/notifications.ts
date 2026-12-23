@@ -1,3 +1,4 @@
+import { Platform } from "react-native";
 import {
   AndroidImportance,
   cancelAllScheduledNotificationsAsync,
@@ -11,9 +12,7 @@ import {
   setNotificationChannelAsync,
   setNotificationHandler,
 } from "expo-notifications";
-import { Platform } from "react-native";
 
-/** Android notification channel for bill reminders (shown in system settings). */
 const REMINDER_CHANNEL = { id: "bill-reminders", name: "Bill reminders" } as const;
 
 export type LocalNotification = {
@@ -25,10 +24,8 @@ export type LocalNotification = {
 /** Each kind is replaced on its own, so one list never removes the other's reminders. */
 export type ReminderKind = "card" | "shared";
 
-/** What is scheduled right now, so unchanged lists aren't rescheduled. */
 const scheduledKeys = new Map<ReminderKind, string>();
 
-/** Lets two callers share one permission prompt. */
 let permissionRequest: Promise<boolean> | null = null;
 
 /** Runs schedule changes one at a time, so two syncs can't interleave and duplicate. */
@@ -40,7 +37,6 @@ function enqueue(task: () => Promise<void>): Promise<void> {
   return run;
 }
 
-/** Call once at startup: show reminders as banners even while the app is open. */
 export function configureNotifications(reminderTitle: string): void {
   void enqueue(() => migrateReminders(reminderTitle)).catch(() => {
     console.warn("Could not migrate bill reminders. The next card sync will retry.");
@@ -88,7 +84,6 @@ async function requestPermission(): Promise<boolean> {
   return (await requestPermissionsAsync()).granted;
 }
 
-/** Replaces every scheduled notification of this kind (no-op if unchanged). */
 export function replaceScheduledNotifications(
   kind: ReminderKind,
   notifications: LocalNotification[],
@@ -172,7 +167,6 @@ async function swapReminders(
   await Promise.all(previous.map(({ identifier }) => cancelScheduledNotificationAsync(identifier)));
 }
 
-/** Shows one notification after a few seconds (development testing only). */
 export async function scheduleTestNotification(
   notification: Omit<LocalNotification, "date">,
   afterSeconds = 5,
@@ -187,7 +181,6 @@ export async function scheduleTestNotification(
   });
 }
 
-/** Cancels every scheduled notification (e.g. on sign-out). */
 export function cancelScheduledNotifications(): Promise<void> {
   return enqueue(async () => {
     scheduledKeys.clear();

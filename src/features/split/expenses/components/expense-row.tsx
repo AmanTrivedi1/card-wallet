@@ -1,6 +1,6 @@
-import { ChevronRight, Circle, CircleCheck, type LucideIcon } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
+import { Pressable, Text, View } from "react-native";
+import { ChevronRight, Circle, CircleCheck, type LucideIcon } from "lucide-react-native";
 
 export type ExpenseRowProps = {
   title: string;

@@ -1,5 +1,5 @@
-import { Check } from "lucide-react-native";
 import { View } from "react-native";
+import { Check } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
 
 export function SuccessMark() {

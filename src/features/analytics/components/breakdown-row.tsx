@@ -1,8 +1,8 @@
+import { cn } from "@/utils/cn";
+import { useTheme } from "@/theme/use-theme";
 import { ChevronRight } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { BREAKDOWN_MESSAGES } from "@/features/analytics/analytics.messages";
-import { useTheme } from "@/theme/use-theme";
-import { cn } from "@/utils/cn";
 
 export type BreakdownRowProps = {
   label: string;

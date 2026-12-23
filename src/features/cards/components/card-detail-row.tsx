@@ -1,7 +1,7 @@
+import { cn } from "@/utils/cn";
+import { useTheme } from "@/theme/use-theme";
 import { Check, Copy } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { useTheme } from "@/theme/use-theme";
-import { cn } from "@/utils/cn";
 
 export type CardDetailRowProps = {
   label: string;

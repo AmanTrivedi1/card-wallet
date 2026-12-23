@@ -1,11 +1,11 @@
+import { cn } from "@/utils/cn";
+import { useTheme } from "@/theme/use-theme";
+import { Input } from "@/components/ui/input";
 import { Check, X } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
-import { Input } from "@/components/ui/input";
-import { PROFILE_MESSAGES as messages } from "@/features/profile/profile.messages";
-import { useTheme } from "@/theme/use-theme";
 import { readableText } from "@/theme/utils/custom-color";
-import { cn } from "@/utils/cn";
+import { PROFILE_MESSAGES as messages } from "@/features/profile/profile.messages";
 
 type CustomColorInputProps = {
   value: string;

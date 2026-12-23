@@ -1,19 +1,18 @@
+import { useAllStatements } from "./use-statements";
 import { useCards } from "@/features/cards/hooks/use-cards";
+import { useVault } from "@/features/vault/hooks/use-vault";
+import { readStatementPayload } from "@/features/statements/utils/statement-history";
 import {
   decryptStatementPayload,
   type SavedStatement,
   type StatementPayload,
 } from "@/features/statements/services/statements.service";
-import { readStatementPayload } from "@/features/statements/utils/statement-history";
-import { useVault } from "@/features/vault/hooks/use-vault";
-import { useAllStatements } from "./use-statements";
 
 export type ReadableStatement = { saved: SavedStatement; payload: StatementPayload };
 
-/** Every saved statement, decrypted on the device. Counts the ones that cannot be opened. */
 export function useReadableStatements() {
   const { getVaultKey } = useVault();
-  const { data, isLoading, isError, refetch } = useAllStatements();
+  const { data, isLoading, isLoadingError, isRefetchError, refetch } = useAllStatements();
   const { data: cards } = useCards();
   // Deleting a card deletes its statements too. Skip any that are still cached.
   const statements = (data ?? []).filter(
@@ -32,7 +31,8 @@ export function useReadableStatements() {
     readable,
     unreadableCount: statements.length - readable.length,
     isLoading,
-    hasFailed: isError && !data,
+    hasFailed: isLoadingError,
+    isRefetchError,
     retry: () => void refetch(),
   };
 }

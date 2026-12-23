@@ -1,87 +1,32 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { router, usePreventRemove } from "expo-router";
-import { useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
-import { Alert, Keyboard, Text, View } from "react-native";
-import { FieldLabel } from "@/components/ui/field-label";
-import { FormField } from "@/components/ui/form-field";
-import { FormScreen } from "@/components/ui/form-screen";
+import { Text, View } from "react-native";
+import { ExpenseRow } from "./expense-row";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import {
-  refundFormSchema,
-  type Expense,
-  type RefundFormValues,
-} from "@/features/split/expenses/expenses.schemas";
-import type { Member, Payment, RefundDraft } from "@/features/split/expenses/expenses.types";
-import { useRecordRefund } from "@/features/split/expenses/hooks/use-expenses";
-import { allocateRefund } from "@/features/split/expenses/utils/refunds";
-import { toTripDate } from "@/features/split/groups/utils/trip-date";
-import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
-import { formatMoney, parseAmount } from "@/features/split/shared/money";
 import { ExpenseHeading } from "./expense-heading";
-import { ExpenseRow } from "./expense-row";
+import { FormField } from "@/components/ui/form-field";
+import { FieldLabel } from "@/components/ui/field-label";
+import { FormScreen } from "@/components/ui/form-screen";
+import { formatMoney } from "@/features/split/shared/money";
+import type { Expense } from "@/features/split/expenses/expenses.schemas";
+import { useRefundForm } from "@/features/split/expenses/hooks/use-expenses";
+import type { Member, Payment } from "@/features/split/expenses/expenses.types";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type RefundFormProps = { original: Expense; members: Member[]; remaining: Payment[] };
 export function RefundForm({ original, members, remaining }: RefundFormProps) {
   const { currency } = original;
-  const limit = remaining.reduce((sum, share) => sum + share.paise, 0);
-  const { save, saving, uncertain, error } = useRecordRefund(original.id);
-  const [receiverId, setReceiverId] = useState(original.split_expense_payers[0]?.member_id);
-  const [sent, setSent] = useState<RefundDraft | null>(null);
-  const [leaving, setLeaving] = useState(false);
-  const { control, handleSubmit } = useForm<RefundFormValues>({
-    resolver: zodResolver(refundFormSchema(limit, currency)),
-    defaultValues: { amount: "" },
-  });
-  const typed = parseAmount(useWatch({ control, name: "amount" }), currency, limit) ?? 0;
-  const isLocked = saving || uncertain;
-  const shares = (isLocked && sent?.shares) || allocateRefund(typed, remaining);
-
-  const allowLeaving = usePreventRemove(!leaving && isLocked, ({ repeat }) => {
-    if (saving) return;
-    Alert.alert(SETTLEMENT_MESSAGES.leaveTitle, messages.refundLeaveHint, [
-      { text: SETTLEMENT_MESSAGES.stay, style: "cancel" },
-      {
-        text: SETTLEMENT_MESSAGES.leave,
-        style: "destructive",
-        onPress: () => {
-          setLeaving(true);
-          repeat();
-        },
-      },
-    ]);
-  });
-
-  async function send(draft: RefundDraft) {
-    Keyboard.dismiss();
-    setSent(draft);
-    if (!(await save(draft))) return;
-    allowLeaving();
-    router.dismissTo({
-      pathname: "/split/expenses/[expenseId]",
-      params: { expenseId: original.id },
-    });
-  }
-  const submit = handleSubmit(async ({ amount }) => {
-    if (!receiverId) return;
-    await send({
-      expenseId: original.id,
-      receiverId,
-      date: toTripDate(new Date()),
-      shares: allocateRefund(parseAmount(amount, currency, limit) ?? 0, remaining),
-    });
-  });
-
+  const { control, limit, shares, receiverId, isLocked, uncertain, error, ...form } = useRefundForm(
+    original,
+    remaining,
+  );
   return (
     <FormScreen
       sensitive
       contentClassName="gap-4"
       action={{
         title: uncertain ? messages.retry : messages.recordRefund,
-        loading: saving,
-        onPress: () => void (uncertain && sent ? send(sent) : submit()),
+        loading: form.saving,
+        onPress: form.submit,
       }}
       actionHint={error ? <Notice message={error} /> : null}
     >
@@ -114,9 +59,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
             key={member.id}
             title={member.name}
             selected={member.id === receiverId}
-            onPress={() => {
-              if (!isLocked) setReceiverId(member.id);
-            }}
+            onPress={() => form.selectReceiver(member.id)}
           />
         ))}
       </View>

@@ -1,6 +1,6 @@
+import { useCardSecrets } from "./use-card-secrets";
 import type { PaymentCard } from "@/features/cards/cards.types";
 import { formatExpiry } from "@/features/cards/utils/card-expiry";
-import { useCardSecrets } from "./use-card-secrets";
 
 /**
  * The name and expiry printed on a card face, decrypted in memory for display.

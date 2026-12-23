@@ -1,7 +1,7 @@
-import { Check, Copy } from "lucide-react-native";
-import { Pressable, Text } from "react-native";
-import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
+import { useTheme } from "@/theme/use-theme";
+import { Pressable, Text } from "react-native";
+import { Check, Copy } from "lucide-react-native";
 
 type CopyButtonProps = {
   label: string;

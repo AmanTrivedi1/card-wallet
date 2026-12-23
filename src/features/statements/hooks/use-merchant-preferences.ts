@@ -1,5 +1,9 @@
-import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { useVault } from "@/features/vault/hooks/use-vault";
+import { statementQueryKeys } from "./statement-query-keys";
+import type { AppCategory } from "@/features/statements/statements.types";
+import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { MerchantPreferences } from "@/features/statements/utils/categories";
 import {
   decryptMerchantPreferences,
   fetchMerchantPreferences,
@@ -7,10 +11,6 @@ import {
   writeMerchantPreferences,
   type SavedMerchantPreferences,
 } from "@/features/statements/services/merchant-preferences.service";
-import type { AppCategory } from "@/features/statements/statements.types";
-import type { MerchantPreferences } from "@/features/statements/utils/categories";
-import { useVault } from "@/features/vault/hooks/use-vault";
-import { statementQueryKeys } from "./statement-query-keys";
 
 const NO_PREFERENCES: MerchantPreferences = {};
 

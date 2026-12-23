@@ -1,12 +1,12 @@
-import { useMutation } from "@tanstack/react-query";
-import { Share, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { Share, Text, View } from "react-native";
+import { useMutation } from "@tanstack/react-query";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
-import { Notice } from "@/components/ui/notice";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
-import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
 import { reminderMessage, type Outstanding } from "@/features/split/settlements/utils/settlements";
+import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
 
 export type PaymentReminderProps = { payment: Outstanding; onClose: () => void };
 export function PaymentReminder({ payment, onClose }: PaymentReminderProps) {

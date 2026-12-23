@@ -1,12 +1,12 @@
+import { ThemeContext } from "./use-theme";
 import { ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { VariableContextProvider } from "nativewind";
-import { useEffect, useMemo, useState, type PropsWithChildren } from "react";
-import { getColors, getThemeVariables } from "./colors";
 import { getNavigationTheme } from "./navigation";
-import { loadTheme, saveTheme } from "./theme-storage";
+import { VariableContextProvider } from "nativewind";
 import type { ThemePreference } from "./theme.types";
-import { ThemeContext } from "./use-theme";
+import { loadTheme, saveTheme } from "./theme-storage";
+import { getColors, getThemeVariables } from "./colors";
+import { useEffect, useMemo, useState, type PropsWithChildren } from "react";
 
 export function AppThemeProvider({ children }: PropsWithChildren) {
   const [saved, setSaved] = useState<ThemePreference | null>(null);
@@ -38,7 +38,6 @@ export function AppThemeProvider({ children }: PropsWithChildren) {
     };
   }, [preference]);
 
-  // Restore the device preference while the launch splash is still visible.
   if (!theme) return null;
   return (
     <ThemeContext.Provider value={theme.context}>

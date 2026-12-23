@@ -1,10 +1,10 @@
 import { router } from "expo-router";
-import { CreditCard, ShieldCheck } from "lucide-react-native";
 import { Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Button } from "@/components/ui/button";
-import { INTRO_MESSAGES } from "@/features/auth/auth.messages";
 import { useTheme } from "@/theme/use-theme";
+import { Button } from "@/components/ui/button";
+import { CreditCard, ShieldCheck } from "lucide-react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { INTRO_MESSAGES } from "@/features/auth/auth.messages";
 
 export default function IntroScreen() {
   const { colors } = useTheme();

@@ -1,8 +1,8 @@
+import { trailingMonths } from "./months";
+import type { Currency } from "@/features/split/shared/currencies";
 import type { MonthKey } from "@/features/analytics/analytics.types";
 import type { buildBalances } from "@/features/split/balances/utils/balances";
-import type { Currency } from "@/features/split/shared/currencies";
 import type { SpendingRow } from "@/features/split/spending/spending.schemas";
-import { trailingMonths } from "./months";
 
 const TREND_MONTHS = 6;
 

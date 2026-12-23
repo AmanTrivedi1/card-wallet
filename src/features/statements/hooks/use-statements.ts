@@ -1,13 +1,13 @@
-import { skipToken, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { useVault } from "@/features/vault/hooks/use-vault";
+import { isSingleStatementQuery, statementQueryKeys } from "./statement-query-keys";
+import { skipToken, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   deleteStatement,
   fetchAllStatements,
   fetchStatement,
   fetchStatements,
 } from "@/features/statements/services/statements.service";
-import { useVault } from "@/features/vault/hooks/use-vault";
-import { isSingleStatementQuery, statementQueryKeys } from "./statement-query-keys";
 
 function useStatementOwner() {
   const { status } = useVault();
@@ -15,7 +15,6 @@ function useStatementOwner() {
   return status === "unlocked" && user ? user.id : null;
 }
 
-/** Every saved statement of the user, newest first, still encrypted. */
 export function useAllStatements() {
   const userId = useStatementOwner();
   return useQuery({

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import type { ThemeAccent, ThemeMode } from "@/theme/theme.types";
 import { useTheme } from "@/theme/use-theme";
 import { normalizeHex } from "@/theme/utils/custom-color";
+import type { ThemeAccent, ThemeMode } from "@/theme/theme.types";
 
 export function useAppearance() {
   const { preference, preview, save } = useTheme();

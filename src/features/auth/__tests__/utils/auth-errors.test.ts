@@ -1,6 +1,6 @@
-import { AuthApiError, AuthRetryableFetchError } from "@supabase/supabase-js";
 import { AUTH_ERROR_MESSAGES } from "@/features/auth/auth.messages";
 import { toFriendlyAuthError } from "@/features/auth/utils/auth-errors";
+import { AuthApiError, AuthRetryableFetchError } from "@supabase/supabase-js";
 
 const FALLBACK = "Something went wrong.";
 

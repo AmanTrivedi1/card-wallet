@@ -1,25 +1,23 @@
 import { router } from "expo-router";
-import { Check, Download } from "lucide-react-native";
-import { useState } from "react";
-import { Linking, Text, View } from "react-native";
-import { AccentText } from "@/components/ui/accent-text";
-import { BackButton } from "@/components/ui/back-button";
+import { Text, View } from "react-native";
+import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
-import { ScreenActions } from "@/components/ui/screen-actions";
+import { Check, Download } from "lucide-react-native";
+import { AccentText } from "@/components/ui/accent-text";
+import { BackButton } from "@/components/ui/back-button";
 import { StatusScreen } from "@/components/ui/status-screen";
-import { useAppUpdate } from "@/features/releases/hooks/use-app-update";
+import { ScreenActions } from "@/components/ui/screen-actions";
 import { RELEASE_MESSAGES } from "@/features/releases/releases.messages";
-import { useTheme } from "@/theme/use-theme";
+import { useAppUpdate, useReleaseDownload } from "@/features/releases/hooks/use-app-update";
 
 const RINGS = [96, 120, 144, 168, 192, 216, 240];
 
 export function ReleaseDetails() {
   const { release, installed, isLoading, isError } = useAppUpdate();
   const { colors } = useTheme();
-  const [opening, setOpening] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const { download, isOpening, hasFailed } = useReleaseDownload(release?.downloadUrl);
 
   if (isLoading) return <StatusScreen loading message={RELEASE_MESSAGES.checking} />;
   if (!release || !installed) {
@@ -30,19 +28,6 @@ export function ReleaseDetails() {
       />
     );
   }
-
-  const download = async () => {
-    if (opening) return;
-    setOpening(true);
-    setFailed(false);
-    try {
-      await Linking.openURL(release.downloadUrl);
-    } catch {
-      setFailed(true);
-    } finally {
-      setOpening(false);
-    }
-  };
 
   return (
     <Screen contentClassName="pt-6">
@@ -82,12 +67,12 @@ export function ReleaseDetails() {
         <Text className="text-center font-body text-caption text-muted-foreground">
           {RELEASE_MESSAGES.installHint}
         </Text>
-        {failed ? <Notice message={RELEASE_MESSAGES.failed} /> : null}
+        {hasFailed ? <Notice message={RELEASE_MESSAGES.failed} /> : null}
         <Button
           title={RELEASE_MESSAGES.download}
           icon={Download}
           onPress={download}
-          loading={opening}
+          loading={isOpening}
         />
         <Button
           title={RELEASE_MESSAGES.later}

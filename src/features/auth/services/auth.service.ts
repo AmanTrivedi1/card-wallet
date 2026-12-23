@@ -1,17 +1,11 @@
-import type { AuthError } from "@supabase/supabase-js";
 import * as Linking from "expo-linking";
-import { AUTH_CALLBACK_PATH } from "@/features/auth/auth.constants";
-import { AUTH_ERROR_MESSAGES, AUTH_FALLBACK_MESSAGES } from "@/features/auth/auth.messages";
-import type { AuthResult, AuthSessionData, SignUpInput } from "@/features/auth/auth.types";
-import { toFriendlyAuthError } from "@/features/auth/utils/auth-errors";
-import { parseAuthLink } from "@/features/auth/utils/auth.utils";
 import { supabase } from "@/lib/supabase";
-
-/*
- * Thin wrappers around Supabase Auth. They never throw: every call resolves to
- * an AuthResult with either data or a user-friendly error message.
- * Inputs are expected to be validated already (see auth.schemas.ts).
- */
+import type { AuthError } from "@supabase/supabase-js";
+import { parseAuthLink } from "@/features/auth/utils/auth.utils";
+import { AUTH_CALLBACK_PATH } from "@/features/auth/auth.constants";
+import { toFriendlyAuthError } from "@/features/auth/utils/auth-errors";
+import type { AuthResult, AuthSessionData, SignUpInput } from "@/features/auth/auth.types";
+import { AUTH_ERROR_MESSAGES, AUTH_FALLBACK_MESSAGES } from "@/features/auth/auth.messages";
 
 function getAuthCallbackUrl() {
   return Linking.createURL(AUTH_CALLBACK_PATH);

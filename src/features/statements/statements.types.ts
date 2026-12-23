@@ -23,7 +23,6 @@ export type TransactionDirection = "debit" | "credit";
 
 export type AppCategory = (typeof APP_CATEGORIES)[number];
 
-/** Where a row came from in the PDF, so the review screen can point back to it. */
 export type TransactionSource = {
   page: number;
   line: number;
@@ -33,13 +32,11 @@ export type StatementTransaction = {
   id: string;
   date: string;
   description: string;
-  /** The bank's own merchant category, as printed. */
   category: string | null;
   amountPaise: number;
   direction: TransactionDirection;
   kind: TransactionKind;
   source: TransactionSource;
-  /** The person's correction for this row only. */
   categoryOverride?: AppCategory;
 };
 

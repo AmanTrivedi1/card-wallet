@@ -1,5 +1,5 @@
-import { useSplitRealtime } from "@/features/split/shared/use-split-realtime";
 import { supabase } from "@/lib/supabase";
+import { useSplitRealtime } from "@/features/split/shared/use-split-realtime";
 
 const mockInvalidate = jest.fn();
 const mockIsFetching = jest.fn();

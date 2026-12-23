@@ -1,8 +1,8 @@
-import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
-import type { FriendExpense } from "@/features/split/balances/balances.schemas";
-import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { DatedExpenseRow } from "@/features/split/shared/dated-expense-row";
+import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
+import type { FriendExpense } from "@/features/split/balances/balances.schemas";
+import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 
 export type FriendExpenseRowProps = { expense: FriendExpense; userId: string };
 export function FriendExpenseRow({ expense, userId }: FriendExpenseRowProps) {

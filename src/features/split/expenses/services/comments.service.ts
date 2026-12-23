@@ -1,7 +1,7 @@
-import { comment, type CommentCursor } from "@/features/split/expenses/expenses.schemas";
-import { request } from "@/features/split/shared/request";
 import { supabase } from "@/lib/supabase";
+import { request } from "@/features/split/shared/request";
 import { refuse, type SaveResult } from "./expenses.service";
+import { comment, type CommentCursor } from "@/features/split/expenses/expenses.schemas";
 
 export async function fetchComments(
   expenseId: string,

@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
+import { ExpenseRow } from "./expense-row";
+import { Input } from "@/components/ui/input";
+import { ExpenseHeading } from "./expense-heading";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
-import { Input } from "@/components/ui/input";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import { searchCurrencies } from "@/features/split/expenses/utils/search-currencies";
 import { CURRENCIES, type Currency } from "@/features/split/shared/currencies";
-import { ExpenseHeading } from "./expense-heading";
-import { ExpenseRow } from "./expense-row";
+import { searchCurrencies } from "@/features/split/expenses/utils/search-currencies";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type CurrencyPickerProps = { currency: Currency; onApply: (currency: Currency) => void };
 export function CurrencyPicker({ currency, onApply }: CurrencyPickerProps) {

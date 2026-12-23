@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from "expo-router";
+import { useStatementDetails } from "@/features/statements/hooks/use-statement-details";
 import { StatementDetailsView } from "@/features/statements/components/statement-details-view";
 import { StatementStatusScreen } from "@/features/statements/components/statement-status-screen";
-import { useStatementDetails } from "@/features/statements/hooks/use-statement-details";
 
 export default function StatementDetailsScreen() {
   const { statementId } = useLocalSearchParams<{ statementId: string }>();

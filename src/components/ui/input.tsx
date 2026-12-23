@@ -1,8 +1,8 @@
+import { cn } from "@/utils/cn";
+import { useTheme } from "@/theme/use-theme";
 import { Eye, EyeOff } from "lucide-react-native";
 import { useState, type ComponentProps } from "react";
 import { Pressable, TextInput, View } from "react-native";
-import { useTheme } from "@/theme/use-theme";
-import { cn } from "@/utils/cn";
 
 type TextInputProps = ComponentProps<typeof TextInput>;
 

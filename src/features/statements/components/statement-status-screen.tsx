@@ -1,6 +1,6 @@
 import { StatusScreen } from "@/components/ui/status-screen";
-import type { StatementDetailsStatus } from "@/features/statements/hooks/use-statement-details";
 import { STATEMENT_DETAILS_MESSAGES } from "@/features/statements/statements.messages";
+import type { StatementDetailsStatus } from "@/features/statements/hooks/use-statement-details";
 
 const BACK_TO_CARDS = { label: STATEMENT_DETAILS_MESSAGES.back, href: "/home" } as const;
 

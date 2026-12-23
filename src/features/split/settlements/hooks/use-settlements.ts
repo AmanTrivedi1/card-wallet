@@ -1,5 +1,28 @@
-import { skipToken, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { Keyboard } from "react-native";
+import { randomUUID } from "expo-crypto";
+import { useForm } from "react-hook-form";
+import { usePreventRemove } from "expo-router";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { toAmountInput } from "@/features/split/shared/money";
+import type { Rejection } from "@/features/split/shared/rejection";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
+import { useBalances } from "@/features/split/balances/hooks/use-balances";
+import { skipToken, useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { confirmLeave, useSplitAction } from "@/features/split/shared/use-split-action";
+import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
+import {
+  outstandingPayments,
+  type Outstanding,
+} from "@/features/split/settlements/utils/settlements";
+import {
+  paymentForm,
+  type Cursor,
+  type PaymentForm,
+  type ReviewedPayment,
+  type Scope,
+  type Target,
+} from "@/features/split/settlements/settlements.schemas";
 import {
   fetchPayment,
   fetchPayments,
@@ -8,11 +31,6 @@ import {
   type PaymentEntry,
   type PaymentResult,
 } from "@/features/split/settlements/services/settlements.service";
-import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
-import type { Cursor, Scope } from "@/features/split/settlements/settlements.schemas";
-import type { Rejection } from "@/features/split/shared/rejection";
-import { useSplitAction } from "@/features/split/shared/use-split-action";
-import { useSplitUser } from "@/features/split/shared/use-split-user";
 
 const PAGE_SIZE = 30;
 export function usePaymentHistory(scope: Scope) {
@@ -33,6 +51,37 @@ export function usePayment(paymentId: string) {
     queryKey: ["split", userId, "payment", paymentId],
     queryFn: userId ? ({ signal }) => fetchPayment(userId, paymentId, signal) : skipToken,
   });
+}
+
+export function useSettlementList(scope: Scope) {
+  const { data, isPending, isError, refetch } = useBalances();
+  const payments = data ? outstandingPayments(data.friends, scope) : [];
+  const totals = scope.groupId
+    ? data?.groups.get(scope.groupId)
+    : scope.friendId
+      ? data?.friends.get(scope.friendId)
+      : data?.totals;
+  const isUnavailable =
+    !totals || totals.some((row) => ("ledger" in row ? !row.ledger.available : !row.available));
+
+  return {
+    toPay: payments.filter(({ amount }) => amount < 0),
+    toReceive: payments.filter(({ amount }) => amount > 0),
+    isEmpty: !payments.length,
+    isPending,
+    hasFailed: isError || isUnavailable,
+    retry: () => void refetch(),
+  };
+}
+
+export function useOutstandingPayment({ ledgerId, friendId, currency }: Target) {
+  const { data, isPending, refetch } = useBalances();
+  const payment =
+    data &&
+    outstandingPayments(data.friends, { friendId }).find(
+      (row) => row.ledgerId === ledgerId && row.currency === currency,
+    );
+  return { payment, isPending, isUnavailable: !data, retry: () => void refetch() };
 }
 
 export function usePaymentAction(refetch?: () => Promise<unknown>) {
@@ -57,16 +106,81 @@ export function usePaymentAction(refetch?: () => Promise<unknown>) {
   };
 }
 
-export function useRecordPayment() {
-  const { submit, ...state } = usePaymentAction();
-  const record = (entry: PaymentEntry) =>
-    submit((userId, signal) => recordPayment(userId, entry, signal));
-  return { ...state, record };
+export function usePaymentEditor(current: Outstanding | undefined, onSaved: (id: string) => void) {
+  // Freeze the reviewed balance through Realtime refreshes and uncertain retries.
+  const [payment] = useState(current);
+  const [preview, setPreview] = useState<PaymentEntry | null>(null);
+  const [isReminding, setIsReminding] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const { submit, busy, uncertain, rejection, error, clearRejection } = usePaymentAction();
+  const max = Math.abs(payment?.amount ?? 0);
+  const currency = payment?.currency ?? "INR";
+  const { control, handleSubmit } = useForm<PaymentForm, unknown, ReviewedPayment>({
+    resolver: zodResolver(paymentForm(max, currency)),
+    defaultValues: { amount: toAmountInput(max, currency), method: "cash" },
+  });
+  const hasChanged =
+    !current ||
+    current.revision !== payment?.revision ||
+    current.amount !== payment?.amount ||
+    rejection === "changed";
+  const mustReview = !payment || (hasChanged && !busy && !uncertain);
+
+  function edit() {
+    clearRejection();
+    setPreview(null);
+  }
+
+  usePreventRemove(!leaving && !mustReview && (isReminding || !!preview), ({ repeat }) => {
+    if (busy) return;
+    if (isReminding) {
+      setIsReminding(false);
+      return;
+    }
+    if (!uncertain) {
+      edit();
+      return;
+    }
+    confirmLeave(messages.leaveHint, () => {
+      setLeaving(true);
+      repeat();
+    });
+  });
+
+  const review = handleSubmit((values) => {
+    if (!payment) return;
+    Keyboard.dismiss();
+    setPreview({ payment, ...values, requestId: randomUUID() });
+  });
+  async function confirm() {
+    if (!preview) return;
+    const id = await submit((userId, signal) => recordPayment(userId, preview, signal));
+    if (id) onSaved(id);
+  }
+
+  return {
+    payment: mustReview ? undefined : payment,
+    preview,
+    amount: preview?.amount ?? max,
+    control,
+    review,
+    edit,
+    confirm,
+    isReminding,
+    setIsReminding,
+    busy,
+    uncertain,
+    error,
+  };
 }
 
-export function useReversePayment(paymentId: string) {
-  const { refetch } = usePayment(paymentId);
+export function useReversePayment(paymentId: string, userId: string) {
+  const { data: payment, refetch } = usePayment(paymentId);
+  const canReverse =
+    !!payment &&
+    payment.status !== "reversed" &&
+    (payment.sender_id === userId || payment.recipient_id === userId);
   const { submit, busy, error } = usePaymentAction(refetch);
   const reverse = () => submit((userId, signal) => reversePayment(userId, paymentId, signal));
-  return { reverse, busy, error };
+  return { reverse, canReverse, busy, error };
 }

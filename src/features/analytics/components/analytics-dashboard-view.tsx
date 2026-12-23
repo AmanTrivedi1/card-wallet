@@ -1,26 +1,27 @@
-import { router } from "expo-router";
-import { Plus, Upload } from "lucide-react-native";
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
-import { AccentText } from "@/components/ui/accent-text";
+import { router } from "expo-router";
+import { useTheme } from "@/theme/use-theme";
+import { CardSpending } from "./card-spending";
+import { PeriodButton } from "./period-button";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import { Plus, Upload } from "lucide-react-native";
+import { SharedSpending } from "./shared-spending";
+import { Pressable, Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { SelectSheet } from "@/components/ui/select-sheet";
+import { AnalyticsLoadState } from "./analytics-load-state";
+import { formatMonth } from "@/features/analytics/utils/months";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
+import { StatementImportIntro } from "@/features/statements/components/statement-import-intro";
+import { StatementPrivacyNote } from "@/features/statements/components/statement-privacy-note";
+import type { AnalyticsDashboardState } from "@/features/analytics/hooks/use-analytics-dashboard";
 import {
   ANALYTICS_MESSAGES,
   SPLIT_SPENDING_MESSAGES,
 } from "@/features/analytics/analytics.messages";
-import type { AnalyticsDashboardState } from "@/features/analytics/hooks/use-analytics-dashboard";
-import { formatMonth } from "@/features/analytics/utils/months";
-import { StatementImportIntro } from "@/features/statements/components/statement-import-intro";
-import { StatementPrivacyNote } from "@/features/statements/components/statement-privacy-note";
-import { useTheme } from "@/theme/use-theme";
-import { AnalyticsLoadState } from "./analytics-load-state";
-import { CardSpending } from "./card-spending";
-import { PeriodButton } from "./period-button";
-import { SharedSpending } from "./shared-spending";
 
 const SEGMENTS = [
   { value: "card", label: ANALYTICS_MESSAGES.cardSpend },
@@ -72,6 +73,10 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
     </View>
   );
 
+  const refreshNotice = dashboard.isRefetchError ? (
+    <CardRefreshNotice onRetry={dashboard.retry} />
+  ) : null;
+
   if (!isReady) {
     return (
       <Screen contentClassName="pt-6 pb-32">
@@ -85,6 +90,7 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
     return (
       <Screen contentClassName="pt-6 pb-32">
         {heading}
+        {refreshNotice}
         <StatementImportIntro
           className="mt-12"
           title={ANALYTICS_MESSAGES.emptyTitle}
@@ -121,7 +127,10 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
       {view === "shared" ? (
         <SharedSpending month={summary.month} />
       ) : (
-        <CardSpending dashboard={dashboard} summary={summary} />
+        <>
+          {refreshNotice}
+          <CardSpending dashboard={dashboard} summary={summary} />
+        </>
       )}
 
       <SelectSheet

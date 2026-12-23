@@ -1,21 +1,22 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
+import { DonutChart } from "./donut-chart";
+import { BreakdownRow } from "./breakdown-row";
+import { PeriodButton } from "./period-button";
+import { Screen } from "@/components/ui/screen";
 import { AccentText } from "@/components/ui/accent-text";
 import { BackButton } from "@/components/ui/back-button";
-import { Screen } from "@/components/ui/screen";
-import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SelectSheet } from "@/components/ui/select-sheet";
-import { ANALYTICS_MESSAGES, BREAKDOWN_MESSAGES } from "@/features/analytics/analytics.messages";
-import { useCategoryColors } from "@/features/analytics/hooks/use-category-colors";
-import type { SpendingBreakdownState } from "@/features/analytics/hooks/use-spending-breakdown";
-import { formatMonth } from "@/features/analytics/utils/months";
-import { getCardLabel } from "@/features/cards/utils/card-format";
-import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
-import { formatPaise } from "@/features/statements/utils/money";
 import { AnalyticsLoadState } from "./analytics-load-state";
-import { BreakdownRow } from "./breakdown-row";
-import { DonutChart } from "./donut-chart";
-import { PeriodButton } from "./period-button";
+import { formatMonth } from "@/features/analytics/utils/months";
+import { formatPaise } from "@/features/statements/utils/money";
+import { getCardLabel } from "@/features/cards/utils/card-format";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
+import { useCategoryColors } from "@/features/analytics/hooks/use-category-colors";
+import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
+import type { SpendingBreakdownState } from "@/features/analytics/hooks/use-spending-breakdown";
+import { ANALYTICS_MESSAGES, BREAKDOWN_MESSAGES } from "@/features/analytics/analytics.messages";
 
 const ALL_CARDS_ID = "all";
 
@@ -32,7 +33,7 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
     return (
       <Screen contentClassName="pt-6">
         <BackButton fallback="/analytics" />
-        <AnalyticsLoadState isLoading={breakdown.isLoading} />
+        <AnalyticsLoadState isLoading={breakdown.isLoading} onRetry={breakdown.retry} />
       </Screen>
     );
   }
@@ -59,6 +60,7 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
         {BREAKDOWN_MESSAGES.titleStart}
         <AccentText>{BREAKDOWN_MESSAGES.titleAccent}</AccentText>
       </Text>
+      {breakdown.isRefetchError ? <CardRefreshNotice onRetry={breakdown.retry} /> : null}
 
       <PeriodButton
         isOutlined

@@ -1,6 +1,6 @@
 import { router } from "expo-router";
-import { BalanceStrip } from "@/features/split/balances/components/balance-strip";
 import { useBalances } from "@/features/split/balances/hooks/use-balances";
+import { BalanceStrip } from "@/features/split/balances/components/balance-strip";
 import { compactFriendBalance } from "@/features/split/balances/utils/compact-balance";
 
 export type FriendBalanceLinkProps = { friendId: string };

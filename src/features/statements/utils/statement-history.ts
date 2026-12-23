@@ -1,8 +1,8 @@
+import { summarizeSpend } from "./statement-spend";
 import type {
   SavedStatement,
   StatementPayload,
 } from "@/features/statements/services/statements.service";
-import { summarizeSpend } from "./statement-spend";
 
 export type StatementHistoryItem =
   | {

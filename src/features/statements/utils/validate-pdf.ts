@@ -1,14 +1,14 @@
 import { File, FileMode, type FileHandle } from "expo-file-system";
-import {
-  MAX_STATEMENT_FILE_BYTES,
-  PDF_HEADER,
-  PDF_HEADER_SEARCH_BYTES,
-} from "@/features/statements/statements.constants";
 import type {
   PickedStatementFile,
   StatementFileCheck,
   StatementFileError,
 } from "@/features/statements/statements.types";
+import {
+  MAX_STATEMENT_FILE_BYTES,
+  PDF_HEADER,
+  PDF_HEADER_SEARCH_BYTES,
+} from "@/features/statements/statements.constants";
 
 const PDF_HEADER_BYTES = Array.from(PDF_HEADER, (char) => char.charCodeAt(0));
 
@@ -36,10 +36,6 @@ export function getPdfFileError(sizeBytes: number, header: Uint8Array): Statemen
   return hasPdfHeader(header) ? null : "notPdf";
 }
 
-/**
- * Reads only the file size and its first kilobyte. Full parsing happens later
- * in the PDF engine, which confirms the rest of the structure.
- */
 export async function validatePdfFile(picked: PickedStatementFile): Promise<StatementFileCheck> {
   let handle: FileHandle | undefined;
 

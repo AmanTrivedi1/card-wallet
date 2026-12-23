@@ -1,9 +1,9 @@
+import { supabase } from "@/lib/supabase";
 import {
   recordRefund,
   saveExpense,
   setExpenseDeleted,
 } from "@/features/split/expenses/services/expenses.service";
-import { supabase } from "@/lib/supabase";
 
 jest.mock("@/lib/supabase", () => ({ supabase: { rpc: jest.fn() } }));
 const signal = new AbortController().signal;

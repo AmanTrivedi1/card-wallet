@@ -1,7 +1,7 @@
-import type { PaymentCard } from "@/features/cards/cards.types";
-import type { ParsedStatement } from "@/features/statements/statements.types";
 import { toLocalDate } from "./statement-date";
 import type { StatementSpend } from "./statement-spend";
+import type { PaymentCard } from "@/features/cards/cards.types";
+import type { ParsedStatement } from "@/features/statements/statements.types";
 
 export type StatementWarning =
   "cardMismatch" | "issuerMismatch" | "dueDayChanged" | "unverified" | "unclassified";
@@ -25,14 +25,12 @@ export function matchStatementCards({ statement, cards, preferredCardId }: Match
   return { candidates, selectedCardId: preferred?.id ?? null };
 }
 
-/** False when the only matching card is already selected, so there is nothing to choose. */
 export function canChooseStatementCard(candidates: PaymentCard[], selected: PaymentCard | null) {
   return !(candidates.length === 1 && selected !== null);
 }
 
 const firstWord = (name: string) => name.trim().split(/\s+/)[0]?.toLowerCase() ?? "";
 
-/** The card's due day as it falls in the statement's due month, e.g. 31 → 30 in November. */
 function dueDayInMonth(dueDay: number, dueDate: Date) {
   const daysInMonth = new Date(dueDate.getFullYear(), dueDate.getMonth() + 1, 0).getDate();
   return Math.min(dueDay, daysInMonth);
@@ -45,7 +43,6 @@ type WarningInput = {
   preferredCard: PaymentCard | null;
 };
 
-/** Things the person should know before saving. None of them block the save. */
 export function statementWarnings({
   statement,
   spend,

@@ -1,5 +1,7 @@
-import { buildColumnPages } from "@/features/statements/__tests__/fixtures/column-statement.fixture";
+import type { ParsedStatement } from "@/features/statements/statements.types";
 import { parseStatement } from "@/features/statements/parsing/parse-statement";
+import { generateVaultKey, VaultDecryptError } from "@/features/vault/security/vault-crypto";
+import { buildColumnPages } from "@/features/statements/__tests__/fixtures/column-statement.fixture";
 import {
   decryptStatementPayload,
   fetchStatement,
@@ -10,8 +12,6 @@ import {
   toStatementPayloadUpdate,
   toStatementRow,
 } from "@/features/statements/services/statements.service";
-import type { ParsedStatement } from "@/features/statements/statements.types";
-import { generateVaultKey, VaultDecryptError } from "@/features/vault/security/vault-crypto";
 
 type MockResult = { data: unknown; error: unknown };
 let mockResult: MockResult = { data: null, error: null };

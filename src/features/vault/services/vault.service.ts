@@ -1,5 +1,5 @@
-import type { EncryptedData, KdfParams, VaultRecord } from "@/features/vault/vault.types";
 import { supabase } from "@/lib/supabase";
+import type { EncryptedData, KdfParams, VaultRecord } from "@/features/vault/vault.types";
 
 /*
  * Reads and writes the signed-in user's row in `vaults`. Only wrapped
@@ -32,7 +32,6 @@ function toRecord(row: VaultRow): VaultRecord {
   };
 }
 
-/** The user's vault, or null if they haven't set one up yet. Throws on network/database errors. */
 export async function fetchVault(userId: string): Promise<VaultRecord | null> {
   const { data, error } = await supabase
     .from("vaults")
@@ -57,7 +56,6 @@ type NewVault = {
   recoveryWrappedVaultKey: EncryptedData;
 };
 
-/** Saves a new vault row. Throws on network/database errors. */
 export async function insertVault(vault: NewVault): Promise<VaultRecord> {
   const { data, error } = await supabase
     .from("vaults")

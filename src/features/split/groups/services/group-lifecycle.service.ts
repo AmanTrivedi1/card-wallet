@@ -1,6 +1,6 @@
-import { toRejection, type Rejection } from "@/features/split/shared/rejection";
-import { request } from "@/features/split/shared/request";
 import { supabase } from "@/lib/supabase";
+import { request } from "@/features/split/shared/request";
+import { toRejection, type Rejection } from "@/features/split/shared/rejection";
 
 export type GroupRejection = Rejection | "unsettled";
 export type GroupResult = { ok: true } | { ok: false; error: GroupRejection };

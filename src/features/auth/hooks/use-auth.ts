@@ -1,5 +1,7 @@
+import { router } from "expo-router";
+import * as Linking from "expo-linking";
 import type { Session, User } from "@supabase/supabase-js";
-import { createContext, useContext } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { AuthResult, AuthSessionData, SignUpInput } from "@/features/auth/auth.types";
 
 export type AuthContextValue = {
@@ -24,4 +26,43 @@ export function useAuth(): AuthContextValue {
   }
 
   return context;
+}
+
+export function useAuthLink() {
+  const url = Linking.useLinkingURL();
+  const { completeAuthLink } = useAuth();
+  const [error, setError] = useState<string>();
+  const processedUrl = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!url || processedUrl.current === url) {
+      return;
+    }
+
+    processedUrl.current = url;
+    let isActive = true;
+    setError(undefined);
+
+    const complete = async () => {
+      const result = await completeAuthLink(url);
+
+      if (!isActive) {
+        return;
+      }
+
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      router.replace("/");
+    };
+
+    void complete();
+
+    return () => {
+      isActive = false;
+    };
+  }, [completeAuthLink, url]);
+
+  return { error };
 }

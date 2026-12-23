@@ -1,16 +1,16 @@
 import { Text, View } from "react-native";
+import { SplitTrend } from "./split-trend";
+import { SplitTotals } from "./split-totals";
 import { Button } from "@/components/ui/button";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import { SplitCategories } from "./split-categories";
 import { SelectField } from "@/components/ui/select-field";
+import { formatMonth } from "@/features/analytics/utils/months";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SPLIT_SPENDING_MESSAGES as messages } from "@/features/analytics/analytics.messages";
 import type {
   SplitSpendingState,
   SplitSpendingTab,
 } from "@/features/analytics/hooks/use-split-spending";
-import { formatMonth } from "@/features/analytics/utils/months";
-import { SplitCategories } from "./split-categories";
-import { SplitTotals } from "./split-totals";
-import { SplitTrend } from "./split-trend";
 
 const TABS: readonly { value: SplitSpendingTab; label: string }[] = [
   { value: "trends", label: messages.trends },

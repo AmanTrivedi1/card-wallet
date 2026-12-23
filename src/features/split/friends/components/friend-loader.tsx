@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { StatusScreen } from "@/components/ui/status-screen";
-import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
+import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { useConnections } from "@/features/split/invitations/hooks/use-invitations";
-import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 
 export type FriendView = { id: string; name: string; ledgerId: string; isBlocked: boolean };
 export type FriendLoaderProps = {
@@ -31,6 +31,6 @@ export function FriendLoader({ friendId, children }: FriendLoaderProps) {
     id: friend.id,
     name: friend.name,
     ledgerId: friend.ledger_id,
-    isBlocked: !!data?.blocked.some((person) => person.id === friendId),
+    isBlocked: friend.isBlocked,
   });
 }

@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
-import { FormScreen } from "@/components/ui/form-screen";
+import { ExpenseRow } from "./expense-row";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
+import { ExpenseHeading } from "./expense-heading";
+import { FormScreen } from "@/components/ui/form-screen";
+import { formatMoney } from "@/features/split/shared/money";
+import type { Currency } from "@/features/split/shared/currencies";
 import { SegmentedControl } from "@/components/ui/segmented-control";
+import { allocateShares } from "@/features/split/expenses/utils/allocate-shares";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import type { Member, Method, Share, SplitRule } from "@/features/split/expenses/expenses.types";
-import { allocateShares } from "@/features/split/expenses/utils/allocate-shares";
-import type { Currency } from "@/features/split/shared/currencies";
-import { formatMoney } from "@/features/split/shared/money";
-import { ExpenseHeading } from "./expense-heading";
-import { ExpenseRow } from "./expense-row";
 
 const METHODS: Method[] = ["equal", "exact", "percent", "shares", "adjust"];
 const PLACEHOLDERS: Partial<Record<Method, string>> = { percent: "0%", shares: "0" };

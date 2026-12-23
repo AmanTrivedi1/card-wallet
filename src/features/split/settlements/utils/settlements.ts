@@ -1,9 +1,9 @@
-import type { Breakdown } from "@/features/split/balances/utils/balances";
-import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
-import type { Receipt, Scope } from "@/features/split/settlements/settlements.schemas";
-import type { Currency } from "@/features/split/shared/currencies";
 import { formatMoney } from "@/features/split/shared/money";
+import type { Currency } from "@/features/split/shared/currencies";
+import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
+import type { Breakdown } from "@/features/split/balances/utils/balances";
+import type { Receipt, Scope } from "@/features/split/settlements/settlements.schemas";
+import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
 
 export type Outstanding = {
   ledgerId: string;
@@ -42,6 +42,10 @@ export function paymentParties(userId: string, payment: Outstanding) {
   return payment.amount < 0
     ? { sender: userId, recipient: payment.friendId }
     : { sender: payment.friendId, recipient: userId };
+}
+
+export function paymentDirection({ amount, name }: Outstanding) {
+  return (amount < 0 ? [GROUP_MESSAGES.you, name] : [name, GROUP_MESSAGES.you]).join(" → ");
 }
 
 export function reminderMessage({ name, amount, currency, groupName }: Outstanding) {

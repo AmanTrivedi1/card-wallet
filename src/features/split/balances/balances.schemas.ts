@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { entryType, expense } from "@/features/split/expenses/expenses.schemas";
 import { currencySchema } from "@/features/split/shared/currencies";
+import { entryType, expense } from "@/features/split/expenses/expenses.schemas";
 
 const debt = z.object({ from: z.uuid(), to: z.uuid(), amount: z.int().positive() });
 const ledger = z.object({

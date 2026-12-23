@@ -1,11 +1,11 @@
-import { ActivityIndicator, Text, View } from "react-native";
+import { useTheme } from "@/theme/use-theme";
 import { Notice } from "@/components/ui/notice";
+import { ActivityIndicator, Text, View } from "react-native";
 import type { StatementImportState } from "@/features/statements/hooks/use-statement-import";
 import {
   STATEMENT_IMPORT_MESSAGES,
   STATEMENT_IMPORT_ERROR_MESSAGES,
 } from "@/features/statements/statements.messages";
-import { useTheme } from "@/theme/use-theme";
 
 export type StatementImportStatusProps = {
   state: Exclude<StatementImportState, { step: "idle" | "parsed" }>;

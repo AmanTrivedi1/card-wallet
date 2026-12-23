@@ -1,5 +1,5 @@
-import { isAuthError, isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { AUTH_ERROR_MESSAGES } from "@/features/auth/auth.messages";
+import { isAuthError, isAuthRetryableFetchError } from "@supabase/supabase-js";
 
 const MESSAGES_BY_ERROR_CODE: Record<string, string> = {
   invalid_credentials: AUTH_ERROR_MESSAGES.invalidCredentials,

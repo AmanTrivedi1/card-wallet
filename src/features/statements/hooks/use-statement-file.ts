@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from "react";
+import { validatePdfFile } from "@/features/statements/utils/validate-pdf";
 import { STATEMENT_FILE_ERROR_MESSAGES } from "@/features/statements/statements.messages";
+import {
+  discardStatementFile,
+  pickStatementFile,
+} from "@/features/statements/utils/statement-file";
 import type {
   PickedStatementFile,
   StatementFile,
   StatementFileError,
 } from "@/features/statements/statements.types";
-import {
-  discardStatementFile,
-  pickStatementFile,
-} from "@/features/statements/utils/statement-file";
-import { validatePdfFile } from "@/features/statements/utils/validate-pdf";
 
 /**
  * Picks and checks one statement PDF. The cached copy lives only while the

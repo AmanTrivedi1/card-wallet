@@ -1,5 +1,5 @@
-import { getFirstName, getInitials } from "@/utils/format";
 import { useAuth } from "./use-auth";
+import { getFirstName, getInitials } from "@/utils/format";
 
 export function useUserIdentity() {
   const { user } = useAuth();

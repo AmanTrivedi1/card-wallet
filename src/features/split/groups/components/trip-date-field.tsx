@@ -1,19 +1,19 @@
-import DatePicker from "@react-native-community/datetimepicker";
-import { CalendarDays } from "lucide-react-native";
 import { useState } from "react";
-import { Keyboard, Platform, Pressable, Text, View } from "react-native";
-import { BottomSheet } from "@/components/ui/bottom-sheet";
-import { Button } from "@/components/ui/button";
-import type { FormFieldInputProps } from "@/components/ui/form-field";
+import { useTheme } from "@/theme/use-theme";
 import { Input } from "@/components/ui/input";
+import { formatDayMonth } from "@/utils/date";
+import { Button } from "@/components/ui/button";
+import { CalendarDays } from "lucide-react-native";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
+import DatePicker from "@react-native-community/datetimepicker";
+import type { FormFieldInputProps } from "@/components/ui/form-field";
+import { Keyboard, Platform, Pressable, Text, View } from "react-native";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import {
   initialTripDate,
   parseTripDate,
   toTripDate,
 } from "@/features/split/groups/utils/trip-date";
-import { useTheme } from "@/theme/use-theme";
-import { formatDayMonth } from "@/utils/date";
 
 export type TripDateFieldProps = {
   input: FormFieldInputProps;

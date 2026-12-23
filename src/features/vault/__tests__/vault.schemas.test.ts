@@ -1,5 +1,5 @@
-import { generateRecoveryKey } from "@/features/vault/security/vault-crypto";
 import { VAULT_VALIDATION_MESSAGES } from "@/features/vault/vault.messages";
+import { generateRecoveryKey } from "@/features/vault/security/vault-crypto";
 import { newPassphraseSchema, recoveryKeySchema } from "@/features/vault/vault.schemas";
 
 function firstError(result: { success: boolean; error?: { issues: { message: string }[] } }) {

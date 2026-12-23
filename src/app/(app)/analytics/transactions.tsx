@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from "expo-router";
-import { AnalyticsTransactionsView } from "@/features/analytics/components/analytics-transactions-view";
 import { useAnalyticsTransactions } from "@/features/analytics/hooks/use-analytics-transactions";
+import { AnalyticsTransactionsView } from "@/features/analytics/components/analytics-transactions-view";
 
 export default function AnalyticsTransactionsScreen() {
   const params = useLocalSearchParams<{

@@ -1,7 +1,7 @@
-import type { MonthKey } from "@/features/analytics/analytics.types";
-import type { SharedPurchase } from "@/features/split/purchases/purchases.schemas";
-import type { CardPurchase } from "@/features/split/purchases/purchases.types";
 import { toMonthKey } from "./months";
+import type { MonthKey } from "@/features/analytics/analytics.types";
+import type { CardPurchase } from "@/features/split/purchases/purchases.types";
+import type { SharedPurchase } from "@/features/split/purchases/purchases.schemas";
 
 export type SharedSpend = CardPurchase & { shared: SharedPurchase };
 

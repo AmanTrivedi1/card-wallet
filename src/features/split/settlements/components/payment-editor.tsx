@@ -1,104 +1,37 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { randomUUID } from "expo-crypto";
-import { usePreventRemove } from "expo-router";
-import { Banknote, Landmark, Smartphone } from "lucide-react-native";
-import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
-import { Alert, Keyboard, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { Controller } from "react-hook-form";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { PaymentReminder } from "./payment-reminder";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
-import { Input } from "@/components/ui/input";
-import { Notice } from "@/components/ui/notice";
-import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
+import { formatMoney } from "@/features/split/shared/money";
+import { Banknote, Landmark, Smartphone } from "lucide-react-native";
 import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
-import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import { useRecordPayment } from "@/features/split/settlements/hooks/use-settlements";
-import type { PaymentEntry } from "@/features/split/settlements/services/settlements.service";
+import { methodSchema } from "@/features/split/settlements/settlements.schemas";
+import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
+import { usePaymentEditor } from "@/features/split/settlements/hooks/use-settlements";
+import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
-import {
-  methodSchema,
-  type ReviewedPayment,
-  paymentForm,
-  type PaymentForm,
-} from "@/features/split/settlements/settlements.schemas";
-import type { Outstanding } from "@/features/split/settlements/utils/settlements";
-import { formatMoney, toAmountInput } from "@/features/split/shared/money";
-import { PaymentReminder } from "./payment-reminder";
+import { paymentDirection, type Outstanding } from "@/features/split/settlements/utils/settlements";
 
 const icons = { cash: Banknote, bank: Landmark, app: Smartphone };
 export type PaymentEditorProps = { current?: Outstanding; onSaved: (id: string) => void };
 export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
-  // Freeze the reviewed balance through Realtime refreshes and uncertain retries.
-  const [payment] = useState(current);
-  const [preview, setPreview] = useState<PaymentEntry | null>(null);
-  const [reminder, setReminder] = useState(false);
-  const [leaving, setLeaving] = useState(false);
-  const { record, busy, uncertain, rejection, error, clearRejection } = useRecordPayment();
-  const max = Math.abs(payment?.amount ?? 0);
-  const currency = payment?.currency ?? "INR";
-  const { control, handleSubmit } = useForm<PaymentForm, unknown, ReviewedPayment>({
-    resolver: zodResolver(paymentForm(max, currency)),
-    defaultValues: {
-      amount: toAmountInput(max, currency),
-      method: "cash",
-    },
-  });
-  const changed =
-    !current ||
-    current.revision !== payment?.revision ||
-    current.amount !== payment?.amount ||
-    rejection === "changed";
-  const mustReview = !payment || (changed && !busy && !uncertain);
-
-  function editPayment() {
-    clearRejection();
-    setPreview(null);
-  }
-
-  usePreventRemove(!leaving && !mustReview && (reminder || !!preview), ({ repeat }) => {
-    if (busy) return;
-    if (reminder) {
-      setReminder(false);
-      return;
-    }
-    if (!uncertain) {
-      editPayment();
-      return;
-    }
-    Alert.alert(messages.leaveTitle, messages.leaveHint, [
-      { text: messages.stay, style: "cancel" },
-      {
-        text: messages.leave,
-        style: "destructive",
-        onPress: () => {
-          setLeaving(true);
-          repeat();
-        },
-      },
-    ]);
-  });
-
-  if (mustReview)
+  const { payment, preview, control, busy, uncertain, error, ...editor } = usePaymentEditor(
+    current,
+    onSaved,
+  );
+  if (!payment)
     return (
       <FormScreen sensitive>
         <ExpenseHeading title={messages.record} accent={messages.payment} />
         <Notice className="mt-5" message={messages.rejections.changed} />
       </FormScreen>
     );
-  if (reminder) return <PaymentReminder payment={payment} onClose={() => setReminder(false)} />;
-  const direction =
-    payment.amount < 0 ? [GROUP_MESSAGES.you, payment.name] : [payment.name, GROUP_MESSAGES.you];
-  const review = handleSubmit((values) => {
-    Keyboard.dismiss();
-    setPreview({ payment, ...values, requestId: randomUUID() });
-  });
-  async function confirm() {
-    if (!preview) return;
-    const id = await record(preview);
-    if (id) onSaved(id);
-  }
+  if (editor.isReminding)
+    return <PaymentReminder payment={payment} onClose={() => editor.setIsReminding(false)} />;
   return (
     <FormScreen
       sensitive
@@ -108,9 +41,9 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
           ? {
               title: uncertain ? balances.retry : messages.confirm,
               loading: busy,
-              onPress: confirm,
+              onPress: editor.confirm,
             }
-          : { title: messages.preview, onPress: review }
+          : { title: messages.preview, onPress: editor.review }
       }
     >
       <ExpenseHeading
@@ -118,9 +51,9 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
         accent={messages.payment}
       />
       <View className="gap-2 rounded-xl border border-border bg-card p-4">
-        <FieldLabel label={direction.join(" → ")} />
+        <FieldLabel label={paymentDirection(payment)} />
         <Text className="font-display text-display-md text-foreground">
-          {formatMoney(preview?.amount ?? max, currency)}
+          {formatMoney(editor.amount, payment.currency)}
         </Text>
         <Text className="font-body text-muted-foreground">
           {payment.groupName ?? balances.direct} ·{" "}
@@ -170,10 +103,14 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
       </Text>
       {error && <Notice message={error} />}
       {preview && !uncertain && (
-        <Button disabled={busy} variant="link" title={messages.edit} onPress={editPayment} />
+        <Button disabled={busy} variant="link" title={messages.edit} onPress={editor.edit} />
       )}
       {!preview && payment.amount > 0 && (
-        <Button variant="link" title={messages.remind} onPress={() => setReminder(true)} />
+        <Button
+          variant="link"
+          title={messages.remind}
+          onPress={() => editor.setIsReminding(true)}
+        />
       )}
     </FormScreen>
   );

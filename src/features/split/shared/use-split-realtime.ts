@@ -1,7 +1,7 @@
-import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { supabase } from "@/lib/supabase";
 import { useSplitUser } from "./use-split-user";
+import { useQueryClient } from "@tanstack/react-query";
 
 // One action can change both an invitation and the group's activity.
 const REFRESH_DELAY_MS = 200;

@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { MAX_STATEMENT_PASSWORD_LENGTH } from "./statements.constants";
 import { STATEMENT_VALIDATION_MESSAGES } from "./statements.messages";
+import { MAX_STATEMENT_PASSWORD_LENGTH } from "./statements.constants";
 
 // Passwords are used exactly as typed: no trimming or case changes.
 export const statementPasswordSchema = z.object({

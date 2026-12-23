@@ -1,12 +1,11 @@
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { GroupEvent } from "@/features/split/groups/groups.schemas";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 
 type EventText = Pick<
   GroupEvent,
   "event_type" | "actor_id" | "actor_alias" | "subject_id" | "subject_alias"
 >;
 
-/** One sentence for an activity row, such as “You removed Neha”. */
 export function describeEvent(event: EventText, userId?: string) {
   const action = messages.events[event.event_type];
   // A declined invitation never reveals who declined it.

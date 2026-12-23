@@ -1,19 +1,19 @@
-import { usePreventRemove } from "expo-router";
 import { View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Button } from "@/components/ui/button";
-import { FieldLabel } from "@/components/ui/field-label";
-import { Notice } from "@/components/ui/notice";
-import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
-import { TrashBadge } from "@/features/split/expenses/components/trash-badge";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
-import type { Group } from "@/features/split/groups/groups.schemas";
-import { useSetGroupDeleted } from "@/features/split/groups/hooks/use-group-action";
-import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
-import { HistoryList } from "@/features/split/shared/history-list";
-import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { ActivityRow } from "./activity-row";
+import { usePreventRemove } from "expo-router";
+import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { FieldLabel } from "@/components/ui/field-label";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { HistoryList } from "@/features/split/shared/history-list";
+import type { Group } from "@/features/split/groups/groups.schemas";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
+import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
+import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
+import { TrashBadge } from "@/features/split/expenses/components/trash-badge";
+import { useSetGroupDeleted } from "@/features/split/groups/hooks/use-group-action";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
+import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 
 export type GroupRemovedProps = { group: Group };
 

@@ -1,6 +1,6 @@
+import { contrastRatio } from "@/theme/utils/custom-color";
 import { ACCENT_COLORS, getColors, getThemeVariables } from "@/theme/colors";
 import { DEFAULT_THEME, THEME_ACCENTS, THEME_MODES } from "@/theme/theme.types";
-import { contrastRatio } from "@/theme/utils/custom-color";
 
 it("starts with the original dark surface and lime accent", () => {
   expect(getColors(DEFAULT_THEME)).toMatchObject({ background: "#090909", accent: "#c6f36a" });

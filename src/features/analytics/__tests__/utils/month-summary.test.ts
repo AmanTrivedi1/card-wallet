@@ -1,5 +1,5 @@
-import { span, transaction } from "@/features/analytics/__tests__/fixtures/analytics.fixture";
 import { summarizeMonth } from "@/features/analytics/utils/month-summary";
+import { span, transaction } from "@/features/analytics/__tests__/fixtures/analytics.fixture";
 
 const spans = [
   span({ statementId: "oct", start: "2026-10-01", end: "2026-10-31" }),

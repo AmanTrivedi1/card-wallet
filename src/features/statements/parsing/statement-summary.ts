@@ -1,7 +1,8 @@
+import { normalizeText, type TextLine } from "./text-lines";
 import type { PdfTextItem } from "@/features/statements/pdf/pdf.types";
+import { findDates } from "@/features/statements/utils/statement-date";
 import type { StatementLedger } from "@/features/statements/statements.types";
 import { findAmounts, toBalancePaise, type SignedAmount } from "@/features/statements/utils/money";
-import { findDates } from "@/features/statements/utils/statement-date";
 import {
   LEDGER_FIELD_LABELS,
   LEDGER_LABELS,
@@ -10,7 +11,6 @@ import {
   type LedgerSide,
   type SummaryField,
 } from "./statement-labels";
-import { normalizeText, type TextLine } from "./text-lines";
 
 export type StatementSummary = {
   issuerName: string | null;
@@ -42,7 +42,6 @@ const MASKED_CARD_CANDIDATE = /[\dXx*][\dXx* -]{8,24}\d{4}\b/g;
 const LABEL_SEPARATOR = /^[\s:.\-–]+/;
 const ALL_SUMMARY_LABELS: readonly string[] = Object.values(SUMMARY_LABELS).flat();
 
-/** The text after `label` when `text` starts with it as whole words, otherwise `null`. */
 function textAfterLabel(text: string, label: string): string | null {
   const normalized = normalizeText(text);
   if (!normalized.startsWith(label)) {
@@ -55,7 +54,6 @@ function textAfterLabel(text: string, label: string): string | null {
 const isLabel = (text: string) =>
   ALL_SUMMARY_LABELS.some((label) => textAfterLabel(text, label) !== null);
 
-/** Every place one of the labels appears, most specific wording first. */
 function findLabelHits(lines: TextLine[], labels: LabelList): LabelHit[] {
   const hits: LabelHit[] = [];
   for (const label of labels) {
@@ -77,7 +75,6 @@ const overlapsColumn = (item: PdfTextItem, column: PdfTextItem) =>
 const centerDistance = (item: PdfTextItem, column: PdfTextItem) =>
   Math.abs(item.x + item.width / 2 - (column.x + column.width / 2));
 
-/** Possible value texts for a label: inline, next to it, then below it in its column. */
 function valueCandidates(lines: TextLine[], { line, item, inlineValue }: LabelHit): string[] {
   const candidates = inlineValue ? [inlineValue] : [];
   const next = line.items[line.items.indexOf(item) + 1];
@@ -118,7 +115,6 @@ function readLabelled<T>(
 const readField = <T>(lines: TextLine[], field: SummaryField, parse: (text: string) => T | null) =>
   readLabelled(lines, SUMMARY_LABELS[field], parse);
 
-/** Last four digits of a masked number such as "4375 XXXX XXXX 1234" or "0370987*****6187". */
 export function findMaskedLastFour(text: string): string | null {
   for (const [candidate] of text.matchAll(MASKED_CARD_CANDIDATE)) {
     const maskCount = candidate.match(/[Xx*]/g)?.length ?? 0;
@@ -136,7 +132,6 @@ const dateRange = (text: string) => {
   return start && end ? { start, end } : null;
 };
 
-/** Ledger labels in reading order, preferring the longest wording at each position. */
 function findLedgerSides(text: string): LedgerSide[] {
   const labels = [...LEDGER_LABELS].sort((a, b) => b.label.length - a.label.length);
   const isWordEdge = (character: string | undefined) => !character || !/[a-z]/.test(character);
@@ -156,7 +151,6 @@ function findLedgerSides(text: string): LedgerSide[] {
   return sides;
 }
 
-/** The balance row: previous balance, credits and debits, then the closing balance. */
 function readLedgerRow(lines: TextLine[]): StatementLedger | null {
   for (const header of lines) {
     const sides = findLedgerSides(normalizeText(header.text));
@@ -218,10 +212,6 @@ function findCardLastFour(lines: TextLine[]): string | null {
   );
 }
 
-/**
- * Reads the facts every card statement prints, whatever the bank. Returns
- * `null` when a required one (card, due date, total due, statement date) is missing.
- */
 export function readStatementSummary(lines: TextLine[]): StatementSummary | null {
   const cardLastFour = findCardLastFour(lines);
   const dueDate = readField(lines, "dueDate", firstDate);

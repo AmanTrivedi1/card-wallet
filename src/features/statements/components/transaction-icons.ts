@@ -1,3 +1,4 @@
+import type { AppCategory, TransactionKind } from "@/features/statements/statements.types";
 import {
   CalendarClock,
   CircleHelp,
@@ -17,7 +18,6 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react-native";
-import type { AppCategory, TransactionKind } from "@/features/statements/statements.types";
 
 export const CATEGORY_ICONS: Record<AppCategory, LucideIcon> = {
   dining: Utensils,

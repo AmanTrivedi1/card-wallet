@@ -1,9 +1,9 @@
 import { Link } from "expo-router";
-import { ChevronRight, Download } from "lucide-react-native";
+import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text, View } from "react-native";
+import { ChevronRight, Download } from "lucide-react-native";
 import { useAppUpdate } from "@/features/releases/hooks/use-app-update";
 import { RELEASE_MESSAGES } from "@/features/releases/releases.messages";
-import { useTheme } from "@/theme/use-theme";
 
 export function UpdateBanner() {
   const { release } = useAppUpdate();

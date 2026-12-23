@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
-import { FormScreen } from "@/components/ui/form-screen";
+import { ExpenseRow } from "./expense-row";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
-import { SegmentedControl } from "@/components/ui/segmented-control";
-import { PAYER_MODES } from "@/features/split/expenses/expenses.constants";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import type { Member, Payers } from "@/features/split/expenses/expenses.types";
-import { checkPayments } from "@/features/split/expenses/utils/payments";
-import type { Currency } from "@/features/split/shared/currencies";
-import { formatMoney } from "@/features/split/shared/money";
 import { ExpenseHeading } from "./expense-heading";
-import { ExpenseRow } from "./expense-row";
+import { FormScreen } from "@/components/ui/form-screen";
+import { formatMoney } from "@/features/split/shared/money";
+import type { Currency } from "@/features/split/shared/currencies";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { checkPayments } from "@/features/split/expenses/utils/payments";
+import { PAYER_MODES } from "@/features/split/expenses/expenses.constants";
+import type { Member, Payers } from "@/features/split/expenses/expenses.types";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type PayerPickerProps = {
   members: Member[];

@@ -1,13 +1,13 @@
-import { ChevronRight } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
-import { FieldLabel } from "@/components/ui/field-label";
-import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
-import type { AnalyticsDashboardState } from "@/features/analytics/hooks/use-analytics-dashboard";
-import type { MonthSummary } from "@/features/analytics/utils/month-summary";
 import { useTheme } from "@/theme/use-theme";
 import { CardSpendRow } from "./card-spend-row";
+import { ChevronRight } from "lucide-react-native";
+import { Pressable, Text, View } from "react-native";
 import { CategorySpendRow } from "./category-spend-row";
+import { FieldLabel } from "@/components/ui/field-label";
 import { SpendingSummaryCard } from "./spending-summary-card";
+import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
+import type { MonthSummary } from "@/features/analytics/utils/month-summary";
+import type { AnalyticsDashboardState } from "@/features/analytics/hooks/use-analytics-dashboard";
 
 export type CardSpendingProps = {
   dashboard: AnalyticsDashboardState;

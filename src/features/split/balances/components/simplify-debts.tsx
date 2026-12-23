@@ -1,32 +1,16 @@
 import { Text, View } from "react-native";
+import { PaymentList } from "./payment-list";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
-import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
-import { useSimplifyDebts } from "@/features/split/balances/hooks/use-balances";
 import type { Breakdown } from "@/features/split/balances/utils/balances";
-import { simplifyDebts } from "@/features/split/balances/utils/simplify-debts";
+import { useSimplifyDebts } from "@/features/split/balances/hooks/use-balances";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
-import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import { useSplitUser } from "@/features/split/shared/use-split-user";
-import { PaymentList } from "./payment-list";
+import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 
 export type SimplifyDebtsProps = { rows: Breakdown[]; close: () => void };
 export function SimplifyDebts({ rows, close }: SimplifyDebtsProps) {
-  const user = useSplitUser();
-  const ledger = rows[0].ledger;
-  const { toggle, busy, isRefused, error } = useSimplifyDebts(ledger);
-  const enabled = ledger.simplify_debts;
-  const previews = rows.map(({ ledger }) => ({
-    currency: ledger.currency,
-    names: new Map(
-      ledger.members.map((m) => [m.id, m.id === user?.id ? GROUP_MESSAGES.you : m.name]),
-    ),
-    original: ledger.debts,
-    simpler: simplifyDebts(ledger.debts),
-  }));
-  const fewer = previews.some((p) => p.simpler.length < p.original.length);
-  const canChange = enabled || fewer;
+  const { previews, isEnabled, canChange, isRefused, toggle, busy, error } = useSimplifyDebts(rows);
   async function save() {
     if (await toggle()) close();
   }
@@ -41,12 +25,12 @@ export function SimplifyDebts({ rows, close }: SimplifyDebtsProps) {
         </View>
       ))}
       <Text className="rounded-lg bg-accent/10 p-4 font-body text-sm text-foreground">
-        {fewer || enabled ? messages.shared : messages.unchanged}
+        {canChange ? messages.shared : messages.unchanged}
       </Text>
       {error && <Notice message={error} />}
       {canChange && !isRefused && (
         <Button
-          title={enabled ? messages.restore : messages.apply}
+          title={isEnabled ? messages.restore : messages.apply}
           loading={busy}
           onPress={() => void save()}
         />

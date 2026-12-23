@@ -1,6 +1,6 @@
-import type { MonthCoverage, MonthKey, StatementSpan } from "@/features/analytics/analytics.types";
-import type { SavedStatement } from "@/features/statements/services/statements.service";
 import { monthBounds, monthsBetween, shiftMonth, toMonthKey } from "./months";
+import type { SavedStatement } from "@/features/statements/services/statements.service";
+import type { MonthCoverage, MonthKey, StatementSpan } from "@/features/analytics/analytics.types";
 
 const DAY_MS = 86_400_000;
 

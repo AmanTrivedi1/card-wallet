@@ -1,9 +1,9 @@
-import { Plus } from "lucide-react-native";
 import { Text, View } from "react-native";
-import { AccentText } from "@/components/ui/accent-text";
-import { Button } from "@/components/ui/button";
-import { CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
+import { Plus } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
+import { Button } from "@/components/ui/button";
+import { AccentText } from "@/components/ui/accent-text";
+import { CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
 
 type EmptyVaultProps = {
   onAddPress: () => void;

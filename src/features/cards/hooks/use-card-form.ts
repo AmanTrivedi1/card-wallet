@@ -1,13 +1,25 @@
-import { zodResolver } from "@hookform/resolvers/zod";
 import { router } from "expo-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCards } from "./use-cards";
+import { useBinLookup } from "./use-bin-lookup";
+import { useSaveCard } from "./use-card-mutations";
 import { useForm, useWatch } from "react-hook-form";
+import { useCardSecrets } from "./use-card-secrets";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { getBinPrefill } from "@/features/cards/utils/bin-prefill";
+import { CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
+import { pickNextCardColor } from "@/features/cards/utils/card-format";
+import type { PaymentCard, ScannedCard } from "@/features/cards/cards.types";
+import {
+  detectNetwork,
+  getCvvLength,
+  getFormattedCardNumberMaxLength,
+} from "@/features/cards/utils/card-number";
 import {
   BILL_DAY_PRESETS,
   DEFAULT_CARD_COLOR,
   DEFAULT_REMINDER_DAYS_BEFORE,
 } from "@/features/cards/cards.constants";
-import { CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
 import {
   cardFormSchema,
   toCardFormValues,
@@ -15,18 +27,6 @@ import {
   type CardFormValues,
   type ParsedCardForm,
 } from "@/features/cards/cards.schemas";
-import type { PaymentCard, ScannedCard } from "@/features/cards/cards.types";
-import { getBinPrefill } from "@/features/cards/utils/bin-prefill";
-import { pickNextCardColor } from "@/features/cards/utils/card-format";
-import {
-  detectNetwork,
-  getCvvLength,
-  getFormattedCardNumberMaxLength,
-} from "@/features/cards/utils/card-number";
-import { useBinLookup } from "./use-bin-lookup";
-import { useSaveCard } from "./use-card-mutations";
-import { useCardSecrets } from "./use-card-secrets";
-import { useCards } from "./use-cards";
 
 const EMPTY_VALUES: CardFormValues = {
   cardType: "credit",

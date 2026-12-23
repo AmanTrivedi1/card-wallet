@@ -1,23 +1,23 @@
-import { Alert, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
+import { isOutdated } from "@/lib/query-client";
+import { Alert, Text, View } from "react-native";
+import { formatMoney } from "@/features/split/shared/money";
 import { StatusScreen } from "@/components/ui/status-screen";
-import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
+import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
+import { receiptTitle } from "@/features/split/settlements/utils/settlements";
+import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
+import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
 import { usePayment, useReversePayment } from "@/features/split/settlements/hooks/use-settlements";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
-import { receiptTitle } from "@/features/split/settlements/utils/settlements";
-import { formatMoney } from "@/features/split/shared/money";
-import { isOutdated } from "@/lib/query-client";
-import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 
 export type PaymentDetailsProps = { paymentId: string; userId: string };
 export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
   useSensitiveScreen();
   const query = usePayment(paymentId);
-  const { reverse, busy, error } = useReversePayment(paymentId);
+  const { reverse, canReverse, busy, error } = useReversePayment(paymentId, userId);
   const payment = query.data;
   if (isOutdated(query)) return <StatusScreen loading message={messages.loading} />;
   if (!payment)
@@ -35,8 +35,6 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
         )}
       </StatusScreen>
     );
-  const reversed = payment.status === "reversed";
-  const canReverse = !reversed && (payment.sender_id === userId || payment.recipient_id === userId);
   function confirmReverse() {
     Alert.alert(messages.confirmReverse, messages.reverseHint, [
       { text: messages.cancel, style: "cancel" },
@@ -74,7 +72,7 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
           {new Date(payment.created_at).toLocaleString()}
         </Text>
         <Text className="font-body-semibold text-accent">
-          {reversed ? messages.reversed : messages.saved}
+          {payment.status === "reversed" ? messages.reversed : messages.saved}
         </Text>
       </View>
       {canReverse && (

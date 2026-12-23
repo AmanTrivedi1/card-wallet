@@ -1,10 +1,10 @@
 import type { ReactElement } from "react";
-import { ActivityIndicator, FlatList, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
-import { isOutdated } from "@/lib/query-client";
+import { isOutdated, retryPage } from "@/lib/query-client";
 import { formatMonth, startsMonth } from "./expense-month";
+import { ActivityIndicator, FlatList, Text, View } from "react-native";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 
 // Keep only rows near the screen mounted, so a long history scrolls smoothly.
 const WINDOW_SIZE = 5;
@@ -23,7 +23,6 @@ type PagedQuery = {
 };
 
 export type HistoryListProps<T extends HistoryItem> = {
-  /** Includes the title of the first month when items have a date. */
   header: ReactElement;
   query: PagedQuery;
   items: T[];
@@ -33,7 +32,6 @@ export type HistoryListProps<T extends HistoryItem> = {
   renderItem: (item: T) => ReactElement;
 };
 
-/** A paged history, newest first, with a title for each later month of dated items. */
 export function HistoryList<T extends HistoryItem>({
   header,
   query,
@@ -84,9 +82,7 @@ export function HistoryList<T extends HistoryItem>({
                 title={messages.retry}
                 variant="link"
                 loading={query.isFetching}
-                onPress={() =>
-                  void (query.isFetchNextPageError ? query.fetchNextPage() : query.refetch())
-                }
+                onPress={() => retryPage(query)}
               />
             </>
           ) : query.hasNextPage ? (

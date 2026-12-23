@@ -1,14 +1,14 @@
-import { router, usePreventRemove } from "expo-router";
 import { Button } from "@/components/ui/button";
-import { FormScreen } from "@/components/ui/form-screen";
 import { Notice } from "@/components/ui/notice";
+import { router, usePreventRemove } from "expo-router";
+import { FormScreen } from "@/components/ui/form-screen";
+import type { Group } from "@/features/split/groups/groups.schemas";
+import { TrashBadge } from "@/features/split/expenses/components/trash-badge";
 import { BALANCE_MESSAGES } from "@/features/split/balances/balances.messages";
 import { useSettledStatus } from "@/features/split/balances/hooks/use-balances";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
-import { TrashBadge } from "@/features/split/expenses/components/trash-badge";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
-import type { Group } from "@/features/split/groups/groups.schemas";
 import { useSetGroupDeleted } from "@/features/split/groups/hooks/use-group-action";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
+import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 
 export type GroupDeleteProps = { group: Group };
 

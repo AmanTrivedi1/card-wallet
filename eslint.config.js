@@ -2,6 +2,7 @@
 const { defineConfig } = require("eslint/config");
 const expoConfig = require("eslint-config-expo/flat");
 const prettierConfig = require("eslint-config-prettier/flat");
+const perfectionist = require("eslint-plugin-perfectionist");
 
 module.exports = defineConfig([
   expoConfig,
@@ -18,17 +19,12 @@ module.exports = defineConfig([
     ],
   },
   {
+    plugins: { perfectionist },
     rules: {
-      // Consistent import order: packages, then "@/" imports, then "./" imports.
-      "import/order": [
+      // Shortest import first. Side-effect imports keep their place because their order matters.
+      "perfectionist/sort-imports": [
         "warn",
-        {
-          groups: ["builtin", "external", "internal", ["parent", "sibling", "index"]],
-          pathGroups: [{ pattern: "@/**", group: "internal" }],
-          pathGroupsExcludedImportTypes: ["builtin"],
-          "newlines-between": "never",
-          alphabetize: { order: "asc", caseInsensitive: true },
-        },
+        { type: "line-length", order: "asc", groups: [], newlinesBetween: 0 },
       ],
       // Use "./" within a folder and "@/" everywhere else (see docs/architecture/architecture.md §5.2).
       // CSS is exempt: global.css lives outside src/, where "@/" can't reach.
@@ -73,6 +69,24 @@ module.exports = defineConfig([
       "@typescript-eslint/switch-exhaustiveness-check": [
         "error",
         { considerDefaultExhaustiveForUnions: true },
+      ],
+    },
+  },
+  {
+    // Components render and handle taps. A hook in the feature calls the service.
+    files: ["src/app/**/*.tsx", "src/**/components/**/*.tsx"],
+    rules: {
+      "@typescript-eslint/no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "/services/|^@/lib/supabase$",
+              message: "Call the service from a hook in the feature.",
+              allowTypeImports: true,
+            },
+          ],
+        },
       ],
     },
   },

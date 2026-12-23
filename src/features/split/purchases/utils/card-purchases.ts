@@ -1,17 +1,17 @@
-import type { ExpenseFormValues } from "@/features/split/expenses/expenses.schemas";
+import { toAmountInput } from "@/features/split/shared/money";
 import type { Category } from "@/features/split/expenses/expenses.types";
+import { purchaseSources } from "@/features/statements/utils/purchase-source";
+import type { CardPurchase } from "@/features/split/purchases/purchases.types";
 import { SPLIT_CATEGORIES } from "@/features/split/purchases/purchases.constants";
 import { PURCHASE_MESSAGES } from "@/features/split/purchases/purchases.messages";
 import type { SharedPurchase } from "@/features/split/purchases/purchases.schemas";
-import type { CardPurchase } from "@/features/split/purchases/purchases.types";
-import { toAmountInput } from "@/features/split/shared/money";
+import type { ExpenseFormValues } from "@/features/split/expenses/expenses.schemas";
 import type { ReadableStatement } from "@/features/statements/hooks/use-readable-statements";
 import {
   merchantKey,
   resolveCategory,
   type MerchantPreferences,
 } from "@/features/statements/utils/categories";
-import { purchaseSources } from "@/features/statements/utils/purchase-source";
 
 function purchaseName(description: string) {
   const name = merchantKey(description)
@@ -20,7 +20,6 @@ function purchaseName(description: string) {
   return name || PURCHASE_MESSAGES.unnamed;
 }
 
-/** Card purchases, newest first. One printed on two statements appears once. */
 export function toCardPurchases(
   statements: ReadableStatement[],
   vaultKey: Uint8Array,

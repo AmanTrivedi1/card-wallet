@@ -1,6 +1,6 @@
-import { AUTH_FALLBACK_MESSAGES, AUTH_ERROR_MESSAGES } from "@/features/auth/auth.messages";
-import { signOut } from "@/features/auth/services/auth.service";
 import { supabase } from "@/lib/supabase";
+import { signOut } from "@/features/auth/services/auth.service";
+import { AUTH_FALLBACK_MESSAGES, AUTH_ERROR_MESSAGES } from "@/features/auth/auth.messages";
 
 jest.mock("@/lib/supabase", () => ({ supabase: { auth: { signOut: jest.fn() } } }));
 jest.mock("expo-linking", () => ({}));

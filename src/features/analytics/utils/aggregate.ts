@@ -1,3 +1,5 @@
+import { monthBounds } from "./months";
+import type { AppCategory } from "@/features/statements/statements.types";
 import type {
   AnalyticsPeriod,
   AnalyticsTransaction,
@@ -5,8 +7,6 @@ import type {
   CategorySpend,
   MerchantSpend,
 } from "@/features/analytics/analytics.types";
-import type { AppCategory } from "@/features/statements/statements.types";
-import { monthBounds } from "./months";
 
 export function spendValue(transaction: AnalyticsTransaction): number {
   if (transaction.kind === "purchase" && transaction.direction === "debit") {

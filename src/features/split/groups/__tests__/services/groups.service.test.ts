@@ -1,5 +1,5 @@
-import { saveGroup } from "@/features/split/groups/services/groups.service";
 import { supabase } from "@/lib/supabase";
+import { saveGroup } from "@/features/split/groups/services/groups.service";
 
 jest.mock("@/lib/supabase", () => ({ supabase: { rpc: jest.fn() } }));
 

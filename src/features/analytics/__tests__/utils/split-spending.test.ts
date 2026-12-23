@@ -1,4 +1,7 @@
 import { sharesOf } from "@/features/analytics/utils/aggregate";
+import type { Ledger } from "@/features/split/balances/balances.schemas";
+import { buildBalances } from "@/features/split/balances/utils/balances";
+import type { SpendingRow } from "@/features/split/spending/spending.schemas";
 import {
   balanceIn,
   currenciesIn,
@@ -7,9 +10,6 @@ import {
   shareTrend,
   sumSpending,
 } from "@/features/analytics/utils/split-spending";
-import type { Ledger } from "@/features/split/balances/balances.schemas";
-import { buildBalances } from "@/features/split/balances/utils/balances";
-import type { SpendingRow } from "@/features/split/spending/spending.schemas";
 
 function row(change: Partial<SpendingRow>): SpendingRow {
   return {

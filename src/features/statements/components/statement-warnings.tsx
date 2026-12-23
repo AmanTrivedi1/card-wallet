@@ -1,9 +1,9 @@
-import { TriangleAlert } from "lucide-react-native";
+import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
+import { useTheme } from "@/theme/use-theme";
+import { TriangleAlert } from "lucide-react-native";
 import { STATEMENT_WARNING_MESSAGES } from "@/features/statements/statements.messages";
 import type { StatementWarning } from "@/features/statements/utils/validate-statement";
-import { useTheme } from "@/theme/use-theme";
-import { cn } from "@/utils/cn";
 
 export type StatementWarningsProps = {
   warnings: StatementWarning[];

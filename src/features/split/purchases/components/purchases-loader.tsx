@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { StatusScreen } from "@/components/ui/status-screen";
+import type { CardPurchase } from "@/features/split/purchases/purchases.types";
 import { useCardPurchases } from "@/features/split/purchases/hooks/use-card-purchases";
 import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
-import type { CardPurchase } from "@/features/split/purchases/purchases.types";
 
 export type PurchasesLoaderProps = { children: (purchases: CardPurchase[]) => ReactNode };
 

@@ -1,15 +1,14 @@
-import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { netEffect } from "@/features/split/expenses/utils/payments";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { LedgerExpense } from "@/features/split/groups/groups.schemas";
-import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
 import { DatedExpenseRow } from "@/features/split/shared/dated-expense-row";
+import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
+import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 
 export type LedgerExpenseRowProps = {
   expense: LedgerExpense;
   userId: string;
   names: Map<string, string>;
-  /** Where the expense belongs, when the list mixes several groups. */
   context?: string;
 };
 export function LedgerExpenseRow({ expense, userId, names, context }: LedgerExpenseRowProps) {

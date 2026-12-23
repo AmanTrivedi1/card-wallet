@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { expense } from "@/features/split/expenses/expenses.schemas";
-import { ledgerExpenseSchema } from "@/features/split/groups/groups.schemas";
 import { currencySchema } from "@/features/split/shared/currencies";
+import { expense } from "@/features/split/expenses/expenses.schemas";
 import { monthSchema } from "@/features/split/spending/spending.schemas";
+import { ledgerExpenseSchema } from "@/features/split/groups/groups.schemas";
 
 export const DIRECT = "direct";
 
@@ -24,4 +24,3 @@ export type SearchFilters = z.infer<typeof searchParams> & {
 export const foundExpense = ledgerExpenseSchema.extend({
   split_ledgers: expense.shape.split_ledgers.pick({ name: true, kind: true }),
 });
-export type FoundExpense = z.infer<typeof foundExpense>;

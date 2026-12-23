@@ -1,7 +1,7 @@
+import { useTheme } from "@/theme/use-theme";
+import { CHART_SERIES_COLORS } from "@/theme/colors";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import type { SpendingRow } from "@/features/split/spending/spending.schemas";
-import { CHART_SERIES_COLORS } from "@/theme/colors";
-import { useTheme } from "@/theme/use-theme";
 
 /** Split has one category more than the palette has colours, so "other" is grey. */
 export function useSplitCategoryColors() {

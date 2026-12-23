@@ -1,3 +1,5 @@
+import type { Category } from "./expenses.types";
+import { EXPENSE_MESSAGES as messages } from "./expenses.messages";
 import {
   Bed,
   Car,
@@ -8,8 +10,6 @@ import {
   Utensils,
   Wifi,
 } from "lucide-react-native";
-import { EXPENSE_MESSAGES as messages } from "./expenses.messages";
-import type { Category } from "./expenses.types";
 
 export const CATEGORIES = [
   { key: "dining", icon: Utensils },
@@ -21,6 +21,7 @@ export const CATEGORIES = [
   { key: "utilities", icon: Wifi },
   { key: "other", icon: Shapes },
 ] as const satisfies readonly { key: Category; icon: typeof Utensils }[];
+export const EXAMPLE_SPLIT = { totalPaise: 200_000, currency: "INR" } as const;
 export const PAYER_MODES = [
   { value: "single", label: messages.single },
   { value: "multiple", label: messages.multiple },

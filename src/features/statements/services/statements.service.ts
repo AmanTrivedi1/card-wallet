@@ -1,13 +1,13 @@
 import { z } from "zod";
+import { supabase } from "@/lib/supabase";
+import type { EncryptedData } from "@/features/vault/vault.types";
+import type { ParsedStatement } from "@/features/statements/statements.types";
+import { decryptText, encryptText } from "@/features/vault/security/vault-crypto";
 import {
   APP_CATEGORIES,
   STATEMENT_PAYLOAD_VERSION,
   TRANSACTION_KINDS,
 } from "@/features/statements/statements.constants";
-import type { ParsedStatement } from "@/features/statements/statements.types";
-import { decryptText, encryptText } from "@/features/vault/security/vault-crypto";
-import type { EncryptedData } from "@/features/vault/vault.types";
-import { supabase } from "@/lib/supabase";
 
 type StatementRecord = {
   id: string;
@@ -142,7 +142,6 @@ export function toStatementRow(
 
 export type EncryptedStatementRow = ReturnType<typeof toStatementRow>;
 
-/** New encrypted contents for a saved statement, e.g. after a category correction. */
 export function toStatementPayloadUpdate(
   vaultKey: Uint8Array,
   userId: string,
@@ -186,7 +185,6 @@ export async function fetchStatements(userId: string, cardId: string): Promise<S
   return data.map(toSavedStatement);
 }
 
-/** Every saved statement of the user, newest first. */
 export async function fetchAllStatements(userId: string): Promise<SavedStatement[]> {
   const { data, error } = await supabase
     .from("statements")

@@ -1,14 +1,14 @@
-import { router, useFocusEffect } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCard } from "./use-cards";
 import { AppState } from "react-native";
-import { REVEAL_TIMEOUT_MS } from "@/features/cards/cards.constants";
-import { CARD_DETAILS_MESSAGES, CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
+import { useCardSecrets } from "./use-card-secrets";
+import { router, useFocusEffect } from "expo-router";
+import { useDeleteCard } from "./use-card-mutations";
+import { useCallback, useEffect, useState } from "react";
+import { useCopyCardDetail } from "./use-copy-card-detail";
 import type { CardSecrets } from "@/features/cards/cards.types";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
-import { useDeleteCard } from "./use-card-mutations";
-import { useCardSecrets } from "./use-card-secrets";
-import { useCard } from "./use-cards";
-import { useCopyCardDetail } from "./use-copy-card-detail";
+import { REVEAL_TIMEOUT_MS } from "@/features/cards/cards.constants";
+import { CARD_DETAILS_MESSAGES, CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
 
 export function useCardDetails(cardId: string) {
   useSensitiveScreen();

@@ -1,10 +1,11 @@
 // Polyfills must load before the Supabase client is created.
 import "./pkce-crypto";
 import "react-native-url-polyfill/auto";
-
-import { createClient } from "@supabase/supabase-js";
-import { authStorage } from "./auth-storage";
 import { env } from "./env";
+import { authStorage } from "./auth-storage";
+import { createClient } from "@supabase/supabase-js";
+
+const DATABASE_TIMEOUT_MS = 30_000;
 
 export const supabase = createClient(
   env.EXPO_PUBLIC_SUPABASE_URL,
@@ -17,5 +18,6 @@ export const supabase = createClient(
       detectSessionInUrl: false,
       flowType: "pkce",
     },
+    db: { timeout: DATABASE_TIMEOUT_MS },
   },
 );

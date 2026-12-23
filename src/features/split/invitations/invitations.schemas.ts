@@ -18,6 +18,7 @@ export const connectionsSchema = z.object({
   friends: person.extend({ ledger_id: z.uuid() }).array(),
   blocked: person.array(),
 });
+export type Connections = z.infer<typeof connectionsSchema>;
 export const membersSchema = z.array(
   z.object({
     user_id: z.uuid(),

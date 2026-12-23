@@ -20,7 +20,6 @@ export const SUMMARY_LABELS = {
 
 export type SummaryField = keyof typeof SUMMARY_LABELS;
 
-/** Which side of the ledger a printed column belongs to. */
 export type LedgerSide = "opening" | "credit" | "debit" | "closing";
 
 export const LEDGER_LABELS: readonly { label: string; side: LedgerSide }[] = [
@@ -46,7 +45,6 @@ export const LEDGER_LABELS: readonly { label: string; side: LedgerSide }[] = [
   { label: "total dues", side: "closing" },
 ];
 
-/** The same balance facts when printed as a list of labels with values, not one row. */
 export const LEDGER_FIELD_LABELS = {
   opening: ["previous statement balance", "previous balance", "opening balance"],
   debits: ["current purchases", "purchases & other charges", "purchases/debits", "total debits"],
@@ -63,7 +61,6 @@ export const TABLE_HEADER_WORDS = { date: "date", amount: "amount", category: "c
 
 export const STATEMENT_END_MARKERS = ["end of statement", "end of the statement"] as const;
 
-/** Display names only. Parsing never depends on the issuer. */
 export const STATEMENT_ISSUERS: readonly { name: string; pattern: RegExp }[] = [
   { name: "Axis Bank", pattern: /\baxis bank\b/i },
   { name: "HDFC Bank", pattern: /\bhdfc bank\b/i },

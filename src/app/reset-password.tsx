@@ -1,13 +1,13 @@
-import { router } from "expo-router";
 import { View } from "react-native";
-import { BackButton } from "@/components/ui/back-button";
-import { FormField } from "@/components/ui/form-field";
-import { FormScreen } from "@/components/ui/form-screen";
+import { router } from "expo-router";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
+import { FormField } from "@/components/ui/form-field";
+import { BackButton } from "@/components/ui/back-button";
+import { FormScreen } from "@/components/ui/form-screen";
+import { useAuth } from "@/features/auth/hooks/use-auth";
 import { ScreenHeading } from "@/components/ui/screen-heading";
 import { MIN_PASSWORD_LENGTH } from "@/features/auth/auth.constants";
-import { useAuth } from "@/features/auth/hooks/use-auth";
 import { useResetPasswordForm } from "@/features/auth/hooks/use-reset-password-form";
 
 export default function ResetPasswordScreen() {

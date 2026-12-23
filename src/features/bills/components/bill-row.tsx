@@ -1,11 +1,11 @@
+import { cn } from "@/utils/cn";
+import { useTheme } from "@/theme/use-theme";
+import { formatDayMonth } from "@/utils/date";
 import { CreditCard } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { type UpcomingBill } from "@/features/bills/bill-schedule";
 import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
 import { NetworkMark } from "@/features/cards/components/network-mark";
-import { useTheme } from "@/theme/use-theme";
-import { cn } from "@/utils/cn";
-import { formatDayMonth } from "@/utils/date";
 
 export type BillRowProps = {
   bill: UpcomingBill;

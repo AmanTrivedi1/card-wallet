@@ -1,5 +1,5 @@
-import { getDocumentAsync } from "expo-document-picker";
 import { File, Paths } from "expo-file-system";
+import { getDocumentAsync } from "expo-document-picker";
 import { STATEMENT_MIME_TYPE } from "@/features/statements/statements.constants";
 import type { PickedStatementFile } from "@/features/statements/statements.types";
 
@@ -19,7 +19,6 @@ export async function pickStatementFile(): Promise<PickedStatementFile | null> {
   return asset ? { uri: asset.uri, name: asset.name } : null;
 }
 
-/** Reads the checked file for the PDF engine. The copy stays local to the device. */
 export function readStatementBase64(file: PickedStatementFile): Promise<string> {
   return new File(file.uri).base64();
 }

@@ -1,9 +1,9 @@
+import { supabase } from "@/lib/supabase";
 import type { Ledger } from "@/features/split/balances/balances.schemas";
 import {
   fetchFriendHistory,
   setSimplification,
 } from "@/features/split/balances/services/balances.service";
-import { supabase } from "@/lib/supabase";
 
 jest.mock("@/lib/supabase", () => ({ supabase: { rpc: jest.fn() } }));
 const signal = new AbortController().signal;

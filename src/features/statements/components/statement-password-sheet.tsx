@@ -1,19 +1,19 @@
-import { LockKeyhole } from "lucide-react-native";
-import { Controller } from "react-hook-form";
 import { Text, View } from "react-native";
-import { AccentText } from "@/components/ui/accent-text";
-import { BottomSheet } from "@/components/ui/bottom-sheet";
+import { Controller } from "react-hook-form";
+import { useTheme } from "@/theme/use-theme";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { LockKeyhole } from "lucide-react-native";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FormField } from "@/components/ui/form-field";
-import { Input } from "@/components/ui/input";
-import { Notice } from "@/components/ui/notice";
-import { useStatementPasswordForm } from "@/features/statements/hooks/use-statement-password-form";
+import { StatementFileRow } from "./statement-file-row";
+import { AccentText } from "@/components/ui/accent-text";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
+import type { StatementFile } from "@/features/statements/statements.types";
 import { STATEMENT_PASSWORD_MESSAGES } from "@/features/statements/statements.messages";
 import type { StatementPasswordValues } from "@/features/statements/statements.schemas";
-import type { StatementFile } from "@/features/statements/statements.types";
-import { useTheme } from "@/theme/use-theme";
-import { StatementFileRow } from "./statement-file-row";
+import { useStatementPasswordForm } from "@/features/statements/hooks/use-statement-password-form";
 
 export type StatementPasswordSheetProps = {
   isOpen: boolean;

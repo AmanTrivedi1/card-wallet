@@ -1,33 +1,33 @@
 import { router } from "expo-router";
-import { Split, UsersRound, Wallet } from "lucide-react-native";
 import { Text, View } from "react-native";
-import { Button } from "@/components/ui/button";
-import { FieldLabel } from "@/components/ui/field-label";
-import { FormField } from "@/components/ui/form-field";
-import { FormScreen } from "@/components/ui/form-screen";
+import { ExpenseRow } from "./expense-row";
+import { AmountField } from "./amount-field";
+import { PayerPicker } from "./payer-picker";
+import { SplitPicker } from "./split-picker";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
+import { ExpenseReview } from "./expense-review";
+import { CategoryPicker } from "./category-picker";
+import { CurrencyPicker } from "./currency-picker";
+import { ExpenseHeading } from "./expense-heading";
+import { ExpenseConflict } from "./expense-conflict";
+import { FormField } from "@/components/ui/form-field";
+import { FieldLabel } from "@/components/ui/field-label";
+import { FormScreen } from "@/components/ui/form-screen";
+import { ParticipantPicker } from "./participant-picker";
+import { Split, UsersRound, Wallet } from "lucide-react-native";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
+import { useRefunds } from "@/features/split/expenses/hooks/use-expenses";
+import { RepeatField } from "@/features/split/recurring/components/repeat-field";
+import { TripDateField } from "@/features/split/groups/components/trip-date-field";
+import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import {
   useExpenseDraft,
   type DraftOptions,
 } from "@/features/split/expenses/hooks/use-expense-draft";
-import { useRefunds } from "@/features/split/expenses/hooks/use-expenses";
-import { TripDateField } from "@/features/split/groups/components/trip-date-field";
-import { RepeatField } from "@/features/split/recurring/components/repeat-field";
-import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
-import { AmountField } from "./amount-field";
-import { CategoryPicker } from "./category-picker";
-import { CurrencyPicker } from "./currency-picker";
-import { ExpenseConflict } from "./expense-conflict";
-import { ExpenseHeading } from "./expense-heading";
-import { ExpenseReview } from "./expense-review";
-import { ExpenseRow } from "./expense-row";
-import { ParticipantPicker } from "./participant-picker";
-import { PayerPicker } from "./payer-picker";
-import { SplitPicker } from "./split-picker";
 
 const entryTypes = [
   { value: "purchase", label: messages.purchase },

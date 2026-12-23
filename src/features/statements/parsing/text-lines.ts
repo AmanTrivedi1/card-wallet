@@ -1,7 +1,6 @@
 import type { PdfPage, PdfTextItem } from "@/features/statements/pdf/pdf.types";
 import { TEXT_LINE_TOLERANCE } from "@/features/statements/statements.constants";
 
-/** Text items that share a baseline, ordered left to right. */
 export type TextLine = {
   page: number;
   index: number;
@@ -16,7 +15,6 @@ const joinItems = (items: PdfTextItem[]) =>
     .filter(Boolean)
     .join(" ");
 
-/** Rebuilds reading order: top to bottom by baseline, then left to right. */
 export function toTextLines(pages: PdfPage[]): TextLine[] {
   const lines: TextLine[] = [];
 
@@ -55,7 +53,6 @@ export function toTextLines(pages: PdfPage[]): TextLine[] {
   return lines;
 }
 
-/** Lower case with single spaces, for comparing against label wording. */
 export function normalizeText(text: string): string {
   return text.toLowerCase().replace(/\s+/g, " ").trim();
 }

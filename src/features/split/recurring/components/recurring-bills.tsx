@@ -1,13 +1,13 @@
+import { cn } from "@/utils/cn";
 import { router } from "expo-router";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
-import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
+import { RecurringBillRow } from "./recurring-bill-row";
+import { FieldLabel } from "@/components/ui/field-label";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import { useRecurringBills } from "@/features/split/recurring/hooks/use-recurring-bills";
 import { RECURRING_MESSAGES as messages } from "@/features/split/recurring/recurring.messages";
-import { cn } from "@/utils/cn";
-import { RecurringBillRow } from "./recurring-bill-row";
 
 export type RecurringBillsProps = { className?: string };
 

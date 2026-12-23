@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from "expo-router";
-import { CardStatusScreen } from "@/features/cards/components/card-status-screen";
-import { EditCardForm } from "@/features/cards/components/edit-card-form";
 import { useCard } from "@/features/cards/hooks/use-cards";
+import { EditCardForm } from "@/features/cards/components/edit-card-form";
+import { CardStatusScreen } from "@/features/cards/components/card-status-screen";
 
 export default function EditCardScreen() {
   const { cardId } = useLocalSearchParams<{ cardId: string }>();

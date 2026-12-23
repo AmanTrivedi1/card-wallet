@@ -1,15 +1,15 @@
 import { View } from "react-native";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
 import { FormField } from "@/components/ui/form-field";
 import { FormScreen } from "@/components/ui/form-screen";
-import { Input } from "@/components/ui/input";
-import { Notice } from "@/components/ui/notice";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { ScreenHeading } from "@/components/ui/screen-heading";
 import { useSignOut } from "@/features/auth/hooks/use-sign-out";
+import { MIN_PASSPHRASE_LENGTH } from "@/features/vault/vault.constants";
 import { RecoveryKeyCard } from "@/features/vault/components/recovery-key-card";
 import { useVaultSetupForm } from "@/features/vault/hooks/use-vault-setup-form";
-import { MIN_PASSPHRASE_LENGTH } from "@/features/vault/vault.constants";
 
 export default function VaultSetupScreen() {
   const { signOut, isSigningOut, signOutError } = useSignOut();

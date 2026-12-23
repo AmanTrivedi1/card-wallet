@@ -1,3 +1,8 @@
+import { cn } from "@/utils/cn";
+import { Button, type ButtonProps } from "./button";
+import { getFormScrollTarget } from "@/utils/form-scroll";
+import { ScreenCaptureGuard } from "./screen-capture-guard";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useRef, type ComponentRef, type PropsWithChildren, type ReactNode } from "react";
 import {
   KeyboardAvoidingView,
@@ -9,11 +14,6 @@ import {
   type NativeSyntheticEvent,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { cn } from "@/utils/cn";
-import { getFormScrollTarget } from "@/utils/form-scroll";
-import { Button, type ButtonProps } from "./button";
-import { ScreenCaptureGuard } from "./screen-capture-guard";
 
 type FormAction = Pick<ButtonProps, "title" | "loading" | "disabled" | "variant"> & {
   onPress: () => void;

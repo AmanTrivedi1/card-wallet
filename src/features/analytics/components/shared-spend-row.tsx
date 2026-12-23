@@ -1,10 +1,10 @@
 import { router } from "expo-router";
+import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text, View } from "react-native";
+import { formatPaise } from "@/features/statements/utils/money";
 import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
 import type { SharedSpend } from "@/features/analytics/utils/shared-spending";
 import { CATEGORY_ICONS } from "@/features/statements/components/transaction-icons";
-import { formatPaise } from "@/features/statements/utils/money";
-import { useTheme } from "@/theme/use-theme";
 
 export type SharedSpendRowProps = { item: SharedSpend };
 

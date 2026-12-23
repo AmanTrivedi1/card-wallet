@@ -1,9 +1,14 @@
-import { Controller } from "react-hook-form";
 import { Text, View } from "react-native";
 import { Chip } from "@/components/ui/chip";
-import { FieldLabel } from "@/components/ui/field-label";
-import { FormField } from "@/components/ui/form-field";
+import { Controller } from "react-hook-form";
+import { CardPreview } from "./card-preview";
 import { Input } from "@/components/ui/input";
+import { CardColorPicker } from "./card-color-picker";
+import { FormField } from "@/components/ui/form-field";
+import { FieldLabel } from "@/components/ui/field-label";
+import { formatExpiryInput } from "@/features/cards/utils/card-expiry";
+import type { CardFormState } from "@/features/cards/hooks/use-card-form";
+import { formatCardNumber, keepDigits } from "@/features/cards/utils/card-number";
 import {
   BILL_DAY_PRESETS,
   CARD_TYPES,
@@ -14,11 +19,6 @@ import {
   CARD_SCREEN_MESSAGES,
   CARD_TYPE_LABELS,
 } from "@/features/cards/cards.messages";
-import type { CardFormState } from "@/features/cards/hooks/use-card-form";
-import { formatExpiryInput } from "@/features/cards/utils/card-expiry";
-import { formatCardNumber, keepDigits } from "@/features/cards/utils/card-number";
-import { CardColorPicker } from "./card-color-picker";
-import { CardPreview } from "./card-preview";
 
 export type CardFormProps = {
   form: CardFormState;

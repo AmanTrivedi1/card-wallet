@@ -1,12 +1,12 @@
+import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
+import { SpendTrendBars } from "./spend-trend-bars";
 import { FieldLabel } from "@/components/ui/field-label";
-import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
-import type { MonthKey } from "@/features/analytics/analytics.types";
-import type { MonthSummary } from "@/features/analytics/utils/month-summary";
 import { formatMonth } from "@/features/analytics/utils/months";
 import { formatPaise } from "@/features/statements/utils/money";
-import { cn } from "@/utils/cn";
-import { SpendTrendBars } from "./spend-trend-bars";
+import type { MonthKey } from "@/features/analytics/analytics.types";
+import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
+import type { MonthSummary } from "@/features/analytics/utils/month-summary";
 
 export type SpendingSummaryCardProps = {
   summary: MonthSummary;

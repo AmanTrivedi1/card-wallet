@@ -1,8 +1,8 @@
+import { formatMonth } from "@/features/split/shared/expense-month";
 import type { Breakdown } from "@/features/split/balances/utils/balances";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { SEARCH_MESSAGES as messages } from "@/features/split/search/search.messages";
 import { DIRECT, type SearchFilters } from "@/features/split/search/search.schemas";
-import { formatMonth } from "@/features/split/shared/expense-month";
+import { SEARCH_MESSAGES as messages } from "@/features/split/search/search.messages";
 
 export const NO_FILTERS: SearchFilters = {
   month: null,

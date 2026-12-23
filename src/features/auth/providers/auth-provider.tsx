@@ -1,16 +1,11 @@
+import { supabase } from "@/lib/supabase";
 import type { Session } from "@supabase/supabase-js";
+import { cancelScheduledNotifications } from "@/lib/notifications";
 import { useEffect, useState, type PropsWithChildren } from "react";
+import * as authService from "@/features/auth/services/auth.service";
 import { AuthContext, type AuthContextValue } from "@/features/auth/hooks/use-auth";
 import { useSupabaseAutoRefresh } from "@/features/auth/hooks/use-supabase-auto-refresh";
-import * as authService from "@/features/auth/services/auth.service";
-import { cancelScheduledNotifications } from "@/lib/notifications";
-import { supabase } from "@/lib/supabase";
 
-/**
- * The single source of truth for the signed-in user. All state comes from
- * Supabase's auth events, so every action below (sign in, sign out, ...)
- * updates the app automatically through the listener.
- */
 export function AuthProvider({ children }: PropsWithChildren) {
   const [session, setSession] = useState<Session | null>(null);
   const [isLoading, setIsLoading] = useState(true);

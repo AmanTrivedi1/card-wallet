@@ -1,16 +1,16 @@
-import { KeyRound } from "lucide-react-native";
+import { cn } from "@/utils/cn";
 import { useState } from "react";
+import { useTheme } from "@/theme/use-theme";
+import { KeyRound } from "lucide-react-native";
+import { Notice } from "@/components/ui/notice";
 import { Pressable, Text, View } from "react-native";
 import { AccentText } from "@/components/ui/accent-text";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
-import { Notice } from "@/components/ui/notice";
+import { STATEMENT_PASSWORD_SETTING_MESSAGES } from "@/features/statements/statements.messages";
 import {
   useForgetStatementPassword,
   useSavedStatementPassword,
 } from "@/features/statements/hooks/use-saved-statement-password";
-import { STATEMENT_PASSWORD_SETTING_MESSAGES } from "@/features/statements/statements.messages";
-import { useTheme } from "@/theme/use-theme";
-import { cn } from "@/utils/cn";
 
 export type StatementPasswordSettingProps = {
   cardId: string;
@@ -20,23 +20,16 @@ export type StatementPasswordSettingProps = {
 export function StatementPasswordSetting({ cardId, className }: StatementPasswordSettingProps) {
   const { colors } = useTheme();
   const { data: savedPassword } = useSavedStatementPassword(cardId);
-  const { forget, isPending } = useForgetStatementPassword(cardId);
+  const { forget, isPending, hasFailed } = useForgetStatementPassword(cardId);
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
-  const [hasFailed, setHasFailed] = useState(false);
 
   if (!savedPassword) {
     return null;
   }
 
   const confirmForget = async () => {
-    setHasFailed(false);
-    try {
-      await forget();
-    } catch {
-      setHasFailed(true);
-    } finally {
-      setIsConfirmOpen(false);
-    }
+    await forget();
+    setIsConfirmOpen(false);
   };
 
   return (

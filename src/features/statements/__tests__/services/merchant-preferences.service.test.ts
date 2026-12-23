@@ -1,9 +1,9 @@
+import { generateVaultKey, VaultDecryptError } from "@/features/vault/security/vault-crypto";
 import {
   decryptMerchantPreferences,
   toMerchantPreferencesRow,
   writeMerchantPreferences,
 } from "@/features/statements/services/merchant-preferences.service";
-import { generateVaultKey, VaultDecryptError } from "@/features/vault/security/vault-crypto";
 
 type MockResult = { data: unknown; error: unknown };
 let mockResult: MockResult = { data: null, error: null };

@@ -1,11 +1,11 @@
-import { ActivityIndicator, ScrollView, Text, View } from "react-native";
-import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
+import { ActivityIndicator, ScrollView, Text, View } from "react-native";
 import { GroupCover } from "@/features/split/groups/components/group-cover";
 import { useInviteReview } from "@/features/split/invitations/hooks/use-invitations";
-import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 import type { InviteTarget } from "@/features/split/invitations/invitations.schemas";
+import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 
 export type InvitationReviewProps = { target: InviteTarget };
 export function InvitationReview({ target }: InvitationReviewProps) {

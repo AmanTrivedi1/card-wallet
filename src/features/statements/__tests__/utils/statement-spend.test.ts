@@ -1,5 +1,5 @@
-import type { StatementTransaction } from "@/features/statements/statements.types";
 import { summarizeSpend } from "@/features/statements/utils/statement-spend";
+import type { StatementTransaction } from "@/features/statements/statements.types";
 
 const row = (
   kind: StatementTransaction["kind"],

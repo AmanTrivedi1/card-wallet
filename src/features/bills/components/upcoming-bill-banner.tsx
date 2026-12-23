@@ -1,8 +1,8 @@
+import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
+import { formatShortMonth } from "@/utils/date";
 import { type UpcomingBill } from "@/features/bills/bill-schedule";
 import { CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
-import { cn } from "@/utils/cn";
-import { formatShortMonth } from "@/utils/date";
 
 type UpcomingBillBannerProps = {
   bill: UpcomingBill;

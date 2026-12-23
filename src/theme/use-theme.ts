@@ -1,5 +1,5 @@
-import { createContext, useContext } from "react";
 import type { ThemeColors } from "./colors";
+import { createContext, useContext } from "react";
 import type { ThemePreference } from "./theme.types";
 
 type ThemeContextValue = {

@@ -1,6 +1,6 @@
 import { skipToken, useQuery } from "@tanstack/react-query";
-import { fetchRecurringBills } from "@/features/split/recurring/services/recurring.service";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
+import { fetchRecurringBills } from "@/features/split/recurring/services/recurring.service";
 
 export function useRecurringBills() {
   const userId = useSplitUser()?.id;

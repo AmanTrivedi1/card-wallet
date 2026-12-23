@@ -1,6 +1,6 @@
 import { useBalances } from "@/features/split/balances/hooks/use-balances";
-import { groupNames, peopleNames } from "@/features/split/search/utils/search-options";
 import { useSpending } from "@/features/split/spending/hooks/use-spending";
+import { groupNames, peopleNames } from "@/features/split/search/utils/search-options";
 
 export function useSearchOptions(userId: string) {
   const spending = useSpending();

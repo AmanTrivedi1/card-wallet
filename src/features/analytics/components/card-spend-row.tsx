@@ -1,11 +1,11 @@
-import { ChevronRight, CreditCard } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
-import type { PaymentCard } from "@/features/cards/cards.types";
-import { NetworkMark } from "@/features/cards/components/network-mark";
-import { getCardTitle } from "@/features/cards/utils/card-format";
-import { formatPaise } from "@/features/statements/utils/money";
-import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
+import { useTheme } from "@/theme/use-theme";
+import { Pressable, Text, View } from "react-native";
+import { ChevronRight, CreditCard } from "lucide-react-native";
+import type { PaymentCard } from "@/features/cards/cards.types";
+import { formatPaise } from "@/features/statements/utils/money";
+import { getCardTitle } from "@/features/cards/utils/card-format";
+import { NetworkMark } from "@/features/cards/components/network-mark";
 
 export type CardSpendRowProps = {
   card: PaymentCard;

@@ -1,11 +1,11 @@
 import { router } from "expo-router";
-import { Pressable, Text, View } from "react-native";
-import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
-import type { CardPurchase } from "@/features/split/purchases/purchases.types";
-import { formatMoney } from "@/features/split/shared/money";
-import { CATEGORY_ICONS } from "@/features/statements/components/transaction-icons";
-import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
 import { useTheme } from "@/theme/use-theme";
+import { Pressable, Text, View } from "react-native";
+import { formatMoney } from "@/features/split/shared/money";
+import type { CardPurchase } from "@/features/split/purchases/purchases.types";
+import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
+import { CATEGORY_ICONS } from "@/features/statements/components/transaction-icons";
+import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
 
 export type PurchaseRowProps = { purchase: CardPurchase };
 

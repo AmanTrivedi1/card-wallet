@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { currencySchema, type Currency } from "@/features/split/shared/currencies";
 import { parseAmount } from "@/features/split/shared/money";
 import { SETTLEMENT_MESSAGES as messages } from "./settlements.messages";
+import { currencySchema, type Currency } from "@/features/split/shared/currencies";
 
 export const scopeSchema = z.object({
   groupId: z.uuid().optional(),

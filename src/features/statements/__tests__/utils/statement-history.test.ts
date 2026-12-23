@@ -1,8 +1,8 @@
+import type { StatementTransaction } from "@/features/statements/statements.types";
 import type {
   SavedStatement,
   StatementPayload,
 } from "@/features/statements/services/statements.service";
-import type { StatementTransaction } from "@/features/statements/statements.types";
 import {
   readStatementPayload,
   toStatementHistoryItem,

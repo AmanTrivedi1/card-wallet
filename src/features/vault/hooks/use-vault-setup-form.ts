@@ -1,16 +1,12 @@
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
+import { useVault } from "./use-vault";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { generateRecoveryKey } from "@/features/vault/security/vault-crypto";
 import { vaultSetupSchema, type VaultSetupFormValues } from "@/features/vault/vault.schemas";
-import { useVault } from "./use-vault";
 
 type SetupStep = "passphrase" | "recovery-key";
 
-/**
- * Two-step vault setup: choose a passphrase, then save the recovery key.
- * Nothing is stored until the user confirms they saved the recovery key.
- */
 export function useVaultSetupForm() {
   const { createVault } = useVault();
   const [step, setStep] = useState<SetupStep>("passphrase");
@@ -23,7 +19,8 @@ export function useVaultSetupForm() {
   });
 
   const continueToRecoveryKey = form.handleSubmit(() => {
-    setRecoveryKey(generateRecoveryKey());
+    // Keep the first key after going Back: a lost answer may have saved a vault with it.
+    setRecoveryKey((current) => current || generateRecoveryKey());
     setSubmitError(undefined);
     setStep("recovery-key");
   });

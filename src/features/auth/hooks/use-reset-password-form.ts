@@ -1,9 +1,9 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { router } from "expo-router";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { resetPasswordSchema, type ResetPasswordFormValues } from "@/features/auth/auth.schemas";
+import { router } from "expo-router";
 import { useAuth } from "./use-auth";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { resetPasswordSchema, type ResetPasswordFormValues } from "@/features/auth/auth.schemas";
 
 export function useResetPasswordForm() {
   const { updatePassword } = useAuth();

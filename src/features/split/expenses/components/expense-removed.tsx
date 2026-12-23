@@ -1,13 +1,13 @@
-import { router, usePreventRemove } from "expo-router";
-import { Button } from "@/components/ui/button";
-import { FormScreen } from "@/components/ui/form-screen";
-import { Notice } from "@/components/ui/notice";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import { useSetExpenseDeleted } from "@/features/split/expenses/hooks/use-expenses";
-import { ExpenseHeading } from "./expense-heading";
-import type { SavedExpenseView } from "./saved-expense";
-import { SavedExpenseSummary } from "./saved-expense-summary";
 import { TrashBadge } from "./trash-badge";
+import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { ExpenseHeading } from "./expense-heading";
+import { router, usePreventRemove } from "expo-router";
+import type { SavedExpenseView } from "./saved-expense";
+import { FormScreen } from "@/components/ui/form-screen";
+import { SavedExpenseSummary } from "./saved-expense-summary";
+import { useSetExpenseDeleted } from "@/features/split/expenses/hooks/use-expenses";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type ExpenseRemovedProps = Pick<SavedExpenseView, "entry" | "userId">;
 

@@ -1,10 +1,10 @@
+import { supabase } from "@/lib/supabase";
 import { commentFormSchema } from "@/features/split/expenses/expenses.schemas";
 import {
   addComment,
   deleteComment,
   fetchComments,
 } from "@/features/split/expenses/services/comments.service";
-import { supabase } from "@/lib/supabase";
 
 jest.mock("@/lib/supabase", () => ({ supabase: { rpc: jest.fn(), from: jest.fn() } }));
 const signal = new AbortController().signal;

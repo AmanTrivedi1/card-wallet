@@ -1,7 +1,7 @@
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import type { Method, Share, SplitRule } from "@/features/split/expenses/expenses.types";
 import type { Currency } from "@/features/split/shared/currencies";
 import { MAX_AMOUNT, parseAmount, parseDecimal } from "@/features/split/shared/money";
+import type { Method, Share, SplitRule } from "@/features/split/expenses/expenses.types";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export const EQUAL_SPLIT: SplitRule = { method: "equal", values: {} };
 export const PERCENT_DIGITS = 2;

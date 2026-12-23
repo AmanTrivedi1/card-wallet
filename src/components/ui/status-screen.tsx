@@ -1,7 +1,7 @@
-import { Link, type Href } from "expo-router";
 import type { ReactNode } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { Link, type Href } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
 
 type StatusAction = {
   label: string;

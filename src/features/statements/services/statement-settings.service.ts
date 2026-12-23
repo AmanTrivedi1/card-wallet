@@ -1,11 +1,11 @@
 import { z } from "zod";
+import { supabase } from "@/lib/supabase";
+import type { EncryptedData } from "@/features/vault/vault.types";
+import { decryptText, encryptText } from "@/features/vault/security/vault-crypto";
 import {
   MAX_STATEMENT_PASSWORD_LENGTH,
   STATEMENT_SETTINGS_PAYLOAD_VERSION,
 } from "@/features/statements/statements.constants";
-import { decryptText, encryptText } from "@/features/vault/security/vault-crypto";
-import type { EncryptedData } from "@/features/vault/vault.types";
-import { supabase } from "@/lib/supabase";
 
 type SettingsRecord = {
   card_id: string;

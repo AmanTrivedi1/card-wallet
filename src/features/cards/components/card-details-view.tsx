@@ -1,25 +1,25 @@
-import { Eye, EyeOff, FileUp, Pencil, Trash2 } from "lucide-react-native";
 import type { ReactNode } from "react";
+import { CardFace } from "./card-face";
 import { Text, View } from "react-native";
-import { AccentText } from "@/components/ui/accent-text";
-import { BackButton } from "@/components/ui/back-button";
+import { formatOrdinal } from "@/utils/date";
 import { Button } from "@/components/ui/button";
-import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
+import { CardDetailRow } from "./card-detail-row";
+import { AccentText } from "@/components/ui/accent-text";
+import { BackButton } from "@/components/ui/back-button";
+import { ConfirmSheet } from "@/components/ui/confirm-sheet";
+import type { PaymentCard } from "@/features/cards/cards.types";
+import { getCardSubtitle } from "@/features/cards/utils/card-format";
+import { Eye, EyeOff, FileUp, Pencil, Trash2 } from "lucide-react-native";
+import type { CardDetailsState } from "@/features/cards/hooks/use-card-details";
+import { useCardFaceDetails } from "@/features/cards/hooks/use-card-face-details";
+import { formatCardNumber, maskCardNumberLong } from "@/features/cards/utils/card-number";
 import {
   CARD_COPY_MESSAGES,
   CARD_DETAILS_MESSAGES,
   CARD_TYPE_LABELS,
 } from "@/features/cards/cards.messages";
-import type { PaymentCard } from "@/features/cards/cards.types";
-import type { CardDetailsState } from "@/features/cards/hooks/use-card-details";
-import { useCardFaceDetails } from "@/features/cards/hooks/use-card-face-details";
-import { getCardSubtitle } from "@/features/cards/utils/card-format";
-import { formatCardNumber, maskCardNumberLong } from "@/features/cards/utils/card-number";
-import { formatOrdinal } from "@/utils/date";
-import { CardDetailRow } from "./card-detail-row";
-import { CardFace } from "./card-face";
 
 export type CardDetailsViewProps = {
   card: PaymentCard;

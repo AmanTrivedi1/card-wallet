@@ -1,7 +1,7 @@
+import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
 import { MIN_PASSWORD_LENGTH } from "@/features/auth/auth.constants";
 import { getPasswordStrength, type PasswordStrength } from "@/features/auth/utils/auth.utils";
-import { cn } from "@/utils/cn";
 
 const BAR_COUNT = 4;
 

@@ -1,20 +1,16 @@
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
+import { useVault } from "./use-vault";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   newPassphraseSchema,
   recoveryKeySchema,
   type NewPassphraseFormValues,
   type RecoveryKeyFormValues,
 } from "@/features/vault/vault.schemas";
-import { useVault } from "./use-vault";
 
 type RecoveryStep = "recovery-key" | "new-passphrase";
 
-/**
- * "Forgot passphrase?": check the recovery key on the phone, then choose a new
- * passphrase. Nothing is saved until the new passphrase is submitted.
- */
 export function useVaultRecoveryForm() {
   const { checkRecoveryKey, resetPassphrase } = useVault();
   const [step, setStep] = useState<RecoveryStep>("recovery-key");

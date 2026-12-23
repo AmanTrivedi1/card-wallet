@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { CARD_NETWORKS, CARD_TYPES } from "@/features/cards/cards.constants";
-import type { BinInfo } from "@/features/cards/cards.types";
 import { supabase } from "@/lib/supabase";
+import type { BinInfo } from "@/features/cards/cards.types";
+import { CARD_NETWORKS, CARD_TYPES } from "@/features/cards/cards.constants";
 
 const binInfoResponseSchema = z
   .object({

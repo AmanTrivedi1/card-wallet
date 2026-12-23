@@ -1,5 +1,5 @@
-import { Text } from "react-native";
 import { cn } from "@/utils/cn";
+import { Text } from "react-native";
 
 export type NoticeProps = {
   message: string;

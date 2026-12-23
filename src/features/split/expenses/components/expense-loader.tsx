@@ -1,13 +1,11 @@
+import { ExpenseForm } from "./expense-form";
+import { DefaultSplit } from "./default-split";
 import { Button } from "@/components/ui/button";
 import { StatusScreen } from "@/components/ui/status-screen";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import type { Expense } from "@/features/split/expenses/expenses.schemas";
-import { useLedgerSettings } from "@/features/split/expenses/hooks/use-expenses";
-import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
+import { useExpenseLedger } from "@/features/split/expenses/hooks/use-expenses";
 import type { PurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
-import { isOutdated } from "@/lib/query-client";
-import { DefaultSplit } from "./default-split";
-import { ExpenseForm } from "./expense-form";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type ExpenseLoaderProps = {
   ledgerId: string;
@@ -26,61 +24,35 @@ export function ExpenseLoader({
   original,
   purchase,
 }: ExpenseLoaderProps) {
-  const settings = useLedgerSettings(ledgerId);
-  const query = useMembers(ledgerId);
-  if (isOutdated(settings) || isOutdated(query))
-    return <StatusScreen loading message={messages.loading} />;
-  if (!query.data || settings.data === undefined)
+  const ledger = useExpenseLedger({ ledgerId, userId, groupName, defaults });
+  if (ledger.status === "loading") return <StatusScreen loading message={messages.loading} />;
+  if (ledger.status === "failed")
     return (
       <StatusScreen message={messages.failed} action={{ label: messages.back, href: "/split" }}>
-        <Button
-          title={messages.retry}
-          onPress={() => {
-            void query.refetch();
-            void settings.refetch();
-          }}
-          loading={query.isFetching || settings.isFetching}
-        />
+        <Button title={messages.retry} onPress={ledger.retry} loading={ledger.isRetrying} />
       </StatusScreen>
     );
-  const members = query.data.map((member) => ({
-    id: member.user_id,
-    name: member.user_id === userId ? messages.you : member.display_alias,
-  }));
-  const isDirect = settings.data?.kind === "direct" && members.length === 2;
-  const friend = isDirect ? members.find((member) => member.id !== userId) : undefined;
-  const name = groupName ?? friend?.name;
-  if (
-    !settings.data ||
-    (defaults && settings.data.kind !== "group") ||
-    !name ||
-    !members.some((member) => member.id === userId)
-  )
+  if (ledger.status === "unavailable")
     return (
       <StatusScreen
         message={messages.unavailable}
         action={{ label: messages.back, href: "/split" }}
       />
     );
-  if (defaults)
-    return <DefaultSplit ledgerId={ledgerId} members={members} settings={settings.data} />;
-  async function refreshMembers() {
-    const [current, result] = await Promise.all([settings.refetch(), query.refetch()]);
-    if (result.isError || !result.data || current.isError || !current.data) return null;
-    return { ids: result.data.map((member) => member.user_id), revision: current.data.revision };
-  }
+  const { settings, members } = ledger;
+  if (defaults) return <DefaultSplit ledgerId={ledgerId} members={members} settings={settings} />;
   return (
     <ExpenseForm
-      direct={isDirect}
-      defaultRule={settings.data.default_split}
-      lastCurrency={settings.data.split_expenses[0]?.currency ?? "INR"}
+      direct={ledger.isDirect}
+      defaultRule={settings.default_split}
+      lastCurrency={ledger.lastCurrency}
       original={original}
       purchase={purchase}
       ledgerId={ledgerId}
-      ledgerName={name}
+      ledgerName={ledger.name}
       userId={userId}
       members={members}
-      refreshMembers={refreshMembers}
+      refreshMembers={ledger.refreshMembers}
     />
   );
 }

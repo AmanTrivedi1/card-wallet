@@ -1,9 +1,14 @@
-import { router } from "expo-router";
-import { useState } from "react";
 import { z } from "zod";
-import type { MonthKey } from "@/features/analytics/analytics.types";
-import { sharesOf } from "@/features/analytics/utils/aggregate";
+import { useState } from "react";
+import { router } from "expo-router";
 import { shiftMonth } from "@/features/analytics/utils/months";
+import { sharesOf } from "@/features/analytics/utils/aggregate";
+import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import type { Currency } from "@/features/split/shared/currencies";
+import type { MonthKey } from "@/features/analytics/analytics.types";
+import { useBalances } from "@/features/split/balances/hooks/use-balances";
+import { useSpending } from "@/features/split/spending/hooks/use-spending";
+import { monthSchema, type SpendingRow } from "@/features/split/spending/spending.schemas";
 import {
   balanceIn,
   currenciesIn,
@@ -13,11 +18,6 @@ import {
   shareTrend,
   sumSpending,
 } from "@/features/analytics/utils/split-spending";
-import { useBalances } from "@/features/split/balances/hooks/use-balances";
-import type { Currency } from "@/features/split/shared/currencies";
-import { useSpending } from "@/features/split/spending/hooks/use-spending";
-import { monthSchema, type SpendingRow } from "@/features/split/spending/spending.schemas";
-import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 
 const viewSchema = z.enum(["trends", "categories", "totals"]).catch("trends");
 export type SplitSpendingTab = z.infer<typeof viewSchema>;
@@ -48,6 +48,10 @@ export function useSplitSpending(params: unknown) {
   const everyMonth = filterSpending(all, { groupId, month: null, currency });
   const rows = month ? everyMonth.filter((row) => row.month === month) : everyMonth;
   const categories = shareByCategory(rows);
+  const totals = sumSpending(rows);
+  const previousMonth = month
+    ? everyMonth.filter((row) => row.month === shiftMonth(month, -1))
+    : [];
 
   const openSearch = (category?: SpendingRow["category"]) =>
     router.navigate({
@@ -80,10 +84,8 @@ export function useSplitSpending(params: unknown) {
     currencies,
     currency,
     selectCurrency,
-    totals: sumSpending(rows),
-    previousShare: month
-      ? sumSpending(everyMonth.filter((row) => row.month === shiftMonth(month, -1))).share
-      : null,
+    totals,
+    changeFromLastMonth: totals.share - sumSpending(previousMonth).share,
     trend: shareTrend(everyMonth, month),
     categories,
     categoryShares: sharesOf(categories),

@@ -1,4 +1,8 @@
 import { z } from "zod";
+import { supabase } from "@/lib/supabase";
+import { request } from "@/features/split/shared/request";
+import type { Currency } from "@/features/split/shared/currencies";
+import { toRejection, type Rejection } from "@/features/split/shared/rejection";
 import {
   expense,
   historyEvent,
@@ -11,10 +15,6 @@ import type {
   RefundDraft,
   Share,
 } from "@/features/split/expenses/expenses.types";
-import type { Currency } from "@/features/split/shared/currencies";
-import { toRejection, type Rejection } from "@/features/split/shared/rejection";
-import { request } from "@/features/split/shared/request";
-import { supabase } from "@/lib/supabase";
 
 export type DefaultDraft = {
   type: "default";

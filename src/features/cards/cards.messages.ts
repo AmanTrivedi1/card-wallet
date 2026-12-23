@@ -1,5 +1,5 @@
-import { MAX_ISSUER_NAME_LENGTH, MAX_NAME_ON_CARD_LENGTH } from "./cards.constants";
 import type { CardColor, CardType } from "./cards.types";
+import { MAX_ISSUER_NAME_LENGTH, MAX_NAME_ON_CARD_LENGTH } from "./cards.constants";
 
 export const CARD_TYPE_LABELS: Record<CardType, string> = { credit: "Credit", debit: "Debit" };
 

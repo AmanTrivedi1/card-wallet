@@ -1,7 +1,7 @@
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import type { HistoryEvent } from "@/features/split/expenses/expenses.schemas";
-import { formatMoney } from "@/features/split/shared/money";
 import { formatDayMonth } from "@/utils/date";
+import { formatMoney } from "@/features/split/shared/money";
+import type { HistoryEvent } from "@/features/split/expenses/expenses.schemas";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export function describeChanges(changes: HistoryEvent["changes"]) {
   if (!changes) return [];

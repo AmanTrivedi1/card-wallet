@@ -1,9 +1,9 @@
-import { Moon, Sun } from "lucide-react-native";
-import { Pressable, Text } from "react-native";
-import { PROFILE_MESSAGES as messages } from "@/features/profile/profile.messages";
-import type { ThemeMode } from "@/theme/theme.types";
-import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
+import { useTheme } from "@/theme/use-theme";
+import { Pressable, Text } from "react-native";
+import { Moon, Sun } from "lucide-react-native";
+import type { ThemeMode } from "@/theme/theme.types";
+import { PROFILE_MESSAGES as messages } from "@/features/profile/profile.messages";
 
 type DisplayModeOptionProps = {
   mode: ThemeMode;

@@ -1,12 +1,12 @@
-import { ChevronDown } from "lucide-react-native";
+import { useTheme } from "@/theme/use-theme";
+import { Input } from "@/components/ui/input";
 import type { Control } from "react-hook-form";
+import { ChevronDown } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { FormField } from "@/components/ui/form-field";
-import { Input } from "@/components/ui/input";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import type { ExpenseFormValues } from "@/features/split/expenses/expenses.schemas";
 import { CURRENCIES, type Currency } from "@/features/split/shared/currencies";
-import { useTheme } from "@/theme/use-theme";
+import type { ExpenseFormValues } from "@/features/split/expenses/expenses.schemas";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type AmountFieldProps = {
   control: Control<ExpenseFormValues>;

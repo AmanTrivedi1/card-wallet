@@ -1,6 +1,6 @@
-import type { Currency } from "@/features/split/shared/currencies";
-import type { EXPENSE_MESSAGES } from "./expenses.messages";
 import type { Frequency } from "./expenses.schemas";
+import type { EXPENSE_MESSAGES } from "./expenses.messages";
+import type { Currency } from "@/features/split/shared/currencies";
 
 export type Category = keyof typeof EXPENSE_MESSAGES.categories;
 export type Member = { id: string; name: string };

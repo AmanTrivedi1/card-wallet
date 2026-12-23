@@ -1,7 +1,11 @@
-import { skipToken, useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
+import { skipToken, useQuery } from "@tanstack/react-query";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
+import { useSplitAction } from "@/features/split/shared/use-split-action";
+import { currentInvite, showInvite } from "@/features/split/invitations/utils/invite-link";
 import type {
+  Connections,
   GroupMember,
   InviteAction,
   InviteResponse,
@@ -14,15 +18,21 @@ import {
   revokeInvite,
   setBlock,
 } from "@/features/split/invitations/services/invitations.service";
-import { currentInvite, showInvite } from "@/features/split/invitations/utils/invite-link";
-import { useSplitAction } from "@/features/split/shared/use-split-action";
-import { useSplitUser } from "@/features/split/shared/use-split-user";
+
+const withBlocked = ({ friends, ...connections }: Connections) => ({
+  ...connections,
+  friends: friends.map((friend) => ({
+    ...friend,
+    isBlocked: connections.blocked.some((person) => person.id === friend.id),
+  })),
+});
 
 export function useConnections() {
   const user = useSplitUser();
   return useQuery({
     queryKey: ["split", user?.id, "connections"],
     queryFn: user ? ({ signal }) => fetchConnections(user.id, signal) : skipToken,
+    select: withBlocked,
   });
 }
 
@@ -43,7 +53,6 @@ export function useMembers(groupId?: string) {
   return useMemberQuery(groupId, selectActive);
 }
 
-/** Includes people who left, to name them on earlier entries. */
 export function useAllMembers(groupId?: string) {
   return useMemberQuery(groupId, selectAll);
 }

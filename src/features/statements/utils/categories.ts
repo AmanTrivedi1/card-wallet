@@ -1,10 +1,10 @@
 import { MERCHANT_KEY_WORDS } from "@/features/statements/statements.constants";
+import { BANK_CATEGORY_RULES, MERCHANT_KEYWORD_RULES, type CategoryRule } from "./category-rules";
 import type {
   AppCategory,
   StatementTransaction,
   TransactionKind,
 } from "@/features/statements/statements.types";
-import { BANK_CATEGORY_RULES, MERCHANT_KEYWORD_RULES, type CategoryRule } from "./category-rules";
 
 export type MerchantPreferences = Readonly<Record<string, AppCategory>>;
 

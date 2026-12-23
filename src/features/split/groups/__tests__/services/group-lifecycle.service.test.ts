@@ -1,8 +1,8 @@
+import { supabase } from "@/lib/supabase";
 import {
   removeMember,
   setGroupDeleted,
 } from "@/features/split/groups/services/group-lifecycle.service";
-import { supabase } from "@/lib/supabase";
 
 jest.mock("@/lib/supabase", () => ({ supabase: { rpc: jest.fn() } }));
 const signal = new AbortController().signal;

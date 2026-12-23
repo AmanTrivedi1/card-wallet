@@ -1,13 +1,13 @@
-import { router, useLocalSearchParams } from "expo-router";
 import { Text, View } from "react-native";
+import { formatOrdinal } from "@/utils/date";
 import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
+import { router, useLocalSearchParams } from "expo-router";
+import { useCard } from "@/features/cards/hooks/use-cards";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
-import { CardStatusScreen } from "@/features/cards/components/card-status-screen";
 import { SuccessMark } from "@/features/cards/components/success-mark";
-import { useCard } from "@/features/cards/hooks/use-cards";
-import { formatOrdinal } from "@/utils/date";
+import { CardStatusScreen } from "@/features/cards/components/card-status-screen";
 
 export default function CardSavedScreen() {
   const { cardId } = useLocalSearchParams<{ cardId?: string }>();

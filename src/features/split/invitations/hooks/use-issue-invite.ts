@@ -1,17 +1,17 @@
-import { zodResolver } from "@hookform/resolvers/zod";
 import { randomUUID } from "expo-crypto";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Keyboard, Share } from "react-native";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
+import { useSplitAction } from "@/features/split/shared/use-split-action";
+import { INVITE_PREFIX } from "@/features/split/invitations/utils/invite-link";
+import { issueInvite } from "@/features/split/invitations/services/invitations.service";
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 import {
   inviteFormSchema,
   type InviteFormValues,
 } from "@/features/split/invitations/invitations.schemas";
-import { issueInvite } from "@/features/split/invitations/services/invitations.service";
-import { INVITE_PREFIX } from "@/features/split/invitations/utils/invite-link";
-import { useSplitAction } from "@/features/split/shared/use-split-action";
-import { useSplitUser } from "@/features/split/shared/use-split-user";
 
 export function useIssueInvite(groupId?: string) {
   const user = useSplitUser();

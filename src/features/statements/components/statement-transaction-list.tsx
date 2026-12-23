@@ -1,13 +1,13 @@
 import { useState, type ReactElement } from "react";
-import { FlatList, Pressable, Text, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
+import { FlatList, Pressable, Text, View } from "react-native";
+import { StatementTransactionRow } from "./statement-transaction-row";
+import { STATEMENT_REVIEW_MESSAGES } from "@/features/statements/statements.messages";
+import type { AppCategory, StatementTransaction } from "@/features/statements/statements.types";
 import {
   TRANSACTION_LIST_BATCH_SIZE,
   TRANSACTION_LIST_WINDOW_SIZE,
 } from "@/features/statements/statements.constants";
-import { STATEMENT_REVIEW_MESSAGES } from "@/features/statements/statements.messages";
-import type { AppCategory, StatementTransaction } from "@/features/statements/statements.types";
-import { StatementTransactionRow } from "./statement-transaction-row";
 
 export type StatementTransactionListProps = {
   transactions: StatementTransaction[];

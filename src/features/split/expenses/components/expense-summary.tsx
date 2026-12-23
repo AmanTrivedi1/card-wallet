@@ -1,10 +1,10 @@
 import { Text, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import type { EntryType } from "@/features/split/expenses/expenses.schemas";
-import { netEffect } from "@/features/split/expenses/utils/payments";
-import type { Currency } from "@/features/split/shared/currencies";
 import { formatMoney } from "@/features/split/shared/money";
+import type { Currency } from "@/features/split/shared/currencies";
+import { netEffect } from "@/features/split/expenses/utils/payments";
+import type { EntryType } from "@/features/split/expenses/expenses.schemas";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type ExpenseSummaryProps = {
   title: string;

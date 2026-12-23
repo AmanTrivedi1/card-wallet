@@ -1,9 +1,9 @@
-import { MAX_NAME_ON_CARD_LENGTH } from "@/features/cards/cards.constants";
-import type { ScannedCard } from "@/features/cards/cards.types";
-import { parseExpiry } from "@/features/cards/utils/card-expiry";
-import { isValidCardNumber, keepDigits } from "@/features/cards/utils/card-number";
 import type { CameraLine, ScanMode } from "./camera.types";
 import { orderCardNumberLines } from "./vertical-card-number";
+import type { ScannedCard } from "@/features/cards/cards.types";
+import { parseExpiry } from "@/features/cards/utils/card-expiry";
+import { MAX_NAME_ON_CARD_LENGTH } from "@/features/cards/cards.constants";
+import { isValidCardNumber, keepDigits } from "@/features/cards/utils/card-number";
 
 const NON_NAME_WORDS =
   /\b(?:BANK|CREDIT|DEBIT|VISA|RUPAY|MASTERCARD|AMERICAN|EXPRESS|PLATINUM|GOLD|SIGNATURE|WORLD|REWARDS|VALID|FROM|THRU|THROUGH|EXPIRY|MEMBER|SINCE|CARD|BUSINESS|CLASSIC|INTERNATIONAL|CUSTOMER|SERVICE|SECURITY|AUTHORIZED|USE|ONLY|CONTACTLESS)\b/;

@@ -1,5 +1,5 @@
-import * as ExpoCrypto from "expo-crypto";
 import { Platform } from "react-native";
+import * as ExpoCrypto from "expo-crypto";
 
 /*
  * Supabase's PKCE sign-in flow needs the Web Crypto API

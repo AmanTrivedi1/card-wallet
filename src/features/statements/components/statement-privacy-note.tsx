@@ -1,8 +1,8 @@
-import { Lock } from "lucide-react-native";
-import { Text, View } from "react-native";
-import { STATEMENT_IMPORT_MESSAGES } from "@/features/statements/statements.messages";
-import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
+import { Text, View } from "react-native";
+import { Lock } from "lucide-react-native";
+import { useTheme } from "@/theme/use-theme";
+import { STATEMENT_IMPORT_MESSAGES } from "@/features/statements/statements.messages";
 
 export type StatementPrivacyNoteProps = {
   className?: string;

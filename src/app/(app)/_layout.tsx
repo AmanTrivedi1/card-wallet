@@ -1,13 +1,13 @@
 import { Stack } from "expo-router";
 import { Button } from "@/components/ui/button";
+import { useVault } from "@/features/vault/hooks/use-vault";
 import { StatusScreen } from "@/components/ui/status-screen";
-import { useBillReminderSync } from "@/features/bills/hooks/use-bill-reminder-sync";
 import { useAppUpdate } from "@/features/releases/hooks/use-app-update";
+import { useSplitRealtime } from "@/features/split/shared/use-split-realtime";
+import { useBillReminderSync } from "@/features/bills/hooks/use-bill-reminder-sync";
 import { useVersionTracking } from "@/features/releases/hooks/use-version-tracking";
 import { InvitationHost } from "@/features/split/invitations/components/invitation-host";
 import { useSharedBillReminders } from "@/features/split/recurring/hooks/use-shared-bill-reminders";
-import { useSplitRealtime } from "@/features/split/shared/use-split-realtime";
-import { useVault } from "@/features/vault/hooks/use-vault";
 
 export default function AppLayout() {
   const { status, retry } = useVault();

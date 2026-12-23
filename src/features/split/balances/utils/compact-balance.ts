@@ -1,7 +1,7 @@
-import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
-import type { Currency } from "@/features/split/shared/currencies";
 import { formatMoney } from "@/features/split/shared/money";
+import type { Currency } from "@/features/split/shared/currencies";
 import { openRows, openTotals, summarize, type Breakdown } from "./balances";
+import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 
 type State = "open" | "even" | "settled" | "empty" | "unavailable";
 type Line = { currency: Currency; net: number; state: State };

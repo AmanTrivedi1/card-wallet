@@ -1,15 +1,15 @@
 import { useState } from "react";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
+import { useGroup, useGroups } from "./use-groups";
 import type { Group } from "@/features/split/groups/groups.schemas";
+import { useSplitAction } from "@/features/split/shared/use-split-action";
+import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import {
   removeMember,
   setGroupDeleted,
   type GroupRejection,
   type GroupResult,
 } from "@/features/split/groups/services/group-lifecycle.service";
-import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
-import { useSplitAction } from "@/features/split/shared/use-split-action";
-import { useGroup, useGroups } from "./use-groups";
 
 function useGroupAction(refetch: () => Promise<unknown>) {
   const { run, busy, failed } = useSplitAction(refetch);

@@ -1,14 +1,13 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { isOutdated } from "@/lib/query-client";
 import { StatusScreen } from "@/components/ui/status-screen";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { useGroup } from "@/features/split/groups/hooks/use-groups";
-import { isOutdated } from "@/lib/query-client";
+import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 
 export type GroupLoaderProps = {
   groupId: string;
-  /** Show a deleted group instead of treating it as unavailable. */
   allowDeleted?: boolean;
   children: (group: Group) => ReactNode;
 };

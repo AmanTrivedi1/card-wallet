@@ -1,5 +1,5 @@
-import { fetchRecurringBills } from "@/features/split/recurring/services/recurring.service";
 import { supabase } from "@/lib/supabase";
+import { fetchRecurringBills } from "@/features/split/recurring/services/recurring.service";
 
 jest.mock("@/lib/supabase", () => ({ supabase: { from: jest.fn() } }));
 const signal = new AbortController().signal;

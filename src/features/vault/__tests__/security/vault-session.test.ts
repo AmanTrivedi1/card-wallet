@@ -1,5 +1,5 @@
-import { createVaultSession } from "@/features/vault/security/vault-session";
 import { AUTO_LOCK_AFTER_MS } from "@/features/vault/vault.constants";
+import { createVaultSession } from "@/features/vault/security/vault-session";
 
 describe("vault session", () => {
   it("counts background time even when the unlock finishes after leaving the app", () => {

@@ -1,7 +1,7 @@
+import { supabase } from "@/lib/supabase";
 import type { ExpenseDraft } from "@/features/split/expenses/expenses.types";
 import { useSaveEntry } from "@/features/split/expenses/hooks/use-save-entry";
 import { saveExpense } from "@/features/split/expenses/services/expenses.service";
-import { supabase } from "@/lib/supabase";
 
 const mockInvalidate = jest.fn();
 const actor = "10000000-0000-4000-8000-000000000001";

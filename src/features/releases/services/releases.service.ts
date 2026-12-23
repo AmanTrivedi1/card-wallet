@@ -1,9 +1,9 @@
-import * as Crypto from "expo-crypto";
-import * as SecureStore from "expo-secure-store";
 import { z } from "zod";
-import { isTrustedApkUrl } from "@/features/releases/utils/download-url";
 import { env } from "@/lib/env";
+import * as Crypto from "expo-crypto";
 import { supabase } from "@/lib/supabase";
+import * as SecureStore from "expo-secure-store";
+import { isTrustedApkUrl } from "@/features/releases/utils/download-url";
 
 const releaseSchema = z.object({
   version: z.string(),

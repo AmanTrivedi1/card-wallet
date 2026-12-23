@@ -1,8 +1,8 @@
 import { Text, View } from "react-native";
 import { GROUP_ART } from "@/features/split/groups/groups.constants";
-import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import type { GroupType } from "@/features/split/groups/groups.schemas";
 import { CoverPicture } from "@/features/split/shared/cover-picture";
+import type { GroupType } from "@/features/split/groups/groups.schemas";
+import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 
 export type GroupCoverProps = { type: GroupType; name: string };
 

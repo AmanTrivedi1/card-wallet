@@ -1,18 +1,27 @@
-import { skipToken, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { isOutdated } from "@/lib/query-client";
+import type { Rejection } from "@/features/split/shared/rejection";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
+import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
+import { useSplitAction } from "@/features/split/shared/use-split-action";
+import { memberNames } from "@/features/split/balances/utils/format-balance";
+import { skipToken, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { BALANCE_MESSAGES } from "@/features/split/balances/balances.messages";
-import type { HistoryCursor, Ledger } from "@/features/split/balances/balances.schemas";
+import { simplifyDebts } from "@/features/split/balances/utils/simplify-debts";
+import type { HistoryCursor } from "@/features/split/balances/balances.schemas";
 import {
   fetchBalances,
   fetchFriendHistory,
   setSimplification,
 } from "@/features/split/balances/services/balances.service";
-import { isMemberSettled } from "@/features/split/balances/utils/balances";
-import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import type { Rejection } from "@/features/split/shared/rejection";
-import { useSplitAction } from "@/features/split/shared/use-split-action";
-import { useSplitUser } from "@/features/split/shared/use-split-user";
-import { isOutdated } from "@/lib/query-client";
+import {
+  isMemberSettled,
+  openRows,
+  openTotals,
+  suggestedDebts,
+  summarize,
+  type Breakdown,
+} from "@/features/split/balances/utils/balances";
 
 export function useBalances() {
   const userId = useSplitUser()?.id;
@@ -35,6 +44,52 @@ export function useSettledStatus(groupId: string, memberId?: string) {
   return { status: isSettled ? "settled" : "open", retry } as const;
 }
 
+export function useFriendRowsInGroup(friendId: string, groupId: string) {
+  const rows = useBalances().data?.friends.get(friendId) ?? [];
+  return openRows(rows.filter(({ ledger }) => ledger.id === groupId));
+}
+
+export function useBalanceSummary(friendId?: string) {
+  const { data, isPending, isError, isFetching, refetch } = useBalances();
+  const rows = friendId ? data?.friends.get(friendId) : undefined;
+  const totals = friendId ? summarize(rows ?? []) : (data?.totals ?? []);
+  const [main, ...others] = openTotals(totals);
+  return {
+    main,
+    others,
+    canSettle: totals.some((total) => total.hasExpenses),
+    isMissing: !!friendId && !!data && !rows,
+    hasData: !!data,
+    isPending,
+    isError,
+    isFetching,
+    retry: () => void refetch(),
+  };
+}
+
+export function useGroupBalances(groupId: string) {
+  const userId = useSplitUser()?.id;
+  const { data, isPending, isError, refetch } = useBalances();
+  const rows = data?.groups.get(groupId) ?? [];
+  const isAvailable = rows.every(({ ledger }) => ledger.available);
+
+  return {
+    rows,
+    sections: rows.map(({ ledger }) => ({
+      ledger,
+      names: memberNames(ledger, userId),
+      debts: suggestedDebts(ledger),
+    })),
+    hasExpenses: rows.some(({ ledger }) => ledger.expense_count > 0),
+    isAvailable,
+    canReview:
+      isAvailable && rows.some(({ ledger }) => ledger.debts.length > 0 || ledger.simplify_debts),
+    isPending,
+    isError,
+    retry: () => void refetch(),
+  };
+}
+
 const PAGE_SIZE = 30;
 export function useFriendHistory(friendId: string) {
   const userId = useSplitUser()?.id;
@@ -55,14 +110,26 @@ const SIMPLIFY_REJECTIONS: Record<Rejection, string> = {
   invalid: GROUP_MESSAGES.saveError,
 };
 
-export function useSimplifyDebts(ledger: Ledger) {
+export function useSimplifyDebts(rows: Breakdown[]) {
+  const userId = useSplitUser()?.id;
+  const [{ ledger }] = rows;
   const { refetch } = useBalances();
   const { run, busy, failed } = useSplitAction(refetch);
   const [rejection, setRejection] = useState<Rejection | null>(null);
 
+  const isEnabled = ledger.simplify_debts;
+  const previews = rows.map(({ ledger }) => ({
+    currency: ledger.currency,
+    names: memberNames(ledger, userId),
+    original: ledger.debts,
+    simpler: simplifyDebts(ledger.debts),
+  }));
+  const canChange =
+    isEnabled || previews.some(({ simpler, original }) => simpler.length < original.length);
+
   async function toggle() {
     const result = await run((userId, signal) =>
-      setSimplification(userId, signal, ledger, !ledger.simplify_debts),
+      setSimplification(userId, signal, ledger, !isEnabled),
     );
     if (!result) return false;
     if (!result.ok) setRejection(result.error);
@@ -70,9 +137,12 @@ export function useSimplifyDebts(ledger: Ledger) {
   }
 
   return {
+    previews,
+    isEnabled,
+    canChange,
+    isRefused: rejection !== null,
     toggle,
     busy,
-    isRefused: rejection !== null,
     error: failed ? GROUP_MESSAGES.saveError : rejection && SIMPLIFY_REJECTIONS[rejection],
   };
 }

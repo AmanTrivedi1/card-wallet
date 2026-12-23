@@ -1,12 +1,12 @@
-import { Repeat } from "lucide-react-native";
 import { Text } from "react-native";
-import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
-import { RECURRING_MESSAGES as messages } from "@/features/split/recurring/recurring.messages";
-import type { RecurringBill } from "@/features/split/recurring/recurring.schemas";
-import { formatBillDate } from "@/features/split/recurring/utils/bill-dates";
-import { CompactRow } from "@/features/split/shared/compact-row";
-import { formatMoney } from "@/features/split/shared/money";
+import { Repeat } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
+import { formatMoney } from "@/features/split/shared/money";
+import { CompactRow } from "@/features/split/shared/compact-row";
+import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
+import { formatBillDate } from "@/features/split/recurring/utils/bill-dates";
+import type { RecurringBill } from "@/features/split/recurring/recurring.schemas";
+import { RECURRING_MESSAGES as messages } from "@/features/split/recurring/recurring.messages";
 
 export type RecurringBillRowProps = {
   bill: RecurringBill;

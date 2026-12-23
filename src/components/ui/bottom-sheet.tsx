@@ -1,13 +1,12 @@
 import type { PropsWithChildren } from "react";
-import { KeyboardAvoidingView, Modal, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { KeyboardAvoidingView, Modal, Pressable, View } from "react-native";
 
 export type BottomSheetProps = PropsWithChildren<{
   isOpen: boolean;
   onClose: () => void;
 }>;
 
-/** A panel that slides up from the bottom over a dimmed screen (design 13). */
 export function BottomSheet({ isOpen, onClose, children }: BottomSheetProps) {
   const insets = useSafeAreaInsets();
 

@@ -1,10 +1,10 @@
-import type { LucideIcon } from "lucide-react-native";
+import { Button } from "./button";
+import { Notice } from "./notice";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
 import { BottomSheet } from "./bottom-sheet";
-import { Button } from "./button";
-import { Notice } from "./notice";
+import type { LucideIcon } from "lucide-react-native";
 
 export type ConfirmSheetProps = {
   isOpen: boolean;
@@ -16,14 +16,9 @@ export type ConfirmSheetProps = {
   confirmLabel: string;
   cancelLabel: string;
   isConfirming?: boolean;
-  /** Shown above the buttons when the action failed and can be tried again. */
   error?: string;
 };
 
-/**
- * Confirmation for a final or destructive action (design 13): icon, heading,
- * message, a red confirm button and a cancel button, in a bottom sheet.
- */
 export function ConfirmSheet({
   isOpen,
   onClose,

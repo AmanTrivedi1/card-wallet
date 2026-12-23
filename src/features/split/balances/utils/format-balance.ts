@@ -1,8 +1,9 @@
-import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
-import type { Breakdown, Total } from "@/features/split/balances/utils/balances";
+import type { Breakdown, Total } from "./balances";
 import { formatMoney } from "@/features/split/shared/money";
+import type { Ledger } from "@/features/split/balances/balances.schemas";
+import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
+import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 
-/** The direction of a total. Shows both sides when money is owed each way. */
 export function totalDetail({ currency, available, receive, owe }: Total) {
   if (!available) return messages.unavailable;
   if (receive && owe)
@@ -25,7 +26,10 @@ export function balanceLabel({ ledger, amount, hasOpenDebts }: Breakdown) {
   );
 }
 
-/** Where a friend's balance comes from: the shared group, a count of groups, or outside groups. */
+export function memberNames({ members }: Ledger, userId: string | undefined) {
+  return new Map(members.map(({ id, name }) => [id, id === userId ? GROUP_MESSAGES.you : name]));
+}
+
 export function sharedGroupsLabel(rows: Breakdown[]) {
   // A ledger has one row per currency, so count each group once.
   const names = new Map(

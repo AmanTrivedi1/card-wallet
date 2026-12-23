@@ -1,8 +1,8 @@
-import { Check } from "lucide-react-native";
-import { Pressable, ScrollView, Text } from "react-native";
-import { useTheme } from "@/theme/use-theme";
 import { cn } from "@/utils/cn";
+import { Check } from "lucide-react-native";
+import { useTheme } from "@/theme/use-theme";
 import { BottomSheet } from "./bottom-sheet";
+import { Pressable, ScrollView, Text } from "react-native";
 
 export type SelectOption = {
   id: string;

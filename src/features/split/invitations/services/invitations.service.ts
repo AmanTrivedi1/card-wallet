@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { supabase } from "@/lib/supabase";
+import { request } from "@/features/split/shared/request";
 import {
   connectionsSchema,
   membersSchema,
@@ -7,8 +9,6 @@ import {
   type InviteTarget,
   type InviteFormValues,
 } from "@/features/split/invitations/invitations.schemas";
-import { request } from "@/features/split/shared/request";
-import { supabase } from "@/lib/supabase";
 
 async function call(
   userId: string,

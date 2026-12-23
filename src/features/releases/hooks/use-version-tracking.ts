@@ -1,10 +1,10 @@
-import { nativeApplicationVersion, nativeBuildVersion } from "expo-application";
-import * as Updates from "expo-updates";
 import { useEffect } from "react";
+import * as Updates from "expo-updates";
 import { Platform } from "react-native";
 import { useAuth } from "@/features/auth/hooks/use-auth";
-import { recordInstallation } from "@/features/releases/services/releases.service";
 import { useVault } from "@/features/vault/hooks/use-vault";
+import { nativeApplicationVersion, nativeBuildVersion } from "expo-application";
+import { recordInstallation } from "@/features/releases/services/releases.service";
 
 export function useVersionTracking() {
   const { user } = useAuth();

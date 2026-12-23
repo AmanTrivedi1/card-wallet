@@ -1,6 +1,6 @@
+import { useEffect } from "react";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 
 export function RootNavigator() {

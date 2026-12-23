@@ -1,6 +1,6 @@
+import { generateVaultKey } from "@/features/vault/security/vault-crypto";
 import type { StatementTransaction } from "@/features/statements/statements.types";
 import { isPurchase, purchaseSources } from "@/features/statements/utils/purchase-source";
-import { generateVaultKey } from "@/features/vault/security/vault-crypto";
 
 const vaultKey = generateVaultKey();
 function row(id: string, overrides: Partial<StatementTransaction> = {}): StatementTransaction {

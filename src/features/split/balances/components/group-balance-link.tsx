@@ -1,7 +1,7 @@
 import { router } from "expo-router";
+import { BalanceStrip } from "./balance-strip";
 import { useBalances } from "@/features/split/balances/hooks/use-balances";
 import { compactGroupBalance } from "@/features/split/balances/utils/compact-balance";
-import { BalanceStrip } from "./balance-strip";
 
 export type GroupBalanceLinkProps = { groupId: string };
 export function GroupBalanceLink({ groupId }: GroupBalanceLinkProps) {

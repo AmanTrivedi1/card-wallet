@@ -1,5 +1,9 @@
 import { z } from "zod";
+import { supabase } from "@/lib/supabase";
+import type { EncryptedData } from "@/features/vault/vault.types";
 import { CARD_PAYLOAD_VERSION } from "@/features/cards/cards.constants";
+import { detectNetwork, getLastFour } from "@/features/cards/utils/card-number";
+import { decryptText, encryptText } from "@/features/vault/security/vault-crypto";
 import type {
   CardColor,
   CardNetwork,
@@ -8,10 +12,6 @@ import type {
   PaymentCard,
   PaymentCardInput,
 } from "@/features/cards/cards.types";
-import { detectNetwork, getLastFour } from "@/features/cards/utils/card-number";
-import { decryptText, encryptText } from "@/features/vault/security/vault-crypto";
-import type { EncryptedData } from "@/features/vault/vault.types";
-import { supabase } from "@/lib/supabase";
 
 /*
  * Reads and writes `payment_cards`. Card secrets are encrypted with the vault
@@ -41,7 +41,6 @@ type CardRow = {
 const CARD_COLUMNS =
   "id, card_type, issuer_name, card_name, network, last_four, color, due_day, reminder_enabled, reminder_days_before, encrypted_payload, payload_nonce, key_version, schema_version, created_at, updated_at";
 
-/** Vault key version used to encrypt new payloads. Only version 1 exists so far. */
 const CURRENT_KEY_VERSION = 1;
 
 const secretsPayloadSchema = z.object({
@@ -73,13 +72,10 @@ function toCard(row: CardRow): PaymentCard {
   };
 }
 
-// ─── Encryption ──────────────────────────────────────────────────────────────
-
-export function encryptCardSecrets(vaultKey: Uint8Array, secrets: CardSecrets): EncryptedData {
+function encryptCardSecrets(vaultKey: Uint8Array, secrets: CardSecrets): EncryptedData {
   return encryptText(vaultKey, JSON.stringify({ v: CARD_PAYLOAD_VERSION, ...secrets }));
 }
 
-/** Decrypts a card's secrets. Throws VaultDecryptError for a wrong key or tampered data. */
 export function decryptCardSecrets(
   vaultKey: Uint8Array,
   card: Pick<PaymentCard, "encryptedSecrets">,
@@ -96,7 +92,6 @@ export function decryptCardSecrets(
   };
 }
 
-/** The database row for a card: readable metadata plus the encrypted secrets. */
 export function toCardRow(input: PaymentCardInput, vaultKey: Uint8Array, userId: string) {
   const encrypted = encryptCardSecrets(vaultKey, input.secrets);
   return {
@@ -117,9 +112,6 @@ export function toCardRow(input: PaymentCardInput, vaultKey: Uint8Array, userId:
   };
 }
 
-// ─── Queries ─────────────────────────────────────────────────────────────────
-
-/** The signed-in user's cards, oldest first. Throws on network/database errors. */
 export async function fetchCards(userId: string): Promise<PaymentCard[]> {
   const { data, error } = await supabase
     .from("payment_cards")
@@ -137,7 +129,6 @@ export async function fetchCards(userId: string): Promise<PaymentCard[]> {
 
 export type EncryptedCardRow = ReturnType<typeof toCardRow>;
 
-/** Saving again with the same ID updates that card instead of adding another. */
 export async function createCard(cardId: string, row: EncryptedCardRow): Promise<PaymentCard> {
   const { data, error } = await supabase
     .from("payment_cards")

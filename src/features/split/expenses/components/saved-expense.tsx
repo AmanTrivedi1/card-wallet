@@ -1,13 +1,10 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { StatusScreen } from "@/components/ui/status-screen";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import type { Expense } from "@/features/split/expenses/expenses.schemas";
 import type { Member } from "@/features/split/expenses/expenses.types";
-import { useExpense } from "@/features/split/expenses/hooks/use-expenses";
-import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import { useAllMembers } from "@/features/split/invitations/hooks/use-invitations";
-import { isOutdated } from "@/lib/query-client";
+import type { Expense } from "@/features/split/expenses/expenses.schemas";
+import { useSavedExpense } from "@/features/split/expenses/hooks/use-expenses";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type SavedExpenseView = {
   entry: Expense;
@@ -25,40 +22,17 @@ export type SavedExpenseProps = {
 };
 
 export function SavedExpense({ id, userId, children }: SavedExpenseProps) {
-  const query = useExpense(id);
-  const entry = query.data;
-  const people = useAllMembers(entry?.ledger_id);
-  function retry() {
-    void query.refetch();
-    if (entry) void people.refetch();
-  }
-  if (isOutdated(query) || (entry && isOutdated(people)))
+  const expense = useSavedExpense(id, userId);
+  if (expense.status === "loading")
     return <StatusScreen loading message={messages.loadingExpense} />;
-  if (!entry || !people.data?.length)
+  if (expense.status === "unavailable")
     return (
       <StatusScreen
         message={messages.unavailableExpense}
         action={{ label: messages.back, href: "/split" }}
       >
-        <Button title={messages.retry} onPress={retry} />
+        <Button title={messages.retry} onPress={expense.retry} />
       </StatusScreen>
     );
-  const everyone = people.data.map((member) => ({
-    id: member.user_id,
-    name: member.user_id === userId ? messages.you : member.display_alias,
-    hasLeft: member.status === "left",
-  }));
-  const participantIds = [...entry.split_expense_payers, ...entry.split_expense_shares].map(
-    (item) => item.member_id,
-  );
-  return children({
-    entry,
-    userId,
-    members: everyone.filter((member) => !member.hasLeft),
-    hasDeparted: everyone.some((member) => member.hasLeft && participantIds.includes(member.id)),
-    nameOf: (memberId) =>
-      everyone.find((member) => member.id === memberId)?.name ?? GROUP_MESSAGES.formerMember,
-    isStale: query.isError || people.isError,
-    retry,
-  });
+  return children(expense.view);
 }

@@ -1,12 +1,12 @@
 import { useState } from "react";
-import type { AnalyticsPeriod } from "@/features/analytics/analytics.types";
-import { filterTransactions } from "@/features/analytics/utils/aggregate";
-import { groupByDate } from "@/features/analytics/utils/group-by-date";
-import { initialMonth, periodOptions } from "@/features/analytics/utils/periods";
-import { APP_CATEGORIES } from "@/features/statements/statements.constants";
-import type { AppCategory } from "@/features/statements/statements.types";
-import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { useAnalyticsData } from "./use-analytics-data";
+import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import { groupByDate } from "@/features/analytics/utils/group-by-date";
+import { filterTransactions } from "@/features/analytics/utils/aggregate";
+import type { AppCategory } from "@/features/statements/statements.types";
+import type { AnalyticsPeriod } from "@/features/analytics/analytics.types";
+import { APP_CATEGORIES } from "@/features/statements/statements.constants";
+import { initialMonth, periodOptions } from "@/features/analytics/utils/periods";
 
 type RouteParams = {
   month?: string;
@@ -43,6 +43,8 @@ export function useAnalyticsTransactions(params: RouteParams) {
   return {
     isLoading: data.isLoading,
     hasFailed: data.hasFailed,
+    isRefetchError: data.isRefetchError,
+    retry: data.retry,
     cards: data.cards,
     period,
     monthOptions: periodOptions(data.spans, false),

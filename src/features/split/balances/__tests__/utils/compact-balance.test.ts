@@ -1,10 +1,10 @@
+import type { Currency } from "@/features/split/shared/currencies";
 import type { Ledger } from "@/features/split/balances/balances.schemas";
 import { buildBalances } from "@/features/split/balances/utils/balances";
 import {
   compactFriendBalance,
   compactGroupBalance,
 } from "@/features/split/balances/utils/compact-balance";
-import type { Currency } from "@/features/split/shared/currencies";
 
 function trip(currency: Currency, amount: number): Ledger {
   return {

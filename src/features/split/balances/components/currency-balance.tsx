@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
+import { OtherCurrency } from "./other-currency";
 import { FieldLabel } from "@/components/ui/field-label";
-import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
+import { formatMoney } from "@/features/split/shared/money";
 import type { Total } from "@/features/split/balances/utils/balances";
 import { totalDetail } from "@/features/split/balances/utils/format-balance";
-import { formatMoney } from "@/features/split/shared/money";
-import { OtherCurrency } from "./other-currency";
+import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 
 export type CurrencyBalanceProps = {
   total: Total;

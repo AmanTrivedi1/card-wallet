@@ -1,27 +1,27 @@
-import { router } from "expo-router";
-import { History, Link2, Plus, Search, UserPlus, UsersRound } from "lucide-react-native";
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { AccentText } from "@/components/ui/accent-text";
+import { router } from "expo-router";
+import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import { Pressable, Text, View } from "react-native";
+import { AccentText } from "@/components/ui/accent-text";
 import { TAB_BAR_HEIGHT } from "@/components/ui/tab-bar";
-import { BalanceSummary } from "@/features/split/balances/components/balance-summary";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
+import { GroupList } from "@/features/split/groups/components/group-list";
+import { SEARCH_MESSAGES } from "@/features/split/search/search.messages";
 import { useBalances } from "@/features/split/balances/hooks/use-balances";
-import { SPLIT_DASHBOARD_MESSAGES as messages } from "@/features/split/dashboard/dashboard.messages";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { FriendsList } from "@/features/split/friends/components/friends-list";
-import { GroupActivity } from "@/features/split/groups/components/group-activity";
-import { GroupList } from "@/features/split/groups/components/group-list";
-import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import { InvitationList } from "@/features/split/invitations/components/invitation-list";
-import { InviteButton } from "@/features/split/invitations/components/invite-button";
 import { OpenInvite } from "@/features/split/invitations/components/open-invite";
+import { GroupActivity } from "@/features/split/groups/components/group-activity";
 import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
-import { SEARCH_MESSAGES } from "@/features/split/search/search.messages";
-import { useTheme } from "@/theme/use-theme";
+import { InviteButton } from "@/features/split/invitations/components/invite-button";
+import { BalanceSummary } from "@/features/split/balances/components/balance-summary";
+import { History, Link2, Plus, Search, UserPlus, UsersRound } from "lucide-react-native";
+import { InvitationList } from "@/features/split/invitations/components/invitation-list";
+import { SPLIT_DASHBOARD_MESSAGES as messages } from "@/features/split/dashboard/dashboard.messages";
 
 const segments = [
   { value: "groups", label: messages.groups.label },
@@ -96,7 +96,7 @@ export function SplitDashboard() {
             <Plus color={colors.primaryForeground} size={24} />
           </Pressable>
         </View>
-        <BalanceSummary query={balances} />
+        <BalanceSummary />
         <SegmentedControl<Segment>
           className="mt-5"
           segments={segments}

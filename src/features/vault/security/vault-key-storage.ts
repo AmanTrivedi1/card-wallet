@@ -1,5 +1,5 @@
-import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
+import * as SecureStore from "expo-secure-store";
 
 /*
  * Keeps a copy of the vault key on this phone, behind fingerprint/face
@@ -21,12 +21,10 @@ function storageKey(userId: string) {
   return `cardwallet.vault-key.${userId}`;
 }
 
-/** True when this device can protect the key with biometrics. */
 export function canUseBiometricUnlock(): boolean {
   return Platform.OS !== "web" && SecureStore.canUseBiometricAuthentication();
 }
 
-/** Stores the vault key behind biometrics. Returns false if the user cancels or it fails. */
 async function saveBiometricVaultKey(userId: string, encodedKey: string): Promise<boolean> {
   if (!canUseBiometricUnlock()) {
     return false;
@@ -39,7 +37,6 @@ async function saveBiometricVaultKey(userId: string, encodedKey: string): Promis
   }
 }
 
-/** Shows the biometric prompt and returns the stored key, or null if missing, cancelled or invalid. */
 export async function readBiometricVaultKey(userId: string): Promise<string | null> {
   if (pendingRemoval.has(userId) || !canUseBiometricUnlock()) {
     return null;

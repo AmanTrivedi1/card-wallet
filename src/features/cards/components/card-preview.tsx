@@ -1,8 +1,8 @@
-import { CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
-import type { CardColor, CardNetwork, CardType } from "@/features/cards/cards.types";
-import { getCardSubtitle } from "@/features/cards/utils/card-format";
-import { formatCardNumberPreview } from "@/features/cards/utils/card-number";
 import { CardFace } from "./card-face";
+import { getCardSubtitle } from "@/features/cards/utils/card-format";
+import { CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
+import { formatCardNumberPreview } from "@/features/cards/utils/card-number";
+import type { CardColor, CardNetwork, CardType } from "@/features/cards/cards.types";
 
 export type CardPreviewProps = {
   number: string;

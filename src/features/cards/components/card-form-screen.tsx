@@ -1,11 +1,11 @@
-import { Lock } from "lucide-react-native";
-import type { PropsWithChildren } from "react";
 import { Text, View } from "react-native";
-import { FormScreen } from "@/components/ui/form-screen";
-import { Notice } from "@/components/ui/notice";
-import { CARD_FORM_MESSAGES, CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
-import type { CardFormState } from "@/features/cards/hooks/use-card-form";
+import { Lock } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
+import type { PropsWithChildren } from "react";
+import { Notice } from "@/components/ui/notice";
+import { FormScreen } from "@/components/ui/form-screen";
+import type { CardFormState } from "@/features/cards/hooks/use-card-form";
+import { CARD_FORM_MESSAGES, CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
 
 type CardFormScreenProps = PropsWithChildren<{ form: CardFormState }>;
 

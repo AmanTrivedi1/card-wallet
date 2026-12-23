@@ -1,16 +1,16 @@
-import { router } from "expo-router";
 import { View } from "react-native";
-import { BackButton } from "@/components/ui/back-button";
-import { FormField } from "@/components/ui/form-field";
-import { FormScreen } from "@/components/ui/form-screen";
+import { router } from "expo-router";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
+import { FormField } from "@/components/ui/form-field";
+import { BackButton } from "@/components/ui/back-button";
+import { FormScreen } from "@/components/ui/form-screen";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { ScreenHeading } from "@/components/ui/screen-heading";
-import { MIN_PASSWORD_LENGTH } from "@/features/auth/auth.constants";
 import { AuthFooter } from "@/features/auth/components/auth-footer";
-import { PasswordStrengthMeter } from "@/features/auth/components/password-strength-meter";
+import { MIN_PASSWORD_LENGTH } from "@/features/auth/auth.constants";
 import { useSignUpForm } from "@/features/auth/hooks/use-sign-up-form";
+import { PasswordStrengthMeter } from "@/features/auth/components/password-strength-meter";
 
 export default function SignUpScreen() {
   const { control, setFocus, submit, submitError, isSubmitting, isConfirmationPending } =

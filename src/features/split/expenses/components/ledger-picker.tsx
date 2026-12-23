@@ -1,38 +1,25 @@
-import { router } from "expo-router";
-import { CreditCard } from "lucide-react-native";
 import { useState } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { router } from "expo-router";
+import { ExpenseRow } from "./expense-row";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { CreditCard } from "lucide-react-native";
+import { ExpenseHeading } from "./expense-heading";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
-import { Input } from "@/components/ui/input";
-import { Notice } from "@/components/ui/notice";
-import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
+import { ActivityIndicator, Text, View } from "react-native";
 import { GROUP_ICONS } from "@/features/split/groups/groups.constants";
-import { useGroups } from "@/features/split/groups/hooks/use-groups";
-import { useConnections } from "@/features/split/invitations/hooks/use-invitations";
-import { ExpenseHeading } from "./expense-heading";
-import { ExpenseRow } from "./expense-row";
+import { useLedgerChoices } from "@/features/split/expenses/hooks/use-expenses";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type LedgerPickerProps = {
-  /** Source of the card purchase to split. */
   purchase?: string;
 };
 
 export function LedgerPicker({ purchase }: LedgerPickerProps) {
-  const groups = useGroups();
-  const connections = useConnections();
   const [search, setSearch] = useState("");
-  const filter = search.trim().toLowerCase();
-  const matches = (item: { name: string }) => item.name.toLowerCase().includes(filter);
-  const availableGroups = groups.data?.pages.flat().filter(matches) ?? [];
-  const { friends = [], blocked = [] } = connections.data ?? {};
-  const availableFriends = friends.filter(
-    (friend) => matches(friend) && !blocked.some((person) => person.id === friend.id),
-  );
-  const loading = groups.isPending || connections.isPending;
-  const failed = groups.isError || connections.isError;
-  const empty = !loading && !failed && !availableGroups.length && !availableFriends.length;
+  const { groups, friends, ...choices } = useLedgerChoices(search);
   const startExpense = (ledger: { groupId: string } | { friendLedgerId: string }) =>
     router.navigate({
       pathname: "/split/expenses/new",
@@ -53,32 +40,25 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
       )}
       <FieldLabel label={messages.search} />
       <Input accessibilityLabel={messages.search} value={search} onChangeText={setSearch} />
-      {loading && (
+      {choices.isLoading && (
         <ActivityIndicator accessibilityLabel={messages.loading} className="text-accent" />
       )}
-      {failed && (
+      {choices.hasFailed && (
         <>
           <Notice message={messages.failed} />
-          <Button
-            title={messages.retry}
-            variant="link"
-            onPress={() => {
-              if (groups.isError) void groups.refetch();
-              if (connections.isError) void connections.refetch();
-            }}
-          />
+          <Button title={messages.retry} variant="link" onPress={choices.retry} />
         </>
       )}
-      {empty && (
+      {choices.isEmpty && (
         <Text className="font-body text-sm text-muted-foreground">
-          {filter ? messages.noMatch : messages.empty}
+          {choices.isFiltered ? messages.noMatch : messages.empty}
         </Text>
       )}
-      {availableGroups.length > 0 && (
+      {groups.length > 0 && (
         <>
           <FieldLabel label={messages.groups} />
           <View className="rounded-xl border border-border bg-card px-4">
-            {availableGroups.map((group) => (
+            {groups.map((group) => (
               <ExpenseRow
                 key={group.id}
                 title={group.name}
@@ -89,19 +69,19 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
           </View>
         </>
       )}
-      {groups.hasNextPage && (
+      {choices.hasMoreGroups && (
         <Button
           title={messages.more}
           variant="link"
-          loading={groups.isFetchingNextPage}
-          onPress={() => void groups.fetchNextPage()}
+          loading={choices.isLoadingMore}
+          onPress={choices.loadMoreGroups}
         />
       )}
-      {availableFriends.length > 0 && (
+      {friends.length > 0 && (
         <>
           <FieldLabel label={messages.friends} />
           <View className="rounded-xl border border-border bg-card px-4">
-            {availableFriends.map((friend) => (
+            {friends.map((friend) => (
               <ExpenseRow
                 key={friend.id}
                 title={friend.name}

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
-import { currentInvite, observeInvite } from "@/features/split/invitations/utils/invite-link";
 import { InvitationReview } from "./invitation-review";
+import { currentInvite, observeInvite } from "@/features/split/invitations/utils/invite-link";
 
 export function InvitationHost() {
   const target = useSyncExternalStore(observeInvite, currentInvite, () => null);

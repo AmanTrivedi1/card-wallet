@@ -1,21 +1,20 @@
+import { cn } from "@/utils/cn";
+import { useTheme } from "@/theme/use-theme";
+import { formatDayMonth } from "@/utils/date";
 import { Pressable, Text, View } from "react-native";
+import { formatPaise } from "@/features/statements/utils/money";
+import { CATEGORY_ICONS, KIND_ICONS } from "./transaction-icons";
+import { toLocalDate } from "@/features/statements/utils/statement-date";
+import type { AppCategory, StatementTransaction } from "@/features/statements/statements.types";
 import {
   APP_CATEGORY_LABELS,
   CATEGORY_MESSAGES,
   TRANSACTION_KIND_LABELS,
 } from "@/features/statements/statements.messages";
-import type { AppCategory, StatementTransaction } from "@/features/statements/statements.types";
-import { formatPaise } from "@/features/statements/utils/money";
-import { toLocalDate } from "@/features/statements/utils/statement-date";
-import { useTheme } from "@/theme/use-theme";
-import { cn } from "@/utils/cn";
-import { formatDayMonth } from "@/utils/date";
-import { CATEGORY_ICONS, KIND_ICONS } from "./transaction-icons";
 
 export type StatementTransactionRowProps = {
   transaction: StatementTransaction;
   category: AppCategory | null;
-  /** Replaces the date at the start of the detail line, e.g. with the card in a dated list. */
   leadingDetail?: string;
   onPress?: () => void;
   className?: string;

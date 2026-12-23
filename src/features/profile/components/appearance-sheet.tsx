@@ -1,16 +1,16 @@
 import { X } from "lucide-react-native";
-import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
-import { BottomSheet } from "@/components/ui/bottom-sheet";
+import { useTheme } from "@/theme/use-theme";
+import { ACCENT_COLORS } from "@/theme/colors";
 import { Button } from "@/components/ui/button";
+import { CustomColorInput } from "./custom-color-input";
 import { FieldLabel } from "@/components/ui/field-label";
+import { AccentColorOption } from "./accent-color-option";
+import { DisplayModeOption } from "./display-mode-option";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
+import { THEME_ACCENTS, THEME_MODES } from "@/theme/theme.types";
 import type { useAppearance } from "@/features/profile/hooks/use-appearance";
 import { PROFILE_MESSAGES as messages } from "@/features/profile/profile.messages";
-import { ACCENT_COLORS } from "@/theme/colors";
-import { THEME_ACCENTS, THEME_MODES } from "@/theme/theme.types";
-import { useTheme } from "@/theme/use-theme";
-import { AccentColorOption } from "./accent-color-option";
-import { CustomColorInput } from "./custom-color-input";
-import { DisplayModeOption } from "./display-mode-option";
+import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 
 type AppearanceSheetProps = { appearance: ReturnType<typeof useAppearance> };
 

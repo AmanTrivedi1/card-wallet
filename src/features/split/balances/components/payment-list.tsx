@@ -1,9 +1,9 @@
 import { Text, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
-import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
-import type { Debt } from "@/features/split/balances/balances.schemas";
-import type { Currency } from "@/features/split/shared/currencies";
 import { formatMoney } from "@/features/split/shared/money";
+import type { Currency } from "@/features/split/shared/currencies";
+import type { Debt } from "@/features/split/balances/balances.schemas";
+import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 
 export type PaymentListProps = {
   title: string;

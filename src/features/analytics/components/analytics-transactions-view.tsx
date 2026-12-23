@@ -1,31 +1,32 @@
 import { useState } from "react";
+import { Input } from "@/components/ui/input";
+import { formatDayMonth } from "@/utils/date";
+import { PeriodButton } from "./period-button";
 import { FlatList, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { AccentText } from "@/components/ui/accent-text";
 import { BackButton } from "@/components/ui/back-button";
 import { FieldLabel } from "@/components/ui/field-label";
-import { Input } from "@/components/ui/input";
 import { SelectSheet } from "@/components/ui/select-sheet";
+import { AnalyticsLoadState } from "./analytics-load-state";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { getCardLabel } from "@/features/cards/utils/card-format";
+import { toLocalDate } from "@/features/statements/utils/statement-date";
+import { periodId, periodLabel } from "@/features/analytics/utils/periods";
+import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
+import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
+import { StatementTransactionRow } from "@/features/statements/components/statement-transaction-row";
+import type { AnalyticsTransactionsState } from "@/features/analytics/hooks/use-analytics-transactions";
+import {
+  APP_CATEGORIES,
+  TRANSACTION_LIST_BATCH_SIZE,
+  TRANSACTION_LIST_WINDOW_SIZE,
+} from "@/features/statements/statements.constants";
 import {
   ANALYTICS_MESSAGES,
   ANALYTICS_TRANSACTIONS_MESSAGES,
   BREAKDOWN_MESSAGES,
   CARD_ANALYTICS_MESSAGES,
 } from "@/features/analytics/analytics.messages";
-import type { AnalyticsTransactionsState } from "@/features/analytics/hooks/use-analytics-transactions";
-import { periodId, periodLabel } from "@/features/analytics/utils/periods";
-import { getCardLabel } from "@/features/cards/utils/card-format";
-import { StatementTransactionRow } from "@/features/statements/components/statement-transaction-row";
-import {
-  APP_CATEGORIES,
-  TRANSACTION_LIST_BATCH_SIZE,
-  TRANSACTION_LIST_WINDOW_SIZE,
-} from "@/features/statements/statements.constants";
-import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
-import { toLocalDate } from "@/features/statements/utils/statement-date";
-import { formatDayMonth } from "@/utils/date";
-import { AnalyticsLoadState } from "./analytics-load-state";
-import { PeriodButton } from "./period-button";
 
 const ALL_ID = "all";
 
@@ -59,6 +60,7 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
         {ANALYTICS_TRANSACTIONS_MESSAGES.titleStart}
         <AccentText>{ANALYTICS_TRANSACTIONS_MESSAGES.titleAccent}</AccentText>
       </Text>
+      {history.isRefetchError ? <CardRefreshNotice onRetry={history.retry} /> : null}
       <Input
         className="mt-5"
         value={history.search}
@@ -100,7 +102,7 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
     return (
       <SafeAreaView className="flex-1 bg-background px-6 pt-6" edges={["top", "bottom"]}>
         <BackButton fallback="/analytics" />
-        <AnalyticsLoadState isLoading={history.isLoading} />
+        <AnalyticsLoadState isLoading={history.isLoading} onRetry={history.retry} />
       </SafeAreaView>
     );
   }

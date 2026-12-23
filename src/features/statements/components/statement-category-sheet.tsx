@@ -1,18 +1,18 @@
-import { Check, Split } from "lucide-react-native";
+import { cn } from "@/utils/cn";
 import { useState } from "react";
+import { useTheme } from "@/theme/use-theme";
+import { Button } from "@/components/ui/button";
+import { Notice } from "@/components/ui/notice";
+import { Check, Split } from "lucide-react-native";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Pressable, Text, View } from "react-native";
+import { CATEGORY_ICONS } from "./transaction-icons";
 import { AccentText } from "@/components/ui/accent-text";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Notice } from "@/components/ui/notice";
-import type { CategoryChoice } from "@/features/statements/hooks/use-category-override";
 import { APP_CATEGORIES } from "@/features/statements/statements.constants";
-import { APP_CATEGORY_LABELS, CATEGORY_MESSAGES } from "@/features/statements/statements.messages";
+import type { CategoryChoice } from "@/features/statements/hooks/use-category-override";
 import type { AppCategory, StatementTransaction } from "@/features/statements/statements.types";
-import { useTheme } from "@/theme/use-theme";
-import { cn } from "@/utils/cn";
-import { CATEGORY_ICONS } from "./transaction-icons";
+import { APP_CATEGORY_LABELS, CATEGORY_MESSAGES } from "@/features/statements/statements.messages";
 
 export type StatementCategorySheetProps = {
   transaction: StatementTransaction;
@@ -23,7 +23,6 @@ export type StatementCategorySheetProps = {
   error?: string;
   onSave: (choice: CategoryChoice) => void;
   onForgetMerchantRule: () => void;
-  /** Leave out when the transaction is not a purchase. */
   onSplit?: () => void;
   onClose: () => void;
 };
