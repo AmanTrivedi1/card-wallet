@@ -1,8 +1,7 @@
 import { CardFace } from "./card-face";
 import { Text, View } from "react-native";
 import { CopyButton } from "./copy-button";
-import { formatDayMonth } from "@/utils/date";
-import { getNextDueDate } from "@/features/bills/bill-schedule";
+import { formatDayMonth, getNextDueDate } from "@/utils/date";
 import type { PaymentCard } from "@/features/cards/cards.types";
 import { maskCardNumberLong } from "@/features/cards/utils/card-number";
 import { useCardFaceDetails } from "@/features/cards/hooks/use-card-face-details";

@@ -1,8 +1,8 @@
 import { cn } from "@/utils/cn";
 import { router } from "expo-router";
-import { formatMoney } from "./money";
 import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text, View } from "react-native";
+import { formatMoney } from "@/features/split/shared/money";
 import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import type { LedgerExpense } from "@/features/split/groups/groups.schemas";

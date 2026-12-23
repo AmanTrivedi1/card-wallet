@@ -53,6 +53,7 @@ module.exports = defineConfig([
         },
       ],
       "react/no-multi-comp": "error",
+      "import/no-cycle": "error",
     },
   },
   {

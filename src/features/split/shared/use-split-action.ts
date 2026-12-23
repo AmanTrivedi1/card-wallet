@@ -2,7 +2,7 @@ import { Alert } from "react-native";
 import { useSplitUser } from "./use-split-user";
 import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
+import { SHARED_MESSAGES as messages } from "./shared.messages";
 
 export function confirmLeave(hint: string, leave: () => void) {
   Alert.alert(messages.leaveTitle, hint, [

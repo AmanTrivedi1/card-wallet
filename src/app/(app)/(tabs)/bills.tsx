@@ -18,6 +18,8 @@ export default function BillsScreen() {
     monthLabel,
     bills,
     reminderDays,
+    areRemindersBlocked,
+    openNotificationSettings,
     isLoading,
     isLoadingError,
     isRefetchError,
@@ -71,7 +73,18 @@ export default function BillsScreen() {
               />
             ))}
           </View>
-          <BillReminderNote className="mt-4" reminderDays={reminderDays} />
+          {areRemindersBlocked ? (
+            <View className="mt-4 gap-1">
+              <Notice message={CARD_BILLS_MESSAGES.reminderBlocked} />
+              <Button
+                variant="link"
+                title={CARD_BILLS_MESSAGES.openSettings}
+                onPress={openNotificationSettings}
+              />
+            </View>
+          ) : (
+            <BillReminderNote className="mt-4" reminderDays={reminderDays} />
+          )}
         </>
       )}
       <RecurringBills className="mt-7" />

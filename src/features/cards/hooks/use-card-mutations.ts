@@ -40,7 +40,7 @@ export function useSaveCard(cardId?: string) {
   // Mutation variables are cached, so encrypt before handing them to TanStack Query.
   return (input: PaymentCardInput) => {
     const { userId, vaultKey } = requireOwner();
-    return mutateAsync(toCardRow(input, vaultKey, userId));
+    return mutateAsync(toCardRow(input, vaultKey, userId, cardId ?? newCardId));
   };
 }
 

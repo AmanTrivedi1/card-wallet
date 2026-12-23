@@ -7,11 +7,10 @@ import {
   STATEMENT_SETTINGS_PAYLOAD_VERSION,
 } from "@/features/statements/statements.constants";
 
-type SettingsRecord = {
-  card_id: string;
-  encrypted_payload: string;
-  payload_nonce: string;
-};
+const settingsRecordSchema = z.object({
+  encrypted_payload: z.string(),
+  payload_nonce: z.string(),
+});
 
 const CURRENT_KEY_VERSION = 1;
 
@@ -52,15 +51,19 @@ export async function fetchSavedPassword(
 ): Promise<EncryptedData | null> {
   const { data, error } = await supabase
     .from("card_statement_settings")
-    .select("card_id, encrypted_payload, payload_nonce")
+    .select("encrypted_payload, payload_nonce")
     .eq("user_id", userId)
     .eq("card_id", cardId)
-    .maybeSingle<SettingsRecord>();
+    .maybeSingle();
 
   if (error) {
     throw error;
   }
-  return data ? { ciphertext: data.encrypted_payload, nonce: data.payload_nonce } : null;
+  if (!data) {
+    return null;
+  }
+  const record = settingsRecordSchema.parse(data);
+  return { ciphertext: record.encrypted_payload, nonce: record.payload_nonce };
 }
 
 export async function saveStatementSettings(row: EncryptedStatementSettingsRow): Promise<void> {

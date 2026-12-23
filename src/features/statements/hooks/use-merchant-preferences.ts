@@ -56,13 +56,15 @@ export function useSetMerchantCategory() {
         queryFn: () => fetchMerchantPreferences(userId),
         staleTime: 0,
       });
-      const { [merchant]: _previous, ...others } = readPreferences(vaultKey, saved);
+      // Stop when the saved list cannot be read. Saving would replace all of it.
+      const current = saved ? decryptMerchantPreferences(vaultKey, saved) : NO_PREFERENCES;
+      const { [merchant]: _previous, ...others } = current;
       const next = category ? { ...others, [merchant]: category } : others;
       const result = await writeMerchantPreferences(
         toMerchantPreferencesRow(vaultKey, userId, next),
         saved,
       );
-      if (result === "saved") {
+      if (result.ok) {
         await queryClient.invalidateQueries({ queryKey });
         return;
       }

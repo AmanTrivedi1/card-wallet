@@ -1,9 +1,9 @@
 import { netEffect } from "@/features/split/expenses/utils/payments";
 import type { LedgerExpense } from "@/features/split/groups/groups.schemas";
-import { DatedExpenseRow } from "@/features/split/shared/dated-expense-row";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
+import { DatedExpenseRow } from "@/features/split/expenses/components/dated-expense-row";
 
 export type LedgerExpenseRowProps = {
   expense: LedgerExpense;

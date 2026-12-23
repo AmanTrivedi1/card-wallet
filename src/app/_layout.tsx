@@ -14,6 +14,8 @@ import { CARD_REMINDER_MESSAGES } from "@/features/bills/bills.messages";
 import { Fraunces_400Regular } from "@expo-google-fonts/fraunces/400Regular";
 import { Fraunces_400Regular_Italic } from "@expo-google-fonts/fraunces/400Regular_Italic";
 
+export { ErrorScreen as ErrorBoundary } from "@/components/ui/error-screen";
+
 void SplashScreen.preventAutoHideAsync();
 configureNotifications(CARD_REMINDER_MESSAGES.title);
 

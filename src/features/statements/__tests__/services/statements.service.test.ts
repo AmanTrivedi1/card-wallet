@@ -163,7 +163,7 @@ describe("writes", () => {
 
   it("turns a unique-key clash into a duplicate result", async () => {
     mockResult = { data: null, error: { code: "23505" } };
-    await expect(insertStatement(row)).resolves.toBe("duplicate");
+    await expect(insertStatement(row)).resolves.toEqual({ ok: false, error: "duplicate" });
 
     mockResult = { data: null, error: { code: "42501" } };
     await expect(insertStatement(row)).rejects.toEqual({ code: "42501" });
@@ -171,11 +171,15 @@ describe("writes", () => {
 
   it("reports a stale replacement when the revision moved on", async () => {
     mockResult = { data: null, error: null };
-    await expect(replaceStatement({ id: "statement-1", revision: 1 }, row)).resolves.toBe("stale");
+    await expect(replaceStatement({ id: "statement-1", revision: 1 }, row)).resolves.toEqual({
+      ok: false,
+      error: "stale",
+    });
 
     mockResult = { data: record({ revision: 2 }), error: null };
     await expect(replaceStatement({ id: "statement-1", revision: 1 }, row)).resolves.toMatchObject({
-      revision: 2,
+      ok: true,
+      statement: { revision: 2 },
     });
   });
 });

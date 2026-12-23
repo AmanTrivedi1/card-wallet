@@ -53,6 +53,23 @@ const serviceClient = createClient(supabaseUrl, serviceRoleKey, {
   },
 });
 
+const LOOKUP_WINDOW_MS = 60 * 60 * 1000;
+const MAX_LOOKUPS_PER_WINDOW = 30;
+
+// Kept in memory, so each running instance counts on its own.
+const recentLookups = new Map<string, number[]>();
+
+function takeLookup(userId: string): boolean {
+  const since = Date.now() - LOOKUP_WINDOW_MS;
+  for (const [id, times] of recentLookups) {
+    if (times[times.length - 1] <= since) recentLookups.delete(id);
+  }
+  const recent = (recentLookups.get(userId) ?? []).filter((time) => time > since);
+  if (recent.length >= MAX_LOOKUPS_PER_WINDOW) return false;
+  recentLookups.set(userId, [...recent, Date.now()]);
+  return true;
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -230,11 +247,13 @@ Deno.serve(async (request: Request) => {
     return jsonResponse({ error: "unauthorized" }, 401);
   }
 
+  let userId: string;
   try {
     const { data, error } = await serviceClient.auth.getUser(token);
     if (error || !data.user) {
       return jsonResponse({ error: "unauthorized" }, 401);
     }
+    userId = data.user.id;
   } catch {
     return jsonResponse({ error: "unauthorized" }, 401);
   }
@@ -243,6 +262,10 @@ Deno.serve(async (request: Request) => {
   const cached = await getCachedBin(bin);
   if (cached) {
     return jsonResponse(cached);
+  }
+
+  if (!takeLookup(userId)) {
+    return jsonResponse({ found: false });
   }
 
   const providerResult = await fetchFromBinlist(bin);

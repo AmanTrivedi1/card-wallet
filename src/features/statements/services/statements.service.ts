@@ -9,21 +9,19 @@ import {
   TRANSACTION_KINDS,
 } from "@/features/statements/statements.constants";
 
-type StatementRecord = {
-  id: string;
-  card_id: string;
-  period_start: string | null;
-  period_end: string;
-  statement_date: string;
-  due_date: string;
-  fingerprint: string;
-  encrypted_payload: string;
-  payload_nonce: string;
-  key_version: number;
-  schema_version: number;
-  revision: number;
-  created_at: string;
-};
+const statementRecordSchema = z.object({
+  id: z.string(),
+  card_id: z.string(),
+  period_start: z.string().nullable(),
+  period_end: z.string(),
+  statement_date: z.string(),
+  due_date: z.string(),
+  fingerprint: z.string(),
+  encrypted_payload: z.string(),
+  payload_nonce: z.string(),
+  revision: z.number().int(),
+  created_at: z.string(),
+});
 
 export type SavedStatement = {
   id: string;
@@ -89,7 +87,8 @@ const payloadSchema = z.object({
 
 export type StatementPayload = Omit<z.infer<typeof payloadSchema>, "v">;
 
-function toSavedStatement(record: StatementRecord): SavedStatement {
+function toSavedStatement(data: unknown): SavedStatement {
+  const record = statementRecordSchema.parse(data);
   return {
     id: record.id,
     cardId: record.card_id,
@@ -176,8 +175,7 @@ export async function fetchStatements(userId: string, cardId: string): Promise<S
     .select(STATEMENT_COLUMNS)
     .eq("user_id", userId)
     .eq("card_id", cardId)
-    .order("period_end", { ascending: false })
-    .returns<StatementRecord[]>();
+    .order("period_end", { ascending: false });
 
   if (error) {
     throw error;
@@ -190,8 +188,7 @@ export async function fetchAllStatements(userId: string): Promise<SavedStatement
     .from("statements")
     .select(STATEMENT_COLUMNS)
     .eq("user_id", userId)
-    .order("period_end", { ascending: false })
-    .returns<StatementRecord[]>();
+    .order("period_end", { ascending: false });
 
   if (error) {
     throw error;
@@ -208,7 +205,7 @@ export async function fetchStatement(
     .select(STATEMENT_COLUMNS)
     .eq("user_id", userId)
     .eq("id", statementId)
-    .maybeSingle<StatementRecord>();
+    .maybeSingle();
 
   if (error) {
     throw error;
@@ -235,8 +232,7 @@ export async function findStatementConflict(
     .from("statements")
     .select(STATEMENT_COLUMNS)
     .eq("user_id", userId)
-    .or(`fingerprint.eq.${fingerprint},and(card_id.eq.${cardId},period_end.gte.${earliest})`)
-    .returns<StatementRecord[]>();
+    .or(`fingerprint.eq.${fingerprint},and(card_id.eq.${cardId},period_end.gte.${earliest})`);
 
   if (error) {
     throw error;
@@ -260,28 +256,31 @@ export async function findStatementConflict(
   return overlap ? { kind: "overlap", existing: overlap } : { kind: "none" };
 }
 
+export type StatementWriteResult<E> =
+  { ok: true; statement: SavedStatement } | { ok: false; error: E };
+
 export async function insertStatement(
   row: EncryptedStatementRow,
-): Promise<SavedStatement | "duplicate"> {
+): Promise<StatementWriteResult<"duplicate">> {
   const { data, error } = await supabase
     .from("statements")
     .insert(row)
     .select(STATEMENT_COLUMNS)
-    .single<StatementRecord>();
+    .single();
 
   if (error) {
     if (isUniqueViolation(error)) {
-      return "duplicate";
+      return { ok: false, error: "duplicate" };
     }
     throw error;
   }
-  return toSavedStatement(data);
+  return { ok: true, statement: toSavedStatement(data) };
 }
 
 export async function replaceStatement(
   existing: Pick<SavedStatement, "id" | "revision">,
   row: EncryptedStatementRow | StatementPayloadUpdate,
-): Promise<SavedStatement | "stale"> {
+): Promise<StatementWriteResult<"stale">> {
   const { data, error } = await supabase
     .from("statements")
     .update({ ...row, revision: existing.revision + 1 })
@@ -289,12 +288,12 @@ export async function replaceStatement(
     .eq("id", existing.id)
     .eq("revision", existing.revision)
     .select(STATEMENT_COLUMNS)
-    .maybeSingle<StatementRecord>();
+    .maybeSingle();
 
   if (error) {
     throw error;
   }
-  return data ? toSavedStatement(data) : "stale";
+  return data ? { ok: true, statement: toSavedStatement(data) } : { ok: false, error: "stale" };
 }
 
 export async function deleteStatement(statementId: string, userId: string): Promise<void> {

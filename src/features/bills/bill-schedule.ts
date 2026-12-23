@@ -1,26 +1,5 @@
+import { daysUntil, getNextDueDate } from "@/utils/date";
 import type { PaymentCard } from "@/features/cards/cards.types";
-
-function startOfDay(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
-export function dueDateIn(year: number, monthIndex: number, dueDay: number): Date {
-  const lastDay = new Date(year, monthIndex + 1, 0).getDate();
-  return new Date(year, monthIndex, Math.min(dueDay, lastDay));
-}
-
-export function getNextDueDate(dueDay: number, today = new Date()): Date {
-  const start = startOfDay(today);
-  const thisMonth = dueDateIn(start.getFullYear(), start.getMonth(), dueDay);
-  return thisMonth >= start
-    ? thisMonth
-    : dueDateIn(start.getFullYear(), start.getMonth() + 1, dueDay);
-}
-
-export function daysUntil(date: Date, today = new Date()): number {
-  const msPerDay = 24 * 60 * 60 * 1000;
-  return Math.round((startOfDay(date).getTime() - startOfDay(today).getTime()) / msPerDay);
-}
 
 export type UpcomingBill = {
   card: PaymentCard;

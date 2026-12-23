@@ -494,7 +494,7 @@ src/
 │   │   ├── bills.constants.ts        # Reminder scheduling limits
 │   │   ├── bills.messages.ts         # Bills screen and reminder copy
 │   │   ├── bill-reminders.ts         # Local notification planning
-│   │   └── bill-schedule.ts          # Due dates and upcoming bills
+│   │   └── bill-schedule.ts          # Upcoming bills (date maths is in utils/date.ts)
 │   ├── cards/
 │   │   ├── __tests__/                # Feature tests, including nfc/, services/ and utils/
 │   │   ├── components/               # Card faces, forms, details and wallet UI
@@ -784,7 +784,7 @@ an unlock that finishes while the app is away. Biometric cleanup runs after pend
 enrollment and retries both deletions once. Persistent failures disable biometric
 access in memory and attempt to save a revocation flag for the next login.
 Profile, vault setup
-and unlock show sign-out errors and allow retry if authentication remains active.
+and unlock show sign-out errors and allow retry if authentication remains active. Sign-out covers this phone only and works offline.
 
 ## 6.2 Adding a card
 
@@ -1271,7 +1271,7 @@ date and reminder controls remain in the scrollable section.
 
 1. While typing, the app detects the network and validates the number offline.
 2. After 500 ms with a stable prefix, the app uses a cached result or calls `bin-lookup` with the first six or eight digits.
-3. The function requires a signed-in user, checks `bin_cache`, and otherwise calls binlist.net. No key is required; a future paid provider key belongs in a Supabase secret, never in the app.
+3. The function requires a signed-in user, checks `bin_cache`, and otherwise calls binlist.net, up to 30 times an hour per user and running instance. No key is required; a future paid provider key belongs in a Supabase secret, never in the app.
 4. The form suggests the bank, card name and type without overwriting saved values or manual edits. A missed lookup retries once after a minute while the prefix remains active.
 
 The lookup excludes the full card number. Only the Edge Function contacts the external provider.

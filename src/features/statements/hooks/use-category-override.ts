@@ -50,7 +50,7 @@ export function useCategoryOverride(saved: SavedStatement, payload: StatementPay
     });
     const result = await replaceStatement(saved, update);
     await queryClient.invalidateQueries({ queryKey: statementQueryKeys.statements(user.id) });
-    if (result === "stale") {
+    if (!result.ok) {
       throw new Error("The statement changed while saving.");
     }
   };

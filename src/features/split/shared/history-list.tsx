@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { isOutdated, retryPage } from "@/lib/query-client";
 import { formatMonth, startsMonth } from "./expense-month";
+import { SHARED_MESSAGES as messages } from "./shared.messages";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
-import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 
 // Keep only rows near the screen mounted, so a long history scrolls smoothly.
 const WINDOW_SIZE = 5;

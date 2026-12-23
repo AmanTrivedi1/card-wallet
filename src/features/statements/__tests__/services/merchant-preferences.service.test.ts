@@ -36,15 +36,16 @@ describe("merchant preferences", () => {
 
   it("reports stale writes instead of overwriting", async () => {
     const row = toMerchantPreferencesRow(vaultKey, "user-1", merchants);
+    const stale = { ok: false, error: "stale" };
 
     mockResult = { data: null, error: { code: "23505" } };
-    await expect(writeMerchantPreferences(row, null)).resolves.toBe("stale");
+    await expect(writeMerchantPreferences(row, null)).resolves.toEqual(stale);
 
     mockResult = { data: null, error: null };
-    await expect(writeMerchantPreferences(row, null)).resolves.toBe("saved");
-    await expect(writeMerchantPreferences(row, { revision: 3 })).resolves.toBe("stale");
+    await expect(writeMerchantPreferences(row, null)).resolves.toEqual({ ok: true });
+    await expect(writeMerchantPreferences(row, { revision: 3 })).resolves.toEqual(stale);
 
     mockResult = { data: { revision: 4 }, error: null };
-    await expect(writeMerchantPreferences(row, { revision: 3 })).resolves.toBe("saved");
+    await expect(writeMerchantPreferences(row, { revision: 3 })).resolves.toEqual({ ok: true });
   });
 });

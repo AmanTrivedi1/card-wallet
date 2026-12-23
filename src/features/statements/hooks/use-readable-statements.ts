@@ -10,6 +10,17 @@ import {
 
 export type ReadableStatement = { saved: SavedStatement; payload: StatementPayload };
 
+// Every render and screen shares one decryption per statement. Clearing the query cache frees it.
+const opened = new WeakMap<SavedStatement, StatementPayload>();
+
+function openStatement(vaultKey: Uint8Array, saved: SavedStatement) {
+  const payload =
+    opened.get(saved) ??
+    readStatementPayload(saved, (item) => decryptStatementPayload(vaultKey, item));
+  if (payload) opened.set(saved, payload);
+  return payload;
+}
+
 export function useReadableStatements() {
   const { getVaultKey } = useVault();
   const { data, isLoading, isLoadingError, isRefetchError, refetch } = useAllStatements();
@@ -20,9 +31,7 @@ export function useReadableStatements() {
   );
   const readable: ReadableStatement[] = [];
   for (const saved of statements) {
-    const payload = readStatementPayload(saved, (item) =>
-      decryptStatementPayload(getVaultKey(), item),
-    );
+    const payload = openStatement(getVaultKey(), saved);
     if (payload) readable.push({ saved, payload });
   }
 

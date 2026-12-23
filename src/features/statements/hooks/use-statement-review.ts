@@ -120,9 +120,9 @@ export function useStatementReview({
 
     if (replace) {
       const replaced = await replaceStatement(replace, row);
-      return replaced === "stale"
-        ? { type: "error", error: "stale" }
-        : { type: "saved", outcome: "replaced" };
+      return replaced.ok
+        ? { type: "saved", outcome: "replaced" }
+        : { type: "error", error: replaced.error };
     }
 
     const conflict = await findStatementConflict(userId, {
@@ -142,7 +142,7 @@ export function useStatementReview({
         return { type: "error", error: "overlap" };
       case "none": {
         const inserted = await insertStatement(row);
-        if (inserted !== "duplicate") {
+        if (inserted.ok) {
           return { type: "saved", outcome: "saved" };
         }
         return isAfterClash ? { type: "error", error: "failed" } : saveOnce(cardId, null, true);

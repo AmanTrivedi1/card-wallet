@@ -9,6 +9,8 @@ import { useVersionTracking } from "@/features/releases/hooks/use-version-tracki
 import { InvitationHost } from "@/features/split/invitations/components/invitation-host";
 import { useSharedBillReminders } from "@/features/split/recurring/hooks/use-shared-bill-reminders";
 
+export { ErrorScreen as ErrorBoundary } from "@/components/ui/error-screen";
+
 export default function AppLayout() {
   const { status, retry } = useVault();
   useBillReminderSync();

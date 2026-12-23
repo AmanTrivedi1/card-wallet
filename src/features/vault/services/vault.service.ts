@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { supabase } from "@/lib/supabase";
 import type { EncryptedData, KdfParams, VaultRecord } from "@/features/vault/vault.types";
 
@@ -7,18 +8,24 @@ import type { EncryptedData, KdfParams, VaultRecord } from "@/features/vault/vau
  * every query to the user's own row.
  */
 
-type VaultRow = {
-  user_id: string;
-  kdf: string;
-  kdf_params: KdfParams;
-  wrapped_vault_key: string;
-  wrapped_vault_key_nonce: string;
-  recovery_wrapped_vault_key: string;
-  recovery_wrapped_vault_key_nonce: string;
-  key_version: number;
-};
+const vaultRowSchema = z.object({
+  user_id: z.string(),
+  kdf: z.string(),
+  kdf_params: z.object({
+    salt: z.string(),
+    memoryKiB: z.number().int(),
+    passes: z.number().int(),
+    parallelism: z.number().int(),
+  }),
+  wrapped_vault_key: z.string(),
+  wrapped_vault_key_nonce: z.string(),
+  recovery_wrapped_vault_key: z.string(),
+  recovery_wrapped_vault_key_nonce: z.string(),
+  key_version: z.number().int(),
+});
 
-function toRecord(row: VaultRow): VaultRecord {
+function toRecord(data: unknown): VaultRecord {
+  const row = vaultRowSchema.parse(data);
   return {
     userId: row.user_id,
     kdf: row.kdf,
@@ -39,7 +46,7 @@ export async function fetchVault(userId: string): Promise<VaultRecord | null> {
       "user_id, kdf, kdf_params, wrapped_vault_key, wrapped_vault_key_nonce, recovery_wrapped_vault_key, recovery_wrapped_vault_key_nonce, key_version",
     )
     .eq("user_id", userId)
-    .maybeSingle<VaultRow>();
+    .maybeSingle();
 
   if (error) {
     throw error;
@@ -69,7 +76,7 @@ export async function insertVault(vault: NewVault): Promise<VaultRecord> {
       recovery_wrapped_vault_key_nonce: vault.recoveryWrappedVaultKey.nonce,
     })
     .select()
-    .single<VaultRow>();
+    .single();
 
   if (error) {
     throw error;
@@ -98,7 +105,7 @@ export async function updateVaultPassphrase(change: PassphraseChange): Promise<V
     })
     .eq("user_id", change.userId)
     .select()
-    .single<VaultRow>();
+    .single();
 
   if (error) {
     throw error;

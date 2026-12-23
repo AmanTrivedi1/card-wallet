@@ -12,7 +12,6 @@ export const GROUP_MESSAGES = {
   borrowed: "You borrowed",
   even: "Even",
   excluded: "Not involved",
-  earlier: "Show earlier expenses",
   expenseError: "Unable to load group expenses.",
   create: "Create group",
   save: "Save changes",

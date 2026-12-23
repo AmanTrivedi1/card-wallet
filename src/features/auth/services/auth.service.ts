@@ -63,7 +63,7 @@ export function signIn(email: string, password: string): Promise<AuthResult<Auth
 
 export function signOut(): Promise<AuthResult<null>> {
   return runAuthRequest(
-    () => supabase.auth.signOut(),
+    () => supabase.auth.signOut({ scope: "local" }),
     () => null,
     AUTH_FALLBACK_MESSAGES.signOut,
   );

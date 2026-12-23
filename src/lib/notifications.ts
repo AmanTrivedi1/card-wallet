@@ -71,6 +71,10 @@ export function ensureNotificationPermission(): Promise<boolean> {
   return permissionRequest;
 }
 
+export async function areNotificationsAllowed(): Promise<boolean> {
+  return (await getPermissionsAsync()).granted;
+}
+
 async function requestPermission(): Promise<boolean> {
   // Android 13+ needs a channel before it shows the permission prompt.
   await ensureReminderChannel();

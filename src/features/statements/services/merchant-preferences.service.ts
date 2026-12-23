@@ -8,11 +8,11 @@ import {
   MERCHANT_PREFERENCES_PAYLOAD_VERSION,
 } from "@/features/statements/statements.constants";
 
-type PreferencesRecord = {
-  encrypted_payload: string;
-  payload_nonce: string;
-  revision: number;
-};
+const revisionSchema = z.object({ revision: z.number().int() });
+const preferencesRecordSchema = revisionSchema.extend({
+  encrypted_payload: z.string(),
+  payload_nonce: z.string(),
+});
 
 export type SavedMerchantPreferences = {
   encrypted: EncryptedData;
@@ -61,32 +61,36 @@ export async function fetchMerchantPreferences(
     .from("merchant_preferences")
     .select("encrypted_payload, payload_nonce, revision")
     .eq("user_id", userId)
-    .maybeSingle<PreferencesRecord>();
+    .maybeSingle();
 
   if (error) {
     throw error;
   }
-  return data
-    ? {
-        encrypted: { ciphertext: data.encrypted_payload, nonce: data.payload_nonce },
-        revision: data.revision,
-      }
-    : null;
+  if (!data) {
+    return null;
+  }
+  const record = preferencesRecordSchema.parse(data);
+  return {
+    encrypted: { ciphertext: record.encrypted_payload, nonce: record.payload_nonce },
+    revision: record.revision,
+  };
 }
+
+export type PreferencesWriteResult = { ok: true } | { ok: false; error: "stale" };
 
 export async function writeMerchantPreferences(
   row: EncryptedMerchantPreferencesRow,
   previous: Pick<SavedMerchantPreferences, "revision"> | null,
-): Promise<"saved" | "stale"> {
+): Promise<PreferencesWriteResult> {
   if (!previous) {
     const { error } = await supabase.from("merchant_preferences").insert(row);
     if (error) {
       if ((error as { code?: string }).code === UNIQUE_VIOLATION) {
-        return "stale";
+        return { ok: false, error: "stale" };
       }
       throw error;
     }
-    return "saved";
+    return { ok: true };
   }
 
   const { data, error } = await supabase
@@ -95,10 +99,10 @@ export async function writeMerchantPreferences(
     .eq("user_id", row.user_id)
     .eq("revision", previous.revision)
     .select("revision")
-    .maybeSingle<Pick<PreferencesRecord, "revision">>();
+    .maybeSingle();
 
   if (error) {
     throw error;
   }
-  return data ? "saved" : "stale";
+  return data ? { ok: true } : { ok: false, error: "stale" };
 }
