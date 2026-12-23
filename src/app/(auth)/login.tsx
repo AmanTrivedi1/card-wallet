@@ -3,9 +3,8 @@ import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { Pressable, Text, View } from "react-native";
 import { FormField } from "@/components/ui/form-field";
-import { BackButton } from "@/components/ui/back-button";
 import { FormScreen } from "@/components/ui/form-screen";
-import { ScreenHeading } from "@/components/ui/screen-heading";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { AuthFooter } from "@/features/auth/components/auth-footer";
 import { useLoginForm } from "@/features/auth/hooks/use-login-form";
 
@@ -14,10 +13,10 @@ export default function LoginScreen() {
 
   return (
     <FormScreen sensitive action={{ title: "Log in", loading: isSubmitting, onPress: submit }}>
-      <BackButton fallback="/welcome" />
-      <ScreenHeading
-        className="my-space-2xl"
-        start="welcome "
+      <ScreenHeader
+        back="/welcome"
+        className="mb-space-2xl"
+        title="welcome "
         accent="back"
         subtitle="Log in to unlock your vault."
       />
@@ -43,7 +42,7 @@ export default function LoginScreen() {
       <View className="mt-space-xs self-end py-space-2xs">
         <Link href="/forgot-password" asChild>
           <Pressable accessibilityRole="link" hitSlop={4}>
-            <Text className="font-body-semibold text-caption text-accent">Forgot password?</Text>
+            <Text className="type-caption-strong text-accent">Forgot password?</Text>
           </Pressable>
         </Link>
       </View>

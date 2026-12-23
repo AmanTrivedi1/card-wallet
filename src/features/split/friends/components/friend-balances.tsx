@@ -2,11 +2,11 @@ import { View } from "react-native";
 import { router } from "expo-router";
 import { Screen } from "@/components/ui/screen";
 import type { FriendView } from "./friend-loader";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { useBalances } from "@/features/split/balances/hooks/use-balances";
 import { balanceLabel } from "@/features/split/balances/utils/format-balance";
 import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
 import { BalanceSummary } from "@/features/split/balances/components/balance-summary";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 
 export type FriendBalancesProps = { friend: FriendView };
@@ -15,7 +15,7 @@ export function FriendBalances({ friend }: FriendBalancesProps) {
   const rows = query.data?.friends.get(friend.id);
   return (
     <Screen contentClassName="gap-space-sm">
-      <ExpenseHeading title={friend.name + " "} accent={messages.balances} />
+      <ScreenHeader back="/split" title={friend.name + " "} accent={messages.balances} />
       <BalanceSummary friendId={friend.id} />
       {!!rows?.length && (
         <View className="rounded-xl border border-border bg-card px-card">

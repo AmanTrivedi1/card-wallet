@@ -1,15 +1,19 @@
+import { router } from "expo-router";
 import { PrivacyLine } from "./privacy-line";
 import { PurchaseRow } from "./purchase-row";
+import { Button } from "@/components/ui/button";
 import { ListFilter } from "lucide-react-native";
 import { FlatList, Text, View } from "react-native";
+import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
 import { useCards } from "@/features/cards/hooks/use-cards";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getCardLabel } from "@/features/cards/utils/card-format";
+import { statementIllustration } from "@/components/ui/illustrations";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import type { CardPurchase } from "@/features/split/purchases/purchases.types";
 import { formatStatementDate } from "@/features/statements/utils/statement-date";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
 
 export type PurchaseListProps = { cardId: unknown; purchases: CardPurchase[] };
@@ -24,21 +28,34 @@ export function PurchaseList({ cardId, purchases }: PurchaseListProps) {
       <FlatList
         data={onCard}
         keyExtractor={(purchase) => purchase.source}
-        contentContainerClassName="px-screen pt-space-3xl pb-space-lg"
+        contentContainerClassName="px-screen pt-screen-top pb-space-lg"
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
           <View className="gap-space-md">
-            <ExpenseHeading title={messages.card} accent={messages.purchases} />
+            <ScreenHeader back="/split" title={messages.card} accent={messages.purchases} />
             {card && (
-              <Text className="font-body text-sm text-muted-foreground">{getCardLabel(card)}</Text>
+              <Text className="type-description text-muted-foreground">{getCardLabel(card)}</Text>
             )}
             <PrivacyLine icon={ListFilter} message={messages.excluded} />
           </View>
         }
         ListEmptyComponent={
-          <Text className="mt-space-xl font-body text-sm text-muted-foreground">
-            {messages.noPurchases}
-          </Text>
+          <EmptyState
+            illustration={statementIllustration}
+            title={messages.emptyTitle}
+            accent={messages.emptyAccent}
+            description={messages.noPurchases}
+          >
+            <Button
+              title={messages.importPdf}
+              onPress={() =>
+                router.navigate({
+                  pathname: "/statements/import",
+                  params: card ? { cardId: card.id } : {},
+                })
+              }
+            />
+          </EmptyState>
         }
         renderItem={({ item, index }) => (
           <>

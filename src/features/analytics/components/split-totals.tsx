@@ -24,7 +24,7 @@ export function SplitTotals({ spending }: SplitTotalsProps) {
     <>
       <View className="mt-space-md rounded-2xl border border-border bg-card p-space-lg">
         <FieldLabel label={messages.total} hint={month ? formatMonth(month) : messages.allTime} />
-        <Text className="mt-space-xs font-display text-display-md tracking-display text-foreground">
+        <Text className="mt-space-xs type-amount text-foreground">
           {formatMoney(totals.total, currency)}
         </Text>
       </View>
@@ -38,14 +38,12 @@ export function SplitTotals({ spending }: SplitTotalsProps) {
               index > 0 && "border-t border-border",
             )}
           >
-            <Text className="flex-1 font-body-medium text-md text-foreground">{label}</Text>
-            <Text className={cn("font-body-semibold text-md text-foreground", tone)}>{value}</Text>
+            <Text className="flex-1 type-value text-foreground">{label}</Text>
+            <Text className={cn("type-row-title text-foreground", tone)}>{value}</Text>
           </View>
         ))}
       </View>
-      <Text className="mt-space-sm font-body text-caption text-muted-foreground">
-        {messages.note}
-      </Text>
+      <Text className="mt-space-sm type-caption text-muted-foreground">{messages.note}</Text>
     </>
   );
 }

@@ -2,9 +2,8 @@ import { router } from "expo-router";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { FormField } from "@/components/ui/form-field";
-import { BackButton } from "@/components/ui/back-button";
 import { FormScreen } from "@/components/ui/form-screen";
-import { ScreenHeading } from "@/components/ui/screen-heading";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { useForgotPasswordForm } from "@/features/auth/hooks/use-forgot-password-form";
 
 export default function ForgotPasswordScreen() {
@@ -18,10 +17,10 @@ export default function ForgotPasswordScreen() {
           : { title: "Send recovery link", loading: isSubmitting, onPress: submit }
       }
     >
-      <BackButton fallback="/login" />
-      <ScreenHeading
-        className="my-space-2xl"
-        start="reset your "
+      <ScreenHeader
+        back="/login"
+        className="mb-space-2xl"
+        title="reset your "
         accent="password"
         subtitle="We'll send you a secure recovery link."
       />

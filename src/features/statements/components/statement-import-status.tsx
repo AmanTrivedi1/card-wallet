@@ -19,7 +19,7 @@ export function StatementImportStatus({ state }: StatementImportStatusProps) {
       return (
         <View accessibilityLiveRegion="polite" className="flex-row items-center gap-space-sm">
           <ActivityIndicator color={colors.accent} />
-          <Text className="font-body text-caption text-muted-foreground">
+          <Text className="type-caption text-muted-foreground">
             {state.pageCount
               ? STATEMENT_IMPORT_MESSAGES.readingPage(state.page, state.pageCount)
               : STATEMENT_IMPORT_MESSAGES.opening}
@@ -28,7 +28,7 @@ export function StatementImportStatus({ state }: StatementImportStatusProps) {
       );
     case "locked":
       return (
-        <Text className="font-body text-caption text-muted-foreground">
+        <Text className="type-caption text-muted-foreground">
           {STATEMENT_IMPORT_MESSAGES.locked}
         </Text>
       );

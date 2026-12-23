@@ -67,7 +67,7 @@ export function TripDateField({ input, label, minimum, maximum, disabled }: Trip
         className="min-h-input flex-row items-center gap-space-sm rounded-md border border-border bg-card px-space-md py-space-sm active:opacity-70"
       >
         <CalendarDays color={colors.accent} size={20} />
-        <Text className="flex-1 font-body-medium text-md text-foreground">{display}</Text>
+        <Text className="flex-1 type-value text-foreground">{display}</Text>
       </Pressable>
       {draft && Platform.OS === "android" && (
         <DatePicker
@@ -86,7 +86,7 @@ export function TripDateField({ input, label, minimum, maximum, disabled }: Trip
       )}
       {draft && Platform.OS === "ios" && (
         <BottomSheet isOpen onClose={close}>
-          <Text className="font-body-semibold text-md text-foreground">{label}</Text>
+          <Text className="type-row-title text-foreground">{label}</Text>
           <DatePicker
             mode="date"
             display="inline"

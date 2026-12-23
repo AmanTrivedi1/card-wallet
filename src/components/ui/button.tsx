@@ -19,14 +19,14 @@ const buttonVariants = cva("flex-row items-center justify-center gap-space-xs", 
   },
 });
 
-const labelVariants = cva("font-body-semibold", {
+const labelVariants = cva("", {
   variants: {
     variant: {
-      primary: "text-base text-primary-foreground",
-      secondary: "text-base text-foreground",
-      link: "text-sm text-accent",
-      destructive: "text-base text-destructive",
-      danger: "text-base text-background",
+      primary: "type-item text-primary-foreground",
+      secondary: "type-item text-foreground",
+      link: "type-strong text-accent",
+      destructive: "type-item text-destructive",
+      danger: "type-item text-background",
     },
   },
   defaultVariants: {

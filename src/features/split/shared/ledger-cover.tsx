@@ -25,10 +25,7 @@ export function LedgerCover({ title, art, titleClassName, action, children }: Le
         {action}
       </View>
       <View>
-        <Text
-          accessibilityRole="header"
-          className={cn("font-display text-display-md text-white", titleClassName)}
-        >
+        <Text accessibilityRole="header" className={cn("type-title-lg text-white", titleClassName)}>
           {title}
         </Text>
         {children}

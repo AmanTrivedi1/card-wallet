@@ -5,8 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { Check, Download } from "lucide-react-native";
-import { AccentText } from "@/components/ui/accent-text";
-import { BackButton } from "@/components/ui/back-button";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { RELEASE_MESSAGES } from "@/features/releases/releases.messages";
@@ -30,12 +29,12 @@ export function ReleaseDetails() {
   }
 
   return (
-    <Screen contentClassName="pt-space-xl">
-      <BackButton fallback="/profile" />
-      <Text className="mt-space-xl font-display text-display-md tracking-display text-foreground">
-        {RELEASE_MESSAGES.titleStart}
-        <AccentText>{RELEASE_MESSAGES.titleAccent}</AccentText>
-      </Text>
+    <Screen>
+      <ScreenHeader
+        back="/profile"
+        title={RELEASE_MESSAGES.titleStart}
+        accent={RELEASE_MESSAGES.titleAccent}
+      />
       <View className="mt-space-lg gap-space-sm overflow-hidden rounded-2xl bg-primary p-space-xl">
         {RINGS.map((size) => (
           <View
@@ -45,26 +44,24 @@ export function ReleaseDetails() {
             style={{ width: size, height: size, top: -size / 2, right: -size / 2 }}
           />
         ))}
-        <Text className="font-body-semibold text-caption tracking-widest text-primary-foreground uppercase">
+        <Text className="type-caption-strong tracking-widest text-primary-foreground uppercase">
           {RELEASE_MESSAGES.newVersion}
         </Text>
-        <Text className="font-display text-display-md text-primary-foreground">
-          {release.versionLabel}
-        </Text>
+        <Text className="type-title-lg text-primary-foreground">{release.versionLabel}</Text>
       </View>
       {release.notes.map((note, index) => (
         <View key={index} className="mt-space-xl flex-row items-start gap-space-sm">
           <View className="size-8 items-center justify-center rounded-lg bg-accent/10">
             <Check color={colors.accent} size={18} />
           </View>
-          <Text className="flex-1 pt-space-2xs font-body text-base text-foreground">{note}</Text>
+          <Text className="flex-1 pt-space-2xs type-body text-foreground">{note}</Text>
         </View>
       ))}
       <ScreenActions className="gap-space-sm">
-        <Text className="text-center font-body text-sm text-muted-foreground">
+        <Text className="text-center type-description text-muted-foreground">
           {RELEASE_MESSAGES.installed(installed)}
         </Text>
-        <Text className="text-center font-body text-caption text-muted-foreground">
+        <Text className="text-center type-caption text-muted-foreground">
           {RELEASE_MESSAGES.installHint}
         </Text>
         {hasFailed ? <Notice message={RELEASE_MESSAGES.failed} /> : null}

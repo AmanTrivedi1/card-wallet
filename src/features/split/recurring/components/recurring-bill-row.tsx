@@ -28,7 +28,7 @@ export function RecurringBillRow({ bill, hasDivider, onPress }: RecurringBillRow
       hasDivider={hasDivider}
       onPress={onPress}
     >
-      <Text className="font-body-semibold text-md text-foreground">
+      <Text className="type-row-title text-foreground">
         {formatMoney(entry.total_minor, entry.currency)}
       </Text>
     </CompactRow>

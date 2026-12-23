@@ -43,7 +43,7 @@ export function StatementTransactionList({
             onPress={() => setIsExpanded((current) => !current)}
             className="active:opacity-70"
           >
-            <Text className="font-body-medium text-sm text-foreground">
+            <Text className="type-medium text-foreground">
               {isExpanded
                 ? STATEMENT_REVIEW_MESSAGES.showFewer
                 : STATEMENT_REVIEW_MESSAGES.viewAll(transactions.length)}
@@ -57,7 +57,7 @@ export function StatementTransactionList({
   return (
     <FlatList
       className="flex-1"
-      contentContainerClassName="grow px-screen pt-space-xl pb-space-lg"
+      contentContainerClassName="grow px-screen pt-screen-top pb-space-lg"
       showsVerticalScrollIndicator={false}
       ListHeaderComponent={listHeader}
       ListFooterComponent={footer}

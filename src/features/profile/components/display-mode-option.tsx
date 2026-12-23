@@ -28,7 +28,7 @@ export function DisplayModeOption({ mode, selected, disabled, onSelect }: Displa
       )}
     >
       <Icon color={selected ? colors.accent : colors.foreground} size={26} strokeWidth={1.8} />
-      <Text className="font-body-semibold text-md text-foreground">{messages.modes[mode]}</Text>
+      <Text className="type-row-title text-foreground">{messages.modes[mode]}</Text>
     </Pressable>
   );
 }

@@ -3,11 +3,10 @@ import { Input } from "@/components/ui/input";
 import { formatDayMonth } from "@/utils/date";
 import { PeriodButton } from "./period-button";
 import { FlatList, Text, View } from "react-native";
-import { AccentText } from "@/components/ui/accent-text";
-import { BackButton } from "@/components/ui/back-button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { SelectSheet } from "@/components/ui/select-sheet";
 import { AnalyticsLoadState } from "./analytics-load-state";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getCardLabel } from "@/features/cards/utils/card-format";
 import { toLocalDate } from "@/features/statements/utils/statement-date";
@@ -45,21 +44,11 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
 
   const header = (
     <>
-      <View className="flex-row items-center justify-between gap-space-sm">
-        <BackButton fallback="/analytics" />
-        {period ? (
-          <PeriodButton
-            isOutlined
-            label={periodLabel(period)}
-            accessibilityHint={CARD_ANALYTICS_MESSAGES.choosePeriod}
-            onPress={() => setOpenSheet("period")}
-          />
-        ) : null}
-      </View>
-      <Text className="mt-space-md font-display text-display-md tracking-display text-foreground">
-        {ANALYTICS_TRANSACTIONS_MESSAGES.titleStart}
-        <AccentText>{ANALYTICS_TRANSACTIONS_MESSAGES.titleAccent}</AccentText>
-      </Text>
+      <ScreenHeader
+        back="/analytics"
+        title={ANALYTICS_TRANSACTIONS_MESSAGES.titleStart}
+        accent={ANALYTICS_TRANSACTIONS_MESSAGES.titleAccent}
+      />
       {history.isRefetchError ? <CardRefreshNotice onRetry={history.retry} /> : null}
       <Input
         className="mt-space-lg"
@@ -70,6 +59,15 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
         autoCorrect={false}
         returnKeyType="search"
       />
+      {period ? (
+        <PeriodButton
+          isOutlined
+          className="mt-space-sm justify-between"
+          label={periodLabel(period)}
+          accessibilityHint={CARD_ANALYTICS_MESSAGES.choosePeriod}
+          onPress={() => setOpenSheet("period")}
+        />
+      ) : null}
       <View className="mt-space-sm flex-row gap-space-sm">
         <PeriodButton
           isOutlined
@@ -91,7 +89,7 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
         />
       </View>
       {history.isEmpty ? (
-        <Text className="mt-space-3xl font-body text-caption text-muted-foreground">
+        <Text className="mt-space-3xl type-caption text-muted-foreground">
           {ANALYTICS_TRANSACTIONS_MESSAGES.empty}
         </Text>
       ) : null}
@@ -101,10 +99,14 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
   if (history.isLoading || history.hasFailed) {
     return (
       <SafeAreaView
-        className="flex-1 bg-background px-screen pt-space-xl"
+        className="flex-1 bg-background px-screen pt-screen-top"
         edges={["top", "bottom"]}
       >
-        <BackButton fallback="/analytics" />
+        <ScreenHeader
+          back="/analytics"
+          title={ANALYTICS_TRANSACTIONS_MESSAGES.titleStart}
+          accent={ANALYTICS_TRANSACTIONS_MESSAGES.titleAccent}
+        />
         <AnalyticsLoadState isLoading={history.isLoading} onRetry={history.retry} />
       </SafeAreaView>
     );
@@ -114,7 +116,7 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
     <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
       <FlatList
         className="flex-1"
-        contentContainerClassName="px-screen pt-space-xl pb-space-3xl"
+        contentContainerClassName="px-screen pt-screen-top pb-space-3xl"
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={header}

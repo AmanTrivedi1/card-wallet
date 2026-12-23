@@ -21,12 +21,10 @@ export function ActivityRow({ event, userId, showGroup, className }: ActivityRow
   return (
     <View className={cn("gap-space-2xs rounded-xl border border-border bg-card p-card", className)}>
       {showGroup && (
-        <Text className="font-body-semibold text-md text-foreground">
-          {event.split_ledgers.name}
-        </Text>
+        <Text className="type-row-title text-foreground">{event.split_ledgers.name}</Text>
       )}
-      <Text className="font-body text-sm text-foreground">{describeEvent(event, userId)}</Text>
-      <Text className="font-body text-xs text-muted-foreground">
+      <Text className="type-description text-foreground">{describeEvent(event, userId)}</Text>
+      <Text className="type-small text-muted-foreground">
         {new Date(event.created_at).toLocaleString()}
       </Text>
       {paymentId && (

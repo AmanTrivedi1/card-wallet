@@ -38,12 +38,13 @@ export function ConfirmSheet({
         <View className="size-18 items-center justify-center rounded-full border border-destructive/40 bg-destructive/10">
           <Icon color={colors.destructive} size={26} strokeWidth={1.8} />
         </View>
-        <Text className="mt-space-lg text-center font-display text-display-sm tracking-display text-foreground">
+        <Text
+          accessibilityRole="header"
+          className="mt-space-lg text-center type-title text-foreground"
+        >
           {title}
         </Text>
-        <Text className="mt-space-sm text-center font-body text-md text-muted-foreground">
-          {message}
-        </Text>
+        <Text className="mt-space-sm text-center type-body text-muted-foreground">{message}</Text>
       </View>
 
       <View className="mt-space-2xl gap-space-sm">

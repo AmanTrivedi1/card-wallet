@@ -11,11 +11,11 @@ export function TrashBadge({ title, accent, hint }: TrashBadgeProps) {
       <View className="size-20 items-center justify-center rounded-full border border-accent bg-accent/10">
         <Trash2 color={colors.accent} size={34} strokeWidth={1.8} />
       </View>
-      <Text className="text-center font-display text-display-md text-foreground">
+      <Text accessibilityRole="header" className="text-center type-title-lg text-foreground">
         {title}
         <AccentText>{accent}</AccentText>
       </Text>
-      <Text className="text-center font-body text-sm text-muted-foreground">{hint}</Text>
+      <Text className="text-center type-description text-muted-foreground">{hint}</Text>
     </View>
   );
 }

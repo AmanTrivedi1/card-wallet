@@ -26,33 +26,29 @@ export function CurrencyBalance({ total, others, isFriend, action }: CurrencyBal
         {action}
       </View>
       {!available || !hasExpenses ? (
-        <Text className="font-body text-muted-foreground">
+        <Text className="type-description text-muted-foreground">
           {available ? messages.empty : messages.unavailable}
         </Text>
       ) : (
         <>
-          <Text className="font-display text-display-md text-foreground">
+          <Text className="type-amount text-foreground">
             {formatMoney(Math.abs(net), currency)}
           </Text>
-          <Text className="font-body text-sm text-muted-foreground">
+          <Text className="type-description text-muted-foreground">
             {others.length ? totalDetail(total) : status}
           </Text>
           {isFriend && net === 0 && receive > 0 && (
-            <Text className="font-body text-sm text-muted-foreground">{messages.offset}</Text>
+            <Text className="type-description text-muted-foreground">{messages.offset}</Text>
           )}
           {!isFriend && !others.length && (
             <View className="mt-space-xs flex-row flex-wrap gap-space-lg border-t border-border pt-space-sm">
               <View>
-                <Text className="font-body text-sm text-muted-foreground">{messages.receive}</Text>
-                <Text className="font-body-semibold text-accent">
-                  {formatMoney(receive, currency)}
-                </Text>
+                <Text className="type-description text-muted-foreground">{messages.receive}</Text>
+                <Text className="type-strong text-accent">{formatMoney(receive, currency)}</Text>
               </View>
               <View>
-                <Text className="font-body text-sm text-muted-foreground">{messages.owe}</Text>
-                <Text className="font-body-semibold text-destructive">
-                  {formatMoney(owe, currency)}
-                </Text>
+                <Text className="type-description text-muted-foreground">{messages.owe}</Text>
+                <Text className="type-strong text-destructive">{formatMoney(owe, currency)}</Text>
               </View>
             </View>
           )}

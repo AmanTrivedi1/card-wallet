@@ -28,13 +28,15 @@ export function StatusScreen({
       <View className="flex-1 items-center justify-center gap-space-sm px-screen">
         {loading ? <ActivityIndicator className="text-accent" /> : null}
         {title ? (
-          <Text className="text-center font-display text-display-sm text-foreground">{title}</Text>
+          <Text accessibilityRole="header" className="text-center type-title text-foreground">
+            {title}
+          </Text>
         ) : null}
-        <Text className="text-center font-body text-sm text-muted-foreground">{message}</Text>
+        <Text className="text-center type-description text-muted-foreground">{message}</Text>
         {action ? (
           <Link href={action.href} asChild>
             <Pressable accessibilityRole="link" className="mt-space-md py-space-sm">
-              <Text className="font-body-semibold text-md text-accent">{action.label}</Text>
+              <Text className="type-row-title text-accent">{action.label}</Text>
             </Pressable>
           </Link>
         ) : null}

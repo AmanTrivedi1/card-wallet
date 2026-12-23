@@ -7,13 +7,13 @@ import { usePreventRemove } from "expo-router";
 import { retryPage } from "@/lib/query-client";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { ExpenseHeading } from "./expense-heading";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormField } from "@/components/ui/form-field";
 import type { SavedExpenseView } from "./saved-expense";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { formatMoney } from "@/features/split/shared/money";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import { groupByDay } from "@/features/split/expenses/utils/expense-history";
@@ -78,7 +78,7 @@ export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
       }
       actionHint={error ? <Notice message={error} /> : null}
     >
-      <ExpenseHeading title={messages.commentsTitle} />
+      <ScreenHeader back="/split" title={messages.commentsTitle} />
       <View className="rounded-xl border border-border bg-card px-card">
         <ExpenseRow
           icon={CATEGORIES.find((item) => item.key === entry.category)?.icon}
@@ -107,7 +107,7 @@ export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
         />
       )}
       {query.isSuccess && !comments.length && (
-        <Text className="font-body text-sm text-muted-foreground">{messages.noComments}</Text>
+        <Text className="type-description text-muted-foreground">{messages.noComments}</Text>
       )}
       {days.map((day) => (
         <View key={day.key} className="gap-space-sm">

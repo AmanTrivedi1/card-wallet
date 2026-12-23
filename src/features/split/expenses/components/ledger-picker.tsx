@@ -5,11 +5,14 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { CreditCard } from "lucide-react-native";
-import { ExpenseHeading } from "./expense-heading";
+import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { ActivityIndicator, Text, View } from "react-native";
+import { peopleIllustration } from "@/components/ui/illustrations";
 import { GROUP_ICONS } from "@/features/split/groups/groups.constants";
+import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { useLedgerChoices } from "@/features/split/expenses/hooks/use-expenses";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
@@ -27,7 +30,7 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
     });
   return (
     <FormScreen sensitive contentClassName="gap-space-md">
-      <ExpenseHeading title={messages.split} accent={messages.with} />
+      <ScreenHeader back="/split" title={messages.split} accent={messages.with} />
       {!purchase && (
         <View className="rounded-xl border border-border bg-card px-card">
           <ExpenseRow
@@ -49,10 +52,21 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
           <Button title={messages.retry} variant="link" onPress={choices.retry} />
         </>
       )}
-      {choices.isEmpty && (
-        <Text className="font-body text-sm text-muted-foreground">
-          {choices.isFiltered ? messages.noMatch : messages.empty}
-        </Text>
+      {choices.isEmpty && choices.isFiltered && (
+        <Text className="type-description text-muted-foreground">{messages.noMatch}</Text>
+      )}
+      {choices.isEmpty && !choices.isFiltered && (
+        <EmptyState
+          illustration={peopleIllustration}
+          title={messages.emptyTitle}
+          accent={messages.emptyAccent}
+          description={messages.empty}
+        >
+          <Button
+            title={GROUP_MESSAGES.create}
+            onPress={() => router.navigate("/split/groups/new")}
+          />
+        </EmptyState>
       )}
       {groups.length > 0 && (
         <>

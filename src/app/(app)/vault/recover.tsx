@@ -3,10 +3,9 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { FormField } from "@/components/ui/form-field";
-import { BackButton } from "@/components/ui/back-button";
 import { FormScreen } from "@/components/ui/form-screen";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { ScreenActions } from "@/components/ui/screen-actions";
-import { ScreenHeading } from "@/components/ui/screen-heading";
 import { MIN_PASSPHRASE_LENGTH } from "@/features/vault/vault.constants";
 import { useVaultRecoveryForm } from "@/features/vault/hooks/use-vault-recovery-form";
 
@@ -33,9 +32,9 @@ export default function VaultRecoverScreen() {
           onPress: submitNewPassphrase,
         }}
       >
-        <ScreenHeading
-          className="my-space-2xl"
-          start="choose a new "
+        <ScreenHeader
+          className="mb-space-2xl"
+          title="choose a new "
           accent="passphrase"
           subtitle="Your cards stay exactly as they are, and your recovery key keeps working."
         />
@@ -80,10 +79,10 @@ export default function VaultRecoverScreen() {
 
   return (
     <FormScreen sensitive action={{ title: "Continue", onPress: submitRecoveryKey }}>
-      <BackButton fallback="/vault/unlock" />
-      <ScreenHeading
-        className="my-space-2xl"
-        start="use your "
+      <ScreenHeader
+        back="/vault/unlock"
+        className="mb-space-2xl"
+        title="use your "
         accent="recovery key"
         subtitle="Enter the recovery key you saved when you created your vault."
       />

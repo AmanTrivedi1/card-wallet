@@ -4,10 +4,10 @@ import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { FieldLabel } from "@/components/ui/field-label";
 import { formatMoney } from "@/features/split/shared/money";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import type { Scope } from "@/features/split/settlements/settlements.schemas";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { useSettlementList } from "@/features/split/settlements/hooks/use-settlements";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
@@ -18,7 +18,7 @@ export function SettlementList({ scope }: SettlementListProps) {
   const { toPay, toReceive, isEmpty, isPending, hasFailed, retry } = useSettlementList(scope);
   return (
     <Screen contentClassName="gap-space-lg">
-      <ExpenseHeading title={messages.title} accent={messages.up} />
+      <ScreenHeader back="/split" title={messages.title} accent={messages.up} />
       {isPending ? (
         <ActivityIndicator className="text-accent" />
       ) : hasFailed ? (
@@ -27,7 +27,7 @@ export function SettlementList({ scope }: SettlementListProps) {
           <Button title={balances.retry} variant="link" onPress={retry} />
         </>
       ) : isEmpty ? (
-        <Text className="font-body text-muted-foreground">{balances.noPayments}</Text>
+        <Text className="type-description text-muted-foreground">{balances.noPayments}</Text>
       ) : null}
       {[
         { label: balances.owe, rows: toPay },
@@ -51,21 +51,19 @@ export function SettlementList({ scope }: SettlementListProps) {
                     }
                   >
                     <View className="size-10 items-center justify-center rounded-full bg-accent/10">
-                      <Text className="font-body-semibold text-accent">
+                      <Text className="type-strong text-accent">
                         {name.slice(0, 1).toUpperCase()}
                       </Text>
                     </View>
                     <View className="flex-1">
-                      <Text className="font-body-semibold text-foreground">{name}</Text>
-                      <Text className="font-body text-sm text-muted-foreground">
+                      <Text className="type-strong text-foreground">{name}</Text>
+                      <Text className="type-description text-muted-foreground">
                         {groupName ?? balances.direct}
                       </Text>
                     </View>
                     <Text
                       className={
-                        amount < 0
-                          ? "font-body-semibold text-destructive"
-                          : "font-body-semibold text-accent"
+                        amount < 0 ? "type-strong text-destructive" : "type-strong text-accent"
                       }
                     >
                       {formatMoney(Math.abs(amount), currency)}

@@ -7,7 +7,7 @@ import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { CardDetailRow } from "./card-detail-row";
 import { AccentText } from "@/components/ui/accent-text";
-import { BackButton } from "@/components/ui/back-button";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import type { PaymentCard } from "@/features/cards/cards.types";
 import { getCardSubtitle } from "@/features/cards/utils/card-format";
@@ -54,14 +54,12 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
         : CARD_DETAILS_MESSAGES.reminderOff;
 
   return (
-    <Screen contentClassName="pt-space-xl">
-      <View className="flex-row items-center gap-space-sm">
-        <BackButton fallback="/home" />
-        <Text className="flex-1 font-display text-display-md tracking-display text-foreground">
-          {CARD_DETAILS_MESSAGES.titleStart}
-          <AccentText>{CARD_DETAILS_MESSAGES.titleAccent}</AccentText>
-        </Text>
-      </View>
+    <Screen>
+      <ScreenHeader
+        back="/home"
+        title={CARD_DETAILS_MESSAGES.titleStart}
+        accent={CARD_DETAILS_MESSAGES.titleAccent}
+      />
 
       <CardFace
         className="mt-space-lg"
@@ -82,7 +80,7 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
         onPress={toggleReveal}
       />
       {revealed ? (
-        <Text className="mt-space-xs text-center font-body text-caption text-muted-foreground">
+        <Text className="mt-space-xs text-center type-caption text-muted-foreground">
           {CARD_DETAILS_MESSAGES.revealHint}
         </Text>
       ) : null}
@@ -122,7 +120,7 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
       {copiedField ? (
         <Text
           accessibilityLiveRegion="polite"
-          className="mt-space-xs text-center font-body text-caption text-success"
+          className="mt-space-xs text-center type-caption text-success"
         >
           {CARD_COPY_MESSAGES.copied(CARD_COPY_MESSAGES[copiedField])}
         </Text>

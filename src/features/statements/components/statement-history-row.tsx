@@ -30,8 +30,8 @@ export function StatementHistoryRow({ item, onPress, hasDivider }: StatementHist
     >
       <FileText color={colors.accent} size={20} strokeWidth={1.8} />
       <View className="flex-1">
-        <Text className="font-body-semibold text-md text-foreground">{period}</Text>
-        <Text className="mt-space-3xs font-body text-caption text-muted-foreground">{detail}</Text>
+        <Text className="type-row-title text-foreground">{period}</Text>
+        <Text className="mt-space-3xs type-caption text-muted-foreground">{detail}</Text>
       </View>
       <ChevronRight color={colors.mutedForeground} size={18} strokeWidth={2} />
     </Pressable>

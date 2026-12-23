@@ -7,12 +7,12 @@ import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { useCards } from "@/features/cards/hooks/use-cards";
 import { formatMoney } from "@/features/split/shared/money";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { getCardLabel } from "@/features/cards/utils/card-format";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import type { CardPurchase } from "@/features/split/purchases/purchases.types";
 import { formatStatementDate } from "@/features/statements/utils/statement-date";
 import { toPurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
 
 export type PurchaseDetailsProps = { purchase: CardPurchase };
@@ -41,12 +41,12 @@ export function PurchaseDetails({ purchase }: PurchaseDetailsProps) {
           }),
       }}
     >
-      <ExpenseHeading title={messages.card} accent={messages.purchase} />
+      <ScreenHeader back="/split" title={messages.card} accent={messages.purchase} />
       <View className="rounded-xl border border-border bg-card p-card">
         <FieldLabel label={purchase.name} />
-        <Text className="mt-space-2xs font-display text-display-md text-foreground">{amount}</Text>
+        <Text className="mt-space-2xs type-amount text-foreground">{amount}</Text>
         {card && (
-          <Text className="font-body text-sm text-muted-foreground">{getCardLabel(card)}</Text>
+          <Text className="type-description text-muted-foreground">{getCardLabel(card)}</Text>
         )}
       </View>
       <FieldLabel label={messages.shareTitle} />
@@ -57,12 +57,12 @@ export function PurchaseDetails({ purchase }: PurchaseDetailsProps) {
             accessible
             className="min-h-touch flex-row items-center justify-between gap-space-md border-b border-border py-space-sm"
           >
-            <Text className="font-body-semibold text-md text-foreground">{label}</Text>
-            <Text className="flex-1 text-right font-body text-md text-foreground">{value}</Text>
+            <Text className="type-row-title text-foreground">{label}</Text>
+            <Text className="flex-1 text-right type-body text-foreground">{value}</Text>
           </View>
         ))}
       </View>
-      <Text className="font-body text-sm text-muted-foreground">{messages.editHint}</Text>
+      <Text className="type-description text-muted-foreground">{messages.editHint}</Text>
       <PrivacyLine icon={ShieldCheck} message={messages.privacy} />
       <Button variant="link" title={messages.keepPrivate} onPress={() => router.back()} />
     </FormScreen>

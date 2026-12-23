@@ -209,6 +209,8 @@ src/
 ├── components/
 │   └── ui/                           # Generic UI, no feature logic
 │       ├── back-button.tsx
+│       ├── empty-state.tsx           # Picture, heading, description and actions
+│       ├── illustrations.ts          # Themed SVG pictures for empty states
 │       ├── button.tsx                # variants: primary, secondary, link; optional icon
 │       ├── chip.tsx                  # Generic selectable pill
 │       ├── field-label.tsx           # Uppercase label (with optional hint) for fields and option groups
@@ -217,7 +219,8 @@ src/
 │       ├── input.tsx                 # type: text, email, password (with show/hide)
 │       ├── notice.tsx
 │       ├── screen-actions.tsx        # Bottom-aligned actions inside scrollable forms
-│       ├── screen-heading.tsx        # Display heading with italic accent word
+│       ├── screen-header.tsx         # Screen title, with optional Back, small line above, subtitle and action
+│       ├── screen-footer.tsx         # Main action fixed below scrolling content
 │       ├── bottom-sheet.tsx          # Slide-up panel over a dimmed screen
 │       ├── confirm-sheet.tsx         # Confirm a final action (log out, remove card)
 │       ├── settings-row.tsx          # Row in a grouped settings list

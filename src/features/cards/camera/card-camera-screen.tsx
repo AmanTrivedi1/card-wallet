@@ -58,11 +58,11 @@ export function CardCameraScreen({ camera }: CardCameraScreenProps) {
       </View>
       <View className="my-space-sm flex-1 items-center gap-space-sm">
         <View className="gap-space-xs">
-          <Text className="text-center font-display text-display-md text-foreground">
+          <Text accessibilityRole="header" className="text-center type-title-lg text-foreground">
             {CAMERA_MESSAGES.title}
             <AccentText>{CAMERA_MESSAGES.accent}</AccentText>
           </Text>
-          <Text className="text-center font-body text-md text-muted-foreground">
+          <Text className="text-center type-body text-muted-foreground">
             {vertical ? CAMERA_MESSAGES.verticalHelp : CAMERA_MESSAGES.help}
           </Text>
         </View>
@@ -100,7 +100,7 @@ export function CardCameraScreen({ camera }: CardCameraScreenProps) {
         </View>
         <Text
           accessibilityLiveRegion="polite"
-          className="text-center font-body text-md text-muted-foreground"
+          className="text-center type-body text-muted-foreground"
         >
           {camera.state === "reading" ? CAMERA_MESSAGES.reading : CAMERA_MESSAGES.hint}
         </Text>

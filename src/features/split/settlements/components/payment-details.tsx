@@ -4,11 +4,11 @@ import { Screen } from "@/components/ui/screen";
 import { isOutdated } from "@/lib/query-client";
 import { Alert, Text, View } from "react-native";
 import { formatMoney } from "@/features/split/shared/money";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { receiptTitle } from "@/features/split/settlements/utils/settlements";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
 import { usePayment, useReversePayment } from "@/features/split/settlements/hooks/use-settlements";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
@@ -47,7 +47,7 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
   }
   return (
     <Screen contentClassName="gap-space-md">
-      <ExpenseHeading title={messages.prefix} accent={messages.details} />
+      <ScreenHeader back="/split" title={messages.prefix} accent={messages.details} />
       {query.isError && (
         <>
           <Notice message={messages.failed} />
@@ -61,17 +61,17 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
       )}
       {error && <Notice message={error} />}
       <View className="gap-space-xs rounded-xl border border-border bg-card p-card">
-        <Text className="font-body-semibold text-foreground">{receiptTitle(payment, userId)}</Text>
-        <Text className="font-display text-display-md text-foreground">
+        <Text className="type-strong text-foreground">{receiptTitle(payment, userId)}</Text>
+        <Text className="type-amount text-foreground">
           {formatMoney(payment.amount_minor, payment.currency)}
         </Text>
-        <Text className="font-body text-foreground">
+        <Text className="type-description text-foreground">
           {payment.group_name ?? balances.direct} · {messages.methods[payment.method]}
         </Text>
-        <Text className="font-body text-muted-foreground">
+        <Text className="type-description text-muted-foreground">
           {new Date(payment.created_at).toLocaleString()}
         </Text>
-        <Text className="font-body-semibold text-accent">
+        <Text className="type-strong text-accent">
           {payment.status === "reversed" ? messages.reversed : messages.saved}
         </Text>
       </View>

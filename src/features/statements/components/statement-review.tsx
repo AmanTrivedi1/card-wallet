@@ -55,7 +55,7 @@ export function StatementReview({
 
   if (state.step === "saved") {
     return (
-      <Screen contentClassName="pt-space-xl">
+      <Screen>
         {header}
         <StatementSaveResult
           outcome={state.outcome}

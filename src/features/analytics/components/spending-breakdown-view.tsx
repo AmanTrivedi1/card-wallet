@@ -4,10 +4,9 @@ import { DonutChart } from "./donut-chart";
 import { BreakdownRow } from "./breakdown-row";
 import { PeriodButton } from "./period-button";
 import { Screen } from "@/components/ui/screen";
-import { AccentText } from "@/components/ui/accent-text";
-import { BackButton } from "@/components/ui/back-button";
 import { SelectSheet } from "@/components/ui/select-sheet";
 import { AnalyticsLoadState } from "./analytics-load-state";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { formatMonth } from "@/features/analytics/utils/months";
 import { formatPaise } from "@/features/statements/utils/money";
 import { getCardLabel } from "@/features/cards/utils/card-format";
@@ -31,8 +30,12 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
 
   if (breakdown.isLoading || breakdown.hasFailed || !month) {
     return (
-      <Screen contentClassName="pt-space-xl">
-        <BackButton fallback="/analytics" />
+      <Screen>
+        <ScreenHeader
+          back="/analytics"
+          title={BREAKDOWN_MESSAGES.titleStart}
+          accent={BREAKDOWN_MESSAGES.titleAccent}
+        />
         <AnalyticsLoadState isLoading={breakdown.isLoading} onRetry={breakdown.retry} />
       </Screen>
     );
@@ -51,15 +54,13 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
   const total = formatPaise(breakdown.totalPaise);
 
   return (
-    <Screen contentClassName="pt-space-xl">
-      <BackButton fallback="/analytics" />
-      <Text className="mt-space-md font-body text-caption text-muted-foreground">
-        {formatMonth(month)}
-      </Text>
-      <Text className="mt-space-2xs font-display text-display-md tracking-display text-foreground">
-        {BREAKDOWN_MESSAGES.titleStart}
-        <AccentText>{BREAKDOWN_MESSAGES.titleAccent}</AccentText>
-      </Text>
+    <Screen>
+      <ScreenHeader
+        back="/analytics"
+        title={BREAKDOWN_MESSAGES.titleStart}
+        accent={BREAKDOWN_MESSAGES.titleAccent}
+        subtitle={formatMonth(month)}
+      />
       {breakdown.isRefetchError ? <CardRefreshNotice onRetry={breakdown.retry} /> : null}
 
       <PeriodButton
@@ -80,7 +81,7 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
       />
 
       {isEmpty ? (
-        <Text className="mt-space-3xl font-body text-caption text-muted-foreground">
+        <Text className="mt-space-3xl type-caption text-muted-foreground">
           {ANALYTICS_MESSAGES.noSpending}
         </Text>
       ) : (
@@ -99,12 +100,10 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
               />
             </View>
           ) : (
-            <Text className="mt-space-xl font-display text-display-sm tracking-display text-foreground">
-              {total}
-            </Text>
+            <Text className="mt-space-xl type-amount-sm text-foreground">{total}</Text>
           )}
           {shares === null ? (
-            <Text className="mt-space-xs font-body text-caption text-muted-foreground">
+            <Text className="mt-space-xs type-caption text-muted-foreground">
               {BREAKDOWN_MESSAGES.sharesUnavailable}
             </Text>
           ) : null}

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { View } from "react-native";
 import { ExpenseRow } from "./expense-row";
 import { Notice } from "@/components/ui/notice";
-import { ExpenseHeading } from "./expense-heading";
 import { FormScreen } from "@/components/ui/form-screen";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import type { Member } from "@/features/split/expenses/expenses.types";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
@@ -27,7 +27,7 @@ export function ParticipantPicker({ members, selected, onApply }: ParticipantPic
       contentClassName="gap-space-lg"
       action={{ title: messages.usePeople, disabled: !ids.length, onPress: () => onApply(ids) }}
     >
-      <ExpenseHeading title={messages.split} accent={messages.with} />
+      <ScreenHeader back="/split" title={messages.split} accent={messages.with} />
       <View className="rounded-xl border border-border bg-card px-card">
         {members.map((member) => (
           <ExpenseRow

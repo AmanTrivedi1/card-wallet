@@ -36,7 +36,7 @@ export function StatementSaveResult({
     <View className="gap-space-md">
       <Notice variant="success" message={OUTCOME_MESSAGES[outcome]} />
       {passwordMessage ? (
-        <Text className="font-body text-caption text-muted-foreground">{passwordMessage}</Text>
+        <Text className="type-caption text-muted-foreground">{passwordMessage}</Text>
       ) : null}
       {passwordStatus === "failed" ? (
         <View className="gap-space-sm">

@@ -5,12 +5,12 @@ import { Check } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { ExpenseHeading } from "./expense-heading";
 import { ExpenseSummary } from "./expense-summary";
 import { AccentText } from "@/components/ui/accent-text";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { formatMoney } from "@/features/split/shared/money";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
 import type { ExpenseDraft, Member } from "@/features/split/expenses/expenses.types";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
@@ -70,16 +70,16 @@ export function ExpenseReview({
         contentClassName="gap-space-lg"
         action={{ title: messages.view, onPress: viewSaved }}
       >
-        <ExpenseHeading title={messages.expense + " "} accent={messages.saved} />
+        <ScreenHeader back="/split" title={messages.expense + " "} accent={messages.saved} />
         <View className="items-center gap-space-md py-space-md">
           <View className="size-20 items-center justify-center rounded-full border border-accent bg-accent/10">
             <Check color={colors.accent} size={34} />
           </View>
-          <Text className="font-display text-display-md text-foreground">
+          <Text className="type-title-lg text-foreground">
             {messages.all}
             <AccentText>{messages.set}</AccentText>
           </Text>
-          <Text className="font-body text-md text-muted-foreground">{ledgerName}</Text>
+          <Text className="type-body text-muted-foreground">{ledgerName}</Text>
         </View>
         {summary}
         <Button variant="link" title={messages.back} onPress={() => router.dismissTo("/split")} />
@@ -96,14 +96,18 @@ export function ExpenseReview({
       }}
       actionHint={error ? <Notice message={error} /> : null}
     >
-      <ExpenseHeading title={messages.review} accent={editing ? messages.changes : subject} />
+      <ScreenHeader
+        back="/split"
+        title={messages.review}
+        accent={editing ? messages.changes : subject}
+      />
       {summary}
-      <Text className="font-body text-sm text-muted-foreground">
+      <Text className="type-description text-muted-foreground">
         {ledgerName} · {messages.categories[draft.category]} ·{" "}
         {iou ? messages.iou : messages.labels[draft.method]}
         {draft.repeat ? " · " + RECURRING_MESSAGES.frequencies[draft.repeat] : null}
       </Text>
-      {draft.note ? <Text className="font-body text-md text-foreground">{draft.note}</Text> : null}
+      {draft.note ? <Text className="type-body text-foreground">{draft.note}</Text> : null}
       <FieldLabel label={iou ? messages.lender : messages.payers} />
       <View className="rounded-xl border border-border bg-card px-card">
         {draft.payments.map((payment) => (
@@ -124,7 +128,7 @@ export function ExpenseReview({
           />
         ))}
       </View>
-      <Text className="font-body text-sm text-muted-foreground">{messages.disclosure}</Text>
+      <Text className="type-description text-muted-foreground">{messages.disclosure}</Text>
       {!uncertain && (
         <Button variant="link" disabled={saving} title={messages.edit} onPress={onEdit} />
       )}

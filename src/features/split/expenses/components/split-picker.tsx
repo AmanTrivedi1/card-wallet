@@ -3,9 +3,9 @@ import { Text, View } from "react-native";
 import { ExpenseRow } from "./expense-row";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
-import { ExpenseHeading } from "./expense-heading";
 import { FormScreen } from "@/components/ui/form-screen";
 import { formatMoney } from "@/features/split/shared/money";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import type { Currency } from "@/features/split/shared/currencies";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { allocateShares } from "@/features/split/expenses/utils/allocate-shares";
@@ -76,16 +76,17 @@ export function SplitPicker({
       }}
       actionHint={error || hint ? <Notice message={error || hint || ""} /> : null}
     >
-      <ExpenseHeading
+      <ScreenHeader
+        back="/split"
         title={defaults ? messages.defaultTitle : messages.split}
         accent={defaults ? messages.splitTitle : messages.expense}
       />
       {defaults && (
-        <Text className="font-body text-sm text-muted-foreground">{messages.defaultHint}</Text>
+        <Text className="type-description text-muted-foreground">{messages.defaultHint}</Text>
       )}
       {stale && <Notice message={messages.defaultWarning} />}
       <Text
-        className="text-center font-display text-display-md text-foreground"
+        className="text-center type-amount text-foreground"
         numberOfLines={1}
         adjustsFontSizeToFit
       >
@@ -98,7 +99,7 @@ export function SplitPicker({
           if (!busy && !readOnly) setMethod(value);
         }}
       />
-      <Text className="font-body text-sm text-muted-foreground">{messages.hints[method]}</Text>
+      <Text className="type-description text-muted-foreground">{messages.hints[method]}</Text>
       <View className="rounded-xl border border-border bg-card px-card">
         {members.map((member, index) => {
           const share = result.shares?.[index];
@@ -111,9 +112,9 @@ export function SplitPicker({
               className="flex-row items-center gap-space-xs border-b border-border py-space-xs"
             >
               <View className="flex-1">
-                <Text className="font-body-semibold text-md text-foreground">{member.name}</Text>
+                <Text className="type-row-title text-foreground">{member.name}</Text>
                 {!!amount && (
-                  <Text className="font-body text-sm text-muted-foreground">{amount}</Text>
+                  <Text className="type-description text-muted-foreground">{amount}</Text>
                 )}
               </View>
               <Input
@@ -137,7 +138,7 @@ export function SplitPicker({
       {result.shares && (
         <Text
           accessibilityLiveRegion="polite"
-          className="rounded-lg bg-accent/10 p-space-md font-body text-sm text-foreground"
+          className="rounded-lg bg-accent/10 p-space-md type-description text-foreground"
         >
           {formatMoney(total, currency)} {messages.allocated} · {formatMoney(0, currency)}{" "}
           {messages.left}

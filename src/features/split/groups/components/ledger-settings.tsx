@@ -43,17 +43,14 @@ export function LedgerSettings({ group, membersOnly, onClose, onInvite }: Ledger
       <ScrollView style={{ maxHeight: height * 0.72 }} contentContainerClassName="gap-space-md">
         {!membersOnly && (
           <>
-            <Text
-              accessibilityRole="header"
-              className="font-display text-display-sm text-foreground"
-            >
+            <Text accessibilityRole="header" className="type-title text-foreground">
               {messages.settings}
             </Text>
-            <Text className="font-body text-sm text-muted-foreground">
+            <Text className="type-description text-muted-foreground">
               {messages.types[group.type]}
             </Text>
             {group.start && group.end ? (
-              <Text className="font-body text-foreground">
+              <Text className="type-description text-foreground">
                 {group.start} – {group.end}
               </Text>
             ) : null}

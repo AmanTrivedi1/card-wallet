@@ -168,7 +168,7 @@ export function CardForm({ form }: CardFormProps) {
             )}
           </FormField>
           {isLookingUp ? (
-            <Text className="font-body text-caption text-muted-foreground">
+            <Text className="type-caption text-muted-foreground">
               {CARD_SCREEN_MESSAGES.lookingUpBank}
             </Text>
           ) : null}

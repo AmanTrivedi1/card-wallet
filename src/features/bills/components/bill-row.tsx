@@ -37,10 +37,10 @@ export function BillRow({ bill, isNext, onPress }: BillRowProps) {
         )}
       </View>
       <View className="min-w-0 flex-1">
-        <Text className="font-body-semibold text-md text-foreground" numberOfLines={1}>
+        <Text className="type-row-title text-foreground" numberOfLines={1}>
           {cardTitle}
         </Text>
-        <Text className="font-body text-caption text-muted-foreground">
+        <Text className="type-caption text-muted-foreground">
           {CARD_BILLS_MESSAGES.billLine(card.lastFour, dayMonth)}
         </Text>
       </View>
@@ -52,7 +52,7 @@ export function BillRow({ bill, isNext, onPress }: BillRowProps) {
       >
         <Text
           className={cn(
-            "font-body-semibold text-caption",
+            "type-caption-strong",
             isNext ? "text-destructive" : "text-muted-foreground",
           )}
         >

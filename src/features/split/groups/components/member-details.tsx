@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { FormScreen } from "@/components/ui/form-screen";
 import { RemoveMemberSheet } from "./remove-member-sheet";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { balanceLabel } from "@/features/split/balances/utils/format-balance";
@@ -13,7 +14,6 @@ import { BALANCE_MESSAGES } from "@/features/split/balances/balances.messages";
 import { useAllMembers } from "@/features/split/invitations/hooks/use-invitations";
 import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import {
   useFriendRowsInGroup,
   useSettledStatus,
@@ -67,23 +67,20 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
           status === "unavailable" ? <Notice message={BALANCE_MESSAGES.unavailable} /> : null
         }
       >
-        <ExpenseHeading title={name} />
+        <ScreenHeader back="/split" title={name} />
         <View className="gap-space-2xs rounded-xl border border-border bg-card p-card">
           {balances.map((row) => (
-            <Text
-              key={row.ledger.currency}
-              className="font-display text-display-sm text-foreground"
-            >
+            <Text key={row.ledger.currency} className="type-amount-sm text-foreground">
               {balanceLabel(row)}
             </Text>
           ))}
-          <Text className="font-body text-sm text-muted-foreground">{group.name}</Text>
-          <Text className="font-body text-sm text-muted-foreground">
+          <Text className="type-description text-muted-foreground">{group.name}</Text>
+          <Text className="type-description text-muted-foreground">
             {messages.memberSince} {formatDayMonth(joined)} {joined.getFullYear()}
           </Text>
         </View>
         {status === "open" && (
-          <Text className="rounded-lg bg-accent/10 p-space-md font-body text-sm text-foreground">
+          <Text className="rounded-lg bg-accent/10 p-space-md type-description text-foreground">
             {messages.memberUnsettled}
           </Text>
         )}

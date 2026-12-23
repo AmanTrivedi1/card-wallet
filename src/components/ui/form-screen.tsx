@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import { ScreenFooter } from "./screen-footer";
 import { Button, type ButtonProps } from "./button";
 import { getFormScrollTarget } from "@/utils/form-scroll";
 import { ScreenCaptureGuard } from "./screen-capture-guard";
@@ -83,7 +84,7 @@ export function FormScreen({
           scrollEventThrottle={action ? 16 : undefined}
           className="flex-1"
           contentContainerClassName={cn(
-            "grow px-screen pt-space-3xl pb-space-lg",
+            "grow px-screen pt-screen-top pb-space-lg",
             contentClassName,
           )}
           keyboardShouldPersistTaps="handled"
@@ -92,7 +93,7 @@ export function FormScreen({
           {children}
         </ScrollView>
         {action ? (
-          <View className="gap-space-sm border-t border-border bg-background px-screen py-footer">
+          <ScreenFooter>
             {actionHint}
             <View className="flex-row gap-space-sm">
               {secondaryAction ? (
@@ -112,7 +113,7 @@ export function FormScreen({
                 onPress={() => void action.onPress()}
               />
             </View>
-          </View>
+          </ScreenFooter>
         ) : null}
       </KeyboardAvoidingView>
     </SafeAreaView>

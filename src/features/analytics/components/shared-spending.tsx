@@ -25,10 +25,8 @@ export function SharedSpending({ month }: SharedSpendingProps) {
       {isRefetchError ? <CardRefreshNotice onRetry={retry} /> : null}
       <View className="mt-space-xl rounded-2xl border border-border bg-card p-space-lg">
         <FieldLabel label={ANALYTICS_MESSAGES.yourShare} />
-        <Text className="mt-space-xs font-display text-display-md tracking-display text-foreground">
-          {formatPaise(sharePaise)}
-        </Text>
-        <Text className="mt-space-2xs font-body text-caption text-muted-foreground">
+        <Text className="mt-space-xs type-amount text-foreground">{formatPaise(sharePaise)}</Text>
+        <Text className="mt-space-2xs type-caption text-muted-foreground">
           {ANALYTICS_MESSAGES.shareHint(formatPaise(chargedPaise))}
         </Text>
       </View>
@@ -40,9 +38,7 @@ export function SharedSpending({ month }: SharedSpendingProps) {
           ))}
         </View>
       ) : (
-        <Text className="font-body text-caption text-muted-foreground">
-          {ANALYTICS_MESSAGES.noShared}
-        </Text>
+        <Text className="type-caption text-muted-foreground">{ANALYTICS_MESSAGES.noShared}</Text>
       )}
       <Button
         className="mt-space-md"

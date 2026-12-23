@@ -13,7 +13,7 @@ export function InviteSheet({ groupId, onClose }: InviteSheetProps) {
   return (
     <BottomSheet isOpen onClose={onClose}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="gap-space-md">
-        <Text accessibilityRole="header" className="font-display text-display-sm text-foreground">
+        <Text accessibilityRole="header" className="type-title text-foreground">
           {groupId ? messages.invite : messages.add}
         </Text>
         {!issued && (
@@ -41,7 +41,7 @@ export function InviteSheet({ groupId, onClose }: InviteSheetProps) {
             </FormField>
           </>
         )}
-        <Text className="font-body text-sm text-muted-foreground">
+        <Text className="type-description text-muted-foreground">
           {issued ? messages.info : messages.emailHint}
         </Text>
         {failed && <Notice message={messages.failed} />}

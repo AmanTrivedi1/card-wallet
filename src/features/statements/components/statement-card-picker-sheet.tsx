@@ -32,14 +32,14 @@ export function StatementCardPickerSheet({
 
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose}>
-      <Text className="font-display text-display-sm tracking-display text-foreground">
+      <Text accessibilityRole="header" className="type-title text-foreground">
         {STATEMENT_REVIEW_MESSAGES.pickerTitleStart}
         <AccentText>{STATEMENT_REVIEW_MESSAGES.pickerTitleAccent}</AccentText>
       </Text>
 
       {candidates.length > 0 ? (
         <>
-          <Text className="mt-space-xs font-body text-md text-muted-foreground">
+          <Text className="mt-space-xs type-body text-muted-foreground">
             {STATEMENT_REVIEW_MESSAGES.pickerBody(statementLastFour)}
           </Text>
           <View className="mt-space-lg gap-space-sm">
@@ -56,7 +56,7 @@ export function StatementCardPickerSheet({
         </>
       ) : (
         <>
-          <Text className="mt-space-xs font-body text-md text-muted-foreground">
+          <Text className="mt-space-xs type-body text-muted-foreground">
             {STATEMENT_REVIEW_MESSAGES.noMatchingCard(statementLastFour)}
           </Text>
           <Button

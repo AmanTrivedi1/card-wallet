@@ -44,11 +44,11 @@ export default function WelcomeScreen() {
         </View>
       </CardSurface>
       <View className="flex-1 justify-end gap-space-md">
-        <Text className="font-display text-display-lg tracking-hero text-foreground">
+        <Text accessibilityRole="header" className="type-hero text-foreground">
           all your cards.{"\n"}
           <AccentText>one quiet vault.</AccentText>
         </Text>
-        <Text className="mb-space-lg font-body text-md text-muted-foreground">
+        <Text className="mb-space-lg type-body text-muted-foreground">
           Store every credit card securely, see bill dates at a glance and get nudged before a due
           date slips.
         </Text>

@@ -29,7 +29,7 @@ export function AmountField({ control, currency, disabled, onChooseCurrency }: A
             onPress={onChooseCurrency}
           >
             <ChevronDown color={colors.accent} size={18} />
-            <Text className="font-display text-display-md text-foreground">{symbol}</Text>
+            <Text className="type-amount text-foreground">{symbol}</Text>
           </Pressable>
           <Input
             {...input}
@@ -37,7 +37,7 @@ export function AmountField({ control, currency, disabled, onChooseCurrency }: A
             editable={!disabled}
             keyboardType="decimal-pad"
             placeholder="0"
-            className="h-16 max-w-[70%] min-w-16 border-0 bg-background px-space-2xs text-center font-display text-display-md"
+            className="h-16 max-w-[70%] min-w-16 border-0 bg-background px-space-2xs text-center type-amount"
           />
         </View>
       )}

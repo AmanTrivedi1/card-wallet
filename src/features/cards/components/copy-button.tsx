@@ -32,12 +32,7 @@ export function CopyButton({
       )}
     >
       <Icon color={isCopied ? colors.success : colors.mutedForeground} size={15} strokeWidth={2} />
-      <Text
-        className={cn(
-          "font-body-medium text-sm",
-          isCopied ? "text-success" : "text-muted-foreground",
-        )}
-      >
+      <Text className={cn("type-medium", isCopied ? "text-success" : "text-muted-foreground")}>
         {label}
       </Text>
     </Pressable>

@@ -30,7 +30,9 @@ export function SelectSheet({
 
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose}>
-      <Text className="font-display text-display-sm tracking-display text-foreground">{title}</Text>
+      <Text accessibilityRole="header" className="type-title text-foreground">
+        {title}
+      </Text>
       <ScrollView className="mt-space-md max-h-96 rounded-xl border border-border bg-card">
         {options.map((option, index) => {
           const isSelected = option.id === selectedId;
@@ -48,7 +50,7 @@ export function SelectSheet({
                 index > 0 && "border-t border-border",
               )}
             >
-              <Text className="flex-1 font-body text-md text-foreground">{option.label}</Text>
+              <Text className="flex-1 type-body text-foreground">{option.label}</Text>
               {isSelected ? <Check color={colors.accent} size={18} strokeWidth={2.4} /> : null}
             </Pressable>
           );

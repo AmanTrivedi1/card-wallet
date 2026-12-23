@@ -51,9 +51,7 @@ export function FriendsList({ empty, balances }: FriendsListProps) {
                 <View className="size-9 items-center justify-center rounded-full bg-secondary">
                   <FriendInitials name={person.name} />
                 </View>
-                <Text className="flex-1 font-body-semibold text-md text-foreground">
-                  {person.name}
-                </Text>
+                <Text className="flex-1 type-row-title text-foreground">{person.name}</Text>
                 <Button
                   variant="link"
                   className="min-h-touch"

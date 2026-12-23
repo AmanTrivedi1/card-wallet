@@ -2,11 +2,12 @@ import { View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { StatementFileRow } from "./statement-file-row";
+import { EmptyState } from "@/components/ui/empty-state";
 import { ScreenActions } from "@/components/ui/screen-actions";
-import { StatementImportIntro } from "./statement-import-intro";
 import { StatementPrivacyNote } from "./statement-privacy-note";
 import { StatementImportStatus } from "./statement-import-status";
 import { LockKeyhole, RotateCw, Upload } from "lucide-react-native";
+import { statementIllustration } from "@/components/ui/illustrations";
 import { STATEMENT_IMPORT_MESSAGES } from "@/features/statements/statements.messages";
 import type { StatementImportController } from "@/features/statements/hooks/use-statement-import";
 
@@ -20,7 +21,13 @@ export function StatementImportPanel({ statementImport }: StatementImportPanelPr
   return (
     <>
       {state.step === "idle" || state.step === "parsed" ? (
-        <StatementImportIntro className="mt-space-4xl" />
+        <EmptyState
+          className="mt-space-xl"
+          illustration={statementIllustration}
+          title={STATEMENT_IMPORT_MESSAGES.introTitle}
+          accent={STATEMENT_IMPORT_MESSAGES.introAccent}
+          description={STATEMENT_IMPORT_MESSAGES.introBody}
+        />
       ) : (
         <View className="mt-space-3xl gap-space-sm">
           <StatementFileRow file={state.file} />

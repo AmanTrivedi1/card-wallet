@@ -7,7 +7,8 @@ export const ANALYTICS_MESSAGES = {
   retry: "Try again",
   unreadable: (count: number) =>
     `${count} ${count === 1 ? "statement" : "statements"} couldn't be opened and ${count === 1 ? "isn't" : "aren't"} counted.`,
-  emptyTitle: "Start with a statement",
+  emptyTitle: "start with a ",
+  emptyAccent: "statement",
   emptyBody: "Import a credit card PDF to see where your money goes.",
   choosePdf: "Choose PDF",
   importStatement: "Import a statement",

@@ -23,21 +23,19 @@ export function PurchaseRow({ purchase }: PurchaseRowProps) {
         <Icon color={colors.accent} size={20} strokeWidth={1.8} />
       </View>
       <View className="flex-1">
-        <Text numberOfLines={1} className="font-body-semibold text-md text-foreground">
+        <Text numberOfLines={1} className="type-row-title text-foreground">
           {name}
         </Text>
-        <Text numberOfLines={1} className="font-body text-sm text-muted-foreground">
+        <Text numberOfLines={1} className="type-description text-muted-foreground">
           {shared ? messages.alreadyShared(shared.group_name) : APP_CATEGORY_LABELS[category]}
         </Text>
       </View>
       {shared ? (
-        <Text className="rounded-lg bg-accent/10 px-space-sm py-space-2xs font-body-semibold text-xs text-accent">
+        <Text className="rounded-lg bg-accent/10 px-space-sm py-space-2xs type-small-strong text-accent">
           {messages.split}
         </Text>
       ) : (
-        <Text className="font-body-semibold text-md text-foreground">
-          {formatMoney(amountPaise, "INR")}
-        </Text>
+        <Text className="type-row-title text-foreground">{formatMoney(amountPaise, "INR")}</Text>
       )}
     </Pressable>
   );

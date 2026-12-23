@@ -63,17 +63,14 @@ export function CustomColorInput({ value, onChange, invalid, disabled }: CustomC
       {invalid ? (
         <Text
           accessibilityLiveRegion="polite"
-          className="mt-space-xs font-body text-caption text-destructive"
+          className="mt-space-xs type-caption text-destructive"
         >
           {messages.invalidColor}
         </Text>
       ) : original ? (
         <View className="mt-space-xs flex-row items-center gap-space-xs">
           {adjusted ? <View className="size-3 rounded-full bg-accent" /> : null}
-          <Text
-            accessibilityLiveRegion="polite"
-            className="font-body text-caption text-muted-foreground"
-          >
+          <Text accessibilityLiveRegion="polite" className="type-caption text-muted-foreground">
             {adjusted ? messages.adjustedColor : messages.exactColor}
           </Text>
         </View>

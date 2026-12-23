@@ -1,10 +1,9 @@
 import { cn } from "@/utils/cn";
 import { useTheme } from "@/theme/use-theme";
+import { Pressable, View } from "react-native";
 import { Notice } from "@/components/ui/notice";
 import { Camera, Nfc } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
-import { AccentText } from "@/components/ui/accent-text";
-import { BackButton } from "@/components/ui/back-button";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { useCardNfc } from "@/features/cards/nfc/use-card-nfc";
 import { CardForm } from "@/features/cards/components/card-form";
 import { useCardForm } from "@/features/cards/hooks/use-card-form";
@@ -33,41 +32,39 @@ export default function AddCardScreen() {
 
   return (
     <CardFormScreen form={form}>
-      <View className="flex-row items-center gap-space-xs">
-        <BackButton fallback="/home" />
-        <Text
-          adjustsFontSizeToFit
-          numberOfLines={1}
-          className="flex-1 font-display text-display-md tracking-display text-foreground"
-        >
-          {CARD_FORM_MESSAGES.addTitleStart}
-          <AccentText>{CARD_FORM_MESSAGES.titleAccent}</AccentText>
-        </Text>
-        {camera.supported && (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={CAMERA_MESSAGES.scanLabel}
-            accessibilityState={{ disabled: cameraDisabled }}
-            onPress={camera.scan}
-            disabled={cameraDisabled}
-            className={cn(SCAN_BUTTON_CLASS, cameraDisabled && "opacity-60")}
-          >
-            <Camera color={colors.foreground} size={22} strokeWidth={2} />
-          </Pressable>
-        )}
-        {nfc.supported && (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={NFC_MESSAGES.scanLabel}
-            accessibilityState={{ disabled: nfcDisabled }}
-            onPress={nfc.scan}
-            disabled={nfcDisabled}
-            className={cn(SCAN_BUTTON_CLASS, nfcDisabled && "opacity-60")}
-          >
-            <Nfc color={colors.foreground} size={22} strokeWidth={2} />
-          </Pressable>
-        )}
-      </View>
+      <ScreenHeader
+        back="/home"
+        title={CARD_FORM_MESSAGES.addTitleStart}
+        accent={CARD_FORM_MESSAGES.titleAccent}
+        action={
+          <View className="flex-row gap-space-xs">
+            {camera.supported && (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={CAMERA_MESSAGES.scanLabel}
+                accessibilityState={{ disabled: cameraDisabled }}
+                onPress={camera.scan}
+                disabled={cameraDisabled}
+                className={cn(SCAN_BUTTON_CLASS, cameraDisabled && "opacity-60")}
+              >
+                <Camera color={colors.foreground} size={22} strokeWidth={2} />
+              </Pressable>
+            )}
+            {nfc.supported && (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={NFC_MESSAGES.scanLabel}
+                accessibilityState={{ disabled: nfcDisabled }}
+                onPress={nfc.scan}
+                disabled={nfcDisabled}
+                className={cn(SCAN_BUTTON_CLASS, nfcDisabled && "opacity-60")}
+              >
+                <Nfc color={colors.foreground} size={22} strokeWidth={2} />
+              </Pressable>
+            )}
+          </View>
+        }
+      />
 
       {camera.review && (
         <Notice variant="success" className="mt-space-md" message={CAMERA_MESSAGES.review} />

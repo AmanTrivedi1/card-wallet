@@ -83,6 +83,11 @@ module.exports = defineConfig([
           selector: `${node}/(^|\\s|:)-?(p[xytblr]?|m[xytblr]?|gap(-[xy])?)-(\\[|[1-9]|0\\.|px(\\s|$))/]`,
           message: "Use a spacing token from global.css, such as p-card or gap-space-sm.",
         })),
+        // Card artwork and codes set their own letter spacing.
+        ...["Literal[value=", "TemplateElement[value.raw="].map((node) => ({
+          selector: `${node}/^(?!.*tracking-card)(.*\\s)?(font-(body|display)(-medium|-semibold)?(\\s|$)|text-(\\[|2xs|xs|caption|sm|md|base|lg|xl|display-))/]`,
+          message: "Use a text style from global.css, such as type-title or type-body.",
+        })),
       ],
     },
   },

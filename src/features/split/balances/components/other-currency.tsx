@@ -10,16 +10,15 @@ export function OtherCurrency({ total }: OtherCurrencyProps) {
   const { currency, available, receive, owe } = total;
   if (!available)
     return (
-      <Text className="font-body text-sm text-muted-foreground">
+      <Text className="type-description text-muted-foreground">
         {currency} · {messages.unavailable}
       </Text>
     );
   const amount = formatMoney(Math.abs(receive - owe), currency);
-  if (receive === owe)
-    return <Text className="font-body-semibold text-muted-foreground">{amount}</Text>;
+  if (receive === owe) return <Text className="type-strong text-muted-foreground">{amount}</Text>;
   const isDebt = owe > receive;
   return (
-    <Text className={cn("font-body-semibold", isDebt ? "text-destructive" : "text-success")}>
+    <Text className={cn("type-strong", isDebt ? "text-destructive" : "text-success")}>
       {isDebt && messages.owe + " "}
       {amount}
     </Text>

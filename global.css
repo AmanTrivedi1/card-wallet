@@ -74,6 +74,8 @@
   --text-base--line-height: calc(24 / 16);
   --text-lg: 17px;
   --text-lg--line-height: calc(22 / 17);
+  --text-section: 20px;
+  --text-section--line-height: calc(28 / 20);
   --text-display-sm: 30px;
   --text-display-sm--line-height: calc(38 / 30);
   --text-display-md: 34px;
@@ -98,12 +100,15 @@
   --spacing-space-5xl: 48px;
   /* Spacing with one purpose. */
   --spacing-screen: var(--spacing-space-xl);
+  --spacing-screen-top: var(--spacing-space-xl);
   --spacing-card: var(--spacing-space-md);
   --spacing-footer: var(--spacing-space-sm);
   --spacing-field-icon: 56px;
   --spacing-list-end: 112px;
   --spacing-tab-bar: 128px;
   --spacing-tab-bar-action: 160px;
+  --spacing-illustration-width: 240px;
+  --spacing-illustration-height: 160px;
   /* Heights and tap areas. */
   --spacing-button: 56px;
   --spacing-input: 52px;
@@ -116,6 +121,153 @@
   --radius-lg: 16px;
   --radius-xl: 20px;
   --shadow-card: 0 24px 30px rgb(0 0 0 / 0.6);
+}
+
+/* Text styles. Use one per text, plus a colour: type-title text-foreground. */
+@utility type-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  line-height: var(--text-display-lg--line-height);
+  letter-spacing: var(--tracking-hero);
+}
+
+@utility type-title-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  line-height: var(--text-display-md--line-height);
+  letter-spacing: var(--tracking-display);
+}
+
+@utility type-title {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  line-height: var(--text-display-sm--line-height);
+  letter-spacing: var(--tracking-display);
+}
+
+@utility type-empty-title {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  line-height: var(--text-display-sm--line-height);
+  letter-spacing: var(--tracking-display);
+}
+
+@utility type-section {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  line-height: var(--text-section--line-height);
+}
+
+@utility type-amount {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  line-height: var(--text-display-md--line-height);
+  letter-spacing: var(--tracking-display);
+}
+
+@utility type-amount-sm {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  line-height: var(--text-display-sm--line-height);
+  letter-spacing: var(--tracking-display);
+}
+
+@utility type-item {
+  font-family: var(--font-body-semibold);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+}
+
+@utility type-row-title {
+  font-family: var(--font-body-semibold);
+  font-size: var(--text-md);
+  line-height: var(--text-md--line-height);
+}
+
+@utility type-body {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: var(--text-md--line-height);
+}
+
+@utility type-description {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+@utility type-strong {
+  font-family: var(--font-body-semibold);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+@utility type-value-lg {
+  font-family: var(--font-body-medium);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+}
+
+@utility type-value {
+  font-family: var(--font-body-medium);
+  font-size: var(--text-md);
+  line-height: var(--text-md--line-height);
+}
+
+@utility type-medium {
+  font-family: var(--font-body-medium);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+@utility type-caption-medium {
+  font-family: var(--font-body-medium);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+}
+
+@utility type-caption-strong {
+  font-family: var(--font-body-semibold);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+}
+
+@utility type-small-strong {
+  font-family: var(--font-body-semibold);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+}
+
+@utility type-micro {
+  font-family: var(--font-body);
+  font-size: var(--text-2xs);
+  line-height: var(--text-2xs--line-height);
+}
+
+@utility type-micro-strong {
+  font-family: var(--font-body-semibold);
+  font-size: var(--text-2xs);
+  line-height: var(--text-2xs--line-height);
+}
+
+@utility type-caption {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+}
+
+@utility type-small {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+}
+
+@utility type-label {
+  font-family: var(--font-body-semibold);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
 }
 
 :root {

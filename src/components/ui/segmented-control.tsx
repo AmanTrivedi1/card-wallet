@@ -33,10 +33,7 @@ export function SegmentedControl<T extends string>({
             )}
           >
             <Text
-              className={cn(
-                "font-body-semibold text-xs tracking-label uppercase",
-                isSelected ? "text-background" : "text-muted-foreground",
-              )}
+              className={cn("type-label", isSelected ? "text-background" : "text-muted-foreground")}
             >
               {segment.label}
             </Text>

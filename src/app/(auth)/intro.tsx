@@ -17,11 +17,11 @@ export default function IntroScreen() {
         <View className="size-24 items-center justify-center rounded-3xl border border-border-strong bg-card shadow-card">
           <CreditCard color={colors.accent} size={34} strokeWidth={1.8} />
         </View>
-        <Text className="mt-space-2xl font-display text-display-lg tracking-hero text-foreground">
+        <Text accessibilityRole="header" className="mt-space-2xl type-hero text-foreground">
           {INTRO_MESSAGES.appName}
           <Text className="text-accent">.</Text>
         </Text>
-        <Text className="mt-space-md text-center font-body text-sm text-muted-foreground">
+        <Text className="mt-space-md text-center type-description text-muted-foreground">
           {INTRO_MESSAGES.taglineFirst}
           {"\n"}
           {INTRO_MESSAGES.taglineSecond}
@@ -32,9 +32,7 @@ export default function IntroScreen() {
         <Button title={INTRO_MESSAGES.getStarted} onPress={() => router.navigate("/welcome")} />
         <View className="flex-row items-center justify-center gap-space-xs">
           <ShieldCheck color={colors.success} size={14} strokeWidth={2} />
-          <Text className="font-body text-caption text-muted-foreground">
-            {INTRO_MESSAGES.securityNote}
-          </Text>
+          <Text className="type-caption text-muted-foreground">{INTRO_MESSAGES.securityNote}</Text>
         </View>
       </View>
     </SafeAreaView>

@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { FormField } from "@/components/ui/form-field";
 import { FormScreen } from "@/components/ui/form-screen";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { ScreenActions } from "@/components/ui/screen-actions";
-import { ScreenHeading } from "@/components/ui/screen-heading";
 import { useSignOut } from "@/features/auth/hooks/use-sign-out";
 import { MIN_PASSPHRASE_LENGTH } from "@/features/vault/vault.constants";
 import { RecoveryKeyCard } from "@/features/vault/components/recovery-key-card";
@@ -35,9 +35,9 @@ export default function VaultSetupScreen() {
           onPress: confirmAndCreate,
         }}
       >
-        <ScreenHeading
-          className="my-space-2xl"
-          start="save your "
+        <ScreenHeader
+          className="mb-space-2xl"
+          title="save your "
           accent="recovery key"
           subtitle="It's the only way back into your vault if you forget your passphrase."
         />
@@ -57,9 +57,9 @@ export default function VaultSetupScreen() {
 
   return (
     <FormScreen sensitive action={{ title: "Continue", onPress: continueToRecoveryKey }}>
-      <ScreenHeading
-        className="my-space-2xl"
-        start="secure your "
+      <ScreenHeader
+        className="mb-space-2xl"
+        title="secure your "
         accent="vault"
         subtitle="Create a vault passphrase. It encrypts your cards on this phone, and we never see it."
       />

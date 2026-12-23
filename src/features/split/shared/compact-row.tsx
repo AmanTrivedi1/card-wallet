@@ -32,11 +32,11 @@ export function CompactRow({
     >
       <View className="size-9 items-center justify-center rounded-full bg-secondary">{badge}</View>
       <View className="flex-1">
-        <Text numberOfLines={2} className="font-body-semibold text-md text-foreground">
+        <Text numberOfLines={2} className="type-row-title text-foreground">
           {title}
         </Text>
         {detail ? (
-          <Text numberOfLines={1} className="font-body text-sm text-muted-foreground">
+          <Text numberOfLines={1} className="type-description text-muted-foreground">
             {detail}
           </Text>
         ) : null}

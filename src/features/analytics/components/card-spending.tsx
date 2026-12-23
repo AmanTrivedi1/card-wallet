@@ -38,9 +38,7 @@ export function CardSpending({ dashboard, summary }: CardSpendingProps) {
           ))}
         </View>
       ) : (
-        <Text className="font-body text-caption text-muted-foreground">
-          {ANALYTICS_MESSAGES.noSpending}
-        </Text>
+        <Text className="type-caption text-muted-foreground">{ANALYTICS_MESSAGES.noSpending}</Text>
       )}
 
       {dashboard.topCategories.length > 0 ? (
@@ -53,9 +51,7 @@ export function CardSpending({ dashboard, summary }: CardSpendingProps) {
               onPress={dashboard.openBreakdown}
               className="flex-row items-center gap-space-2xs active:opacity-70"
             >
-              <Text className="font-body-medium text-sm text-accent">
-                {ANALYTICS_MESSAGES.viewAll}
-              </Text>
+              <Text className="type-medium text-accent">{ANALYTICS_MESSAGES.viewAll}</Text>
               <ChevronRight color={colors.accent} size={16} strokeWidth={2} />
             </Pressable>
           </View>

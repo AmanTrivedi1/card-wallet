@@ -46,7 +46,7 @@ export function Input({ type = "text", className, ...props }: InputProps) {
       {...props}
       secureTextEntry={isPassword && !isPasswordVisible}
       className={cn(
-        "h-input min-w-0 rounded-md border border-border bg-card px-space-md font-body-medium text-md text-foreground focus:border-accent",
+        "h-input min-w-0 rounded-md border border-border bg-card px-space-md type-value text-foreground focus:border-accent",
         isPassword && "pr-field-icon",
         className,
       )}

@@ -95,10 +95,8 @@ export function DonutChart({
         })}
       </Svg>
       <View className="absolute items-center" pointerEvents="none">
-        <Text className="font-display text-display-sm tracking-display text-foreground">
-          {centerValue}
-        </Text>
-        <Text className="font-body text-caption text-muted-foreground">{centerLabel}</Text>
+        <Text className="type-amount-sm text-foreground">{centerValue}</Text>
+        <Text className="type-caption text-muted-foreground">{centerLabel}</Text>
       </View>
     </View>
   );

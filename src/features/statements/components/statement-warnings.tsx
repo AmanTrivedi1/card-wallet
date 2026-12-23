@@ -21,7 +21,7 @@ export function StatementWarnings({ warnings, className }: StatementWarningsProp
       {warnings.map((warning) => (
         <View key={warning} className="flex-row gap-space-sm">
           <TriangleAlert color={colors.accent} size={16} strokeWidth={2} />
-          <Text className="flex-1 font-body text-caption text-foreground">
+          <Text className="flex-1 type-caption text-foreground">
             {STATEMENT_WARNING_MESSAGES[warning]}
           </Text>
         </View>

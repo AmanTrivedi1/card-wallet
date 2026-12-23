@@ -24,12 +24,12 @@ export function ExpenseRow({ title, detail, icon: Icon, selected, onPress }: Exp
         {Icon ? (
           <Icon size={20} color={colors.accent} />
         ) : (
-          <Text className="font-body-semibold text-accent">{title.slice(0, 1).toUpperCase()}</Text>
+          <Text className="type-strong text-accent">{title.slice(0, 1).toUpperCase()}</Text>
         )}
       </View>
       <View className="flex-1">
-        <Text className="font-body-semibold text-md text-foreground">{title}</Text>
-        {detail ? <Text className="font-body text-sm text-muted-foreground">{detail}</Text> : null}
+        <Text className="type-row-title text-foreground">{title}</Text>
+        {detail ? <Text className="type-description text-muted-foreground">{detail}</Text> : null}
       </View>
       {onPress && <Indicator color={selected ? colors.accent : colors.foreground} size={20} />}
     </Pressable>

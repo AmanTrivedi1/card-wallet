@@ -58,9 +58,7 @@ export function SplitSpendingContent({ spending }: SplitSpendingContentProps) {
         />
       )}
       {isEmpty ? (
-        <Text className="mt-space-3xl font-body text-caption text-muted-foreground">
-          {messages.empty}
-        </Text>
+        <Text className="mt-space-3xl type-caption text-muted-foreground">{messages.empty}</Text>
       ) : (
         <>
           {view === "trends" && <SplitTrend spending={spending} />}

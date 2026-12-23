@@ -14,7 +14,7 @@ export function WalletStats({ cardsCount, nextBillLabel, className }: WalletStat
     <View className={cn("flex-row gap-space-sm", className)}>
       <View className="flex-1 gap-space-xs rounded-xl border border-border bg-card p-card">
         <FieldLabel label={CARD_HOME_MESSAGES.cardsSaved} />
-        <Text className="font-display text-display-sm text-foreground">{cardsCount}</Text>
+        <Text className="type-amount-sm text-foreground">{cardsCount}</Text>
       </View>
       <View
         className={cn(
@@ -28,7 +28,7 @@ export function WalletStats({ cardsCount, nextBillLabel, className }: WalletStat
         />
         <Text
           className={cn(
-            "font-display text-display-sm",
+            "type-amount-sm",
             nextBillLabel ? "text-foreground" : "text-muted-foreground",
           )}
           numberOfLines={1}

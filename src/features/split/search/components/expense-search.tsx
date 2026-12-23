@@ -5,8 +5,11 @@ import { usePreventRemove } from "expo-router";
 import { Button } from "@/components/ui/button";
 import { Pressable, Text, View } from "react-native";
 import { SearchFilterForm } from "./search-filter-form";
+import { EmptyState } from "@/components/ui/empty-state";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useDebouncedValue } from "@/utils/use-debounced-value";
+import { searchIllustration } from "@/components/ui/illustrations";
 import { HistoryList } from "@/features/split/shared/history-list";
 import { formatMonth } from "@/features/split/shared/expense-month";
 import { ChevronRight, SlidersHorizontal } from "lucide-react-native";
@@ -14,7 +17,6 @@ import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import type { SearchFilters } from "@/features/split/search/search.schemas";
 import { useExpenseSearch } from "@/features/split/search/hooks/use-expense-search";
 import { useSearchOptions } from "@/features/split/search/hooks/use-search-options";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { SEARCH_MESSAGES as messages } from "@/features/split/search/search.messages";
 import { LedgerExpenseRow } from "@/features/split/groups/components/ledger-expense-row";
 import { describeFilters, NO_FILTERS } from "@/features/split/search/utils/search-options";
@@ -47,9 +49,13 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
   const expenses = query.data?.pages.flat() ?? [];
   const latest = expenses[0];
   const summary = describeFilters(filters, options.groups, options.people);
+  const clear = () => {
+    setText("");
+    setFilters(NO_FILTERS);
+  };
   const header = (
-    <View className="gap-space-sm px-space-md pt-space-md">
-      <ExpenseHeading title={messages.title} accent={messages.titleAccent} />
+    <View className="gap-space-sm px-space-md pt-screen-top">
+      <ScreenHeader back="/split" title={messages.title} accent={messages.titleAccent} />
       <Input
         accessibilityLabel={messages.placeholder}
         autoCorrect={false}
@@ -67,17 +73,15 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
         onPress={() => setIsFiltering(true)}
       >
         <SlidersHorizontal color={summary ? colors.accent : colors.mutedForeground} size={20} />
-        <Text className="flex-1 font-body-medium text-md text-foreground">
-          {summary ?? messages.allExpenses}
-        </Text>
+        <Text className="flex-1 type-value text-foreground">{summary ?? messages.allExpenses}</Text>
         <ChevronRight color={colors.mutedForeground} size={18} />
       </Pressable>
-      {summary && (
+      {summary && (latest || !query.isSuccess) && (
         <Button title={messages.clear} variant="link" onPress={() => setFilters(NO_FILTERS)} />
       )}
       <Text
         accessibilityRole="header"
-        className="border-b border-border py-space-xs font-display text-xl text-foreground"
+        className="border-b border-border py-space-xs type-section text-foreground"
       >
         {latest ? formatMonth(latest.occurred_on) : messages.results}
       </Text>
@@ -91,7 +95,17 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
         header={header}
         query={query}
         items={expenses}
-        emptyMessage={messages.empty}
+        empty={
+          <EmptyState
+            className="px-screen"
+            illustration={searchIllustration}
+            title={messages.emptyTitle}
+            accent={messages.emptyAccent}
+            description={messages.empty}
+          >
+            {(summary || text) && <Button title={messages.clear} onPress={clear} />}
+          </EmptyState>
+        }
         errorMessage={messages.failed}
         renderItem={(expense) => (
           <LedgerExpenseRow

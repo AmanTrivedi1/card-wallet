@@ -1,8 +1,6 @@
-import { Text, View } from "react-native";
 import { Screen } from "@/components/ui/screen";
 import { useLocalSearchParams } from "expo-router";
-import { AccentText } from "@/components/ui/accent-text";
-import { BackButton } from "@/components/ui/back-button";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { PdfExtractorHost } from "@/features/statements/pdf/pdf-extractor-host";
 import { StatementReview } from "@/features/statements/components/statement-review";
 import { formatStatementCoverage } from "@/features/statements/utils/statement-date";
@@ -28,20 +26,17 @@ export default function ImportStatementScreen() {
       : null;
 
   const header = (
-    <>
-      <View className="flex-row items-center gap-space-sm">
-        <BackButton fallback="/home" />
-        <Text className="flex-1 font-display text-display-md tracking-display text-foreground">
-          {heading.titleStart}
-          <AccentText>{heading.titleAccent}</AccentText>
-        </Text>
-      </View>
-      <Text className="mt-space-xs mb-space-xl font-body text-sm text-muted-foreground">
-        {state.step === "parsed"
+    <ScreenHeader
+      className="mb-space-xl"
+      back="/home"
+      title={heading.titleStart}
+      accent={heading.titleAccent}
+      subtitle={
+        state.step === "parsed"
           ? formatStatementCoverage(state.statement)
-          : STATEMENT_IMPORT_MESSAGES.subtitle}
-      </Text>
-    </>
+          : STATEMENT_IMPORT_MESSAGES.subtitle
+      }
+    />
   );
 
   if (state.step === "parsed") {
@@ -59,7 +54,7 @@ export default function ImportStatementScreen() {
   }
 
   return (
-    <Screen contentClassName="pt-space-xl">
+    <Screen>
       {header}
       <StatementImportPanel statementImport={statementImport} />
       {state.step === "idle" ? null : (

@@ -9,15 +9,10 @@ export type FieldLabelProps = {
 
 export function FieldLabel({ label, hint, className }: FieldLabelProps) {
   return (
-    <Text
-      className={cn(
-        "font-body-semibold text-xs tracking-label text-muted-foreground uppercase",
-        className,
-      )}
-    >
+    <Text className={cn("type-label text-muted-foreground", className)}>
       {label}
       {hint ? (
-        <Text className="font-body tracking-normal text-muted-foreground/70 normal-case">
+        <Text className="type-small tracking-normal text-muted-foreground/70 normal-case">
           {` · ${hint}`}
         </Text>
       ) : null}

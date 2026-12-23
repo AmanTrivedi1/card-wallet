@@ -2,13 +2,13 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { router, usePreventRemove } from "expo-router";
 import { FormScreen } from "@/components/ui/form-screen";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { TrashBadge } from "@/features/split/expenses/components/trash-badge";
 import { BALANCE_MESSAGES } from "@/features/split/balances/balances.messages";
 import { useSettledStatus } from "@/features/split/balances/hooks/use-balances";
 import { useSetGroupDeleted } from "@/features/split/groups/hooks/use-group-action";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 
 export type GroupDeleteProps = { group: Group };
 
@@ -40,7 +40,7 @@ export function GroupDelete({ group }: GroupDeleteProps) {
       }
       actionHint={notice ? <Notice message={notice} /> : null}
     >
-      <ExpenseHeading title={messages.deleteTitle} accent={messages.group} />
+      <ScreenHeader back="/split" title={messages.deleteTitle} accent={messages.group} />
       <TrashBadge
         title={messages.deleteTitle}
         accent={group.name + "?"}

@@ -41,10 +41,10 @@ export function InvitationList({ groups, children }: InvitationListProps) {
             <Mail color={colors.accent} size={20} />
           </View>
           <View className="flex-1">
-            <Text className="font-body-semibold text-md text-foreground">
+            <Text className="type-row-title text-foreground">
               {item.group_name ?? messages.friend}
             </Text>
-            <Text className="font-body text-sm text-muted-foreground">
+            <Text className="type-description text-muted-foreground">
               {messages.from} {item.name}
             </Text>
           </View>
@@ -64,11 +64,11 @@ export function InvitationList({ groups, children }: InvitationListProps) {
           className="mt-space-sm flex-row items-center gap-space-xs rounded-xl border border-border bg-card p-space-sm"
         >
           <View className="flex-1">
-            <Text className="font-body-semibold text-md text-foreground">{item.name}</Text>
+            <Text className="type-row-title text-foreground">{item.name}</Text>
             {item.group_name && (
-              <Text className="font-body text-sm text-muted-foreground">{item.group_name}</Text>
+              <Text className="type-description text-muted-foreground">{item.group_name}</Text>
             )}
-            <Text className="font-body text-sm text-muted-foreground">
+            <Text className="type-description text-muted-foreground">
               {messages.expires} {new Date(item.expires_at).toLocaleDateString()}
             </Text>
           </View>

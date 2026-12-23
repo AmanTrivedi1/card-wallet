@@ -46,7 +46,7 @@ export function RecurringBills({ className }: RecurringBillsProps) {
               />
             ))}
           </View>
-          <Text className="font-body text-sm text-muted-foreground">{messages.hint}</Text>
+          <Text className="type-description text-muted-foreground">{messages.hint}</Text>
         </>
       )}
     </View>

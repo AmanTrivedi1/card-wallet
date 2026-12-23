@@ -26,7 +26,7 @@ export function CardStatementsSection({ cardId, className }: CardStatementsSecti
           className="flex-row items-center gap-space-sm px-space-lg py-space-md"
         >
           <ActivityIndicator color={colors.accent} />
-          <Text className="font-body text-caption text-muted-foreground">
+          <Text className="type-caption text-muted-foreground">
             {STATEMENT_HISTORY_MESSAGES.loading}
           </Text>
         </View>
@@ -35,7 +35,7 @@ export function CardStatementsSection({ cardId, className }: CardStatementsSecti
     if (history.hasFailed) {
       return (
         <View className="gap-space-sm px-space-lg py-space-md">
-          <Text className="font-body text-caption text-muted-foreground">
+          <Text className="type-caption text-muted-foreground">
             {STATEMENT_HISTORY_MESSAGES.loadFailed}
           </Text>
           <Button variant="link" title={STATEMENT_HISTORY_MESSAGES.retry} onPress={history.retry} />
@@ -44,7 +44,7 @@ export function CardStatementsSection({ cardId, className }: CardStatementsSecti
     }
     if (history.items.length === 0) {
       return (
-        <Text className="px-space-lg py-space-md font-body text-caption text-muted-foreground">
+        <Text className="px-space-lg py-space-md type-caption text-muted-foreground">
           {STATEMENT_HISTORY_MESSAGES.empty}
         </Text>
       );
@@ -61,7 +61,7 @@ export function CardStatementsSection({ cardId, className }: CardStatementsSecti
         <Text
           key={item.id}
           className={cn(
-            "px-space-lg py-space-md font-body text-caption text-muted-foreground",
+            "px-space-lg py-space-md type-caption text-muted-foreground",
             index > 0 && "border-t border-border",
           )}
         >

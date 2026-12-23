@@ -33,9 +33,9 @@ export function CardDetailRow({
       )}
     >
       <View className="min-w-0 flex-1 gap-space-3xs py-space-sm">
-        <Text className="font-body text-caption text-muted-foreground">{label}</Text>
+        <Text className="type-caption text-muted-foreground">{label}</Text>
         <Text
-          className={cn("font-body-medium text-base text-foreground", isNumeric && "tracking-card")}
+          className={cn("type-value-lg text-foreground", isNumeric && "tracking-card")}
           numberOfLines={1}
           selectable={false}
         >

@@ -10,12 +10,12 @@ import { Notice } from "@/components/ui/notice";
 import { ExpenseReview } from "./expense-review";
 import { CategoryPicker } from "./category-picker";
 import { CurrencyPicker } from "./currency-picker";
-import { ExpenseHeading } from "./expense-heading";
 import { ExpenseConflict } from "./expense-conflict";
 import { FormField } from "@/components/ui/form-field";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { ParticipantPicker } from "./participant-picker";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { Split, UsersRound, Wallet } from "lucide-react-native";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
@@ -117,7 +117,8 @@ export function ExpenseForm(props: ExpenseFormProps) {
       }}
       actionHint={draft.error ? <Notice message={draft.error} /> : null}
     >
-      <ExpenseHeading
+      <ScreenHeader
+        back="/split"
         title={original ? messages.editTitle : messages.new}
         accent={messages.expense}
       />
@@ -202,7 +203,7 @@ export function ExpenseForm(props: ExpenseFormProps) {
           <FieldLabel label={RECURRING_MESSAGES.repeat} />
           <RepeatField value={draft.repeat} disabled={isSubmitting} onChange={draft.chooseRepeat} />
           {original?.split_recurring && (
-            <Text className="font-body text-sm text-muted-foreground">
+            <Text className="type-description text-muted-foreground">
               {RECURRING_MESSAGES.futureOnly}
             </Text>
           )}
@@ -224,7 +225,7 @@ export function ExpenseForm(props: ExpenseFormProps) {
       </FormField>
       {original && (
         <>
-          <Text className="rounded-lg bg-accent/10 p-space-md font-body text-sm text-foreground">
+          <Text className="rounded-lg bg-accent/10 p-space-md type-description text-foreground">
             {messages.editNote}
           </Text>
           <Button

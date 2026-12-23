@@ -33,19 +33,16 @@ export default function ProfileScreen() {
   } = useProfile();
 
   return (
-    <Screen contentClassName="pt-space-xl pb-tab-bar">
+    <Screen contentClassName="pb-tab-bar">
       <View className="flex-row items-center gap-space-md rounded-2xl border border-border bg-card p-space-lg">
         <View className="size-16 items-center justify-center rounded-full border border-accent/50 bg-raised">
-          <Text className="font-body-semibold text-lg text-accent">{initials}</Text>
+          <Text className="type-item text-accent">{initials}</Text>
         </View>
         <View className="min-w-0 flex-1">
-          <Text
-            className="font-display text-display-sm tracking-display text-foreground"
-            numberOfLines={1}
-          >
+          <Text accessibilityRole="header" className="type-title text-foreground" numberOfLines={1}>
             {fullName}
           </Text>
-          <Text className="font-body text-sm text-muted-foreground" numberOfLines={1}>
+          <Text className="type-description text-muted-foreground" numberOfLines={1}>
             {email}
           </Text>
         </View>
@@ -79,14 +76,12 @@ export default function ProfileScreen() {
       />
       {signOutError ? <Notice className="mt-space-md" message={signOutError} /> : null}
       <View className="mt-space-md gap-space-2xs">
-        <Text className="text-center font-body text-caption text-muted-foreground">
-          {versionLabel}
-        </Text>
+        <Text className="text-center type-caption text-muted-foreground">{versionLabel}</Text>
         <Text
           accessibilityHint={copyUpdateId ? PROFILE_MESSAGES.copyUpdateHint : undefined}
           accessibilityLiveRegion="polite"
           onLongPress={copyUpdateId}
-          className="text-center font-body text-caption text-muted-foreground"
+          className="text-center type-caption text-muted-foreground"
         >
           {updateLabel}
         </Text>

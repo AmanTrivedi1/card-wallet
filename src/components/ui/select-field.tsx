@@ -40,7 +40,7 @@ export function SelectField<T extends string>({
         className="min-h-input flex-row items-center gap-space-xs rounded-md border border-border bg-card px-space-md active:opacity-70"
         onPress={() => setIsOpen(true)}
       >
-        <Text numberOfLines={1} className="flex-1 font-body-medium text-md text-foreground">
+        <Text numberOfLines={1} className="flex-1 type-value text-foreground">
           {selected}
         </Text>
         <ChevronDown color={colors.mutedForeground} size={18} />

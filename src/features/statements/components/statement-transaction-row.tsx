@@ -50,17 +50,12 @@ export function StatementTransactionRow({
         <Icon color={colors.accent} size={20} strokeWidth={1.8} />
       </View>
       <View className="flex-1">
-        <Text numberOfLines={1} className="font-body-semibold text-base text-foreground">
+        <Text numberOfLines={1} className="type-item text-foreground">
           {transaction.description}
         </Text>
-        <Text className="mt-space-3xs font-body text-caption text-muted-foreground">{detail}</Text>
+        <Text className="mt-space-3xs type-caption text-muted-foreground">{detail}</Text>
       </View>
-      <Text
-        className={cn(
-          "font-body-semibold text-base",
-          isCredit ? "text-success" : "text-foreground",
-        )}
-      >
+      <Text className={cn("type-item", isCredit ? "text-success" : "text-foreground")}>
         {amount}
       </Text>
     </>

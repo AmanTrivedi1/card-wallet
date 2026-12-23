@@ -1,9 +1,9 @@
 import { router } from "expo-router";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { ExpenseHeading } from "./expense-heading";
 import { ExpenseSummary } from "./expense-summary";
 import { FormScreen } from "@/components/ui/form-screen";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { SavedExpenseSummary } from "./saved-expense-summary";
 import { useExpense } from "@/features/split/expenses/hooks/use-expenses";
@@ -52,7 +52,7 @@ export function ExpenseConflict({
           : { title: messages.keepMine, onPress: () => onContinue(latest.revision) }
       }
     >
-      <ExpenseHeading title={messages.conflictTitle} accent={messages.conflictAccent} />
+      <ScreenHeader back="/split" title={messages.conflictTitle} accent={messages.conflictAccent} />
       <Notice message={isDeleted ? messages.conflictDeleted : messages.conflictHint} />
       <SavedExpenseSummary label={messages.latestVersion} entry={latest} userId={userId} />
       <ExpenseSummary

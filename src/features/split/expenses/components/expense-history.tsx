@@ -3,13 +3,13 @@ import { ExpenseRow } from "./expense-row";
 import { retryPage } from "@/lib/query-client";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { ExpenseHeading } from "./expense-heading";
 import { ActivityIndicator, View } from "react-native";
 import type { SavedExpenseView } from "./saved-expense";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { ExpenseHistoryRow } from "./expense-history-row";
 import { formatMoney } from "@/features/split/shared/money";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import { groupByDay } from "@/features/split/expenses/utils/expense-history";
@@ -26,7 +26,7 @@ export function ExpenseHistory({ entry, userId }: ExpenseHistoryProps) {
       contentClassName="gap-space-md"
       action={{ title: messages.viewCurrent, onPress: () => router.back() }}
     >
-      <ExpenseHeading title={messages.historyTitle} accent={messages.historyAccent} />
+      <ScreenHeader back="/split" title={messages.historyTitle} accent={messages.historyAccent} />
       <View className="rounded-xl border border-border bg-card px-card">
         <ExpenseRow
           icon={CATEGORIES.find((item) => item.key === entry.category)?.icon}

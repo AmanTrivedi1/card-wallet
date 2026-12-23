@@ -43,12 +43,10 @@ export function LedgerHeader({ group, count, onMembers, onSettings }: LedgerHead
           onPress={onMembers}
         >
           <Users color="white" size={16} />
-          <Text className="font-body-semibold text-sm text-white">{members}</Text>
+          <Text className="type-strong text-white">{members}</Text>
           <ChevronRight color="white" size={14} />
         </Pressable>
-        <Text className="font-body text-sm text-white">
-          · {dates || messages.types[group.type]}
-        </Text>
+        <Text className="type-description text-white">· {dates || messages.types[group.type]}</Text>
       </View>
     </LedgerCover>
   );

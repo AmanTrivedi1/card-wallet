@@ -1,14 +1,13 @@
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import { GroupCover } from "./group-cover";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { TripDateField } from "./trip-date-field";
 import { FormField } from "@/components/ui/form-field";
-import { AccentText } from "@/components/ui/accent-text";
-import { BackButton } from "@/components/ui/back-button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { GROUP_TYPES } from "@/features/split/groups/groups.constants";
@@ -32,16 +31,11 @@ export function GroupForm({ group }: GroupFormProps) {
       }}
       actionHint={error ? <Notice message={error} /> : null}
     >
-      <View className="flex-row items-center gap-space-sm">
-        <BackButton fallback="/split" />
-        <Text
-          accessibilityRole="header"
-          className="flex-1 font-display text-display-sm tracking-display text-foreground"
-        >
-          {group ? messages.edit : messages.new}
-          <AccentText>{messages.group}</AccentText>
-        </Text>
-      </View>
+      <ScreenHeader
+        back="/split"
+        title={group ? messages.edit : messages.new}
+        accent={messages.group}
+      />
       <FormField control={control} name="name" label={messages.name}>
         {(input) => (
           <Input

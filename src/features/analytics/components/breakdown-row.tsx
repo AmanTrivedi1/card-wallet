@@ -33,17 +33,13 @@ export function BreakdownRow({
     <>
       {color ? <View className="size-3 rounded-full" style={{ backgroundColor: color }} /> : null}
       <View className="flex-1">
-        <Text numberOfLines={1} className="font-body-semibold text-md text-foreground">
+        <Text numberOfLines={1} className="type-row-title text-foreground">
           {label}
         </Text>
-        {detail ? (
-          <Text className="font-body text-caption text-muted-foreground">{detail}</Text>
-        ) : null}
+        {detail ? <Text className="type-caption text-muted-foreground">{detail}</Text> : null}
       </View>
-      {percent ? <Text className="font-body text-sm text-muted-foreground">{percent}</Text> : null}
-      <Text className="min-w-24 text-right font-body-semibold text-md text-foreground">
-        {amount}
-      </Text>
+      {percent ? <Text className="type-description text-muted-foreground">{percent}</Text> : null}
+      <Text className="min-w-24 text-right type-row-title text-foreground">{amount}</Text>
       {onPress ? <ChevronRight color={colors.mutedForeground} size={18} strokeWidth={2} /> : null}
     </>
   );

@@ -36,8 +36,9 @@ export function PeriodButton({
       <Text
         numberOfLines={1}
         className={cn(
-          "font-body",
-          isOutlined ? "flex-shrink text-md text-foreground" : "text-caption text-muted-foreground",
+          isOutlined
+            ? "flex-shrink type-body text-foreground"
+            : "type-caption text-muted-foreground",
         )}
       >
         {label}

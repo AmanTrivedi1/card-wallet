@@ -2,11 +2,11 @@ import { Text, View } from "react-native";
 import { ExpenseRow } from "./expense-row";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
-import { ExpenseHeading } from "./expense-heading";
 import { FormField } from "@/components/ui/form-field";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { formatMoney } from "@/features/split/shared/money";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import type { Expense } from "@/features/split/expenses/expenses.schemas";
 import { useRefundForm } from "@/features/split/expenses/hooks/use-expenses";
 import type { Member, Payment } from "@/features/split/expenses/expenses.types";
@@ -30,7 +30,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
       }}
       actionHint={error ? <Notice message={error} /> : null}
     >
-      <ExpenseHeading title={messages.refundTitle} accent={messages.refundAccent} />
+      <ScreenHeader back="/split" title={messages.refundTitle} accent={messages.refundAccent} />
       <FieldLabel label={messages.original} />
       <View className="rounded-xl border border-border bg-card px-card">
         <ExpenseRow
@@ -49,7 +49,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
           />
         )}
       </FormField>
-      <Text className="font-body text-sm text-muted-foreground">
+      <Text className="type-description text-muted-foreground">
         {formatMoney(limit, currency)} {messages.remainingRefund}
       </Text>
       <FieldLabel label={messages.receiver} />
@@ -77,7 +77,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
           </View>
         </>
       )}
-      <Text className="rounded-lg bg-accent/10 p-space-md font-body text-sm text-foreground">
+      <Text className="rounded-lg bg-accent/10 p-space-md type-description text-foreground">
         {messages.refundNote}
       </Text>
     </FormScreen>

@@ -41,7 +41,7 @@ export function StatementPasswordSheet({
   return (
     <BottomSheet isOpen={isOpen} onClose={cancel}>
       <LockKeyhole color={colors.accent} size={26} strokeWidth={1.8} />
-      <Text className="mt-space-sm font-display text-display-sm tracking-display text-foreground">
+      <Text accessibilityRole="header" className="mt-space-sm type-title text-foreground">
         {STATEMENT_PASSWORD_MESSAGES.titleStart}
         <AccentText>{STATEMENT_PASSWORD_MESSAGES.titleAccent}</AccentText>
       </Text>

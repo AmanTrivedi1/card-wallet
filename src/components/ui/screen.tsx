@@ -12,7 +12,7 @@ export function Screen({ children, contentClassName }: ScreenProps) {
     <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
       <ScrollView
         className="flex-1"
-        contentContainerClassName={cn("grow px-screen pt-space-3xl pb-space-lg", contentClassName)}
+        contentContainerClassName={cn("grow px-screen pt-screen-top pb-space-lg", contentClassName)}
         showsVerticalScrollIndicator={false}
       >
         {children}

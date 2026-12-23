@@ -24,15 +24,15 @@ export function SpendingSummaryCard({
   return (
     <View className={cn("rounded-2xl border border-border bg-card p-space-lg", className)}>
       <FieldLabel label={ANALYTICS_MESSAGES.allCards} />
-      <Text className="mt-space-xs font-display text-display-md tracking-display text-foreground">
+      <Text className="mt-space-xs type-amount text-foreground">
         {formatPaise(summary.totalPaise)}
       </Text>
       {changePercent !== null ? (
-        <Text className="mt-space-2xs font-body-medium text-sm text-muted-foreground">
+        <Text className="mt-space-2xs type-medium text-muted-foreground">
           {ANALYTICS_MESSAGES.vsMonth(changePercent, formatMonth(summary.previousMonth))}
         </Text>
       ) : summary.coverage === "partial" ? (
-        <Text className="mt-space-2xs font-body text-caption text-muted-foreground">
+        <Text className="mt-space-2xs type-caption text-muted-foreground">
           {ANALYTICS_MESSAGES.partialMonth}
         </Text>
       ) : null}

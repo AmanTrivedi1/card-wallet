@@ -59,10 +59,8 @@ export function DatedExpenseRow({
       }
     >
       <View className="w-8 items-center">
-        <Text className="font-body-semibold text-md text-foreground">
-          {expense.occurred_on.slice(-2)}
-        </Text>
-        <Text className="font-body text-xs text-muted-foreground uppercase">
+        <Text className="type-row-title text-foreground">{expense.occurred_on.slice(-2)}</Text>
+        <Text className="type-small text-muted-foreground uppercase">
           {month.format(new Date(expense.occurred_on + "T12:00:00"))}
         </Text>
       </View>
@@ -75,26 +73,26 @@ export function DatedExpenseRow({
         {Icon && <Icon size={20} color={colors.foreground} strokeWidth={1.6} />}
       </View>
       <View className="flex-1">
-        <Text numberOfLines={1} className="font-body-semibold text-md text-foreground">
+        <Text numberOfLines={1} className="type-row-title text-foreground">
           {entryTitle(expense.type, expense.title)}
         </Text>
-        <Text className="font-body text-xs text-muted-foreground" numberOfLines={2}>
+        <Text className="type-small text-muted-foreground" numberOfLines={2}>
           {payer} {isRefund ? EXPENSE_MESSAGES.receivedLabel : EXPENSE_MESSAGES.paidLabel}{" "}
           {formatMoney(expense.total_minor, expense.currency)}
         </Text>
         {context && (
-          <Text className="font-body text-xs text-muted-foreground" numberOfLines={1}>
+          <Text className="type-small text-muted-foreground" numberOfLines={1}>
             {context}
           </Text>
         )}
       </View>
       <View className="max-w-[38%] items-end">
         {balance === 0 ? (
-          <Text className="text-right font-body text-xs text-muted-foreground">{emptyLabel}</Text>
+          <Text className="text-right type-small text-muted-foreground">{emptyLabel}</Text>
         ) : (
           <>
-            <Text className={cn("text-right font-body text-xs", tone)}>{direction}</Text>
-            <Text className={cn("text-right font-body-semibold text-md", tone)}>
+            <Text className={cn("text-right type-small", tone)}>{direction}</Text>
+            <Text className={cn("text-right type-row-title", tone)}>
               {formatMoney(Math.abs(balance), expense.currency)}
             </Text>
           </>

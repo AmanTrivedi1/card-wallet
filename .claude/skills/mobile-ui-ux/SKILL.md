@@ -24,16 +24,17 @@ description: Card Wallet design system and mobile UX standard. Use whenever crea
 
 Every shared value has exactly one definition. Use NativeWind with Tailwind and the existing theme. Never add a second styling framework or theme file.
 
-| Values                                                           | Only source                                   | How to use them                                                       |
-| ---------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------- |
-| Colours, light and dark, and accents                             | [colors.ts](../../../src/theme/colors.ts)     | `bg-card`, `text-accent`, or `useTheme().colors` for native props     |
-| Chart colours                                                    | `CHART_SERIES_COLORS` in the same file        | `useCategoryColors` and `useSplitCategoryColors`                      |
-| Font families, sizes, line heights, tracking, radii, shadow      | `@theme` in [global.css](../../../global.css) | `font-body`, `text-md`, `tracking-label`, `rounded-xl`, `shadow-card` |
-| Card artwork colours                                             | `:root` in `global.css`                       | `bg-card-gold`                                                        |
-| Padding, margin and gap                                          | `--spacing-*` in `global.css`                 | `gap-space-sm`, `p-card`, `px-screen`, `pb-tab-bar`                   |
-| Shared heights: `button`, `input`, `touch`, `row`, `row-compact` | `--spacing-*` in `global.css`                 | `h-button`, `size-touch`, `min-h-row`                                 |
-| Other widths and heights                                         | Tailwind's scale, 1 unit = 4 px               | `w-16`, `size-9`                                                      |
-| Heights, padding, icon size and states of a control              | Its component in `src/components/ui/`         | Use the component, never copy its classes                             |
+| Values                                                           | Only source                                            | How to use them                                                   |
+| ---------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------- |
+| Colours, light and dark, and accents                             | [colors.ts](../../../src/theme/colors.ts)              | `bg-card`, `text-accent`, or `useTheme().colors` for native props |
+| Chart colours                                                    | `CHART_SERIES_COLORS` in the same file                 | `useCategoryColors` and `useSplitCategoryColors`                  |
+| Text styles: font, size, line height and tracking together       | `@utility type-*` in [global.css](../../../global.css) | `type-title text-foreground`                                      |
+| Radii and shadow                                                 | `@theme` in `global.css`                               | `rounded-xl`, `shadow-card`                                       |
+| Card artwork colours                                             | `:root` in `global.css`                                | `bg-card-gold`                                                    |
+| Padding, margin and gap                                          | `--spacing-*` in `global.css`                          | `gap-space-sm`, `p-card`, `px-screen`, `pb-tab-bar`               |
+| Shared heights: `button`, `input`, `touch`, `row`, `row-compact` | `--spacing-*` in `global.css`                          | `h-button`, `size-touch`, `min-h-row`                             |
+| Other widths and heights                                         | Tailwind's scale, 1 unit = 4 px                        | `w-16`, `size-9`                                                  |
+| Heights, padding, icon size and states of a control              | Its component in `src/components/ui/`                  | Use the component, never copy its classes                         |
 
 Colours flow one way: `colors.ts` → `getThemeVariables()` → CSS variables → classes. Native props and navigation read the same object. That is why an accent change reaches everything. `cn()` must know every custom token name, so register new ones in `src/utils/cn.ts`.
 
@@ -57,8 +58,9 @@ Use these for new UI. They are what most of the app already uses.
 | Bottom sheet               | `BottomSheet`, `rounded-t-3xl`                                                                                   |
 | Button, input, icon button | `h-button` 56, `h-input` 52, `size-touch` 48                                                                     |
 | List row                   | `min-h-row` 64, or `min-h-row-compact` 56                                                                        |
-| Screen title               | `font-display text-display-sm` or `text-display-md`, with `tracking-display`                                     |
-| Row title, body, detail    | `text-md`, `text-sm`, `text-caption`                                                                             |
+| Screen title               | `ScreenHeader` picks the style: 34 without Back, 30 with it. `type-section` inside a screen                      |
+| Money in large type        | `type-amount` or `type-amount-sm`, never a title style                                                           |
+| Item, row, body, detail    | `type-item`, `type-row-title`, `type-body`, `type-description`, `type-caption`, `type-small`                     |
 | Section label              | `FieldLabel`                                                                                                     |
 | Icon size                  | 16 inline, 18 trailing, 20 in rows and buttons, 22 in headers, 24–26 in badges                                   |
 | Icon stroke                | 1.8, or 2 for chevrons and small icons                                                                           |
@@ -68,6 +70,7 @@ Use these for new UI. They are what most of the app already uses.
 ### Adding or changing a token
 
 - Never write Tailwind's numbered spacing, such as `py-3`, `mt-4` or `gap-[10px]`. ESLint rejects it. Use a name with one purpose when it fits, otherwise a step of the `space-3xs` to `space-5xl` scale. When you add a spacing token, add it to `src/utils/cn.ts` too.
+- Give every text one `type-*` style and a colour. ESLint rejects loose fonts and sizes such as `font-body text-md`. Card artwork and codes with `tracking-card` are the exception.
 - Reuse an existing token first. Add one when several places must change together, not for each isolated number.
 - Name it for its purpose, not its value: `screen-padding`, not `space-24`.
 - Define a value used only in classes in `global.css`. Define a value that native code also needs, such as an icon size, once in `src/theme/` and pass it to classes through the theme variables, the way colours work. Never type the same number in both.
@@ -81,20 +84,22 @@ These shared values have no token yet and repeat in the code: icon sizes and str
 
 - Use a shared component from `src/components/ui/` before writing markup.
 
-| Need                            | Use                                                                  |
-| ------------------------------- | -------------------------------------------------------------------- |
-| Screen, or form with a keyboard | `Screen`, `FormScreen`                                               |
-| Screen title                    | `ScreenHeading`, or `ExpenseHeading` in Split, which adds Back       |
-| Coloured word in a heading      | `AccentText`, because nested `text-accent` can keep an old accent    |
-| Action                          | `Button`: `primary`, `secondary`, `link`, `destructive`, `danger`    |
-| Back                            | `BackButton`                                                         |
-| Text field with label and error | `FormField` with `Input`                                             |
-| Choose one                      | `SegmentedControl` for 2–4, `Chip` for a few, `SelectSheet` for many |
-| Settings line                   | `SettingsRow`                                                        |
-| Short task over a screen        | `BottomSheet`                                                        |
-| Final or destructive choice     | `ConfirmSheet`                                                       |
-| Whole-screen loading or problem | `StatusScreen`                                                       |
-| Inline problem or success       | `Notice`, and `CardRefreshNotice` for a failed refresh               |
+| Need                                   | Use                                                                                                                                                          |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Screen, or form with a keyboard        | `Screen`, `FormScreen`                                                                                                                                       |
+| Screen title                           | `ScreenHeader`. Pass `back` on every pushed screen: it adds Back and uses the smaller title. Tabs leave it out                                               |
+| Action fixed at the bottom             | `FormScreen` with `action`, or `ScreenFooter` under a list                                                                                                   |
+| Coloured word in a heading             | `AccentText`, because nested `text-accent` can keep an old accent                                                                                            |
+| Screen or main list with nothing in it | `EmptyState` with a picture from `components/ui/illustrations.ts`. Actions go in as children. Inside a card or a small section, use one line of text instead |
+| Action                                 | `Button`: `primary`, `secondary`, `link`, `destructive`, `danger`                                                                                            |
+| Back                                   | `ScreenHeader back`. Use `BackButton` alone only over artwork                                                                                                |
+| Text field with label and error        | `FormField` with `Input`                                                                                                                                     |
+| Choose one                             | `SegmentedControl` for 2–4, `Chip` for a few, `SelectSheet` for many                                                                                         |
+| Settings line                          | `SettingsRow`                                                                                                                                                |
+| Short task over a screen               | `BottomSheet`                                                                                                                                                |
+| Final or destructive choice            | `ConfirmSheet`                                                                                                                                               |
+| Whole-screen loading or problem        | `StatusScreen`                                                                                                                                               |
+| Inline problem or success              | `Notice`, and `CardRefreshNotice` for a failed refresh                                                                                                       |
 
 - Choose a variant instead of overriding a component's height, colour, radius or font through `className`. Pass only layout, such as margin, width and flex.
 - If two or more screens need a look that no variant offers, add a variant to the component. If only one does, question the need first.

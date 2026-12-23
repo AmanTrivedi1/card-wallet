@@ -9,7 +9,7 @@ export function PrivacyLine({ icon: Icon, message }: PrivacyLineProps) {
   return (
     <View className="flex-row items-center gap-space-sm rounded-lg bg-accent/10 p-space-md">
       <Icon color={colors.accent} size={18} strokeWidth={1.8} />
-      <Text className="flex-1 font-body text-sm text-foreground">{message}</Text>
+      <Text className="flex-1 type-description text-foreground">{message}</Text>
     </View>
   );
 }

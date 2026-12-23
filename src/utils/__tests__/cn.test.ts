@@ -19,3 +19,7 @@ it("lets a caller replace a shared size", () => {
   expect(cn("h-button px-6", "h-touch")).toBe("px-6 h-touch");
   expect(cn("px-screen", "px-space-2xl")).toBe("px-space-2xl");
 });
+
+it("replaces one text style with another and keeps the colour", () => {
+  expect(cn("type-value text-foreground", "type-amount")).toBe("text-foreground type-amount");
+});

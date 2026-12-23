@@ -7,10 +7,10 @@ import { PaymentReminder } from "./payment-reminder";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { formatMoney } from "@/features/split/shared/money";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { Banknote, Landmark, Smartphone } from "lucide-react-native";
 import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
 import { methodSchema } from "@/features/split/settlements/settlements.schemas";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { usePaymentEditor } from "@/features/split/settlements/hooks/use-settlements";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
@@ -26,7 +26,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
   if (!payment)
     return (
       <FormScreen sensitive>
-        <ExpenseHeading title={messages.record} accent={messages.payment} />
+        <ScreenHeader back="/split" title={messages.record} accent={messages.payment} />
         <Notice className="mt-space-lg" message={messages.rejections.changed} />
       </FormScreen>
     );
@@ -46,16 +46,17 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
           : { title: messages.preview, onPress: editor.review }
       }
     >
-      <ExpenseHeading
+      <ScreenHeader
+        back="/split"
         title={preview ? messages.review : messages.record}
         accent={messages.payment}
       />
       <View className="gap-space-xs rounded-xl border border-border bg-card p-card">
         <FieldLabel label={paymentDirection(payment)} />
-        <Text className="font-display text-display-md text-foreground">
+        <Text className="type-amount text-foreground">
           {formatMoney(editor.amount, payment.currency)}
         </Text>
-        <Text className="font-body text-muted-foreground">
+        <Text className="type-description text-muted-foreground">
           {payment.groupName ?? balances.direct} ·{" "}
           {preview ? messages.methods[preview.method] : messages.partial}
         </Text>
@@ -98,7 +99,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
           />
         </>
       )}
-      <Text className="rounded-md bg-accent/10 p-space-md font-body text-sm text-foreground">
+      <Text className="rounded-md bg-accent/10 p-space-md type-description text-foreground">
         {messages.note}
       </Text>
       {error && <Notice message={error} />}

@@ -36,7 +36,7 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
           />
         ))}
       </View>
-      <Text className={cn("font-body-semibold text-2xs", LEVEL_TEXT_CLASSES[level])}>
+      <Text className={cn("type-micro-strong", LEVEL_TEXT_CLASSES[level])}>
         {LEVEL_LABELS[level]}
       </Text>
     </View>

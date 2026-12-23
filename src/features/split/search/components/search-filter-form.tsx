@@ -4,12 +4,12 @@ import { Notice } from "@/components/ui/notice";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { SelectField } from "@/components/ui/select-field";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { parseDecimal } from "@/features/split/shared/money";
 import { CURRENCIES } from "@/features/split/shared/currencies";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { DIRECT, type SearchFilters } from "@/features/split/search/search.schemas";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import type { SearchOptions } from "@/features/split/search/hooks/use-search-options";
 import { SEARCH_MESSAGES as messages } from "@/features/split/search/search.messages";
 import { monthLabel, NO_FILTERS, toOptions } from "@/features/split/search/utils/search-options";
@@ -44,7 +44,7 @@ export function SearchFilterForm({ filters, options, onApply }: SearchFilterForm
       action={{ title: messages.show, onPress: apply }}
       secondaryAction={{ title: messages.clear, onPress: () => onApply(NO_FILTERS) }}
     >
-      <ExpenseHeading title={messages.filterTitle} accent={messages.titleAccent} />
+      <ScreenHeader back="/split" title={messages.filterTitle} accent={messages.titleAccent} />
       {options.hasFailed && <Notice message={messages.optionsFailed} />}
       <SelectField
         label={messages.month}

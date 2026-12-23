@@ -26,7 +26,7 @@ export type HistoryListProps<T extends HistoryItem> = {
   header: ReactElement;
   query: PagedQuery;
   items: T[];
-  emptyMessage: string;
+  empty: string | ReactElement;
   errorMessage: string;
   moreLabel?: string;
   renderItem: (item: T) => ReactElement;
@@ -36,7 +36,7 @@ export function HistoryList<T extends HistoryItem>({
   header,
   query,
   items,
-  emptyMessage,
+  empty,
   errorMessage,
   moreLabel = messages.earlier,
   renderItem,
@@ -58,7 +58,7 @@ export function HistoryList<T extends HistoryItem>({
           {item.occurred_on && startsMonth(items, index) ? (
             <Text
               accessibilityRole="header"
-              className="mx-space-md pt-space-lg pb-space-xs font-display text-xl text-foreground"
+              className="mx-space-md pt-space-lg pb-space-xs type-section text-foreground"
             >
               {formatMonth(item.occurred_on)}
             </Text>
@@ -69,9 +69,11 @@ export function HistoryList<T extends HistoryItem>({
       ListEmptyComponent={
         isLoading ? (
           <ActivityIndicator className="my-space-xl text-accent" />
-        ) : !query.isError ? (
-          <Text className="p-space-md font-body text-muted-foreground">{emptyMessage}</Text>
-        ) : undefined
+        ) : query.isError ? undefined : typeof empty === "string" ? (
+          <Text className="p-space-md type-description text-muted-foreground">{empty}</Text>
+        ) : (
+          empty
+        )
       }
       ListFooterComponent={
         <View className="mx-space-md mt-space-sm">

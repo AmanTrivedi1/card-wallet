@@ -37,10 +37,10 @@ export function StatementPasswordSetting({ cardId, className }: StatementPasswor
       <View className="flex-row items-center gap-space-sm rounded-xl border border-border bg-card px-space-lg py-space-md">
         <KeyRound color={colors.accent} size={18} strokeWidth={1.8} />
         <View className="flex-1">
-          <Text className="font-body text-md text-foreground">
+          <Text className="type-body text-foreground">
             {STATEMENT_PASSWORD_SETTING_MESSAGES.label}
           </Text>
-          <Text className="font-body text-caption text-muted-foreground">
+          <Text className="type-caption text-muted-foreground">
             {STATEMENT_PASSWORD_SETTING_MESSAGES.saved}
           </Text>
         </View>
@@ -50,7 +50,7 @@ export function StatementPasswordSetting({ cardId, className }: StatementPasswor
           onPress={() => setIsConfirmOpen(true)}
           className="active:opacity-70"
         >
-          <Text className="font-body-semibold text-sm text-destructive">
+          <Text className="type-strong text-destructive">
             {STATEMENT_PASSWORD_SETTING_MESSAGES.forget}
           </Text>
         </Pressable>

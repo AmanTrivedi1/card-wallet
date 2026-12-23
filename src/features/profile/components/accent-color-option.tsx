@@ -46,7 +46,7 @@ export function AccentColorOption({
       <Text
         numberOfLines={1}
         adjustsFontSizeToFit
-        className="w-full text-center font-body-medium text-caption text-foreground"
+        className="w-full text-center type-caption-medium text-foreground"
       >
         {messages.accents[accent]}
       </Text>

@@ -1,8 +1,14 @@
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-const twMerge = extendTailwindMerge({
+const isTypeStyle = () => true;
+
+const twMerge = extendTailwindMerge<"type">({
   extend: {
+    classGroups: { type: [{ type: [isTypeStyle] }] },
+    conflictingClassGroups: {
+      type: ["font-size", "font-family", "font-weight", "leading", "tracking"],
+    },
     theme: {
       spacing: [
         "space-3xs",
@@ -17,12 +23,15 @@ const twMerge = extendTailwindMerge({
         "space-4xl",
         "space-5xl",
         "screen",
+        "screen-top",
         "card",
         "footer",
         "field-icon",
         "list-end",
         "tab-bar",
         "tab-bar-action",
+        "illustration-width",
+        "illustration-height",
         "button",
         "input",
         "touch",

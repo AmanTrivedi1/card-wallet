@@ -1,9 +1,11 @@
+import { Plus } from "lucide-react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { FieldLabel } from "@/components/ui/field-label";
+import { EmptyState } from "@/components/ui/empty-state";
 import { ActivityIndicator, Text, View } from "react-native";
-import { EmptyVault } from "@/features/cards/components/empty-vault";
+import { cardIllustration } from "@/components/ui/illustrations";
 import { useWalletHome } from "@/features/home/hooks/use-wallet-home";
 import { WalletStats } from "@/features/cards/components/wallet-stats";
 import { WalletHeader } from "@/features/cards/components/wallet-header";
@@ -35,7 +37,7 @@ export default function HomeScreen() {
   const hasCards = cards.length > 0;
 
   return (
-    <Screen contentClassName="pt-space-xl pb-tab-bar">
+    <Screen contentClassName="pb-tab-bar">
       <WalletHeader
         greeting={greeting}
         firstName={firstName}
@@ -48,7 +50,7 @@ export default function HomeScreen() {
       {isLoading ? (
         <View className="flex-1 items-center justify-center gap-space-sm">
           <ActivityIndicator className="text-accent" />
-          <Text className="font-body text-sm text-muted-foreground">
+          <Text className="type-description text-muted-foreground">
             {CARD_HOME_MESSAGES.loading}
           </Text>
         </View>
@@ -58,7 +60,15 @@ export default function HomeScreen() {
           <Button variant="secondary" title="Try again" onPress={retry} />
         </View>
       ) : !hasCards ? (
-        <EmptyVault onAddPress={openAddCard} />
+        <EmptyState
+          className="flex-1"
+          illustration={cardIllustration}
+          title={CARD_HOME_MESSAGES.emptyTitleStart}
+          accent={CARD_HOME_MESSAGES.emptyTitleAccent}
+          description={CARD_HOME_MESSAGES.emptyBody}
+        >
+          <Button icon={Plus} title={CARD_HOME_MESSAGES.addCard} onPress={openAddCard} />
+        </EmptyState>
       ) : (
         <>
           <WalletStats
@@ -71,7 +81,7 @@ export default function HomeScreen() {
 
           <View className="mt-space-2xl mb-space-sm flex-row items-center justify-between">
             <FieldLabel label={CARD_HOME_MESSAGES.yourCards} />
-            <Text className="font-body text-caption text-muted-foreground">
+            <Text className="type-caption text-muted-foreground">
               {CARD_HOME_MESSAGES.tapToOpen}
             </Text>
           </View>

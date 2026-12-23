@@ -17,7 +17,7 @@ export function ErrorScreen({ retry }: ErrorScreenProps) {
         className="items-center py-space-sm active:opacity-70"
         onPress={() => void retry()}
       >
-        <Text className="font-body-semibold text-md text-accent">Try again</Text>
+        <Text className="type-row-title text-accent">Try again</Text>
       </Pressable>
     </StatusScreen>
   );

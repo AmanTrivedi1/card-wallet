@@ -28,14 +28,10 @@ export function StatementFileRow({ file, className }: StatementFileRowProps) {
         <FileText color={colors.accent} size={22} strokeWidth={1.8} />
       </View>
       <View className="flex-1">
-        <Text
-          numberOfLines={1}
-          ellipsizeMode="middle"
-          className="font-body-semibold text-base text-foreground"
-        >
+        <Text numberOfLines={1} ellipsizeMode="middle" className="type-item text-foreground">
           {file.name}
         </Text>
-        <Text className="mt-space-3xs font-body text-caption text-muted-foreground">{size}</Text>
+        <Text className="mt-space-3xs type-caption text-muted-foreground">{size}</Text>
       </View>
     </View>
   );

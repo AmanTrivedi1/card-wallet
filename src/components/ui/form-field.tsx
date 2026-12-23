@@ -42,7 +42,7 @@ export function FormField<
         ref: field.ref,
       })}
       {fieldState.error?.message ? (
-        <Text className="font-body text-xs text-destructive">{fieldState.error.message}</Text>
+        <Text className="type-small text-destructive">{fieldState.error.message}</Text>
       ) : null}
     </View>
   );

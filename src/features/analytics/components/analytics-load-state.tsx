@@ -16,9 +16,7 @@ export function AnalyticsLoadState({ isLoading, onRetry }: AnalyticsLoadStatePro
     return (
       <View accessibilityLiveRegion="polite" className="mt-space-4xl items-center gap-space-sm">
         <ActivityIndicator color={colors.accent} />
-        <Text className="font-body text-sm text-muted-foreground">
-          {ANALYTICS_MESSAGES.loading}
-        </Text>
+        <Text className="type-description text-muted-foreground">{ANALYTICS_MESSAGES.loading}</Text>
       </View>
     );
   }

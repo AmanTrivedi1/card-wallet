@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 import { ExpenseRow } from "./expense-row";
 import { Input } from "@/components/ui/input";
-import { ExpenseHeading } from "./expense-heading";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { CURRENCIES, type Currency } from "@/features/split/shared/currencies";
 import { searchCurrencies } from "@/features/split/expenses/utils/search-currencies";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
@@ -20,7 +20,7 @@ export function CurrencyPicker({ currency, onApply }: CurrencyPickerProps) {
       contentClassName="gap-space-md"
       action={{ title: messages.useCurrency, onPress: () => onApply(selected) }}
     >
-      <ExpenseHeading title={messages.select} accent={messages.currency} />
+      <ScreenHeader back="/split" title={messages.select} accent={messages.currency} />
       <FieldLabel label={messages.searchCurrencies} />
       <Input
         accessibilityLabel={messages.searchCurrencies}
@@ -40,7 +40,7 @@ export function CurrencyPicker({ currency, onApply }: CurrencyPickerProps) {
           ))}
         </View>
       ) : (
-        <Text className="font-body text-sm text-muted-foreground">{messages.noCurrency}</Text>
+        <Text className="type-description text-muted-foreground">{messages.noCurrency}</Text>
       )}
     </FormScreen>
   );

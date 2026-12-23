@@ -37,7 +37,7 @@ export function RepeatField({ value, disabled, onChange }: RepeatFieldProps) {
         className="min-h-input flex-row items-center gap-space-sm rounded-md border border-border bg-card px-space-md py-space-sm active:opacity-70"
       >
         <Repeat color={colors.accent} size={20} />
-        <Text className="flex-1 font-body-medium text-md text-foreground">{label}</Text>
+        <Text className="flex-1 type-value text-foreground">{label}</Text>
         <ChevronDown color={colors.mutedForeground} size={18} />
       </Pressable>
       <SelectSheet

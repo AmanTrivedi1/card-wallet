@@ -54,10 +54,7 @@ export function OpenInvite({ onClose }: OpenInviteProps) {
     <BottomSheet isOpen onClose={onClose}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="gap-space-md">
         <View className="flex-row items-center justify-between">
-          <Text
-            accessibilityRole="header"
-            className="flex-1 font-display text-display-sm text-foreground"
-          >
+          <Text accessibilityRole="header" className="flex-1 type-title text-foreground">
             {messages.open}
             <AccentText>{messages.linkAccent}</AccentText>
           </Text>
@@ -70,7 +67,7 @@ export function OpenInvite({ onClose }: OpenInviteProps) {
             <X color={colors.mutedForeground} size={22} />
           </Pressable>
         </View>
-        <Text className="font-body text-md text-muted-foreground">{messages.pasteHint}</Text>
+        <Text className="type-body text-muted-foreground">{messages.pasteHint}</Text>
         <View className="gap-space-xs">
           <FieldLabel label={messages.link} />
           <View className="flex-row items-center rounded-md border border-border-strong">
@@ -106,7 +103,7 @@ export function OpenInvite({ onClose }: OpenInviteProps) {
         </View>
         {error && <Notice message={error} />}
         <Button title={messages.reviewLink} disabled={pasting} onPress={review} />
-        <Text className="text-center font-body text-sm text-muted-foreground">
+        <Text className="text-center type-description text-muted-foreground">
           {messages.reviewHint}
         </Text>
       </ScrollView>

@@ -18,7 +18,7 @@ export function Notice({ message, variant = "error", className }: NoticeProps) {
       accessibilityRole={variant === "error" ? "alert" : undefined}
       accessibilityLiveRegion="polite"
       className={cn(
-        "rounded-md border p-space-md font-body text-caption",
+        "rounded-md border p-space-md type-caption",
         VARIANT_CLASSES[variant],
         className,
       )}

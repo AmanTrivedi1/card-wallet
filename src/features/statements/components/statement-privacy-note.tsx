@@ -14,7 +14,7 @@ export function StatementPrivacyNote({ className }: StatementPrivacyNoteProps) {
   return (
     <View className={cn("flex-row items-center justify-center gap-space-xs", className)}>
       <Lock color={colors.mutedForeground} size={14} strokeWidth={2} />
-      <Text className="font-body text-caption text-muted-foreground">
+      <Text className="type-caption text-muted-foreground">
         {STATEMENT_IMPORT_MESSAGES.privacyNote}
       </Text>
     </View>

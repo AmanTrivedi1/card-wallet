@@ -42,10 +42,10 @@ export function CardCameraSheet({ camera }: CardCameraSheetProps) {
           <X color={colors.foreground} size={24} />
         </Pressable>
       </View>
-      <Text className="mt-space-lg font-display text-display-sm text-foreground">{title}</Text>
-      <Text className="mt-space-sm mb-space-2xl font-body text-md text-muted-foreground">
-        {message}
+      <Text accessibilityRole="header" className="mt-space-lg type-title text-foreground">
+        {title}
       </Text>
+      <Text className="mt-space-sm mb-space-2xl type-body text-muted-foreground">{message}</Text>
       <Button title={action} onPress={proceed} />
       <Button
         className="mt-space-sm"

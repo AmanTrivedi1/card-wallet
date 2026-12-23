@@ -45,9 +45,9 @@ export function Checkbox({
         {checked ? <Check color={colors.primaryForeground} size={16} strokeWidth={2.6} /> : null}
       </View>
       <View className="flex-1 gap-space-3xs">
-        <Text className="font-body-medium text-base text-foreground">{label}</Text>
+        <Text className="type-value-lg text-foreground">{label}</Text>
         {description ? (
-          <Text className="font-body text-caption text-muted-foreground">{description}</Text>
+          <Text className="type-caption text-muted-foreground">{description}</Text>
         ) : null}
       </View>
     </Pressable>

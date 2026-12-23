@@ -33,8 +33,8 @@ export function CategorySpendRow({ category, paise, maxPaise, className }: Categ
       </View>
       <View className="flex-1 gap-space-xs">
         <View className="flex-row justify-between gap-space-sm">
-          <Text className="font-body-semibold text-base text-foreground">{label}</Text>
-          <Text className="font-body-semibold text-base text-foreground">{amount}</Text>
+          <Text className="type-item text-foreground">{label}</Text>
+          <Text className="type-item text-foreground">{amount}</Text>
         </View>
         <View className="h-2 overflow-hidden rounded-full bg-track">
           <View

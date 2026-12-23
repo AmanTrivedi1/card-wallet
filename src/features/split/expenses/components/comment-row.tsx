@@ -33,13 +33,11 @@ export function CommentRow({ comment, isMine, refetch }: CommentRowProps) {
     <View className="gap-space-sm rounded-xl border border-border bg-card p-card">
       <View className="flex-row items-center gap-space-sm">
         <View className="size-10 items-center justify-center rounded-full bg-secondary">
-          <Text className="font-body-semibold text-xs text-accent">{getInitials(author)}</Text>
+          <Text className="type-small-strong text-accent">{getInitials(author)}</Text>
         </View>
         <View className="flex-1">
-          <Text className="font-body-semibold text-md text-foreground">
-            {isMine ? messages.you : author}
-          </Text>
-          <Text className="font-body text-sm text-muted-foreground">
+          <Text className="type-row-title text-foreground">{isMine ? messages.you : author}</Text>
+          <Text className="type-description text-muted-foreground">
             {time.format(new Date(comment.created_at))}
           </Text>
         </View>
@@ -56,7 +54,7 @@ export function CommentRow({ comment, isMine, refetch }: CommentRowProps) {
           </Pressable>
         )}
       </View>
-      <Text className="font-body text-md text-foreground">{comment.body}</Text>
+      <Text className="type-body text-foreground">{comment.body}</Text>
       {failed && <Notice message={messages.deleteCommentFailed} />}
     </View>
   );

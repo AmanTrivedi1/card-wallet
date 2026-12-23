@@ -37,14 +37,12 @@ export function CardSpendRow({ card, paise, onPress, className }: CardSpendRowPr
         )}
       </View>
       <View className="flex-1">
-        <Text numberOfLines={1} className="font-body-semibold text-base text-foreground">
+        <Text numberOfLines={1} className="type-item text-foreground">
           {name}
         </Text>
-        <Text className="mt-space-3xs font-body text-caption text-muted-foreground">
-          •• {card.lastFour}
-        </Text>
+        <Text className="mt-space-3xs type-caption text-muted-foreground">•• {card.lastFour}</Text>
       </View>
-      <Text className="font-body-semibold text-base text-foreground">{amount}</Text>
+      <Text className="type-item text-foreground">{amount}</Text>
       <ChevronRight color={colors.mutedForeground} size={18} strokeWidth={2} />
     </Pressable>
   );

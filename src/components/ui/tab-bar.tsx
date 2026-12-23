@@ -47,8 +47,8 @@ export function TabBar({ state, descriptors, navigateToTab }: BottomTabBarProps)
             })}
             <Text
               className={cn(
-                "font-body text-2xs",
-                isFocused ? "font-body-semibold text-foreground" : "text-muted-foreground",
+                isFocused ? "type-micro-strong" : "type-micro",
+                isFocused ? "text-foreground" : "text-muted-foreground",
               )}
             >
               {label}

@@ -19,9 +19,7 @@ export function SplitCategories({ spending }: SplitCategoriesProps) {
 
   if (!categories.length)
     return (
-      <Text className="mt-space-3xl font-body text-caption text-muted-foreground">
-        {messages.noShare}
-      </Text>
+      <Text className="mt-space-3xl type-caption text-muted-foreground">{messages.noShare}</Text>
     );
   return (
     <>
@@ -40,10 +38,8 @@ export function SplitCategories({ spending }: SplitCategoriesProps) {
         </View>
       ) : (
         <>
-          <Text className="mt-space-xl font-display text-display-sm tracking-display text-foreground">
-            {share}
-          </Text>
-          <Text className="mt-space-xs font-body text-caption text-muted-foreground">
+          <Text className="mt-space-xl type-amount-sm text-foreground">{share}</Text>
+          <Text className="mt-space-xs type-caption text-muted-foreground">
             {BREAKDOWN_MESSAGES.sharesUnavailable}
           </Text>
         </>

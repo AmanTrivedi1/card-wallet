@@ -19,7 +19,7 @@ export function BillReminderNote({ reminderDays, className }: BillReminderNotePr
       )}
     >
       <Bell color={colors.accent} size={20} strokeWidth={1.8} />
-      <Text className="min-w-0 flex-1 font-body text-sm text-muted-foreground">
+      <Text className="min-w-0 flex-1 type-description text-muted-foreground">
         {typeof reminderDays === "number" ? (
           <>
             {CARD_BILLS_MESSAGES.reminderStart}

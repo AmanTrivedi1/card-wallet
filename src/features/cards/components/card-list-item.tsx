@@ -54,7 +54,7 @@ export function CardListItem({ card, copiedField, onCopy, onPress, className }: 
       {copiedField ? (
         <Text
           accessibilityLiveRegion="polite"
-          className="pb-space-sm text-center font-body text-caption text-success"
+          className="pb-space-sm text-center type-caption text-success"
         >
           {CARD_COPY_MESSAGES.copied(CARD_COPY_MESSAGES[copiedField])}
         </Text>

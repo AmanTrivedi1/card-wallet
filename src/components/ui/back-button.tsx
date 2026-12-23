@@ -4,10 +4,10 @@ import { router, type Href } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
 
 export type BackButtonProps = {
-  fallback?: Href;
+  fallback: Href;
 };
 
-export function BackButton({ fallback = "/login" }: BackButtonProps) {
+export function BackButton({ fallback }: BackButtonProps) {
   const { colors } = useTheme();
   return (
     <Pressable

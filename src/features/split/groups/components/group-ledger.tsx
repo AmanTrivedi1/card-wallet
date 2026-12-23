@@ -6,10 +6,12 @@ import { LedgerHeader } from "./ledger-header";
 import { LedgerSettings } from "./ledger-settings";
 import { Pressable, Text, View } from "react-native";
 import { LedgerExpenseRow } from "./ledger-expense-row";
+import { EmptyState } from "@/components/ui/empty-state";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { HistoryList } from "@/features/split/shared/history-list";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { formatMonth } from "@/features/split/shared/expense-month";
+import { timelineIllustration } from "@/components/ui/illustrations";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { ChartPie, Search, SlidersHorizontal } from "lucide-react-native";
@@ -59,7 +61,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
       />
       <GroupBalanceLink groupId={group.id} />
       <View className="mx-space-md min-h-row-compact flex-row items-center justify-between border-b border-border">
-        <Text accessibilityRole="header" className="flex-1 font-display text-xl text-foreground">
+        <Text accessibilityRole="header" className="flex-1 type-section text-foreground">
           {activity ? messages.activity : title}
         </Text>
         <Pressable
@@ -119,7 +121,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
               header={header}
               query={history}
               items={events}
-              emptyMessage={messages.noActivity}
+              empty={messages.noActivity}
               errorMessage={messages.activityError}
               moreLabel={messages.moreActivity}
               renderItem={(event) => (
@@ -132,7 +134,15 @@ export function GroupLedger({ group }: GroupLedgerProps) {
             header={header}
             query={query}
             items={expenses}
-            emptyMessage={messages.emptyHistory}
+            empty={
+              <EmptyState
+                className="px-screen"
+                illustration={timelineIllustration}
+                title={messages.emptyTitle}
+                accent={messages.emptyAccent}
+                description={messages.emptyHint}
+              />
+            }
             errorMessage={messages.expenseError}
             renderItem={(expense) => (
               <LedgerExpenseRow expense={expense} userId={user.id} names={names} />

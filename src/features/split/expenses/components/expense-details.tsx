@@ -4,12 +4,12 @@ import { ExpenseRow } from "./expense-row";
 import { ExpenseLinks } from "./expense-links";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { ExpenseHeading } from "./expense-heading";
 import { Repeat, Undo2 } from "lucide-react-native";
 import type { SavedExpenseView } from "./saved-expense";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { formatMoney } from "@/features/split/shared/money";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { SavedExpenseSummary } from "./saved-expense-summary";
 import { formatBillDate } from "@/features/split/recurring/utils/bill-dates";
 import { useExpenseActions } from "@/features/split/expenses/hooks/use-expenses";
@@ -62,7 +62,8 @@ export function ExpenseDetails(props: ExpenseDetailsProps) {
           : undefined
       }
     >
-      <ExpenseHeading
+      <ScreenHeader
+        back="/split"
         title={isRefund ? messages.refundPrefix : messages.expense + " "}
         accent={messages.details}
       />
@@ -74,10 +75,10 @@ export function ExpenseDetails(props: ExpenseDetailsProps) {
       )}
       {actions.canSettle && hasDeparted && <Notice message={messages.rejections.departed} />}
       <SavedExpenseSummary entry={entry} userId={userId} />
-      <Text className="font-body text-sm text-muted-foreground">
+      <Text className="type-description text-muted-foreground">
         {messages.categories[entry.category]} · {entry.type === "iou" ? messages.iou : method}
       </Text>
-      {entry.note ? <Text className="font-body text-md text-foreground">{entry.note}</Text> : null}
+      {entry.note ? <Text className="type-body text-foreground">{entry.note}</Text> : null}
       {repeat && (
         <View className="rounded-xl border border-border bg-card px-card">
           <ExpenseRow

@@ -37,13 +37,11 @@ export function CardNfcSheet({ nfc }: { nfc: CardNfc }) {
         </View>
         <Text
           accessibilityLiveRegion="polite"
-          className="mt-space-lg text-center font-display text-display-sm tracking-display text-foreground"
+          className="mt-space-lg text-center type-title text-foreground"
         >
           {title}
         </Text>
-        <Text className="mt-space-sm text-center font-body text-md text-muted-foreground">
-          {message}
-        </Text>
+        <Text className="mt-space-sm text-center type-body text-muted-foreground">{message}</Text>
       </View>
       <View className="mt-space-2xl gap-space-sm">
         {state === "disabled" && <Button title={NFC_MESSAGES.settings} onPress={openSettings} />}

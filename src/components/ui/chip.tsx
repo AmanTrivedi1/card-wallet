@@ -22,8 +22,7 @@ export function Chip({ label, selected = false, onPress, className }: ChipProps)
     >
       <Text
         className={cn(
-          "font-body-medium text-sm",
-          selected ? "font-body-semibold text-accent-foreground" : "text-muted-foreground",
+          selected ? "type-strong text-accent-foreground" : "type-medium text-muted-foreground",
         )}
       >
         {label}

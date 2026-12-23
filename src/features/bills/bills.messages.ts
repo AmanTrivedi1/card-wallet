@@ -19,6 +19,11 @@ export const CARD_BILLS_MESSAGES = {
   reminderBlocked: "Notifications are off, so reminders can't reach you.",
   openSettings: "Open settings",
   reminderNone: "No reminders are on. Turn them on from a card's Edit screen.",
-  emptyTitle: "No bill dates yet",
-  emptyBody: "Give a credit card a bill date from its Edit screen, or repeat an expense in Split.",
+  emptyTitle: "no bill ",
+  emptyAccent: "dates",
+  emptyBody:
+    "Open a credit card and choose Edit to set its bill date, or repeat an expense in Split.",
+  noCardsBody:
+    "Add a credit card with its bill date to see it here, or repeat an expense in Split.",
+  openCards: "Open your cards",
 } as const;

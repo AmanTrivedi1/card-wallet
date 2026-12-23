@@ -21,7 +21,7 @@ export function BalanceStrip({ balance, isPending, onPress }: BalanceStripProps)
         {balance ? (
           <CompactBalanceText isInline balance={balance} />
         ) : (
-          <Text className="font-body text-sm text-muted-foreground">
+          <Text className="type-description text-muted-foreground">
             {isPending ? messages.loading : messages.unavailable}
           </Text>
         )}
@@ -31,7 +31,7 @@ export function BalanceStrip({ balance, isPending, onPress }: BalanceStripProps)
         className="min-h-touch flex-row items-center gap-space-2xs active:opacity-70"
         onPress={onPress}
       >
-        <Text className="font-body-semibold text-sm text-accent">{messages.view}</Text>
+        <Text className="type-strong text-accent">{messages.view}</Text>
         <ChevronRight color={colors.accent} size={16} />
       </Pressable>
     </View>

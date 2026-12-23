@@ -14,8 +14,8 @@ export function SettingsRow({ label, value, onPress, hasDivider = false }: Setti
   const { colors } = useTheme();
   const content = (
     <>
-      <Text className="min-w-0 flex-1 font-body text-md text-foreground">{label}</Text>
-      {value ? <Text className="font-body text-sm text-muted-foreground">{value}</Text> : null}
+      <Text className="min-w-0 flex-1 type-body text-foreground">{label}</Text>
+      {value ? <Text className="type-description text-muted-foreground">{value}</Text> : null}
       {onPress ? <ChevronRight color={colors.mutedForeground} size={18} strokeWidth={2} /> : null}
     </>
   );

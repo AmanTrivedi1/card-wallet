@@ -40,7 +40,7 @@ export function AppearanceSheet({ appearance }: AppearanceSheetProps) {
         showsVerticalScrollIndicator={false}
       >
         <View className="flex-row items-center justify-between">
-          <Text className="font-display text-display-sm tracking-display text-foreground">
+          <Text accessibilityRole="header" className="type-title text-foreground">
             {messages.appearance}
           </Text>
           <Pressable
@@ -96,7 +96,7 @@ export function AppearanceSheet({ appearance }: AppearanceSheetProps) {
         {saveFailed ? (
           <Text
             accessibilityRole="alert"
-            className="mt-space-md text-center font-body text-sm text-destructive"
+            className="mt-space-md text-center type-description text-destructive"
           >
             {messages.saveAppearanceFailed}
           </Text>

@@ -1,10 +1,10 @@
 import { TrashBadge } from "./trash-badge";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { ExpenseHeading } from "./expense-heading";
 import { router, usePreventRemove } from "expo-router";
 import type { SavedExpenseView } from "./saved-expense";
 import { FormScreen } from "@/components/ui/form-screen";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { SavedExpenseSummary } from "./saved-expense-summary";
 import { useSetExpenseDeleted } from "@/features/split/expenses/hooks/use-expenses";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
@@ -32,7 +32,7 @@ export function ExpenseRemoved({ entry, userId }: ExpenseRemovedProps) {
       }
       actionHint={issue ? <Notice message={issue} /> : null}
     >
-      <ExpenseHeading title={messages.removedTitle} accent={subject} />
+      <ScreenHeader back="/split" title={messages.removedTitle} accent={subject} />
       <TrashBadge title={subject + " "} accent={messages.removed} hint={messages.restoreHint} />
       <SavedExpenseSummary entry={entry} userId={userId} />
       <Button

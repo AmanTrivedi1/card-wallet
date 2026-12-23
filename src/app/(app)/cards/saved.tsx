@@ -28,10 +28,13 @@ export default function CardSavedScreen() {
     <Screen contentClassName="items-center pt-space-4xl pb-space-xl">
       <View className="w-full flex-1 items-center">
         <SuccessMark />
-        <Text className="mt-space-2xl text-center font-display text-display-md tracking-display text-foreground">
+        <Text
+          accessibilityRole="header"
+          className="mt-space-2xl text-center type-title-lg text-foreground"
+        >
           card <Text className="font-display-italic text-success">secured</Text>
         </Text>
-        <Text className="mt-space-sm max-w-80 text-center font-body text-md text-muted-foreground">
+        <Text className="mt-space-sm max-w-80 text-center type-body text-muted-foreground">
           {CARD_SCREEN_MESSAGES.savedSummary(cardTitle, card.lastFour)}
           {reminder}
         </Text>

@@ -45,11 +45,11 @@ export function StatementCategorySheet({
 
   return (
     <BottomSheet isOpen onClose={onClose}>
-      <Text className="font-display text-display-sm tracking-display text-foreground">
+      <Text accessibilityRole="header" className="type-title text-foreground">
         {CATEGORY_MESSAGES.titleStart}
         <AccentText>{CATEGORY_MESSAGES.titleAccent}</AccentText>
       </Text>
-      <Text numberOfLines={1} className="mt-space-xs font-body text-md text-muted-foreground">
+      <Text numberOfLines={1} className="mt-space-xs type-body text-muted-foreground">
         {transaction.description}
       </Text>
 
@@ -69,7 +69,7 @@ export function StatementCategorySheet({
               )}
             >
               <Icon color={colors.accent} size={18} strokeWidth={1.8} />
-              <Text className="flex-1 font-body text-md text-foreground">
+              <Text className="flex-1 type-body text-foreground">
                 {APP_CATEGORY_LABELS[option]}
               </Text>
               {isSelected ? <Check color={colors.accent} size={18} strokeWidth={2.4} /> : null}

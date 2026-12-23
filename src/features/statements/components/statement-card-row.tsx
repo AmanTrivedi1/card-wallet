@@ -50,13 +50,11 @@ export function StatementCardRow({
         )}
       </View>
       <View className="flex-1">
-        <Text numberOfLines={1} className="font-body-semibold text-base text-foreground">
+        <Text numberOfLines={1} className="type-item text-foreground">
           {title}
         </Text>
         {subtitle ? (
-          <Text className="mt-space-3xs font-body text-caption text-muted-foreground">
-            {subtitle}
-          </Text>
+          <Text className="mt-space-3xs type-caption text-muted-foreground">{subtitle}</Text>
         ) : null}
       </View>
       {isSelected ? (

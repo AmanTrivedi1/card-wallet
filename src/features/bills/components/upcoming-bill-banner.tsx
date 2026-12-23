@@ -21,16 +21,16 @@ export function UpcomingBillBanner({ bill, className }: UpcomingBillBannerProps)
       )}
     >
       <View className="size-14 items-center justify-center rounded-md bg-raised">
-        <Text className="font-body-semibold text-base text-foreground">{dueDate.getDate()}</Text>
-        <Text className="font-body text-2xs text-muted-foreground uppercase">
+        <Text className="type-item text-foreground">{dueDate.getDate()}</Text>
+        <Text className="type-micro text-muted-foreground uppercase">
           {formatShortMonth(dueDate)}
         </Text>
       </View>
       <View className="min-w-0 flex-1 gap-space-3xs">
-        <Text className="font-body-semibold text-md text-foreground" numberOfLines={1}>
+        <Text className="type-row-title text-foreground" numberOfLines={1}>
           {CARD_HOME_MESSAGES.billTitle(cardTitle)}
         </Text>
-        <Text className="font-body text-caption text-muted-foreground">
+        <Text className="type-caption text-muted-foreground">
           {card.reminderEnabled
             ? CARD_HOME_MESSAGES.reminderSet(card.reminderDaysBefore)
             : CARD_HOME_MESSAGES.noReminder}

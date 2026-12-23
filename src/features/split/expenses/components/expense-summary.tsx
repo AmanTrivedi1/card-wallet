@@ -30,31 +30,25 @@ export function ExpenseSummary({
   return (
     <View className="gap-space-xs rounded-xl border border-border bg-card p-card">
       <FieldLabel label={label} />
-      <Text
-        adjustsFontSizeToFit
-        numberOfLines={1}
-        className="font-display text-display-md text-foreground"
-      >
+      <Text adjustsFontSizeToFit numberOfLines={1} className="type-amount text-foreground">
         {formatMoney(total, currency)}
       </Text>
-      <Text className="font-body-semibold text-md text-foreground">{title}</Text>
-      <Text className="font-body text-sm text-muted-foreground">
+      <Text className="type-row-title text-foreground">{title}</Text>
+      <Text className="type-description text-muted-foreground">
         {date} · {currency}
       </Text>
       <View className="flex-row justify-between border-t border-border pt-space-sm">
-        <Text className="font-body text-sm text-muted-foreground">
+        <Text className="type-description text-muted-foreground">
           {type === "refund" ? messages.yourRefund : messages.yourShare}
         </Text>
-        <Text className="font-body-semibold text-sm text-foreground">
-          {formatMoney(owed, currency)}
-        </Text>
+        <Text className="type-strong text-foreground">{formatMoney(owed, currency)}</Text>
       </View>
       {net !== 0 && (
         <View className="flex-row justify-between">
-          <Text className="font-body text-sm text-muted-foreground">
+          <Text className="type-description text-muted-foreground">
             {net > 0 ? messages.receive : messages.owe}
           </Text>
-          <Text className="font-body-semibold text-sm text-foreground">
+          <Text className="type-strong text-foreground">
             {formatMoney(Math.abs(net), currency)}
           </Text>
         </View>

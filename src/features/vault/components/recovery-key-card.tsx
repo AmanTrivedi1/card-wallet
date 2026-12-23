@@ -24,9 +24,7 @@ export function RecoveryKeyCard({ recoveryKey }: RecoveryKeyCardProps) {
 
   return (
     <View className="gap-space-md rounded-xl border border-border bg-card p-space-lg">
-      <Text className="font-body-semibold text-xs tracking-label text-muted-foreground uppercase">
-        Recovery key
-      </Text>
+      <Text className="type-label text-muted-foreground">Recovery key</Text>
       <View accessible accessibilityLabel={`Recovery key ${recoveryKey}`} className="gap-space-2xs">
         {rows.map((row) => (
           <Text

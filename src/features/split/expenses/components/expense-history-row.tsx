@@ -28,20 +28,20 @@ export function ExpenseHistoryRow({ event, isMine, hasDivider }: ExpenseHistoryR
         {isAutomatic ? (
           <Repeat color={colors.accent} size={16} />
         ) : (
-          <Text className="font-body-semibold text-xs text-accent">
+          <Text className="type-small-strong text-accent">
             {getInitials(event.actor_alias ?? actor)}
           </Text>
         )}
       </View>
       <View className="flex-1">
-        <Text className="font-body-semibold text-md text-foreground">
+        <Text className="type-row-title text-foreground">
           {isAutomatic ? action : actor + " " + action}
         </Text>
-        <Text className="font-body text-sm text-muted-foreground">
+        <Text className="type-description text-muted-foreground">
           {time.format(new Date(event.created_at))}
         </Text>
         {describeChanges(event.changes).map((change) => (
-          <Text key={change} className="font-body text-sm text-foreground">
+          <Text key={change} className="type-description text-foreground">
             {change}
           </Text>
         ))}

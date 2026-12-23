@@ -56,8 +56,9 @@ export function SpendTrendBars({ points, selected, formatAmount, onSelect }: Spe
             </View>
             <Text
               className={cn(
-                "font-body text-xs",
-                isSelected ? "font-body-semibold text-foreground" : "text-muted-foreground",
+                isSelected
+                  ? "type-small-strong text-foreground"
+                  : "type-small text-muted-foreground",
               )}
             >
               {formatMonthShort(point.month)}

@@ -3,9 +3,9 @@ import { Text, View } from "react-native";
 import { ExpenseRow } from "./expense-row";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
-import { ExpenseHeading } from "./expense-heading";
 import { FormScreen } from "@/components/ui/form-screen";
 import { formatMoney } from "@/features/split/shared/money";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import type { Currency } from "@/features/split/shared/currencies";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { checkPayments } from "@/features/split/expenses/utils/payments";
@@ -50,14 +50,10 @@ export function PayerPicker({
       action={{ title: messages.usePayers, disabled: !!error, onPress: () => onApply(selection) }}
       actionHint={error ? <Notice message={error} /> : null}
     >
-      <ExpenseHeading title={messages.paid} accent={messages.by} />
+      <ScreenHeader back="/split" title={messages.paid} accent={messages.by} />
       <View className="items-center">
-        <Text className="font-body text-sm text-muted-foreground">{messages.amount}</Text>
-        <Text
-          adjustsFontSizeToFit
-          numberOfLines={1}
-          className="font-display text-display-md text-foreground"
-        >
+        <Text className="type-description text-muted-foreground">{messages.amount}</Text>
+        <Text adjustsFontSizeToFit numberOfLines={1} className="type-amount text-foreground">
           {formatMoney(total, currency)}
         </Text>
       </View>
@@ -76,9 +72,7 @@ export function PayerPicker({
               key={member.id}
               className="flex-row items-center gap-space-xs border-b border-border py-space-xs"
             >
-              <Text className="flex-1 font-body-semibold text-md text-foreground">
-                {member.name}
-              </Text>
+              <Text className="flex-1 type-row-title text-foreground">{member.name}</Text>
               <Input
                 accessibilityLabel={messages.payers + " " + member.name + " · " + currency}
                 keyboardType="decimal-pad"
@@ -94,7 +88,7 @@ export function PayerPicker({
         )}
       </View>
       {mode === "single" ? (
-        <Text className="rounded-lg bg-accent/10 p-space-md font-body text-sm text-foreground">
+        <Text className="rounded-lg bg-accent/10 p-space-md type-description text-foreground">
           {messages.payerHint}
         </Text>
       ) : (
@@ -102,7 +96,7 @@ export function PayerPicker({
         paid !== undefined && (
           <Text
             accessibilityLiveRegion="polite"
-            className="rounded-lg bg-accent/10 p-space-md font-body text-sm text-foreground"
+            className="rounded-lg bg-accent/10 p-space-md type-description text-foreground"
           >
             {formatMoney(paid, currency)} {messages.paidLabel} ·{" "}
             {formatMoney(Math.abs(remaining), currency)}{" "}

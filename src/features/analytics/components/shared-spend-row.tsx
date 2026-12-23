@@ -22,18 +22,16 @@ export function SharedSpendRow({ item }: SharedSpendRowProps) {
         <Icon color={colors.accent} size={20} strokeWidth={1.8} />
       </View>
       <View className="flex-1">
-        <Text numberOfLines={1} className="font-body-semibold text-base text-foreground">
+        <Text numberOfLines={1} className="type-item text-foreground">
           {shared.title}
         </Text>
-        <Text className="mt-space-3xs font-body text-caption text-muted-foreground">
+        <Text className="mt-space-3xs type-caption text-muted-foreground">
           {[ANALYTICS_MESSAGES.charged(formatPaise(item.amountPaise)), shared.group_name]
             .filter(Boolean)
             .join(" · ")}
         </Text>
       </View>
-      <Text className="font-body-semibold text-base text-foreground">
-        {formatPaise(shared.share_minor)}
-      </Text>
+      <Text className="type-item text-foreground">{formatPaise(shared.share_minor)}</Text>
     </Pressable>
   );
 }

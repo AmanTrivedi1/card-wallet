@@ -13,8 +13,8 @@ export function CompactBalanceText({ balance, isInline }: CompactBalanceTextProp
     <View className={isInline ? "shrink items-start" : "items-end"}>
       <Text
         className={cn(
-          "font-body text-xs text-muted-foreground",
-          state === "settled" && "font-body-semibold text-sm text-success",
+          "type-small text-muted-foreground",
+          state === "settled" && "type-strong text-success",
         )}
       >
         {status}
@@ -24,15 +24,12 @@ export function CompactBalanceText({ balance, isInline }: CompactBalanceTextProp
           <Text
             adjustsFontSizeToFit
             numberOfLines={1}
-            className={cn(
-              "font-body-semibold text-md",
-              isDebt ? "text-destructive" : "text-success",
-            )}
+            className={cn("type-row-title", isDebt ? "text-destructive" : "text-success")}
           >
             {amount}
           </Text>
         )}
-        {more && <Text className="font-body text-xs text-muted-foreground">{more}</Text>}
+        {more && <Text className="type-small text-muted-foreground">{more}</Text>}
       </View>
     </View>
   );

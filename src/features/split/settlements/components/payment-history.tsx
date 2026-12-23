@@ -1,6 +1,7 @@
 import { View } from "react-native";
 import { router } from "expo-router";
 import { formatMoney } from "@/features/split/shared/money";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { HistoryList } from "@/features/split/shared/history-list";
@@ -8,7 +9,6 @@ import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
 import type { Scope } from "@/features/split/settlements/settlements.schemas";
 import { receiptTitle } from "@/features/split/settlements/utils/settlements";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { usePaymentHistory } from "@/features/split/settlements/hooks/use-settlements";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
@@ -22,13 +22,13 @@ export function PaymentHistory({ scope }: PaymentHistoryProps) {
     <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
       <HistoryList
         header={
-          <View className="px-space-md pt-space-3xl pb-space-md">
-            <ExpenseHeading title={messages.prefix} accent={messages.historyAccent} />
+          <View className="px-space-md pt-screen-top pb-space-md">
+            <ScreenHeader back="/split" title={messages.prefix} accent={messages.historyAccent} />
           </View>
         }
         query={query}
         items={query.data?.pages.flat() ?? []}
-        emptyMessage={messages.none}
+        empty={messages.none}
         errorMessage={messages.failed}
         moreLabel={messages.more}
         renderItem={(payment) => (

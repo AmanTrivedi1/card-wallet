@@ -18,12 +18,10 @@ export function UpdateBanner() {
       >
         <Download size={24} color={colors.accent} />
         <View className="min-w-0 flex-1 gap-space-2xs">
-          <Text className="font-body-semibold text-base text-foreground">
+          <Text className="type-item text-foreground">
             {RELEASE_MESSAGES.ready(release.versionLabel)}
           </Text>
-          <Text className="font-body text-caption text-muted-foreground">
-            {RELEASE_MESSAGES.seeChanges}
-          </Text>
+          <Text className="type-caption text-muted-foreground">{RELEASE_MESSAGES.seeChanges}</Text>
         </View>
         <ChevronRight size={20} color={colors.mutedForeground} />
       </Pressable>

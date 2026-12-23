@@ -1,11 +1,11 @@
-import { Text, View } from "react-native";
+import { Text } from "react-native";
 import { Trash2 } from "lucide-react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { StatementCardRow } from "./statement-card-row";
 import { AccentText } from "@/components/ui/accent-text";
-import { BackButton } from "@/components/ui/back-button";
 import { StatementSpendCard } from "./statement-spend-card";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ScreenActions } from "@/components/ui/screen-actions";
@@ -33,20 +33,17 @@ export function StatementDetailsView({ content, details }: StatementDetailsViewP
 
   const header = (
     <>
-      <View className="flex-row items-center gap-space-sm">
-        <BackButton fallback="/home" />
-        <Text className="flex-1 font-display text-display-md tracking-display text-foreground">
-          {STATEMENT_DETAILS_MESSAGES.titleStart}
-          <AccentText>{STATEMENT_DETAILS_MESSAGES.titleAccent}</AccentText>
-        </Text>
-      </View>
-      <Text className="mt-space-xs mb-space-xl font-body text-sm text-muted-foreground">
-        {period}
-      </Text>
+      <ScreenHeader
+        className="mb-space-xl"
+        back="/home"
+        title={STATEMENT_DETAILS_MESSAGES.titleStart}
+        accent={STATEMENT_DETAILS_MESSAGES.titleAccent}
+        subtitle={period}
+      />
 
       <StatementCardRow card={details.card} statementLastFour={payload.cardLastFour} />
       {payload.verification === "unverified" ? (
-        <Text className="mt-space-sm font-body text-caption text-muted-foreground">
+        <Text className="mt-space-sm type-caption text-muted-foreground">
           {STATEMENT_DETAILS_MESSAGES.unverified}
         </Text>
       ) : null}

@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { FormField } from "@/components/ui/form-field";
 import { FormScreen } from "@/components/ui/form-screen";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { ScreenActions } from "@/components/ui/screen-actions";
-import { ScreenHeading } from "@/components/ui/screen-heading";
 import { useSignOut } from "@/features/auth/hooks/use-sign-out";
 import { useVaultUnlockForm } from "@/features/vault/hooks/use-vault-unlock-form";
 
@@ -23,9 +23,9 @@ export default function VaultUnlockScreen() {
 
   return (
     <FormScreen sensitive action={{ title: "Unlock", loading: isSubmitting, onPress: submit }}>
-      <ScreenHeading
-        className="my-space-2xl"
-        start="unlock your "
+      <ScreenHeader
+        className="mb-space-2xl"
+        title="unlock your "
         accent="vault"
         subtitle="Your cards are encrypted on this phone."
       />

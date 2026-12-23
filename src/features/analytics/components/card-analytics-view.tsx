@@ -4,11 +4,10 @@ import { PeriodButton } from "./period-button";
 import { Screen } from "@/components/ui/screen";
 import { Pressable, Text, View } from "react-native";
 import { CategorySpendRow } from "./category-spend-row";
-import { AccentText } from "@/components/ui/accent-text";
-import { BackButton } from "@/components/ui/back-button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { SelectSheet } from "@/components/ui/select-sheet";
 import { AnalyticsLoadState } from "./analytics-load-state";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { ChevronRight, CreditCard } from "lucide-react-native";
 import { formatPaise } from "@/features/statements/utils/money";
@@ -36,8 +35,12 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
 
   if (analytics.isLoading || analytics.hasFailed) {
     return (
-      <Screen contentClassName="pt-space-xl">
-        <BackButton fallback="/analytics" />
+      <Screen>
+        <ScreenHeader
+          back="/analytics"
+          title={CARD_ANALYTICS_MESSAGES.titleStart}
+          accent={CARD_ANALYTICS_MESSAGES.titleAccent}
+        />
         <AnalyticsLoadState isLoading={analytics.isLoading} onRetry={analytics.retry} />
       </Screen>
     );
@@ -56,23 +59,22 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
   const maxCategory = analytics.byCategory[0]?.paise ?? 0;
 
   return (
-    <Screen contentClassName="pt-space-xl">
-      <View className="flex-row items-center justify-between gap-space-sm">
-        <BackButton fallback="/analytics" />
-        <PeriodButton
-          isOutlined
-          label={periodLabel(period)}
-          accessibilityHint={CARD_ANALYTICS_MESSAGES.choosePeriod}
-          onPress={() => setIsPeriodSheetOpen(true)}
-        />
-      </View>
-      <Text className="mt-space-md font-display text-display-md tracking-display text-foreground">
-        {CARD_ANALYTICS_MESSAGES.titleStart}
-        <AccentText>{CARD_ANALYTICS_MESSAGES.titleAccent}</AccentText>
-      </Text>
+    <Screen>
+      <ScreenHeader
+        back="/analytics"
+        title={CARD_ANALYTICS_MESSAGES.titleStart}
+        accent={CARD_ANALYTICS_MESSAGES.titleAccent}
+      />
       {analytics.isRefetchError ? <CardRefreshNotice onRetry={analytics.retry} /> : null}
+      <PeriodButton
+        isOutlined
+        className="mt-space-lg justify-between"
+        label={periodLabel(period)}
+        accessibilityHint={CARD_ANALYTICS_MESSAGES.choosePeriod}
+        onPress={() => setIsPeriodSheetOpen(true)}
+      />
 
-      <View className="mt-space-lg rounded-2xl border border-border bg-card p-space-lg">
+      <View className="mt-space-sm rounded-2xl border border-border bg-card p-space-lg">
         <View className="flex-row items-center gap-space-md">
           <View className="h-12 w-16 items-center justify-center rounded-lg border border-border bg-background">
             {card.network !== "other" ? (
@@ -82,18 +84,18 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
             )}
           </View>
           <View className="flex-1">
-            <Text numberOfLines={1} className="font-body-semibold text-base text-foreground">
+            <Text numberOfLines={1} className="type-item text-foreground">
               {name}
             </Text>
-            <Text className="mt-space-3xs font-body text-caption text-muted-foreground">
+            <Text className="mt-space-3xs type-caption text-muted-foreground">
               •• {card.lastFour}
             </Text>
           </View>
         </View>
-        <Text className="mt-space-lg font-display text-display-md tracking-display text-foreground">
+        <Text className="mt-space-lg type-amount text-foreground">
           {formatPaise(analytics.totalPaise)}
         </Text>
-        <Text className="font-body text-sm text-muted-foreground">
+        <Text className="type-description text-muted-foreground">
           {CARD_ANALYTICS_MESSAGES.transactionCount(analytics.spendingCount)}
         </Text>
       </View>
@@ -116,7 +118,7 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
           </View>
         </>
       ) : (
-        <Text className="mt-space-3xl font-body text-caption text-muted-foreground">
+        <Text className="mt-space-3xl type-caption text-muted-foreground">
           {ANALYTICS_MESSAGES.noSpending}
         </Text>
       )}
@@ -131,9 +133,7 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
               onPress={analytics.openTransactions}
               className="flex-row items-center gap-space-2xs active:opacity-70"
             >
-              <Text className="font-body-medium text-sm text-accent">
-                {CARD_ANALYTICS_MESSAGES.viewAll}
-              </Text>
+              <Text className="type-medium text-accent">{CARD_ANALYTICS_MESSAGES.viewAll}</Text>
               <ChevronRight color={colors.accent} size={16} strokeWidth={2} />
             </Pressable>
           </View>

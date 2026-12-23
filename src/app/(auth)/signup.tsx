@@ -3,10 +3,9 @@ import { router } from "expo-router";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { FormField } from "@/components/ui/form-field";
-import { BackButton } from "@/components/ui/back-button";
 import { FormScreen } from "@/components/ui/form-screen";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { ScreenActions } from "@/components/ui/screen-actions";
-import { ScreenHeading } from "@/components/ui/screen-heading";
 import { AuthFooter } from "@/features/auth/components/auth-footer";
 import { MIN_PASSWORD_LENGTH } from "@/features/auth/auth.constants";
 import { useSignUpForm } from "@/features/auth/hooks/use-sign-up-form";
@@ -22,10 +21,10 @@ export default function SignUpScreen() {
         sensitive
         action={{ title: "Back to Log in", onPress: () => router.replace("/login") }}
       >
-        <BackButton fallback="/welcome" />
-        <ScreenHeading
-          className="my-space-2xl"
-          start="check your "
+        <ScreenHeader
+          back="/welcome"
+          className="mb-space-2xl"
+          title="check your "
           accent="email"
           subtitle="Your account is not signed in yet."
         />
@@ -39,10 +38,10 @@ export default function SignUpScreen() {
 
   return (
     <FormScreen sensitive action={{ title: "Continue", loading: isSubmitting, onPress: submit }}>
-      <BackButton fallback="/welcome" />
-      <ScreenHeading
-        className="my-space-2xl"
-        start="create your "
+      <ScreenHeader
+        back="/welcome"
+        className="mb-space-2xl"
+        title="create your "
         accent="vault"
         subtitle="Takes less than a minute."
       />

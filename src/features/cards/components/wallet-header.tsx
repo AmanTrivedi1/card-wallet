@@ -21,9 +21,10 @@ export function WalletHeader({
   return (
     <View className="flex-row items-center justify-between">
       <View className="min-w-0 flex-1">
-        <Text className="font-body text-md text-muted-foreground">{greeting},</Text>
+        <Text className="type-body text-muted-foreground">{greeting},</Text>
         <Text
-          className="font-display text-display-md tracking-display text-foreground"
+          accessibilityRole="header"
+          className="type-title-lg text-foreground"
           numberOfLines={1}
         >
           {firstName}
@@ -46,7 +47,7 @@ export function WalletHeader({
           onPress={onAvatarPress}
           className="size-14 items-center justify-center rounded-full border border-accent/40 bg-card active:opacity-70"
         >
-          <Text className="font-body-semibold text-base text-accent">{initials}</Text>
+          <Text className="type-item text-accent">{initials}</Text>
         </Pressable>
       </View>
     </View>

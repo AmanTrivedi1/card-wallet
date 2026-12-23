@@ -4,13 +4,16 @@ import type { FriendView } from "./friend-loader";
 import { Pressable, Text, View } from "react-native";
 import { BlockFriendSheet } from "./block-friend-sheet";
 import { FriendExpenseRow } from "./friend-expense-row";
+import { EmptyState } from "@/components/ui/empty-state";
 import { FriendBalanceLink } from "./friend-balance-link";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { HistoryList } from "@/features/split/shared/history-list";
 import { LedgerCover } from "@/features/split/shared/ledger-cover";
 import { formatMonth } from "@/features/split/shared/expense-month";
+import { timelineIllustration } from "@/components/ui/illustrations";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { friendArt } from "@/features/split/friends/assets/friend-art";
+import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { sharedGroupsLabel } from "@/features/split/balances/utils/format-balance";
 import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
@@ -47,17 +50,14 @@ export function FriendLedger({ friend }: FriendLedgerProps) {
           )
         }
       >
-        <Text
-          numberOfLines={1}
-          className="min-h-10 max-w-1/2 py-space-xs font-body-semibold text-sm text-white"
-        >
+        <Text numberOfLines={1} className="min-h-10 max-w-1/2 py-space-xs type-strong text-white">
           {rows ? sharedGroupsLabel(rows) : INVITE_MESSAGES.friends}
         </Text>
       </LedgerCover>
       <FriendBalanceLink friendId={friend.id} />
       <Text
         accessibilityRole="header"
-        className="mx-space-md border-b border-border py-space-sm font-display text-xl text-foreground"
+        className="mx-space-md border-b border-border py-space-sm type-section text-foreground"
       >
         {latest ? formatMonth(latest.occurred_on) : EXPENSE_MESSAGES.history}
       </Text>
@@ -71,7 +71,15 @@ export function FriendLedger({ friend }: FriendLedgerProps) {
           header={header}
           query={query}
           items={expenses}
-          emptyMessage={messages.empty}
+          empty={
+            <EmptyState
+              className="px-screen"
+              illustration={timelineIllustration}
+              title={GROUP_MESSAGES.emptyTitle}
+              accent={GROUP_MESSAGES.emptyAccent}
+              description={GROUP_MESSAGES.emptyHint}
+            />
+          }
           errorMessage={messages.historyError}
           renderItem={(expense) => <FriendExpenseRow expense={expense} userId={user.id} />}
         />

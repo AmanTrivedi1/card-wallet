@@ -6,13 +6,13 @@ import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { SimplifyDebts } from "./simplify-debts";
 import { formatMoney } from "@/features/split/shared/money";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { GroupCover } from "@/features/split/groups/components/group-cover";
 import { useGroupBalances } from "@/features/split/balances/hooks/use-balances";
-import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 
@@ -36,7 +36,7 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
     return <SimplifyDebts rows={rows} close={() => router.back()} />;
   return (
     <Screen contentClassName="gap-space-lg">
-      <ExpenseHeading title={messages.group} accent={messages.balances} />
+      <ScreenHeader back="/split" title={messages.group} accent={messages.balances} />
       <GroupCover type={group.type} name={group.name} />
       {balances.hasExpenses && (
         <Button
@@ -63,14 +63,10 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
             <View className="gap-space-md rounded-xl border border-border bg-card p-card">
               {members.map((member) => (
                 <View key={member.id} className="flex-row flex-wrap justify-between gap-space-xs">
-                  <Text className="shrink font-body-semibold text-foreground">
-                    {names.get(member.id)}
-                  </Text>
+                  <Text className="shrink type-strong text-foreground">{names.get(member.id)}</Text>
                   <Text
                     className={
-                      member.net < 0
-                        ? "font-body-semibold text-destructive"
-                        : "font-body-semibold text-accent"
+                      member.net < 0 ? "type-strong text-destructive" : "type-strong text-accent"
                     }
                   >
                     {member.net > 0 ? "+" : ""}
@@ -80,7 +76,7 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
               ))}
             </View>
             {!ledger.expense_count ? (
-              <Text className="font-body text-muted-foreground">{messages.empty}</Text>
+              <Text className="type-description text-muted-foreground">{messages.empty}</Text>
             ) : (
               <PaymentList
                 title={ledger.simplify_debts ? messages.simplified : messages.suggested}

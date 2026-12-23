@@ -32,11 +32,11 @@ export function MemberList({ groupId, onSelect }: MemberListProps) {
           onPress={() => onSelect(member.user_id)}
         >
           <View className="size-10 items-center justify-center rounded-full bg-accent/10">
-            <Text className="font-body-semibold text-accent">
+            <Text className="type-strong text-accent">
               {member.display_alias.slice(0, 1).toUpperCase()}
             </Text>
           </View>
-          <Text className="flex-1 font-body-semibold text-md text-foreground">
+          <Text className="flex-1 type-row-title text-foreground">
             {member.user_id === user?.id ? messages.you : member.display_alias}
           </Text>
           {member.user_id !== user?.id && <ChevronRight color={colors.mutedForeground} size={18} />}

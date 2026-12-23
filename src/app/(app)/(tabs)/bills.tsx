@@ -1,11 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
-import { AccentText } from "@/components/ui/accent-text";
+import { CreditCard, Plus } from "lucide-react-native";
+import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
 import { useBills } from "@/features/bills/hooks/use-bills";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { ActivityIndicator, Text, View } from "react-native";
 import { BillRow } from "@/features/bills/components/bill-row";
+import { calendarIllustration } from "@/components/ui/illustrations";
 import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
 import { BillReminderNote } from "@/features/bills/components/bill-reminder-note";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
@@ -25,22 +28,25 @@ export default function BillsScreen() {
     isRefetchError,
     retry,
     openCard,
+    hasCards,
+    openWallet,
+    openAddCard,
   } = useBills();
   const { data: sharedBills } = useRecurringBills();
 
   return (
-    <Screen contentClassName="pt-space-xl pb-tab-bar">
-      <Text className="font-body text-caption text-muted-foreground">{monthLabel}</Text>
-      <Text className="mt-space-2xs font-display text-display-sm tracking-display text-foreground">
-        {CARD_BILLS_MESSAGES.titleStart}
-        <AccentText>{CARD_BILLS_MESSAGES.titleAccent}</AccentText>
-      </Text>
+    <Screen contentClassName="pb-tab-bar">
+      <ScreenHeader
+        context={monthLabel}
+        title={CARD_BILLS_MESSAGES.titleStart}
+        accent={CARD_BILLS_MESSAGES.titleAccent}
+      />
 
       {isRefetchError ? <CardRefreshNotice onRetry={retry} /> : null}
       {isLoading ? (
         <View className="mt-space-4xl items-center gap-space-sm">
           <ActivityIndicator className="text-accent" />
-          <Text className="font-body text-sm text-muted-foreground">
+          <Text className="type-description text-muted-foreground">
             {CARD_HOME_MESSAGES.loading}
           </Text>
         </View>
@@ -51,14 +57,23 @@ export default function BillsScreen() {
         </View>
       ) : bills.length === 0 ? (
         sharedBills?.length === 0 && (
-          <View className="mt-space-4xl items-center gap-space-xs px-space-md">
-            <Text className="text-center font-display text-display-sm text-foreground">
-              {CARD_BILLS_MESSAGES.emptyTitle}
-            </Text>
-            <Text className="text-center font-body text-sm text-muted-foreground">
-              {CARD_BILLS_MESSAGES.emptyBody}
-            </Text>
-          </View>
+          <EmptyState
+            className="flex-1"
+            illustration={calendarIllustration}
+            title={CARD_BILLS_MESSAGES.emptyTitle}
+            accent={CARD_BILLS_MESSAGES.emptyAccent}
+            description={hasCards ? CARD_BILLS_MESSAGES.emptyBody : CARD_BILLS_MESSAGES.noCardsBody}
+          >
+            {hasCards ? (
+              <Button
+                icon={CreditCard}
+                title={CARD_BILLS_MESSAGES.openCards}
+                onPress={openWallet}
+              />
+            ) : (
+              <Button icon={Plus} title={CARD_HOME_MESSAGES.addCard} onPress={openAddCard} />
+            )}
+          </EmptyState>
         )
       ) : (
         <>

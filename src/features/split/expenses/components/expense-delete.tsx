@@ -1,10 +1,10 @@
 import { TrashBadge } from "./trash-badge";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { ExpenseHeading } from "./expense-heading";
 import { router, usePreventRemove } from "expo-router";
 import type { SavedExpenseView } from "./saved-expense";
 import { FormScreen } from "@/components/ui/form-screen";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { SavedExpenseSummary } from "./saved-expense-summary";
 import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
 import { useSetExpenseDeleted } from "@/features/split/expenses/hooks/use-expenses";
@@ -33,7 +33,8 @@ export function ExpenseDelete({ entry, userId }: ExpenseDeleteProps) {
       }}
       actionHint={error ? <Notice message={error} /> : null}
     >
-      <ExpenseHeading
+      <ScreenHeader
+        back="/split"
         title={messages.deleteTitle}
         accent={isRefund ? messages.refundAccent : messages.expense}
       />

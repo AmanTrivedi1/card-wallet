@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { View } from "react-native";
 import { ExpenseRow } from "./expense-row";
-import { ExpenseHeading } from "./expense-heading";
 import { FormScreen } from "@/components/ui/form-screen";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import type { Category } from "@/features/split/expenses/expenses.types";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
@@ -16,7 +16,7 @@ export function CategoryPicker({ category, onApply }: CategoryPickerProps) {
       contentClassName="gap-space-lg"
       action={{ title: messages.useCategory, onPress: () => onApply(selected) }}
     >
-      <ExpenseHeading title={messages.choose} accent={messages.category} />
+      <ScreenHeader back="/split" title={messages.choose} accent={messages.category} />
       <View className="rounded-xl border border-border bg-card px-card">
         {CATEGORIES.map(({ key, icon }) => (
           <ExpenseRow
