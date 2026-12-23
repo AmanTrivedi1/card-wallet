@@ -137,10 +137,11 @@ export async function fetchCards(userId: string): Promise<PaymentCard[]> {
 
 export type EncryptedCardRow = ReturnType<typeof toCardRow>;
 
-export async function createCard(row: EncryptedCardRow): Promise<PaymentCard> {
+/** Saving again with the same ID updates that card instead of adding another. */
+export async function createCard(cardId: string, row: EncryptedCardRow): Promise<PaymentCard> {
   const { data, error } = await supabase
     .from("payment_cards")
-    .insert(row)
+    .upsert({ id: cardId, ...row })
     .select(CARD_COLUMNS)
     .single<CardRow>();
 

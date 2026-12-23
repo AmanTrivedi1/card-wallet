@@ -8,6 +8,7 @@ import {
   type GroupFormValues,
 } from "@/features/split/groups/groups.schemas";
 import { LEDGER_EXPENSE_FIELDS, olderThan } from "@/features/split/shared/expense-query";
+import { toRejection, type Rejection } from "@/features/split/shared/rejection";
 import { request } from "@/features/split/shared/request";
 import { supabase } from "@/lib/supabase";
 
@@ -92,9 +93,7 @@ export async function fetchActivity(
   return eventSchema.array().parse(data);
 }
 
-type SaveResult =
-  | { ok: true; id: string }
-  | { ok: false; error: "invalid" | "conflict" | "unavailable" | "saveError" };
+type SaveResult = { ok: true; id: string } | { ok: false; error: Rejection };
 
 export async function saveGroup(
   userId: string,
@@ -118,11 +117,9 @@ export async function saveGroup(
       .abortSignal(s),
   );
   if (error) {
-    if (error.code === "PT409" || error.code === "23505") return { ok: false, error: "conflict" };
-    if (error.code === "42501") return { ok: false, error: "unavailable" };
-    if (error.code === "23514" || error.code.startsWith("22"))
-      return { ok: false, error: "invalid" };
-    return { ok: false, error: "saveError" };
+    const rejection = toRejection(error.code);
+    if (rejection) return { ok: false, error: rejection };
+    throw new Error("Group not confirmed");
   }
   return { ok: true, id: z.uuid().parse(data) };
 }

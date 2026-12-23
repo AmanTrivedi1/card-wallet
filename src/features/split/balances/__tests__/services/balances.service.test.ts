@@ -1,4 +1,8 @@
-import { fetchFriendHistory } from "@/features/split/balances/services/balances.service";
+import type { Ledger } from "@/features/split/balances/balances.schemas";
+import {
+  fetchFriendHistory,
+  setSimplification,
+} from "@/features/split/balances/services/balances.service";
 import { supabase } from "@/lib/supabase";
 
 jest.mock("@/lib/supabase", () => ({ supabase: { rpc: jest.fn() } }));
@@ -52,4 +56,22 @@ it("shows nothing after losing access but reports other failures safely", async 
   await expect(fetchFriendHistory("me", "friend", null, signal)).rejects.toThrow(
     "History unavailable",
   );
+});
+
+it("reports each simplify refusal and treats a lost answer as unknown", async () => {
+  const ledger = { id: "group", revision: 4 } as Ledger;
+  respond(null);
+  await expect(setSimplification("me", signal, ledger, true)).resolves.toEqual({ ok: true });
+  respond(null, { code: "PT409" });
+  await expect(setSimplification("me", signal, ledger, true)).resolves.toEqual({
+    ok: false,
+    error: "changed",
+  });
+  respond(null, { code: "PT424" });
+  await expect(setSimplification("me", signal, ledger, false)).resolves.toEqual({
+    ok: false,
+    error: "departed",
+  });
+  respond(null, { code: "", message: "sensitive" });
+  await expect(setSimplification("me", signal, ledger, true)).rejects.toThrow("Save failed");
 });

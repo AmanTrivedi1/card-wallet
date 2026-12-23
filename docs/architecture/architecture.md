@@ -853,7 +853,7 @@ flowchart TD
     Errors --> Form
     Valid -->|Yes| Encrypt["Encrypt secrets with the unlocked vault key"]
     Encrypt --> Mutation["Submit encrypted row and metadata to TanStack Query"]
-    Mutation --> Insert["Insert metadata, encrypted payload and nonce into payment_cards"]
+    Mutation --> Insert["Save metadata, encrypted payload and nonce into payment_cards, with one card ID per form"]
     Encrypt -->|Error| Fail["Show save error and keep form open"]
     Insert -->|Error| Fail
     Fail --> Form

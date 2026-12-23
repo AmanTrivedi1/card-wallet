@@ -5,6 +5,7 @@ import {
   type Ledger,
 } from "@/features/split/balances/balances.schemas";
 import { buildBalances } from "@/features/split/balances/utils/balances";
+import { toRejection, type Rejection } from "@/features/split/shared/rejection";
 import { request } from "@/features/split/shared/request";
 import { supabase } from "@/lib/supabase";
 
@@ -37,12 +38,14 @@ export async function fetchFriendHistory(
   return historySchema.parse(data);
 }
 
+export type SimplifyResult = { ok: true } | { ok: false; error: Rejection };
+
 export async function setSimplification(
   userId: string,
   signal: AbortSignal,
   ledger: Ledger,
   enabled: boolean,
-) {
+): Promise<SimplifyResult> {
   const { error } = await request(signal, (s) =>
     supabase
       .rpc("set_split_simplification", {
@@ -53,8 +56,8 @@ export async function setSimplification(
       })
       .abortSignal(s),
   );
-  if (error?.code === "PT409") return "conflict";
-  if (error?.code === "PT424") return "departed";
-  if (error) throw new Error("Save failed");
-  return "saved";
+  if (!error) return { ok: true };
+  const rejection = toRejection(error.code);
+  if (!rejection) throw new Error("Save failed");
+  return { ok: false, error: rejection };
 }

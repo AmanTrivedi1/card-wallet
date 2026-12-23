@@ -18,12 +18,18 @@ import { TripDateField } from "./trip-date-field";
 export type GroupFormProps = { group?: Group };
 
 export function GroupForm({ group }: GroupFormProps) {
-  const { control, type, name, start, end, clearDates, changeType, submit, saving, error } =
+  const { control, type, name, start, end, clearDates, changeType, submit, ...state } =
     useGroupForm(group);
+  const { saving, uncertain, isLocked, error } = state;
+  const saveTitle = group ? messages.save : messages.create;
   return (
     <FormScreen
       contentClassName="gap-6"
-      action={{ title: group ? messages.save : messages.create, onPress: submit, loading: saving }}
+      action={{
+        title: uncertain ? messages.retry : saveTitle,
+        onPress: submit,
+        loading: saving,
+      }}
       actionHint={error ? <Notice message={error} /> : null}
     >
       <View className="flex-row items-center gap-3">
@@ -41,13 +47,13 @@ export function GroupForm({ group }: GroupFormProps) {
           <Input
             {...input}
             accessibilityLabel={messages.name}
-            editable={!saving}
+            editable={!isLocked}
             placeholder={messages.placeholder}
             maxLength={60}
           />
         )}
       </FormField>
-      <View className="gap-2" pointerEvents={saving ? "none" : "auto"}>
+      <View className="gap-2" pointerEvents={isLocked ? "none" : "auto"}>
         <FieldLabel label={messages.type} />
         <SegmentedControl segments={GROUP_TYPES} value={type} onChange={changeType} />
       </View>
@@ -57,12 +63,22 @@ export function GroupForm({ group }: GroupFormProps) {
           <FieldLabel label={messages.tripDates} />
           <FormField control={control} name="start" label={messages.start}>
             {(input) => (
-              <TripDateField input={input} label={messages.start} maximum={end} disabled={saving} />
+              <TripDateField
+                input={input}
+                label={messages.start}
+                maximum={end}
+                disabled={isLocked}
+              />
             )}
           </FormField>
           <FormField control={control} name="end" label={messages.end}>
             {(input) => (
-              <TripDateField input={input} label={messages.end} minimum={start} disabled={saving} />
+              <TripDateField
+                input={input}
+                label={messages.end}
+                minimum={start}
+                disabled={isLocked}
+              />
             )}
           </FormField>
           {start || end ? (
@@ -70,7 +86,7 @@ export function GroupForm({ group }: GroupFormProps) {
               variant="link"
               title={messages.clearDates}
               onPress={clearDates}
-              disabled={saving}
+              disabled={isLocked}
             />
           ) : null}
         </View>

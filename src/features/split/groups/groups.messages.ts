@@ -116,4 +116,5 @@ export const GROUP_MESSAGES = {
   conflict: "This group changed. Reopen it to review the latest details.",
   saveError: "Couldn’t confirm your changes. Check your connection and try again.",
   invalid: "Check the group name, type and dates.",
+  uncertainHint: "Your changes may already be saved. Check your groups before trying again.",
 } as const;

@@ -1,3 +1,4 @@
+import { useCards } from "@/features/cards/hooks/use-cards";
 import {
   decryptStatementPayload,
   type SavedStatement,
@@ -13,7 +14,11 @@ export type ReadableStatement = { saved: SavedStatement; payload: StatementPaylo
 export function useReadableStatements() {
   const { getVaultKey } = useVault();
   const { data, isLoading, isError, refetch } = useAllStatements();
-  const statements = data ?? [];
+  const { data: cards } = useCards();
+  // Deleting a card deletes its statements too. Skip any that are still cached.
+  const statements = (data ?? []).filter(
+    ({ cardId }) => !cards || cards.some((card) => card.id === cardId),
+  );
   const readable: ReadableStatement[] = [];
   for (const saved of statements) {
     const payload = readStatementPayload(saved, (item) =>

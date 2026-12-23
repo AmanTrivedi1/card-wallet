@@ -32,16 +32,22 @@ it("submits an edit against the revision originally opened", async () => {
 });
 
 it.each([
-  ["PT409", "conflict"],
+  ["PT409", "changed"],
   ["42501", "unavailable"],
   ["23514", "invalid"],
-  ["", "saveError"],
 ])("handles %s without exposing server errors", async (code, error) => {
   respond(null, { code });
   await expect(saveGroup("owner", "request", input, undefined, signal)).resolves.toEqual({
     ok: false,
     error,
   });
+});
+
+it("treats a lost answer as unknown, not as a refusal", async () => {
+  respond(null, { code: "" });
+  await expect(saveGroup("owner", "request", input, undefined, signal)).rejects.toThrow(
+    "Group not confirmed",
+  );
 });
 
 it("rejects a malformed success before navigation", async () => {

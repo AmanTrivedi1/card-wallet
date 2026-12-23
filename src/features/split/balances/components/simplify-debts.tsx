@@ -15,7 +15,7 @@ export type SimplifyDebtsProps = { rows: Breakdown[]; close: () => void };
 export function SimplifyDebts({ rows, close }: SimplifyDebtsProps) {
   const user = useSplitUser();
   const ledger = rows[0].ledger;
-  const { toggle, busy, failed, refusal } = useSimplifyDebts(ledger);
+  const { toggle, busy, isRefused, error } = useSimplifyDebts(ledger);
   const enabled = ledger.simplify_debts;
   const previews = rows.map(({ ledger }) => ({
     currency: ledger.currency,
@@ -43,10 +43,8 @@ export function SimplifyDebts({ rows, close }: SimplifyDebtsProps) {
       <Text className="rounded-lg bg-accent/10 p-4 font-body text-sm text-foreground">
         {fewer || enabled ? messages.shared : messages.unchanged}
       </Text>
-      {failed && <Notice message={GROUP_MESSAGES.saveError} />}
-      {refusal === "conflict" && <Notice message={GROUP_MESSAGES.conflict} />}
-      {refusal === "departed" && <Notice message={messages.departed} />}
-      {canChange && !refusal && (
+      {error && <Notice message={error} />}
+      {canChange && !isRefused && (
         <Button
           title={enabled ? messages.restore : messages.apply}
           loading={busy}

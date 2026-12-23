@@ -1,4 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { randomUUID } from "expo-crypto";
+import { useState } from "react";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import type { PaymentCardInput } from "@/features/cards/cards.types";
 import {
@@ -27,8 +29,11 @@ function useCardOwner() {
 
 export function useSaveCard(cardId?: string) {
   const { requireOwner, invalidate } = useCardOwner();
+  // One ID per form, so a retry after a lost answer cannot save the card twice.
+  const [newCardId] = useState(() => randomUUID());
   const { mutateAsync } = useMutation({
-    mutationFn: (row: EncryptedCardRow) => (cardId ? updateCard(cardId, row) : createCard(row)),
+    mutationFn: (row: EncryptedCardRow) =>
+      cardId ? updateCard(cardId, row) : createCard(newCardId, row),
     onSuccess: (_, row) => invalidate(row.user_id),
   });
 

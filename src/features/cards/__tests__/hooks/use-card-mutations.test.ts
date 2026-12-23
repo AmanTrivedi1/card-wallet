@@ -32,6 +32,12 @@ jest.mock("@/features/cards/services/cards.service", () => ({
   deleteCard: jest.fn(),
 }));
 
+jest.mock("expo-crypto", () => ({ randomUUID: jest.fn(() => "new-card") }));
+jest.mock("react", () => ({
+  ...jest.requireActual("react"),
+  useState: (initial: () => unknown) => [initial(), jest.fn()],
+}));
+
 // Run real TanStack mutations and inspect their cache without mounting a native screen.
 jest.mock("@tanstack/react-query", () => {
   const actual = jest.requireActual("@tanstack/react-query");
@@ -91,11 +97,21 @@ it.each([undefined, "card-1"])(
       /4111111111111111|TEST NAME|"123"|expiryMonth|vaultKey/,
     );
     if (cardId) expect(updateCard).toHaveBeenCalledWith(cardId, row);
-    else expect(createCard).toHaveBeenCalledWith(row);
+    else expect(createCard).toHaveBeenCalledWith("new-card", row);
     expect(mockClient.getQueryState(cardsQueryKey("a"))?.isInvalidated).toBe(true);
     expect(mockClient.getQueryState(cardsQueryKey("b"))?.isInvalidated).toBe(false);
   },
 );
+
+it("retries a lost save with the same card ID", async () => {
+  (createCard as jest.Mock).mockRejectedValueOnce(new Error("Response lost"));
+  const save = useSaveCard();
+  await expect(save(input)).rejects.toThrow("Response lost");
+  await save({ ...input, issuerName: "Corrected" });
+  const [first, second] = (createCard as jest.Mock).mock.calls;
+  expect(second[0]).toBe(first[0]);
+  expect(second[1].issuer_name).toBe("Corrected");
+});
 
 it("scopes deletion to the active account", async () => {
   await useDeleteCard().remove("card-1");

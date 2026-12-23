@@ -3,9 +3,11 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { FormScreen } from "@/components/ui/form-screen";
+import { Notice } from "@/components/ui/notice";
 import { StatusScreen } from "@/components/ui/status-screen";
-import { useBalances } from "@/features/split/balances/hooks/use-balances";
-import { isMemberSettled, openRows } from "@/features/split/balances/utils/balances";
+import { BALANCE_MESSAGES } from "@/features/split/balances/balances.messages";
+import { useBalances, useSettledStatus } from "@/features/split/balances/hooks/use-balances";
+import { openRows } from "@/features/split/balances/utils/balances";
 import { balanceLabel } from "@/features/split/balances/utils/format-balance";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
@@ -19,10 +21,11 @@ export type MemberDetailsProps = { group: Group; memberId: string };
 export function MemberDetails({ group, memberId }: MemberDetailsProps) {
   const query = useAllMembers(group.id);
   const balances = useBalances();
+  const { status, retry } = useSettledStatus(group.id, memberId);
   const [isRemoving, setIsRemoving] = useState(false);
   const member = query.data?.find((person) => person.user_id === memberId);
   if (query.isPending) return <StatusScreen loading message={messages.loading} />;
-  // Keep a member who was just removed on screen while it closes.
+
   if (!member || (member.status === "left" && !isRemoving))
     return (
       <StatusScreen
@@ -34,8 +37,6 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
     );
   const name = member.display_alias;
   const joined = new Date(member.joined_at);
-  const groupRows = balances.data?.groups.get(group.id);
-  const isSettled = !groupRows || isMemberSettled(groupRows, memberId);
   const withYou =
     balances.data?.friends.get(memberId)?.filter(({ ledger }) => ledger.id === group.id) ?? [];
   return (
@@ -44,9 +45,8 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
         sensitive
         contentClassName="gap-4"
         action={
-          isSettled
-            ? { title: messages.remove, variant: "danger", onPress: () => setIsRemoving(true) }
-            : {
+          status === "open"
+            ? {
                 title: messages.reviewBalances,
                 onPress: () =>
                   router.navigate({
@@ -54,6 +54,17 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
                     params: { groupId: group.id },
                   }),
               }
+            : status === "unavailable"
+              ? { title: messages.retry, onPress: retry }
+              : {
+                  title: messages.remove,
+                  variant: "danger",
+                  loading: status === "loading",
+                  onPress: () => setIsRemoving(true),
+                }
+        }
+        actionHint={
+          status === "unavailable" ? <Notice message={BALANCE_MESSAGES.unavailable} /> : null
         }
       >
         <ExpenseHeading title={name} />
@@ -71,7 +82,7 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
             {messages.memberSince} {formatDayMonth(joined)} {joined.getFullYear()}
           </Text>
         </View>
-        {!isSettled && (
+        {status === "open" && (
           <Text className="rounded-lg bg-accent/10 p-4 font-body text-sm text-foreground">
             {messages.memberUnsettled}
           </Text>
