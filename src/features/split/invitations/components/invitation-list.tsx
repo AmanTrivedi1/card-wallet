@@ -53,7 +53,7 @@ export function InvitationList({ groups, children }: InvitationListProps) {
             </Text>
           </View>
           <Button
-            className="h-11 px-space-md"
+            size="small"
             title={messages.review}
             onPress={() => showInvite({ id: item.id })}
           />

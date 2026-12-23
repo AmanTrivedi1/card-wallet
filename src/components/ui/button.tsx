@@ -8,14 +8,19 @@ import { ActivityIndicator, Pressable, Text, type PressableProps } from "react-n
 const buttonVariants = cva("flex-row items-center justify-center gap-space-xs", {
   variants: {
     variant: {
-      primary: "h-button rounded-lg bg-primary px-space-xl",
-      secondary: "h-button rounded-lg border border-border bg-card px-space-xl",
+      primary: "h-button rounded-lg bg-primary px-button-side",
+      secondary: "h-button rounded-lg border border-border bg-card px-button-side",
       link: "self-center py-space-xs",
-      destructive: "h-button rounded-lg border border-destructive/40 px-space-xl",
-      danger: "h-button rounded-lg bg-destructive px-space-xl",
+      destructive: "h-button rounded-lg border border-destructive/40 px-button-side",
+      danger: "h-button rounded-lg bg-destructive px-button-side",
+    },
+    size: {
+      default: "",
+      small: "h-button-small",
     },
   },
   defaultVariants: {
+    size: "default",
     variant: "primary",
   },
 });
@@ -46,6 +51,7 @@ export type ButtonProps = Omit<PressableProps, "children" | "style"> &
 export function Button({
   title,
   variant,
+  size,
   icon: Icon,
   loading = false,
   disabled = false,
@@ -69,7 +75,7 @@ export function Button({
       {...props}
       disabled={isDisabled}
       className={cn(
-        buttonVariants({ variant }),
+        buttonVariants({ variant, size }),
         isDisabled ? "opacity-60" : "active:opacity-70",
         className,
       )}

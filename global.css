@@ -118,6 +118,8 @@
   --spacing-illustration-height: 160px;
   /* Heights and tap areas. */
   --spacing-button: 56px;
+  --spacing-button-small: 48px;
+  --spacing-button-side: var(--spacing-space-xl);
   --spacing-input: 52px;
   --spacing-touch: 48px;
   --spacing-row: 64px;

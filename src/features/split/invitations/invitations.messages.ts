@@ -56,7 +56,7 @@ export const INVITE_MESSAGES = {
     invalid: "This invitation is invalid.",
     expired: "This invitation expired. Ask for a new one.",
     revoked: "This invitation was revoked.",
-    wrong_recipient: "Sign in with the verified email this invitation was sent to.",
+    wrong_recipient: "Log in with the verified email this invitation was sent to.",
     declined: "This invitation has been declined.",
     accepted: "This invitation has already been accepted.",
     already_joined: "You’re already connected.",

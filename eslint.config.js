@@ -1,12 +1,67 @@
 // https://docs.expo.dev/guides/using-eslint/
 const { defineConfig } = require("eslint/config");
 const expoConfig = require("eslint-config-expo/flat");
-const prettierConfig = require("eslint-config-prettier/flat");
 const perfectionist = require("eslint-plugin-perfectionist");
+const prettierConfig = require("eslint-config-prettier/flat");
+
+/** Rejects matching text in class names and other strings. */
+const inStrings = (pattern, message) =>
+  ["Literal[value=", "TemplateElement[value.raw="].map((node) => ({
+    selector: `${node}/${pattern}/]`,
+    message,
+  }));
+
+const DESIGN_RULES = [
+  ...inStrings(
+    "(^|\\s|:)-?(p[xytblr]?|m[xytblr]?|gap(-[xy])?)-(\\[|[1-9]|0\\.|px(\\s|$))",
+    "Use a spacing token from global.css, such as p-card or gap-space-sm.",
+  ),
+  // Card artwork and codes set their own letter spacing.
+  ...inStrings(
+    "^(?!.*tracking-card)(.*\\s)?(font-(body|display)(-medium|-semibold)?(\\s|$)|text-(\\[|2xs|xs|caption|sm|md|base|lg|xl|display-))",
+    "Use a text style from global.css, such as type-title or type-body.",
+  ),
+  ...inStrings(
+    "(^|\\s|:)(bg|text|border|fill|stroke|shadow|from|via|to)-(\\[#|black|white|(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9])",
+    "Use a theme colour from src/theme/colors.ts, such as bg-card or text-on-artwork.",
+  ),
+  ...inStrings(
+    "^(#[0-9a-fA-F]{3,8}$|rgba?\\()",
+    "Use a colour from useTheme().colors. Add new ones to src/theme/colors.ts.",
+  ),
+  {
+    selector: "JSXAttribute[name.name=/^(color|fill|stroke)$/] Literal[value=/^(black|white)$/]",
+    message: "Use a colour from useTheme().colors, such as onArtwork.",
+  },
+  ...inStrings("-\\[[0-9.]+(px|rem|em)\\]", "Use a named size from global.css."),
+  // Artwork icons over 40 px are one-offs and set their own size.
+  {
+    selector: "JSXAttribute[name.name='size'] > JSXExpressionContainer > Literal[value<=40]",
+    message: "Use ICON_SIZE from src/theme/icons.ts.",
+  },
+  {
+    selector: "JSXAttribute[name.name='strokeWidth'] > JSXExpressionContainer > Literal[value>1.5]",
+    message: "Use ICON_STROKE from src/theme/icons.ts.",
+  },
+  {
+    selector:
+      "JSXOpeningElement[name.name='Button'] JSXAttribute[name.name='className'] Literal[value=/(^|\\s)(p[xlr]?|h)-/]",
+    message: "Every button shares its padding and height. Use the size prop.",
+  },
+];
+
+const WORDING_RULES = [
+  { pattern: "(^|\\s)(We couldn.t|Could not|Unable to) ", message: 'Start with "Couldn’t".' },
+  { pattern: "(^|\\s)(Please|Retry)\\s", message: 'Leave out "Please", and write "Try again".' },
+  { pattern: "(^|\\s)Sign (in|out)(\\s|$)", message: 'Write "Log in" or "Log out".' },
+  { pattern: "[A-Za-z]'[a-z]", message: "Use the curved apostrophe (’)." },
+].flatMap(({ pattern, message }) => [
+  ...inStrings(pattern, message),
+  { selector: `JSXText[value=/${pattern}/]`, message },
+]);
 
 module.exports = defineConfig([
   expoConfig,
-  // Turns off style rules that Prettier handles.
   prettierConfig,
   {
     ignores: [
@@ -77,19 +132,12 @@ module.exports = defineConfig([
     files: ["src/**/*.tsx"],
     ignores: ["**/__tests__/**"],
     rules: {
-      "no-restricted-syntax": [
-        "error",
-        ...["Literal[value=", "TemplateElement[value.raw="].map((node) => ({
-          selector: `${node}/(^|\\s|:)-?(p[xytblr]?|m[xytblr]?|gap(-[xy])?)-(\\[|[1-9]|0\\.|px(\\s|$))/]`,
-          message: "Use a spacing token from global.css, such as p-card or gap-space-sm.",
-        })),
-        // Card artwork and codes set their own letter spacing.
-        ...["Literal[value=", "TemplateElement[value.raw="].map((node) => ({
-          selector: `${node}/^(?!.*tracking-card)(.*\\s)?(font-(body|display)(-medium|-semibold)?(\\s|$)|text-(\\[|2xs|xs|caption|sm|md|base|lg|xl|display-))/]`,
-          message: "Use a text style from global.css, such as type-title or type-body.",
-        })),
-      ],
+      "no-restricted-syntax": ["error", ...DESIGN_RULES, ...WORDING_RULES],
     },
+  },
+  {
+    files: ["src/**/*.messages.ts"],
+    rules: { "no-restricted-syntax": ["error", ...WORDING_RULES] },
   },
   {
     // Components render and handle taps. A hook in the feature calls the service.

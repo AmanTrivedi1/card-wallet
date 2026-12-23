@@ -30,7 +30,7 @@ export default function VaultSetupScreen() {
       <FormScreen
         sensitive
         action={{
-          title: "I've saved it · Create vault",
+          title: "I’ve saved it · Create vault",
           loading: isCreating,
           onPress: confirmAndCreate,
         }}
@@ -39,12 +39,12 @@ export default function VaultSetupScreen() {
           className="mb-space-2xl"
           title="save your "
           accent="recovery key"
-          subtitle="It's the only way back into your vault if you forget your passphrase."
+          subtitle="It’s the only way back into your vault if you forget your passphrase."
         />
         <RecoveryKeyCard recoveryKey={recoveryKey} />
         <Notice
           className="mt-space-md"
-          message="Write it down and keep it somewhere safe and offline. We can't show it again, and we can't recover your cards without it."
+          message="Write it down and keep it somewhere safe and offline. We can’t show it again, and we can’t recover your cards without it."
         />
         {submitError ? <Notice className="mt-space-md" message={submitError} /> : null}
 
@@ -102,7 +102,7 @@ export default function VaultSetupScreen() {
         {signOutError ? <Notice message={signOutError} /> : null}
         <Button
           variant="link"
-          title="Sign out"
+          title="Log out"
           loading={isSigningOut}
           onPress={() => void signOut()}
         />

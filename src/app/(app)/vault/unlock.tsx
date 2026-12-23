@@ -61,7 +61,7 @@ export default function VaultUnlockScreen() {
         {signOutError ? <Notice message={signOutError} /> : null}
         <Button
           variant="link"
-          title="Sign out"
+          title="Log out"
           loading={isSigningOut}
           onPress={() => void signOut()}
         />

@@ -15,10 +15,6 @@ export default function AuthCallbackScreen() {
   }
 
   return (
-    <StatusScreen
-      loading
-      title="Opening your secure link"
-      message="Please wait while we verify your account."
-    />
+    <StatusScreen loading title="Opening your secure link" message="Verifying your account…" />
   );
 }

@@ -84,25 +84,25 @@ The scrolling list in `SelectSheet` still writes its own card shell. Leave one-o
 
 - Use a shared component from `src/components/ui/` before writing markup.
 
-| Need                                   | Use                                                                                                                                                          |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Screen, or form with a keyboard        | `Screen`, `FormScreen`                                                                                                                                       |
-| Screen title                           | `ScreenHeader`. Pass `back` on every pushed screen: it adds Back and uses the smaller title. Tabs leave it out                                               |
-| Action fixed at the bottom             | `FormScreen` with `action`, or `ScreenFooter` under a list                                                                                                   |
-| Coloured word in a heading             | `AccentText`, because nested `text-accent` can keep an old accent                                                                                            |
-| Screen or main list with nothing in it | `EmptyState` with a picture from `components/ui/illustrations.ts`. Actions go in as children. Inside a card or a small section, use one line of text instead |
-| Action                                 | `Button`: `primary`, `secondary`, `link`, `destructive`, `danger`                                                                                            |
-| Back                                   | `ScreenHeader back`. Use `BackButton` alone only over artwork                                                                                                |
-| Text field with label and error        | `FormField` with `Input`                                                                                                                                     |
-| Choose one                             | `SegmentedControl` for 2–4, `Chip` for a few, `SelectSheet` for many                                                                                         |
-| Settings line                          | `SettingsRow`                                                                                                                                                |
-| Short task over a screen               | `BottomSheet`                                                                                                                                                |
-| Final or destructive choice            | `ConfirmSheet`                                                                                                                                               |
-| Whole-screen loading or problem        | `StatusScreen`. Pass `loading`, or `onRetry` when trying again can help                                                                                      |
-| Loading inside a screen                | `LoadingState`                                                                                                                                               |
-| Failed load inside a screen            | `RetryNotice`. Pass `isRetrying` when old data stays visible                                                                                                 |
-| Outcome of an action                   | `StatusBadge` with an icon and a message                                                                                                                     |
-| Inline problem or success              | `Notice`, and `CardRefreshNotice` for a failed refresh                                                                                                       |
+| Need                                   | Use                                                                                                                                                                                                                             |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Screen, or form with a keyboard        | `Screen`, `FormScreen`                                                                                                                                                                                                          |
+| Screen title                           | `ScreenHeader`. Pass `back` on every pushed screen: it adds Back and uses the smaller title. Tabs leave it out                                                                                                                  |
+| Action fixed at the bottom             | `FormScreen` with `action`, or `ScreenFooter` under a list                                                                                                                                                                      |
+| Coloured word in a heading             | `AccentText`, because nested `text-accent` can keep an old accent                                                                                                                                                               |
+| Screen or main list with nothing in it | `EmptyState` with a picture from `components/ui/illustrations.ts`. Actions go in as children. Inside a card or a small section, use one line of text instead                                                                    |
+| Action                                 | `Button`: `primary`, `secondary`, `link`, `destructive`, `danger`. Every button has the same side padding: never set it on a screen. `size="small"` for floating buttons, buttons inside a card and the Split tab's empty lists |
+| Back                                   | `ScreenHeader back`. Use `BackButton` alone only over artwork                                                                                                                                                                   |
+| Text field with label and error        | `FormField` with `Input`                                                                                                                                                                                                        |
+| Choose one                             | `SegmentedControl` for 2–4, `Chip` for a few, `SelectSheet` for many                                                                                                                                                            |
+| Settings line                          | `SettingsRow`                                                                                                                                                                                                                   |
+| Short task over a screen               | `BottomSheet`                                                                                                                                                                                                                   |
+| Final or destructive choice            | `ConfirmSheet`                                                                                                                                                                                                                  |
+| Whole-screen loading or problem        | `StatusScreen`. Pass `loading`, or `onRetry` when trying again can help                                                                                                                                                         |
+| Loading inside a screen                | `LoadingState`                                                                                                                                                                                                                  |
+| Failed load inside a screen            | `RetryNotice`. Pass `isRetrying` when old data stays visible                                                                                                                                                                    |
+| Outcome of an action                   | `StatusBadge` with an icon and a message                                                                                                                                                                                        |
+| Inline problem or success              | `Notice`, and `CardRefreshNotice` for a failed refresh                                                                                                                                                                          |
 
 - Choose a variant instead of overriding a component's height, colour, radius or font through `className`. Pass only layout, such as margin, width and flex.
 - If two or more screens need a look that no variant offers, add a variant to the component. If only one does, question the need first.
@@ -113,6 +113,8 @@ The scrolling list in `SelectSheet` still writes its own card shell. Leave one-o
 ### Hardcoded values
 
 Do not write these in feature code: colour codes, raw palette classes such as `bg-blue-400`, arbitrary font sizes or spacing such as `text-[13px]`, a repeated fixed height, a new radius or icon size, or inline styles that repeat a design value.
+
+`npm run check` rejects loose colours, spacing, text styles, pixel sizes, icon sizes, button padding and off-style wording. The rules are `DESIGN_RULES` and `WORDING_RULES` in `eslint.config.js`. Fix the code instead of disabling a rule.
 
 These are fine when needed: safe-area and window calculations, chart and SVG geometry, animated values, percentages for a specific layout, colours that come from data such as an accent swatch, and the shades mixed in `cover-shades.ts`. Over artwork that stays dark in both modes, use `text-on-artwork` and `bg-scrim`.
 
@@ -193,6 +195,9 @@ Design every state that can occur, with these patterns:
 
 - Short, plain sentences in sentence case. Name the action on the button: "Delete group", not "OK".
 - Say who owes whom in words. Never blame the person or show raw errors, codes or stack traces.
+- When something fails, start with "Couldn’t", then say what to do: "Couldn’t load your groups. Check your connection and try again." Do not write "We couldn’t", "Could not", "Unable to", "Please" or "Retry".
+- When a refresh fails, write "Couldn’t refresh. These details may be out of date."
+- Write "Log in" and "Log out", never "Sign in" or "Sign out". Use the curved apostrophe (’).
 - Keep copy in `<feature>.messages.ts`. Reuse the existing wording for the same situation.
 - Never promise what the app cannot confirm, such as a reminder while notifications are off.
 

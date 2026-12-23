@@ -30,7 +30,7 @@ export const PROFILE_MESSAGES = {
   exactColor: "Using your exact color",
   adjustedColor: "Adjusted for contrast",
   closeAppearance: "Close appearance",
-  saveAppearanceFailed: "Couldn't save your appearance. Please try again.",
+  saveAppearanceFailed: "Couldn’t save your appearance. Try again.",
   done: "Done",
   security: "Security",
   lockVault: "Lock vault now",
@@ -41,7 +41,7 @@ export const PROFILE_MESSAGES = {
   logOutTitleAccent: "card wallet",
   logOutTitleEnd: "?",
   logOutBody:
-    "Your cards stay encrypted. You'll need your password and vault passphrase to open them again.",
+    "Your cards stay encrypted. You’ll need your password and vault passphrase to open them again.",
   stayLoggedIn: "Stay logged in",
   appName: "Card Wallet",
   localUpdate: "Update · Local development",
@@ -50,5 +50,5 @@ export const PROFILE_MESSAGES = {
   update: (shortId: string) => `Update · ${shortId}`,
   copyUpdateHint: "Long press to copy the full update ID",
   updateCopied: "Update ID copied",
-  updateCopyFailed: "Couldn’t copy update ID",
+  updateCopyFailed: "Couldn’t copy the update ID",
 } as const;

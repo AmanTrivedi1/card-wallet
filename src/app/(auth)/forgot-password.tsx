@@ -22,7 +22,7 @@ export default function ForgotPasswordScreen() {
         className="mb-space-2xl"
         title="reset your "
         accent="password"
-        subtitle="We'll send you a secure recovery link."
+        subtitle="We’ll send you a secure recovery link."
       />
 
       <FormField control={control} name="email" label="Email">
@@ -41,7 +41,7 @@ export default function ForgotPasswordScreen() {
       {isSent ? (
         <Notice
           className="mt-space-md"
-          message="If an account exists for this address, you'll receive an email with a recovery link. Your password has not changed yet."
+          message="If an account exists for this address, you’ll receive an email with a recovery link. Your password has not changed yet."
           variant="success"
         />
       ) : null}

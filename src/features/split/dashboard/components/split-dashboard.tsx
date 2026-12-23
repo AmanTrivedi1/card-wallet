@@ -45,7 +45,6 @@ const ILLUSTRATIONS = {
   friends: friendIllustration,
   activity: timelineIllustration,
 };
-const FLOATING_BUTTON_CLASS = "h-touch px-space-lg shadow-md";
 
 export function SplitDashboard() {
   const [segment, setSegment] = useState<Segment>("groups");
@@ -66,9 +65,9 @@ export function SplitDashboard() {
       description={empty.description}
     >
       {segment === "groups" ? (
-        <Button icon={Plus} title={GROUP_MESSAGES.create} onPress={createGroup} />
+        <Button size="small" icon={Plus} title={GROUP_MESSAGES.create} onPress={createGroup} />
       ) : segment === "friends" ? (
-        <InviteButton />
+        <InviteButton size="small" />
       ) : null}
     </EmptyState>
   );
@@ -131,14 +130,15 @@ export function SplitDashboard() {
       {hasFloatingAction && (
         <View
           pointerEvents="box-none"
-          className="absolute pr-space-md pb-space-md"
+          className="absolute pr-screen pb-space-md"
           style={{ bottom: TAB_BAR_HEIGHT + insets.bottom, right: insets.right }}
         >
           {segment === "friends" ? (
-            <InviteButton className={FLOATING_BUTTON_CLASS} />
+            <InviteButton size="small" className="shadow-md" />
           ) : (
             <Button
-              className={FLOATING_BUTTON_CLASS}
+              size="small"
+              className="shadow-md"
               icon={Plus}
               title={GROUP_MESSAGES.create}
               onPress={createGroup}

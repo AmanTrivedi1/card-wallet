@@ -92,7 +92,8 @@ export function OpenInvite({ onClose }: OpenInviteProps) {
             </View>
             {!link && (
               <Button
-                className="min-h-touch px-space-sm"
+                className="mx-space-sm min-h-touch"
+                hitSlop={12}
                 icon={ClipboardIcon}
                 variant="link"
                 title={messages.pasteAction}

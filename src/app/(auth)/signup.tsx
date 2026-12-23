@@ -26,10 +26,10 @@ export default function SignUpScreen() {
           className="mb-space-2xl"
           title="check your "
           accent="email"
-          subtitle="Your account is not signed in yet."
+          subtitle="You’re not logged in yet."
         />
         <Notice
-          message="If your address is eligible, you'll receive an email with the next steps to confirm your account."
+          message="If your address is eligible, you’ll receive an email with the next steps to confirm your account."
           variant="success"
         />
       </FormScreen>

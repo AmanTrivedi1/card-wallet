@@ -33,6 +33,8 @@ const twMerge = extendTailwindMerge<"type">({
         "illustration-width",
         "illustration-height",
         "button",
+        "button-small",
+        "button-side",
         "input",
         "touch",
         "row",

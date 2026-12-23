@@ -3,9 +3,9 @@ export const ANALYTICS_MESSAGES = {
   titleStart: "your ",
   titleAccent: "spending",
   loading: "Loading your statements…",
-  loadFailed: "We couldn't load your statements. Check your connection and try again.",
+  loadFailed: "Couldn’t load your statements. Check your connection and try again.",
   unreadable: (count: number) =>
-    `${count} ${count === 1 ? "statement" : "statements"} couldn't be opened and ${count === 1 ? "isn't" : "aren't"} counted.`,
+    `${count} ${count === 1 ? "statement" : "statements"} couldn’t be opened and ${count === 1 ? "isn’t" : "aren’t"} counted.`,
   emptyTitle: "start with a ",
   emptyAccent: "statement",
   emptyBody: "Import a credit card PDF to see where your money goes.",
@@ -91,5 +91,5 @@ export const SPLIT_SPENDING_MESSAGES = {
   viewExpenses: "View these expenses",
   loading: "Loading shared spending…",
   failed: "Couldn’t load shared spending. Check your connection and try again.",
-  refreshFailed: "Couldn’t refresh. Showing the last available amounts.",
+  refreshFailed: "Couldn’t refresh. These details may be out of date.",
 } as const;

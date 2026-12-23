@@ -13,7 +13,7 @@ export const CARD_COLOR_LABELS: Record<CardColor, string> = {
 
 export const CARD_VALIDATION_MESSAGES = {
   numberRequired: "Enter the card number.",
-  numberInvalid: "This card number isn't valid. Check it for typos.",
+  numberInvalid: "This card number isn’t valid. Check it for typos.",
   expiryRequired: "Enter the expiry date.",
   expiryInvalid: "Use the format MM/YY.",
   expiryPast: "This card has expired.",
@@ -26,29 +26,28 @@ export const CARD_VALIDATION_MESSAGES = {
 } as const;
 
 export const CARD_ERROR_MESSAGES = {
-  refreshFailed: "Could not refresh. Showing your last saved data.",
-  loadFailed: "We couldn't load your cards. Check your connection and try again.",
-  saveFailed: "We couldn't save this card. Check your connection and try again.",
-  deleteFailed: "We couldn't remove this card. Check your connection and try again.",
-  copyFailed: "Could not copy this detail. Try again.",
-  decryptFailed:
-    "We couldn't open this card's details. Lock and unlock your vault, then try again.",
+  refreshFailed: "Couldn’t refresh. These details may be out of date.",
+  loadFailed: "Couldn’t load your cards. Check your connection and try again.",
+  saveFailed: "Couldn’t save this card. Check your connection and try again.",
+  deleteFailed: "Couldn’t remove this card. Check your connection and try again.",
+  copyFailed: "Couldn’t copy this detail. Try again.",
+  decryptFailed: "Couldn’t open this card’s details. Lock and unlock your vault, then try again.",
 } as const;
 
 export const CARD_SCREEN_MESSAGES = {
   openingSavedCard: "Opening your saved card…",
   cardUnavailableTitle: "Card unavailable",
   cardNotFoundTitle: "Card not found",
-  cardNotFound: "We couldn't find this card in your vault.",
+  cardNotFound: "This card isn’t in your vault.",
   backToCards: "Back to my cards",
   lookingUpBank: "Looking up your bank…",
   cardColor: "Card color",
   issuerPlaceholder: "Your bank",
-  encryptedBeforeSave: "Encrypted before it's saved",
+  encryptedBeforeSave: "Encrypted before it’s saved",
   savedSummary: (cardTitle: string, lastFour: string) =>
     `${cardTitle} •• ${lastFour} is now in your vault.`,
   reminderSummary: (daysBefore: number, dueDayOrdinal: string) =>
-    ` We'll remind you ${daysBefore} ${daysBefore === 1 ? "day" : "days"} before the ${dueDayOrdinal} every month.`,
+    ` We’ll remind you ${daysBefore} ${daysBefore === 1 ? "day" : "days"} before the ${dueDayOrdinal} every month.`,
 } as const;
 
 export const CARD_HOME_MESSAGES = {
@@ -122,9 +121,9 @@ export const CARD_DETAILS_MESSAGES = {
   removeTitleAccent: "card",
   removeTitleEnd: "?",
   removeBody: (cardTitle: string, lastFour: string) =>
-    `${cardTitle} •• ${lastFour} will be deleted from your vault. This can't be undone.`,
+    `${cardTitle} •• ${lastFour} will be deleted from your vault. This can’t be undone.`,
   removeCreditBody: (cardTitle: string, lastFour: string) =>
-    `${cardTitle} •• ${lastFour} will be deleted from your vault, along with its saved statements and statement password. This can't be undone.`,
+    `${cardTitle} •• ${lastFour} will be deleted from your vault, along with its saved statements and statement password. This can’t be undone.`,
   removeConfirm: "Remove",
   cancel: "Cancel",
   hidden: "••••",
@@ -141,7 +140,7 @@ export const NFC_MESSAGES = {
     message: "Enable NFC in your device settings to scan your card.",
   },
   failed: {
-    title: "Couldn't read card",
+    title: "Couldn’t read card",
     message: "Hold the card still and try again, or enter the details manually.",
   },
 } as const;
