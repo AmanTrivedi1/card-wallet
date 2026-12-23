@@ -1,32 +1,28 @@
-import { router } from "expo-router";
 import type { ReactNode } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
-import { useAuth } from "@/features/auth/hooks/use-auth";
-import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
-import { describeEvent } from "@/features/split/groups/utils/describe-event";
-import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
-import { formatMoney } from "@/features/split/shared/money";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
+import { ActivityRow } from "./activity-row";
 
-export type GroupActivityProps = { groupId?: string; empty?: ReactNode };
+export type GroupActivityProps = { empty: ReactNode };
 
-export function GroupActivity({ groupId, empty }: GroupActivityProps) {
-  const query = useGroupActivity(groupId);
-  const { user } = useAuth();
+/** The latest activity across all groups. */
+export function GroupActivity({ empty }: GroupActivityProps) {
+  const query = useGroupActivity();
+  const user = useSplitUser();
   if (query.isPending)
     return <ActivityIndicator className="my-8 text-accent" accessibilityLabel={messages.history} />;
-  const events = query.data?.pages.flat();
-  if (!query.isError && !events?.length) return empty ?? null;
+  const events = query.data?.pages.flat() ?? [];
+  if (!query.isError && !events.length) return empty;
   return (
     <View className="mt-4 gap-3">
-      {events?.some((event) => event.expense_id) && <ScreenCaptureGuard />}
-      <FieldLabel label={groupId ? messages.history : messages.recent} />
+      {events.some((event) => event.expense_id) && <ScreenCaptureGuard />}
+      <FieldLabel label={messages.recent} />
       {query.isError && (
         <>
           <Notice message={messages.activityError} />
@@ -34,65 +30,13 @@ export function GroupActivity({ groupId, empty }: GroupActivityProps) {
             title={messages.retry}
             loading={query.isFetching}
             variant="secondary"
-            onPress={() =>
-              void (query.isFetchNextPageError ? query.fetchNextPage() : query.refetch())
-            }
+            onPress={() => void query.refetch()}
           />
         </>
       )}
-      {events?.map(({ expense_id: expenseId, settlement_id: paymentId, ...event }) => (
-        <View key={event.id} className="gap-1 rounded-xl border border-border bg-card p-4">
-          {!groupId && (
-            <Text className="font-body-semibold text-md text-foreground">
-              {event.split_ledgers.name}
-            </Text>
-          )}
-          <Text className="font-body text-sm text-foreground">
-            {describeEvent(event, user?.id)}
-          </Text>
-          <Text className="font-body text-xs text-muted-foreground">
-            {new Date(event.created_at).toLocaleString()}
-          </Text>
-          {paymentId && (
-            <Button
-              variant="link"
-              title={SETTLEMENT_MESSAGES.view}
-              onPress={() =>
-                router.navigate({
-                  pathname: "/split/settlements/[paymentId]",
-                  params: { paymentId },
-                })
-              }
-            />
-          )}
-          {expenseId && (
-            <Button
-              title={
-                event.split_expenses
-                  ? entryTitle(event.split_expenses.type, event.split_expenses.title) +
-                    " · " +
-                    formatMoney(event.split_expenses.total_minor, event.split_expenses.currency)
-                  : EXPENSE_MESSAGES.view
-              }
-              variant="link"
-              onPress={() =>
-                router.navigate({
-                  pathname: "/split/expenses/[expenseId]",
-                  params: { expenseId },
-                })
-              }
-            />
-          )}
-        </View>
+      {events.map((event) => (
+        <ActivityRow key={event.id} event={event} userId={user?.id} showGroup />
       ))}
-      {query.hasNextPage && !query.isFetchNextPageError && (
-        <Button
-          title={messages.moreActivity}
-          loading={query.isFetchingNextPage}
-          variant="link"
-          onPress={() => void query.fetchNextPage()}
-        />
-      )}
     </View>
   );
 }

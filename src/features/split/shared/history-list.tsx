@@ -5,7 +5,10 @@ import { Notice } from "@/components/ui/notice";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import { formatMonth, startsMonth } from "./expense-month";
 
-type DatedItem = { id: string; occurred_on: string };
+// Keep only rows near the screen mounted, so a long history scrolls smoothly.
+const WINDOW_SIZE = 5;
+
+type HistoryItem = { id: string; occurred_on?: string };
 type PagedQuery = {
   isPending: boolean;
   isError: boolean;
@@ -17,81 +20,81 @@ type PagedQuery = {
   fetchNextPage: () => Promise<unknown>;
 };
 
-export type ExpenseMonthListProps<T extends DatedItem> = {
-  /** Includes the title of the first month. */
+export type HistoryListProps<T extends HistoryItem> = {
+  /** Includes the title of the first month when items have a date. */
   header: ReactElement;
-  /** Leave out to show the header alone. */
-  query?: PagedQuery;
-  expenses: T[];
+  query: PagedQuery;
+  items: T[];
   emptyMessage: string;
   errorMessage: string;
-  renderExpense: (expense: T) => ReactElement;
+  moreLabel?: string;
+  renderItem: (item: T) => ReactElement;
 };
 
-/** Expenses, newest first, with a title for each later month. */
-export function ExpenseMonthList<T extends DatedItem>({
+/** A paged history, newest first, with a title for each later month of dated items. */
+export function HistoryList<T extends HistoryItem>({
   header,
   query,
-  expenses,
+  items,
   emptyMessage,
   errorMessage,
-  renderExpense,
-}: ExpenseMonthListProps<T>) {
+  moreLabel = messages.earlier,
+  renderItem,
+}: HistoryListProps<T>) {
   return (
     <FlatList
-      data={query ? expenses : []}
+      data={items}
+      windowSize={WINDOW_SIZE}
       ListHeaderComponent={header}
       contentContainerClassName="pb-28"
       keyboardShouldPersistTaps="handled"
       onEndReached={() => {
-        if (query?.hasNextPage && !query.isFetching && !query.isError) void query.fetchNextPage();
+        if (query.hasNextPage && !query.isFetching && !query.isError) void query.fetchNextPage();
       }}
       keyExtractor={(item) => item.id}
       renderItem={({ item, index }) => (
         <>
-          {startsMonth(expenses, index) && (
+          {item.occurred_on && startsMonth(items, index) ? (
             <Text
               accessibilityRole="header"
               className="mx-4 pt-5 pb-2 font-display text-xl text-foreground"
             >
               {formatMonth(item.occurred_on)}
             </Text>
-          )}
-          {renderExpense(item)}
+          ) : null}
+          {renderItem(item)}
         </>
       )}
       ListEmptyComponent={
-        query?.isPending ? (
+        query.isPending ? (
           <ActivityIndicator className="my-6 text-accent" />
-        ) : query && !query.isError ? (
+        ) : !query.isError ? (
           <Text className="p-4 font-body text-muted-foreground">{emptyMessage}</Text>
         ) : undefined
       }
       ListFooterComponent={
-        query && (
-          <View className="mx-4 mt-3">
-            {query.isError ? (
-              <>
-                <Notice message={errorMessage} />
-                <Button
-                  title={messages.retry}
-                  variant="link"
-                  loading={query.isFetching}
-                  onPress={() =>
-                    void (query.isFetchNextPageError ? query.fetchNextPage() : query.refetch())
-                  }
-                />
-              </>
-            ) : query.hasNextPage ? (
+        <View className="mx-4 mt-3">
+          {query.isError ? (
+            <>
+              <Notice message={errorMessage} />
               <Button
+                title={messages.retry}
                 variant="link"
-                title={messages.earlier}
-                loading={query.isFetchingNextPage}
-                onPress={() => void query.fetchNextPage()}
+                loading={query.isFetching}
+                onPress={() =>
+                  void (query.isFetchNextPageError ? query.fetchNextPage() : query.refetch())
+                }
               />
-            ) : null}
-          </View>
-        )
+            </>
+          ) : query.hasNextPage ? (
+            <Button
+              variant="link"
+              title={moreLabel}
+              loading={query.isFetchingNextPage}
+              onPress={() => void query.fetchNextPage()}
+            />
+          ) : null}
+        </View>
       }
     />
   );

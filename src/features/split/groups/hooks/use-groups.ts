@@ -27,14 +27,15 @@ export function useGroupExpenses(groupId: string) {
   });
 }
 
-export function useGroupActivity(groupId?: string) {
+export function useGroupActivity(groupId?: string, enabled = true) {
   const userId = useSplitUser()?.id ?? null;
   return useInfiniteQuery({
     queryKey: [...splitGroupsKey(userId), "activity", groupId ?? "recent"],
     initialPageParam: null as number | null,
-    queryFn: userId
-      ? ({ pageParam, signal }) => fetchActivity(userId, groupId, pageParam, PAGE_SIZE, signal)
-      : skipToken,
+    queryFn:
+      userId && enabled
+        ? ({ pageParam, signal }) => fetchActivity(userId, groupId, pageParam, PAGE_SIZE, signal)
+        : skipToken,
     getNextPageParam: (page) =>
       groupId && page.length === PAGE_SIZE ? page.at(-1)?.revision : undefined,
     staleTime: 0,

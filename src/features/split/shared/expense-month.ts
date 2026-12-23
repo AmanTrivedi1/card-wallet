@@ -6,8 +6,8 @@ export function formatMonth(date: string) {
 }
 
 /** The first item never starts a month because its title is already in the header. */
-export function startsMonth(items: { occurred_on: string }[], index: number) {
+export function startsMonth(items: { occurred_on?: string }[], index: number) {
   return (
-    index > 0 && items[index].occurred_on.slice(0, 7) !== items[index - 1].occurred_on.slice(0, 7)
+    index > 0 && items[index].occurred_on?.slice(0, 7) !== items[index - 1].occurred_on?.slice(0, 7)
   );
 }

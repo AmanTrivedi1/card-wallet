@@ -3,21 +3,22 @@ import { ChartPie, Search, SlidersHorizontal } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { GroupBalanceLink } from "@/features/split/balances/components/group-balance-link";
 import { AddExpenseButton } from "@/features/split/expenses/components/add-expense-button";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
-import { useGroupExpenses } from "@/features/split/groups/hooks/use-groups";
+import { useGroupActivity, useGroupExpenses } from "@/features/split/groups/hooks/use-groups";
 import { InviteSheet } from "@/features/split/invitations/components/invite-sheet";
 import { useAllMembers } from "@/features/split/invitations/hooks/use-invitations";
 import { SEARCH_MESSAGES } from "@/features/split/search/search.messages";
 import { formatMonth } from "@/features/split/shared/expense-month";
-import { ExpenseMonthList } from "@/features/split/shared/expense-month-list";
+import { HistoryList } from "@/features/split/shared/history-list";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { useTheme } from "@/theme/use-theme";
-import { GroupActivity } from "./group-activity";
+import { ActivityRow } from "./activity-row";
 import { LedgerExpenseRow } from "./ledger-expense-row";
 import { LedgerHeader } from "./ledger-header";
 import { LedgerSettings } from "./ledger-settings";
@@ -38,9 +39,11 @@ export function GroupLedger({ group }: GroupLedgerProps) {
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const [filters, setFilters] = useState(false);
   const [view, setView] = useState<LedgerView>("expenses");
+  const activity = view === "activity";
+  const history = useGroupActivity(group.id, activity);
   const names = new Map(members.data?.map((member) => [member.user_id, member.display_alias]));
   const expenses = query.data?.pages.flat() ?? [];
-  const activity = view === "activity";
+  const events = history.data?.pages.flat() ?? [];
   const latest = expenses[0];
   const title = latest ? formatMonth(latest.occurred_on) : EXPENSE_MESSAGES.history;
   const close = () => setSheet(null);
@@ -103,27 +106,39 @@ export function GroupLedger({ group }: GroupLedgerProps) {
           onChange={setView}
         />
       )}
-      {activity && (
-        <View className="px-4">
-          <GroupActivity groupId={group.id} />
-        </View>
-      )}
     </>
   );
 
   return (
     <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
       <View className="flex-1">
-        <ExpenseMonthList
-          header={header}
-          query={activity ? undefined : query}
-          expenses={expenses}
-          emptyMessage={messages.emptyHistory}
-          errorMessage={messages.expenseError}
-          renderExpense={(expense) => (
-            <LedgerExpenseRow expense={expense} userId={user.id} names={names} />
-          )}
-        />
+        {activity ? (
+          <>
+            {events.some((event) => event.expense_id) && <ScreenCaptureGuard />}
+            <HistoryList
+              header={header}
+              query={history}
+              items={events}
+              emptyMessage={messages.noActivity}
+              errorMessage={messages.activityError}
+              moreLabel={messages.moreActivity}
+              renderItem={(event) => (
+                <ActivityRow className="mx-4 mt-3" event={event} userId={user.id} />
+              )}
+            />
+          </>
+        ) : (
+          <HistoryList
+            header={header}
+            query={query}
+            items={expenses}
+            emptyMessage={messages.emptyHistory}
+            errorMessage={messages.expenseError}
+            renderItem={(expense) => (
+              <LedgerExpenseRow expense={expense} userId={user.id} names={names} />
+            )}
+          />
+        )}
         <AddExpenseButton params={{ groupId: group.id }} />
       </View>
       {(sheet === "members" || sheet === "settings") && (

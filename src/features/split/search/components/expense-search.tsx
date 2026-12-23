@@ -14,7 +14,7 @@ import { SEARCH_MESSAGES as messages } from "@/features/split/search/search.mess
 import type { SearchFilters } from "@/features/split/search/search.schemas";
 import { describeFilters, NO_FILTERS } from "@/features/split/search/utils/search-options";
 import { formatMonth } from "@/features/split/shared/expense-month";
-import { ExpenseMonthList } from "@/features/split/shared/expense-month-list";
+import { HistoryList } from "@/features/split/shared/history-list";
 import { useTheme } from "@/theme/use-theme";
 import { useDebouncedValue } from "@/utils/use-debounced-value";
 import { SearchFilterForm } from "./search-filter-form";
@@ -87,13 +87,13 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
   return (
     <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
       <ScreenCaptureGuard />
-      <ExpenseMonthList
+      <HistoryList
         header={header}
         query={query}
-        expenses={expenses}
+        items={expenses}
         emptyMessage={messages.empty}
         errorMessage={messages.failed}
-        renderExpense={(expense) => (
+        renderItem={(expense) => (
           <LedgerExpenseRow
             expense={expense}
             userId={userId}

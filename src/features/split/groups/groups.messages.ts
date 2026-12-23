@@ -97,6 +97,7 @@ export const GROUP_MESSAGES = {
   restoreHint: "Restore the group to bring back its expenses and balances for everyone.",
   restore: "Restore group",
   formerMember: "Former member",
+  noActivity: "No activity yet.",
   moreActivity: "Show earlier activity",
   activityError: "Couldn’t load group activity.",
   emptyHistory: "No expenses yet.",
