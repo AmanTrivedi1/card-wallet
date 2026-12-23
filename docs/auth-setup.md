@@ -109,9 +109,7 @@ Function. The function checks `bin_cache` and otherwise queries binlist.net;
 the default provider needs no API key. Never add a service-role key to app
 configuration.
 
-This repository currently has no Supabase CLI config (`config.toml` or
-`config.jsonc`). Before the first CLI use, initialize it once with
-`npx supabase init`.
+The Supabase CLI configuration is in `supabase/config.jsonc`.
 
 1. Apply `supabase/migrations/20261213110000_create_bin_cache.sql` in the
    Supabase SQL Editor.

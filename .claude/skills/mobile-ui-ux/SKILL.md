@@ -1,0 +1,278 @@
+---
+name: mobile-ui-ux
+description: Card Wallet design system and mobile UX standard. Use whenever creating, modifying, refactoring or reviewing any UI component or screen, including design tokens, theme, colours, typography, spacing, sizes, icons, SVG illustrations, layouts, headers, sheets, forms, buttons, copy, empty, loading, success, error, offline and permission states, accessibility, responsiveness, motion and navigation patterns, and when comparing a screen with its design.
+---
+
+# Mobile UI and UX
+
+**Covers:** the token system, shared components, screen layouts, states, writing, accessibility, motion, trust.
+**Elsewhere:** state logic, forms and Back handling in [react-native-development](../react-native-development/SKILL.md). Masking and screen capture in [security-privacy](../security-privacy/SKILL.md). File ownership in [clean-code-architecture](../clean-code-architecture/SKILL.md).
+
+**The goal:** one design language. Changing a shared value in one place updates every screen that uses it. Screens with different purposes may be composed differently, but they share tokens, components, states and interaction patterns.
+
+**Preserve the current look** unless a visual change was requested. Moving a value into a token must not change what people see.
+
+## Must: design source
+
+- `docs/design/` is the visual source of truth: [main screens](../../../docs/design/) and [Split](../../../docs/design/split/). Open the PNGs for the screen you change, and the [screen map](../../../docs/features/split-impleentation.md#screen-map) for Split. Never edit them during ordinary UI work.
+- Do not redesign, add decoration or replace supplied assets. When no design exists, follow the closest existing screen. When one is missing or contradictory, say so and ask.
+- Split behavior follows Splitwise. Its look follows this app.
+
+## Must: design tokens
+
+### Where each value lives
+
+Every shared value has exactly one definition. Use NativeWind with Tailwind and the existing theme. Never add a second styling framework or theme file.
+
+| Values                                                      | Only source                                   | How to use them                                                       |
+| ----------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------- |
+| Colours, light and dark, and accents                        | [colors.ts](../../../src/theme/colors.ts)     | `bg-card`, `text-accent`, or `useTheme().colors` for native props     |
+| Chart colours                                               | `CHART_SERIES_COLORS` in the same file        | `useCategoryColors` and `useSplitCategoryColors`                      |
+| Font families, sizes, line heights, tracking, radii, shadow | `@theme` in [global.css](../../../global.css) | `font-body`, `text-md`, `tracking-label`, `rounded-xl`, `shadow-card` |
+| Card artwork colours                                        | `:root` in `global.css`                       | `bg-card-gold`                                                        |
+| Spacing and most dimensions                                 | Tailwind's scale, 1 unit = 4 px               | `gap-3`, `p-4`, `h-14`                                                |
+| Heights, padding, icon size and states of a control         | Its component in `src/components/ui/`         | Use the component, never copy its classes                             |
+
+Colours flow one way: `colors.ts` → `getThemeVariables()` → CSS variables → classes. Native props and navigation read the same object. That is why an accent change reaches everything. `cn()` must know every custom token name, so register new ones in `src/utils/cn.ts`.
+
+### Three levels
+
+1. **Primitive:** raw scales, such as the type sizes, radii, spacing units and accent palette.
+2. **Semantic:** purpose, such as `background`, `muted-foreground`, `destructive`, `screen-padding`.
+3. **Component:** one control's look, such as `button-height` or `card-radius`.
+
+Semantic and component tokens refer to primitives instead of repeating their values. Until a component value needs sharing between components, the shared component itself is its token.
+
+### Standard values
+
+Use these for new UI. They are what most of the app already uses.
+
+| Thing                      | Value                                                                          |
+| -------------------------- | ------------------------------------------------------------------------------ |
+| Screen horizontal padding  | `px-6` from `Screen` and `FormScreen`. Edge-to-edge Split lists use `px-4`     |
+| Gap between sections       | `gap-5` or `gap-6`. Inside a group `gap-3` or `gap-4`. Label to field `gap-2`  |
+| Card                       | `rounded-xl border border-border bg-card p-4`. Hero summary `rounded-2xl p-5`  |
+| Bottom sheet               | `BottomSheet`, `rounded-t-3xl`                                                 |
+| Button, input, icon button | 56, 52 and 48 px high                                                          |
+| List row                   | `min-h-16`, or `min-h-15` for settings                                         |
+| Screen title               | `font-display text-display-sm` or `text-display-md`, with `tracking-display`   |
+| Row title, body, detail    | `text-md`, `text-sm`, `text-caption`                                           |
+| Section label              | `FieldLabel`                                                                   |
+| Icon size                  | 16 inline, 18 trailing, 20 in rows and buttons, 22 in headers, 24–26 in badges |
+| Icon stroke                | 1.8, or 2 for chevrons and small icons                                         |
+| Pressed, disabled          | `active:opacity-70`, `opacity-60`                                              |
+| Divider and border         | 1 px `border-border`, `border-border-strong` for emphasis                      |
+
+### Adding or changing a token
+
+- Reuse an existing token first. Add one when several places must change together, not for each isolated number.
+- Name it for its purpose, not its value: `screen-padding`, not `space-24`.
+- Define a value used only in classes in `global.css`. Define a value that native code also needs, such as an icon size, once in `src/theme/` and pass it to classes through the theme variables, the way colours work. Never type the same number in both.
+- Changing a token's value is a visual change to the whole app. Ask first, then check several screens.
+
+### Known gaps
+
+These shared values have no token yet and repeat in the code: icon sizes and strokes, screen padding, row heights, card padding, category tints in `dated-expense-row.tsx`, and white text over artwork. In normal work, use the standard values above and do not add new variants. Consolidate them only when asked, one kind at a time, with no visual change.
+
+## Must: components
+
+- Use a shared component from `src/components/ui/` before writing markup.
+
+| Need                            | Use                                                                  |
+| ------------------------------- | -------------------------------------------------------------------- |
+| Screen, or form with a keyboard | `Screen`, `FormScreen`                                               |
+| Screen title                    | `ScreenHeading`, or `ExpenseHeading` in Split, which adds Back       |
+| Coloured word in a heading      | `AccentText`, because nested `text-accent` can keep an old accent    |
+| Action                          | `Button`: `primary`, `secondary`, `link`, `destructive`, `danger`    |
+| Back                            | `BackButton`                                                         |
+| Text field with label and error | `FormField` with `Input`                                             |
+| Choose one                      | `SegmentedControl` for 2–4, `Chip` for a few, `SelectSheet` for many |
+| Settings line                   | `SettingsRow`                                                        |
+| Short task over a screen        | `BottomSheet`                                                        |
+| Final or destructive choice     | `ConfirmSheet`                                                       |
+| Whole-screen loading or problem | `StatusScreen`                                                       |
+| Inline problem or success       | `Notice`, and `CardRefreshNotice` for a failed refresh               |
+
+- Choose a variant instead of overriding a component's height, colour, radius or font through `className`. Pass only layout, such as margin, width and flex.
+- If two or more screens need a look that no variant offers, add a variant to the component. If only one does, question the need first.
+- Extract a shared component when a second real use appears. Do not build components for imagined uses.
+- Components set no outer margin. The parent passes it.
+- Write class names in full so Tailwind can find them. Pick between complete strings instead of building one. Merge with `cn()`. Write line heights as unitless `calc()` values.
+
+### Hardcoded values
+
+Do not write these in feature code: colour codes, raw palette classes such as `bg-blue-400`, arbitrary font sizes or spacing such as `text-[13px]`, a repeated fixed height, a new radius or icon size, or inline styles that repeat a design value.
+
+These are fine when needed: safe-area and window calculations, chart and SVG geometry, animated values, percentages for a specific layout, colours that come from data such as an accent swatch, and `black` overlays or `white` text on artwork that stays dark in both modes.
+
+## Must: screen layouts
+
+Start from the matching pattern. Do not invent a new header, padding or action position.
+
+| Pattern             | Structure                                                                                                  | Follow                                             |
+| ------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| **Tab home**        | Small context line, title with accent word, summary, sections. Bottom padding clears the tab bar (`pb-32`) | `app/(app)/(tabs)/bills.tsx`                       |
+| **Form**            | Back and title, fields with labels, one action fixed in the footer, problem shown just above it            | `split/groups/components/group-form.tsx`           |
+| **Details**         | Back and title, main fact in large type, grouped facts, related links, destructive action last             | `split/settlements/components/payment-details.tsx` |
+| **Long list**       | List header with title and filters, rows, loading, empty and error inside the list, more on scroll         | `split/shared/history-list.tsx`                    |
+| **Group or friend** | Artwork cover with name, balance strip, dated rows, floating add button                                    | `split/groups/components/group-ledger.tsx`         |
+| **Review**          | What will happen in plain words, the exact amount, confirm in the footer, edit as a link                   | `split/settlements/components/payment-editor.tsx`  |
+| **Destructive**     | Title, badge, consequence, warning if money is owed, red action in the footer, cancel as a link            | `split/groups/components/group-delete.tsx`         |
+| **Sheet**           | Handle, title, short content, action. Taller content scrolls inside                                        | `components/ui/confirm-sheet.tsx`                  |
+| **Status**          | Centred message, one way forward                                                                           | `components/ui/status-screen.tsx`                  |
+
+- One purpose and one primary action per screen. The most important number or decision comes first.
+- The primary action sits in the footer on forms, reviews and destructive screens. Secondary actions are links below or beside it.
+- Show common choices and move rare ones behind a sheet or second step. A menu with a single option should be that option.
+- Keep rows compact. Group related rows in one card under a `FieldLabel` instead of giving each a large card.
+
+### Navigation
+
+- Keep the five tabs fixed. Open details as a pushed screen and short choices as a sheet.
+- Return people to where they came from. After saving, show the saved thing, not an empty form.
+- Tapping the same kind of row opens the same kind of screen everywhere.
+
+## Must: usability
+
+| Heuristic (Nielsen)     | Here it means                                                                            |
+| ----------------------- | ---------------------------------------------------------------------------------------- |
+| Visibility of status    | Every tap responds at once. Buttons show `loading`. A saved result is visible.           |
+| Match the real world    | Money, dates and bank words as people use them. No database or crypto terms.             |
+| Control and freedom     | Back and Cancel always work, except while saving. Deleted Split entries can be restored. |
+| Consistency             | The same action has the same name, place, icon and component everywhere.                 |
+| Error prevention        | Preview money before saving. Confirm deletions. Warn when money is still owed.           |
+| Recognition over recall | Show names, icons and last four digits. Prefill known values and keep them editable.     |
+| Flexibility             | Offer quick copy, scan and import without making them the only way.                      |
+| Minimal design          | Remove text and decoration that does not help the decision.                              |
+| Recover from errors     | Say what happened, whether anything was saved and what to do next.                       |
+| Help                    | One short hint beside the control, not a separate help page.                             |
+
+### Forms
+
+- Every field has a visible label. A placeholder is an example, never the label.
+- Use the right keyboard. Show an error under its field in words that say how to fix it, and keep what was typed.
+- Ask only for what is needed now. Mark optional fields in the label.
+- Lock fields while saving and while the outcome is unknown.
+
+## Must: states
+
+Design every state that can occur, with these patterns:
+
+| State              | Pattern                                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------------------- |
+| First load         | `StatusScreen loading`, or an `ActivityIndicator` in place. No empty message yet.                          |
+| Empty              | What belongs here and one action to add it. Tell "nothing yet" from "no match" and offer to clear filters. |
+| Success            | Show the result itself. Use a confirmation screen only for a major step, such as card saved.               |
+| First-load failure | Plain message and "Try again".                                                                             |
+| Refresh failure    | Keep the data, say it may be old, offer "Try again".                                                       |
+| Refused save       | Why, and what to change. Keep what was typed.                                                              |
+| Unknown outcome    | "Couldn't confirm". Lock the fields, retry the same request, confirm before leaving.                       |
+| Offline            | Treated as a failed load or save. Never claim something was saved. There is no offline entry.              |
+| Permission         | Explain before asking. When blocked, say what stops working and offer "Open settings" or manual entry.     |
+| Unavailable        | Deleted, left or no access. Say so and give a way back. Never show it as zero or settled.                  |
+
+## Must: icons and illustrations
+
+- Use `lucide-react-native` with the sizes and strokes above and a theme colour. One icon means one thing across the app.
+- Illustrations are local SVGs drawn with `react-native-svg`. Give a feature one style: same line weight, detail and shading, using the shades in `split/shared/cover-shades.ts` so they follow the accent.
+- Size an illustration by its container and keep its aspect ratio. Empty states use one illustration at most, below the size that pushes the action off a small screen.
+- Never use remote images, emoji or stock art. Record the source and licence of third-party marks beside them.
+
+## Must: writing
+
+- Short, plain sentences in sentence case. Name the action on the button: "Delete group", not "OK".
+- Say who owes whom in words. Never blame the person or show raw errors, codes or stack traces.
+- Keep copy in `<feature>.messages.ts`. Reuse the existing wording for the same situation.
+- Never promise what the app cannot confirm, such as a reminder while notifications are off.
+
+## Must: accessibility and responsive layout
+
+- Give controls an `accessibilityRole`, a label when there is no visible text, and `accessibilityState` for selected, checked, disabled and busy. Mark titles as `header`. Hide decorative art from screen readers.
+- Touch targets are at least 48 × 48 dp. Use `hitSlop` when the visual is smaller. `SegmentedControl` is 44 today and should be raised when it is next changed.
+- Contrast is at least 4.5:1 for text and 3:1 for large text and essential icons, in light, dark and every accent.
+- Never rely on colour alone. Pair it with words, a sign or an icon.
+- Text stays readable at 200% font size. Use `min-h-*`, not `h-*`, for anything that holds sentences. Never turn off font scaling to protect a layout.
+- Focus order follows reading order. Announce errors with `Notice`, which is a live region.
+- Use flexible widths, not fixed ones. Support 320 dp phones, large phones, long names, large amounts and several currencies. Wrap or truncate names on purpose. Never hide an amount.
+- Preserve safe areas, system bars and scrolling with the keyboard open.
+
+## Must: motion and feedback
+
+- Every press shows feedback through the shared opacity. Every wait over a moment shows progress on the control that started it.
+- Use small, functional motion only. Today that is the pressed state and the sheet slide. There are no duration or easing tokens yet, so define them once before adding a custom animation, and respect the system's reduced-motion setting.
+- Keep feedback near its cause. Use an alert only when the person must decide.
+
+## Must: privacy and trust
+
+- Mask card numbers and CVVs by default. Reveal and copy only on request.
+- Show amounts exactly, with their currency. Never add different currencies together.
+- Say plainly what others will see before anything is shared.
+- The app records payments and never moves money. Do not imply otherwise.
+
+## Prefer
+
+- Changing words or order before adding a control.
+- An inline message beside the problem over an alert.
+- Undo or restore over an extra confirmation, when the action can be reversed.
+- Showing the owner two or three options when a new visual direction is needed.
+
+## Avoid
+
+| Anti-pattern                                              | Instead                                  |
+| --------------------------------------------------------- | ---------------------------------------- |
+| Copying a button's classes to change one thing            | A variant on `Button`                    |
+| The same number in `global.css` and a TypeScript constant | One definition passed through the theme  |
+| `` `bg-${tone}` ``                                        | A map of complete class names            |
+| A new header or padding for one screen                    | The matching layout pattern              |
+| A full-screen spinner over data that is already visible   | Keep the data and show progress in place |
+| A disabled button with no explanation                     | Say what is missing                      |
+| Default React Native styling, new gradients or shadows    | Tokens and existing components           |
+
+```tsx
+// Bad: bypasses the theme, the button and font scaling.
+<Pressable style={{ height: 56, backgroundColor: "#c6f36a", borderRadius: 16 }}>
+  <Text className="text-[16px]">Save</Text>
+</Pressable>
+
+// Good
+<Button title={messages.save} loading={saving} onPress={submit} />
+
+// Native props read the same tokens as the classes.
+const { colors } = useTheme();
+<Bell color={colors.accent} size={20} strokeWidth={1.8} />;
+```
+
+## Reviewing UI
+
+Look for hardcoded or repeated values, components that bypass tokens, look-alike components, needless overrides, missing variants and CSS values that differ from native ones. Report each with its place and the token or component to use. Propose consolidation; do not start it unasked.
+
+These searches find most problems. Judge each hit against the exceptions above:
+
+```bash
+grep -rnE "#[0-9a-fA-F]{6}\b|rgba?\(" src --include=*.tsx
+grep -rnE "(bg|text|border)-(red|blue|green|orange|purple|pink|rose|gray|zinc)-[0-9]+" src --include=*.tsx
+grep -rnE "(text|h|w|p[xytblr]?|m[xytblr]?|gap|rounded)-\[" src --include=*.tsx
+grep -rnE "style=\{\{" src --include=*.tsx
+```
+
+`src/theme/__tests__/colors.test.ts` checks the palettes and the variables they produce. ESLint keeps features out of `components/ui`. When the owner approves more enforcement, add a lint rule for colour codes, raw palette classes and arbitrary sizes in feature code, with the exceptions above, and a test that no token is defined twice. Do not block charts, SVGs or responsive calculations.
+
+## Verify
+
+**Design system**
+
+- [ ] Existing tokens, components and variants are reused, and no shared value was hardcoded or defined twice.
+- [ ] Typography, spacing, sizes, radii and icons follow the standard values.
+- [ ] The screen follows a layout pattern, or the report says why not.
+- [ ] A changed token or shared component was checked on several screens that use it.
+
+**Experience**
+
+- [ ] Compared with the design PNG, or with the closest screen when none exists.
+- [ ] Checked every state in the table that can occur, and the copy in each.
+- [ ] Checked light, dark, another preset accent and a custom accent.
+- [ ] Checked 200% text, a narrow screen, long names and large amounts, with the keyboard open on forms.
+- [ ] Checked labels, touch targets, focus order, Back, and disabled and loading actions.
+- [ ] Looked at it on the Android emulator when one is running. Otherwise reported it as not visually checked.
+
+On the emulator, ask the user to sign in or unlock, and mask card details in dumps. Going Back past the first screen or force-stopping the app locks the vault.

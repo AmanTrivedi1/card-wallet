@@ -490,7 +490,7 @@ sequenceDiagram
 
 ## 10. Quality checklist for every step
 
-- Follow [best-practices.md](../../.agents/skills/card-wallet-coding/best-practices.md).
+- Follow [AGENTS.md](../../AGENTS.md) and the skills it lists.
 - One job per file. Routes stay thin. Copy lives in `*.messages.ts`.
 - Pure functions for parsing, money, dates and aggregation, with focused tests.
 - Synthetic fixtures only. Never commit real statements, names or card digits.

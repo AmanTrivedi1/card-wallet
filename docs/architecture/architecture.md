@@ -3,7 +3,7 @@
 **Document status:** Project architecture and implementation baseline  
 **Platform:** Android first  
 **Project:** `card-wallet`  
-**Audience:** Project owner, GitHub Copilot, and future contributors
+**Audience:** Project owner, coding agents, and future contributors
 
 ---
 
@@ -55,7 +55,7 @@ The application provides:
 1. Follow the existing Expo SDK and project configuration.
 2. Use React Native components, not web components.
 3. Use NativeWind for styling.
-4. Use React Native Reusables for reusable UI primitives.
+4. Reuse the primitives in `src/components/ui/`, which are compatible with React Native Reusables.
 5. Use Expo Router for navigation.
 6. Default to Dark with Lime. Respect the saved device preference.
 7. Follow the supplied screen designs instead of inventing a different visual direction.
@@ -75,187 +75,13 @@ The application provides:
 
 ---
 
-# 3. Design Reference — Mandatory Instructions for Copilot
+# 3. Design Reference
 
-This section is especially important.
-
-The application already contains visual designs for its screens. These designs are available locally in the following directory:
-
-**Design directory:**
-
-`C:\personal\card-wallet\docs\design`
-
-The directory contains:
-
-- PNG images representing the designed application screens.
-- HTML files representing the designed screens and their layout.
-- Potentially additional design assets used by those screens.
-
-These files are the primary design references for the application.
-
-## 3.1 Design source of truth
-
-Before implementing any screen, Copilot must inspect the contents of:
-
-`docs/design/`
-
-Copilot must:
-
-1. List all files and subdirectories inside the design directory.
-2. Identify every PNG screenshot.
-3. Identify every HTML file.
-4. Open and inspect every relevant PNG image.
-5. Read the HTML source and inspect its rendered structure where possible.
-6. Identify which design files correspond to which application screens.
-7. Understand the common visual language shared across the screens.
-8. Identify reusable components and repeated patterns.
-9. Extract the visual design system before implementing multiple screens.
-
-Do not assume that the directory contains only one screen or that filenames accurately describe every screen. Inspect the actual files.
-
-Do not skip screens because they appear similar.
-
-If an HTML file references additional local images, fonts, icons, stylesheets, or assets, inspect those dependencies as well.
-
-## 3.2 How to interpret PNG and HTML references
-
-Use the files together:
-
-**PNG designs**
-
-Treat PNG images as the visual reference for:
-
-- Overall screen appearance.
-- Layout and positioning.
-- Spacing and proportions.
-- Typography hierarchy.
-- Colors and gradients.
-- Card appearance.
-- Borders and corner radii.
-- Shadows and visual depth.
-- Icons and illustrations.
-- Alignment and visual balance.
-
-**HTML designs**
-
-Use HTML files to understand:
-
-- Layout hierarchy.
-- Component structure.
-- Text content.
-- CSS styling and design tokens.
-- Spacing and sizing.
-- Font definitions.
-- Responsive behavior where applicable.
-- Interactive elements and their intended states.
-- Repeated components and patterns.
-
-HTML is a design reference, not code to copy directly into the React Native application.
-
-Do not embed HTML inside a WebView to reproduce the application screens. Rebuild the designs using native React Native components.
-
-If the HTML appearance and PNG screenshot appear different, investigate the difference. Do not silently choose a different design. Use the approved visual screenshot as the visual target and the HTML as supporting implementation information. Flag unresolved conflicts for the project owner.
-
-## 3.3 Design fidelity rules
-
-The goal is to reproduce the supplied designs as closely as reasonably possible in React Native.
-
-Follow these rules:
-
-- Do not redesign the screens.
-- Do not replace the design with a generic fintech template.
-- Do not use default React Native styling when a design reference exists.
-- Do not introduce random colors, gradients, shadows, borders, or radii.
-- Do not change typography without a reason.
-- Do not change component sizes or spacing simply because another layout is easier to implement.
-- Do not remove design elements that appear in the reference.
-- Do not add unnecessary visual elements that are absent from the reference.
-- Do not use a different design system for different screens.
-- Do not create a new visual style independently for each feature.
-
-Small adjustments may be necessary because web HTML and React Native have different rendering behavior. Any adjustments must preserve the original visual intent.
-
-## 3.4 Design system extraction
-
-Before building the complete screens, inspect the references and create a consistent design system.
-
-Extract and document:
-
-### Colors
-
-Identify:
-
-- Main application background.
-- Secondary background surfaces.
-- Card backgrounds.
-- Primary text.
-- Secondary text.
-- Muted text.
-- Accent colors.
-- Borders and dividers.
-- Input backgrounds.
-- Button backgrounds.
-- Error and success colors.
-- Gradients, if present.
-
-Do not invent final color values before inspecting the references.
-
-### Typography
-
-Identify:
-
-- Font families.
-- Font weights.
-- Main screen headings.
-- Section headings.
-- Body text.
-- Secondary labels.
-- Button text.
-- Small metadata text.
-- Line heights.
-- Letter spacing.
-
-Inspect local font files and HTML font declarations if available.
-
-### Spacing
-
-Identify the spacing scale used throughout the designs.
-
-Look for repeated values for:
-
-- Screen horizontal padding.
-- Vertical section spacing.
-- Component gaps.
-- Input padding.
-- Button padding.
-- Card internal spacing.
-- Header spacing.
-
-### Shape and elevation
-
-Identify:
-
-- Card corner radii.
-- Input corner radii.
-- Button corner radii.
-- Border widths.
-- Shadow styles.
-- Surface layering.
-- Dividers.
-- Any glass, blur, gradient, or translucent treatments.
-
-### Icons and assets
-
-Identify:
-
-- Icon library or icon style.
-- Icon sizes.
-- Stroke thickness.
-- Icon colors.
-- Local image assets.
-- Logos and illustrations.
-
-Prefer existing project assets when available. Do not replace a provided asset with a random internet image or emoji.
+The PNGs in [`docs/design/`](../design/) are the visual source of truth, with
+Split screens in [`docs/design/split/`](../design/split/). The
+[mobile-ui-ux skill](../../.claude/skills/mobile-ui-ux/SKILL.md) defines how to
+follow them, the components to reuse and the states every screen needs. §10
+maps routes to designs.
 
 ## 3.5 Design tokens
 
@@ -284,82 +110,6 @@ setting applies across accounts and does not follow the operating system.
   save leaves the sheet open for retry or cancellation.
 - `CardSurface` keeps card text and copy controls readable on the five fixed
   dark card backgrounds. Changing appearance never changes saved card colors.
-
-## 3.6 Reusable component identification
-
-While inspecting the screens, identify repeated visual elements.
-
-Potential shared components include:
-
-- Application header.
-- Screen title.
-- Primary button.
-- Secondary button.
-- Text input.
-- Password input.
-- Card preview.
-- Saved card item.
-- Section heading.
-- Icon button.
-- Bottom navigation.
-- Empty state.
-- Confirmation dialog.
-- Loading indicator.
-- Form field with label and validation.
-
-These are examples, not an instruction to create every component.
-
-Only extract components when there is a genuine reuse opportunity.
-
-Keep component APIs simple and consistent.
-
-## 3.7 Screen-by-screen design mapping
-
-Create a design inventory before implementing screens.
-
-Use a table similar to this:
-
-| Design file              | Application screen   | Reusable components                | Status      |
-| ------------------------ | -------------------- | ---------------------------------- | ----------- |
-| Identified PNG/HTML file | Corresponding screen | Components found during inspection | Not started |
-
-Fill this inventory using the actual files found in `docs/design`.
-
-Do not invent filenames or assume which screens exist.
-
-If a screen has multiple visual states, record those states separately.
-
-Examples include:
-
-- Default state.
-- Focused input.
-- Validation error.
-- Loading.
-- Empty wallet.
-- Saved cards.
-- Masked card.
-- Revealed card.
-- Dialog or bottom sheet.
-- Permission denied.
-
-Only include states supported by the supplied design or approved product behavior.
-
-## 3.8 Required design implementation sequence
-
-For the initial UI milestone, follow this order:
-
-1. Inspect all design files.
-2. Create the screen inventory.
-3. Extract colors, typography, spacing, radii, and other visual tokens.
-4. Identify reusable UI components.
-5. Implement the common application shell.
-6. Implement shared components.
-7. Implement screens individually.
-8. Compare each implemented screen against its PNG reference.
-9. Correct visual differences.
-10. Verify layouts on the Android emulator.
-
-Do not connect real backend data while the initial visual implementation is being established. Use safe mock data where required.
 
 ---
 
@@ -615,7 +365,7 @@ independent of features. The vault uses the authenticated session. Cards use
 the vault for encryption. Bills read saved cards and provide due dates to
 the wallet. Keep scheduling in bills and card persistence in cards.
 Statements import credit card statement PDFs on the device and may read
-cards, never the other way around.
+cards, never the other way around. Home combines cards and bills.
 
 ---
 
@@ -1396,7 +1146,7 @@ Native crypto, biometrics and screen protection need an **Expo development build
 | Due-date reminders     | `expo-notifications` (local notifications)                                        |
 | Camera / OCR           | Expo Camera + ML Kit (later)                                                      |
 | NFC                    | Android `react-native-nfc-manager` and EMV reader in `features/cards/nfc/`        |
-| Tests                  | Jest (`jest-expo`), React Native Testing Library                                  |
+| Tests                  | Jest (`jest-expo`)                                                                |
 
 Add each dependency only when its feature is implemented.
 
@@ -1465,7 +1215,7 @@ Use synthetic test card numbers only.
 
 Never use real payment-card information in fixtures, screenshots, logs, or automated test recordings.
 
-## Component tests
+## Component tests (none yet, no component test library is installed)
 
 - Login and registration validation.
 - Form inputs.
@@ -1497,7 +1247,7 @@ Never use real payment-card information in fixtures, screenshots, logs, or autom
 
 - Develop using Expo and an Android emulator or physical device.
 - Use an Expo development build for native modules.
-- Produce an Android APK using EAS Build or a local Android build.
+- Produce the Android APK with EAS Build. Local Windows builds are not supported.
 - Share the APK privately.
 - Keep signing credentials secure.
 - Use the same signing identity for subsequent application updates.
@@ -1513,7 +1263,7 @@ Use environment variables for public Supabase configuration:
 
 ```env
 EXPO_PUBLIC_SUPABASE_URL=
-EXPO_PUBLIC_SUPABASE_ANON_KEY=
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 ```
 
 These values are visible in the client bundle and must be treated as public.
@@ -1610,7 +1360,7 @@ Bill reminder notifications are done (see §18). Camera/OCR and biometric polish
 
 ### Rules for every stage
 
-1. Work on its own Git branch (`feat/cards-stage-<n>-<name>`) and merge only when done.
+1. Work on `main`. The project owner commits.
 2. Follow §5.2 and §5.3: put files exactly where §5.3 says; create them only in the stage that needs them.
 3. Database changes go through a migration in `supabase/migrations/`, never by hand in the dashboard only.
 4. Pass `npm run lint`, `npm run typecheck`, `npm test` and `npm run format:check`.
@@ -1620,79 +1370,11 @@ Bill reminder notifications are done (see §18). Camera/OCR and biometric polish
 
 ---
 
-# 16. Mandatory Rules for GitHub Copilot
+# 16. Rules for Coding Agents
 
-These rules apply to all implementation tasks.
-
-## 16.1 Before making changes
-
-1. Read this architecture document.
-2. Inspect the existing repository structure.
-3. Inspect the current package versions and Expo SDK.
-4. Inspect relevant existing code before creating replacements.
-5. For UI tasks, inspect the relevant PNG and HTML references in `docs/design/`.
-6. Understand existing behavior before changing it.
-
-## 16.2 UI and design rules
-
-1. The files inside `docs/design/` are the primary visual references.
-2. Inspect the actual PNG and HTML files. Do not guess their contents.
-3. Do not invent a new design when a supplied reference exists.
-4. Follow the extracted colors, typography, spacing, radii, and component patterns.
-5. Use centralized design tokens.
-6. Use React Native components, not web components.
-7. Do not use a WebView to render the supplied HTML as the application UI.
-8. Use React Native Reusables and NativeWind.
-9. Check both display modes and preserve the selected accent.
-10. Reuse common components instead of duplicating visual implementations.
-11. Compare the result with the supplied PNG references.
-12. Preserve the original design intent when adapting web-specific layout behavior to React Native.
-13. Do not add unnecessary animations or visual effects.
-14. Do not replace supplied assets with arbitrary alternatives.
-
-## 16.3 Architecture rules
-
-1. Follow the feature-first project structure.
-2. Keep Expo Router files thin.
-3. Keep business logic outside presentation components.
-4. Use dedicated services for external integrations.
-5. Avoid unnecessary global state.
-6. Do not create speculative abstractions.
-7. Do not create every proposed folder in advance.
-8. Preserve existing working behavior.
-9. Follow current Expo SDK compatibility.
-
-## 16.4 Security rules
-
-1. Never collect or store card PINs, OTPs, track data or net-banking passwords.
-2. Card number, CVV, expiry and name on card exist outside memory **only** inside the encrypted payload.
-3. Never log secrets, tokens, encryption keys, or card details.
-4. Never store plaintext sensitive card data in Supabase or local storage.
-5. Never ship a Supabase service-role key in the application.
-6. Never implement homemade cryptography.
-7. Never assume that authentication alone unlocks the vault.
-8. Do not use real payment-card data in tests or mock screenshots.
-
-## 16.5 Implementation workflow
-
-For each task:
-
-1. Understand the requested feature.
-2. Inspect relevant existing code and design references.
-3. Identify the smallest set of files that need modification.
-4. Implement the change.
-5. Follow the established design system.
-6. Run relevant checks and tests.
-7. Fix issues introduced by the change.
-8. Explain the files changed, dependencies added, commands run, and any remaining manual steps.
-
-Do not modify unrelated files.
-
-Do not perform large refactors unless explicitly requested.
-
-Do not silently change product decisions or architecture.
-
-If a design reference is missing, contradictory, or unclear, report the uncertainty instead of inventing an answer.
+[AGENTS.md](../../AGENTS.md) holds the mandatory rules and lists the skill to
+load for each kind of work. This document describes the design of the app, not
+how agents should work.
 
 ---
 
@@ -1702,7 +1384,6 @@ Resolved: full card number and CVV are stored (end-to-end encrypted), vault pass
 
 Still open:
 
-- Android package name (`android.package`), required before the first development build.
 - Final supported Android minimum version.
 - Whether to make the five-minute background timeout configurable.
 - Whether to also store the statement date for credit cards.

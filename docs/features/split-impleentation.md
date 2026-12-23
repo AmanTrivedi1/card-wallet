@@ -56,7 +56,7 @@ The roadmap below is a proposal. Decide the details for one chunk at a time. Pre
 
 **First useful end-to-end milestone:** two accounts join a group, split a meal, see opposite balances, record one repayment and both return to zero. Deliver through 7.3 before starting later chunks. Advanced split modes can follow that milestone. Navigation alone is an internal preview.
 
-Before each chunk, read [AGENTS.md](../../AGENTS.md), [coding practices](../../.agents/skills/card-wallet-coding/best-practices.md) and [architecture](../architecture/architecture.md). Review the relevant screens, existing code and tests. Record progress in the [tracker](./split-tracker.md).
+Before each chunk, read [AGENTS.md](../../AGENTS.md) with the skills it lists and [architecture](../architecture/architecture.md). Review the relevant screens, existing code and tests. Record progress in the [tracker](./split-tracker.md).
 
 ## Architecture
 
