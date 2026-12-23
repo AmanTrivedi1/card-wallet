@@ -4,6 +4,7 @@ import { StatusScreen } from "@/components/ui/status-screen";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { useGroup } from "@/features/split/groups/hooks/use-groups";
+import { isOutdated } from "@/lib/query-client";
 
 export type GroupLoaderProps = {
   groupId: string;
@@ -14,7 +15,7 @@ export type GroupLoaderProps = {
 
 export function GroupLoader({ groupId, children, allowDeleted }: GroupLoaderProps) {
   const query = useGroup(groupId);
-  if (query.isPending) return <StatusScreen loading message={messages.loading} />;
+  if (isOutdated(query)) return <StatusScreen loading message={messages.loading} />;
   if (!query.data || (query.data.isDeleted && !allowDeleted))
     return (
       <StatusScreen

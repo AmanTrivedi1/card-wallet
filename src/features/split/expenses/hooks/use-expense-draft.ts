@@ -17,14 +17,13 @@ import type {
   Payers,
   SplitRule,
 } from "@/features/split/expenses/expenses.types";
-import { saveExpense } from "@/features/split/expenses/services/expenses.service";
 import { allocateShares } from "@/features/split/expenses/utils/allocate-shares";
 import { checkParticipants, checkPayments } from "@/features/split/expenses/utils/payments";
 import { startEditDraft, startNewDraft } from "@/features/split/expenses/utils/start-draft";
 import type { PurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
 import type { Currency } from "@/features/split/shared/currencies";
 import { parseAmount } from "@/features/split/shared/money";
-import { useSaveEntry } from "./use-save-entry";
+import { useSaveExpense } from "./use-expenses";
 
 type Picker = "category" | "currency" | "participants" | "payers" | "split";
 export type DraftOptions = {
@@ -76,7 +75,7 @@ export function useExpenseDraft({
   const [lender, setLender] = useState(start.lender);
   const borrower = members.find((member) => member.id !== lender);
   const [savedId, setSavedId] = useState("");
-  const write = useSaveEntry(saveExpense);
+  const write = useSaveExpense(original?.id);
   const [payers, setPayers] = useState(start.payers);
   const [category, setCategory] = useState(start.category);
   const [repeat, setRepeat] = useState(start.repeat);

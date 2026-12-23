@@ -3,18 +3,21 @@ import { Alert, Pressable, Text, View } from "react-native";
 import { Notice } from "@/components/ui/notice";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import type { Comment } from "@/features/split/expenses/expenses.schemas";
-import { deleteComment } from "@/features/split/expenses/services/comments.service";
+import { useDeleteComment } from "@/features/split/expenses/hooks/use-comments";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import { useSplitAction } from "@/features/split/shared/use-split-action";
 import { useTheme } from "@/theme/use-theme";
 import { getInitials } from "@/utils/format";
 
 const time = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit" });
 
-export type CommentRowProps = { comment: Comment; isMine: boolean };
-export function CommentRow({ comment, isMine }: CommentRowProps) {
+export type CommentRowProps = {
+  comment: Comment;
+  isMine: boolean;
+  refetch: () => Promise<unknown>;
+};
+export function CommentRow({ comment, isMine, refetch }: CommentRowProps) {
   const { colors } = useTheme();
-  const { run, busy, failed } = useSplitAction();
+  const { remove, busy, failed } = useDeleteComment(comment.id, refetch);
   const author = comment.author_alias ?? GROUP_MESSAGES.formerMember;
   function confirmDelete() {
     Alert.alert(messages.deleteCommentTitle, messages.deleteCommentHint, [
@@ -22,7 +25,7 @@ export function CommentRow({ comment, isMine }: CommentRowProps) {
       {
         text: messages.deleteComment,
         style: "destructive",
-        onPress: () => void run((userId, signal) => deleteComment(userId, comment.id, signal)),
+        onPress: () => void remove(),
       },
     ]);
   }

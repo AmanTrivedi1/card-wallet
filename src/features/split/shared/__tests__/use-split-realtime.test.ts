@@ -2,6 +2,7 @@ import { useSplitRealtime } from "@/features/split/shared/use-split-realtime";
 import { supabase } from "@/lib/supabase";
 
 const mockInvalidate = jest.fn();
+const mockIsFetching = jest.fn();
 let mockUser: { id: string } | null;
 let mockCleanup: (() => void) | undefined;
 let mockRefresh: () => void;
@@ -14,7 +15,7 @@ jest.mock("react", () => ({
   },
 }));
 jest.mock("@tanstack/react-query", () => ({
-  useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
+  useQueryClient: () => ({ invalidateQueries: mockInvalidate, isFetching: mockIsFetching }),
 }));
 jest.mock("@/features/split/shared/use-split-user", () => ({ useSplitUser: () => mockUser }));
 jest.mock("@/lib/supabase", () => ({
@@ -35,6 +36,7 @@ const mockChannel = {
 beforeEach(() => {
   jest.useFakeTimers();
   jest.clearAllMocks();
+  mockIsFetching.mockReturnValue(0);
   mockUser = { id: "alice" };
 });
 
@@ -59,6 +61,16 @@ it("refreshes only the current user's Split data once per burst and again on rec
   mockStatus("SUBSCRIBED");
   jest.runOnlyPendingTimers();
   expect(mockInvalidate).toHaveBeenCalledTimes(2);
+});
+
+it("waits for a running reload, then still reloads for the change", () => {
+  useSplitRealtime();
+  mockIsFetching.mockReturnValueOnce(3);
+  mockRefresh();
+  jest.runOnlyPendingTimers();
+  expect(mockInvalidate).not.toHaveBeenCalled();
+  jest.runOnlyPendingTimers();
+  expect(mockInvalidate).toHaveBeenCalledTimes(1);
 });
 
 it("cancels scheduled and late refreshes and stays disconnected while locked", () => {

@@ -5,6 +5,7 @@ import type { Expense } from "@/features/split/expenses/expenses.schemas";
 import { useLedgerSettings } from "@/features/split/expenses/hooks/use-expenses";
 import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
 import type { PurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
+import { isOutdated } from "@/lib/query-client";
 import { DefaultSplit } from "./default-split";
 import { ExpenseForm } from "./expense-form";
 
@@ -27,12 +28,7 @@ export function ExpenseLoader({
 }: ExpenseLoaderProps) {
   const settings = useLedgerSettings(ledgerId);
   const query = useMembers(ledgerId);
-  if (
-    settings.isPending ||
-    !settings.isFetchedAfterMount ||
-    query.isPending ||
-    !query.isFetchedAfterMount
-  )
+  if (isOutdated(settings) || isOutdated(query))
     return <StatusScreen loading message={messages.loading} />;
   if (!query.data || settings.data === undefined)
     return (

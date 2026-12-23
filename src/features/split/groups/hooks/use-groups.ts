@@ -23,7 +23,6 @@ export function useGroupExpenses(groupId: string) {
       ? ({ pageParam, signal }) => fetchGroupExpenses(groupId, pageParam, PAGE_SIZE, signal)
       : skipToken,
     getNextPageParam: (page) => (page.length === PAGE_SIZE ? page.at(-1) : undefined),
-    staleTime: 0,
   });
 }
 
@@ -38,7 +37,6 @@ export function useGroupActivity(groupId?: string, enabled = true) {
         : skipToken,
     getNextPageParam: (page) =>
       groupId && page.length === PAGE_SIZE ? page.at(-1)?.revision : undefined,
-    staleTime: 0,
   });
 }
 
@@ -55,12 +53,11 @@ export function useGroups(isDeleted = false) {
   });
 }
 
-export function useGroup(groupId: string) {
+export function useGroup(groupId?: string) {
   const userId = useSplitUser()?.id ?? null;
   return useQuery({
     queryKey: [...splitGroupsKey(userId), groupId],
-    staleTime: 0,
-    queryFn: userId ? ({ signal }) => fetchGroup(userId, groupId, signal) : skipToken,
+    queryFn: userId && groupId ? ({ signal }) => fetchGroup(userId, groupId, signal) : skipToken,
     retry: 1,
   });
 }

@@ -4,8 +4,7 @@ import { Alert } from "react-native";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import type { Settings } from "@/features/split/expenses/expenses.schemas";
 import type { Member, Share, SplitRule } from "@/features/split/expenses/expenses.types";
-import { useSaveEntry } from "@/features/split/expenses/hooks/use-save-entry";
-import { saveExpense } from "@/features/split/expenses/services/expenses.service";
+import { useSaveExpense } from "@/features/split/expenses/hooks/use-expenses";
 import { needsReview, EQUAL_SPLIT } from "@/features/split/expenses/utils/allocate-shares";
 import { SplitPicker } from "./split-picker";
 
@@ -13,7 +12,7 @@ const EXAMPLE_TOTAL = 200_000;
 export type DefaultSplitProps = { ledgerId: string; members: Member[]; settings: Settings };
 export function DefaultSplit({ ledgerId, members, settings }: DefaultSplitProps) {
   const [original] = useState(settings);
-  const { save, saving, error, uncertain } = useSaveEntry(saveExpense);
+  const { save, saving, error, uncertain } = useSaveExpense();
   const disable = usePreventRemove(saving);
   const rule = original.default_split;
   const stale =

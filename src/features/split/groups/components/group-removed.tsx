@@ -9,9 +9,8 @@ import { ExpenseHeading } from "@/features/split/expenses/components/expense-hea
 import { TrashBadge } from "@/features/split/expenses/components/trash-badge";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
-import { useGroupAction } from "@/features/split/groups/hooks/use-group-action";
-import { useGroup, useGroupActivity } from "@/features/split/groups/hooks/use-groups";
-import { setGroupDeleted } from "@/features/split/groups/services/group-lifecycle.service";
+import { useSetGroupDeleted } from "@/features/split/groups/hooks/use-group-action";
+import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
 import { HistoryList } from "@/features/split/shared/history-list";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { ActivityRow } from "./activity-row";
@@ -20,12 +19,10 @@ export type GroupRemovedProps = { group: Group };
 
 export function GroupRemoved({ group }: GroupRemovedProps) {
   const user = useSplitUser();
-  const { refetch } = useGroup(group.id);
   const history = useGroupActivity(group.id);
   const events = history.data?.pages.flat() ?? [];
-  const { submit, busy, error } = useGroupAction(refetch);
+  const { save, busy, error } = useSetGroupDeleted(group, false);
   usePreventRemove(busy);
-  const change = { groupId: group.id, revision: group.revision, deleted: false };
   const header = (
     <View className="gap-4 px-4 pt-8">
       <ExpenseHeading title={messages.pastTitle} accent={messages.group} />
@@ -51,11 +48,7 @@ export function GroupRemoved({ group }: GroupRemovedProps) {
       </View>
       <View className="gap-3 border-t border-border px-6 py-3">
         {error && <Notice message={error} />}
-        <Button
-          title={messages.restore}
-          loading={busy}
-          onPress={() => void submit((userId, signal) => setGroupDeleted(userId, change, signal))}
-        />
+        <Button title={messages.restore} loading={busy} onPress={() => void save()} />
       </View>
     </SafeAreaView>
   );

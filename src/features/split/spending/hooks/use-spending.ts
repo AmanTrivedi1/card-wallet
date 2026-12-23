@@ -7,6 +7,5 @@ export function useSpending() {
   return useQuery({
     queryKey: ["split", userId, "spending"],
     queryFn: userId ? ({ signal }) => fetchSpending(userId, signal) : skipToken,
-    staleTime: 0,
   });
 }

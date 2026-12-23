@@ -1,9 +1,8 @@
 import { router } from "expo-router";
 import { Ban } from "lucide-react-native";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
-import { useInviteAction } from "@/features/split/invitations/hooks/use-invitations";
+import { useSetBlock } from "@/features/split/invitations/hooks/use-invitations";
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
-import { setBlock } from "@/features/split/invitations/services/invitations.service";
 
 export type BlockFriendSheetProps = {
   friend: { id: string; name: string };
@@ -11,13 +10,9 @@ export type BlockFriendSheetProps = {
 };
 
 export function BlockFriendSheet({ friend, onClose }: BlockFriendSheetProps) {
-  const { busy, failed, run } = useInviteAction();
+  const { save, busy, failed } = useSetBlock();
   async function block() {
-    const isBlocked = await run(async (userId, signal) => {
-      await setBlock(userId, signal, friend.id, true);
-      return true;
-    });
-    if (!isBlocked) return;
+    if (!(await save(friend.id, true))) return;
     onClose();
     router.dismissTo("/split");
   }

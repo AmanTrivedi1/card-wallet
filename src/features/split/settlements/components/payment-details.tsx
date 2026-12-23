@@ -6,20 +6,20 @@ import { StatusScreen } from "@/components/ui/status-screen";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import { usePayment, usePaymentAction } from "@/features/split/settlements/hooks/use-settlements";
-import { reversePayment } from "@/features/split/settlements/services/settlements.service";
+import { usePayment, useReversePayment } from "@/features/split/settlements/hooks/use-settlements";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
 import { receiptTitle } from "@/features/split/settlements/utils/settlements";
 import { formatMoney } from "@/features/split/shared/money";
+import { isOutdated } from "@/lib/query-client";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 
 export type PaymentDetailsProps = { paymentId: string; userId: string };
 export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
   useSensitiveScreen();
   const query = usePayment(paymentId);
-  const { submit, busy, error } = usePaymentAction();
+  const { reverse, busy, error } = useReversePayment(paymentId);
   const payment = query.data;
-  if (query.isPending) return <StatusScreen loading message={messages.loading} />;
+  if (isOutdated(query)) return <StatusScreen loading message={messages.loading} />;
   if (!payment)
     return (
       <StatusScreen
@@ -43,7 +43,7 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
       {
         text: messages.reverse,
         style: "destructive",
-        onPress: () => void submit((user, signal) => reversePayment(user, paymentId, signal)),
+        onPress: () => void reverse(),
       },
     ]);
   }

@@ -7,6 +7,5 @@ export function useRecurringBills() {
   return useQuery({
     queryKey: ["split", userId, "recurring"],
     queryFn: userId ? ({ signal }) => fetchRecurringBills(userId, signal) : skipToken,
-    staleTime: 0,
   });
 }

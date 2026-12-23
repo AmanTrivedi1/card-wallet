@@ -10,19 +10,20 @@ import { balanceLabel } from "@/features/split/balances/utils/format-balance";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
-import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
+import { useAllMembers } from "@/features/split/invitations/hooks/use-invitations";
 import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
 import { formatDayMonth } from "@/utils/date";
 import { RemoveMemberSheet } from "./remove-member-sheet";
 
 export type MemberDetailsProps = { group: Group; memberId: string };
 export function MemberDetails({ group, memberId }: MemberDetailsProps) {
-  const query = useMembers(group.id);
+  const query = useAllMembers(group.id);
   const balances = useBalances();
   const [isRemoving, setIsRemoving] = useState(false);
   const member = query.data?.find((person) => person.user_id === memberId);
   if (query.isPending) return <StatusScreen loading message={messages.loading} />;
-  if (!member)
+  // Keep a member who was just removed on screen while it closes.
+  if (!member || (member.status === "left" && !isRemoving))
     return (
       <StatusScreen
         message={query.isError ? INVITE_MESSAGES.failed : messages.memberUnavailable}

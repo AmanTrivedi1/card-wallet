@@ -7,6 +7,7 @@ import type { Member } from "@/features/split/expenses/expenses.types";
 import { useExpense } from "@/features/split/expenses/hooks/use-expenses";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { useAllMembers } from "@/features/split/invitations/hooks/use-invitations";
+import { isOutdated } from "@/lib/query-client";
 
 export type SavedExpenseView = {
   entry: Expense;
@@ -31,11 +32,7 @@ export function SavedExpense({ id, userId, children }: SavedExpenseProps) {
     void query.refetch();
     if (entry) void people.refetch();
   }
-  if (
-    query.isPending ||
-    !query.isFetchedAfterMount ||
-    (entry && (people.isPending || !people.isFetchedAfterMount))
-  )
+  if (isOutdated(query) || (entry && isOutdated(people)))
     return <StatusScreen loading message={messages.loadingExpense} />;
   if (!entry || !people.data?.length)
     return (

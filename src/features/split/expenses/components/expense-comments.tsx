@@ -15,9 +15,7 @@ import {
   commentFormSchema,
   type CommentFormValues,
 } from "@/features/split/expenses/expenses.schemas";
-import { useComments } from "@/features/split/expenses/hooks/use-comments";
-import { useSaveEntry } from "@/features/split/expenses/hooks/use-save-entry";
-import { addComment } from "@/features/split/expenses/services/comments.service";
+import { useAddComment, useComments } from "@/features/split/expenses/hooks/use-comments";
 import { groupByDay } from "@/features/split/expenses/utils/expense-history";
 import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { formatMoney } from "@/features/split/shared/money";
@@ -29,7 +27,7 @@ import type { SavedExpenseView } from "./saved-expense";
 export type ExpenseCommentsProps = Pick<SavedExpenseView, "entry" | "userId">;
 export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
   const query = useComments(entry.id);
-  const { save, saving, uncertain, error } = useSaveEntry(addComment);
+  const { save, saving, uncertain, error } = useAddComment(entry.id);
   const [leaving, setLeaving] = useState(false);
   const {
     control,
@@ -116,7 +114,12 @@ export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
         <View key={day.key} className="gap-3">
           <FieldLabel label={day.label} />
           {day.items.map((comment) => (
-            <CommentRow key={comment.id} comment={comment} isMine={comment.author_id === userId} />
+            <CommentRow
+              key={comment.id}
+              comment={comment}
+              isMine={comment.author_id === userId}
+              refetch={query.refetch}
+            />
           ))}
         </View>
       ))}

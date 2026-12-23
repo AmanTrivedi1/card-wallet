@@ -14,7 +14,6 @@ export function useCardPurchases() {
   const statements = useReadableStatements();
   const shared = useQuery({
     queryKey: ["split", user?.id, "shared-purchases"],
-    staleTime: 0,
     queryFn: user ? ({ signal }) => fetchSharedPurchases(user.id, signal) : skipToken,
   });
 

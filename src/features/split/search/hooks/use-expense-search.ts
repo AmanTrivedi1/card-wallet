@@ -11,7 +11,6 @@ export function useExpenseSearch(text: string, filters: SearchFilters) {
   return useInfiniteQuery({
     queryKey: ["split", userId, "search", text, filters],
     initialPageParam: null as LedgerCursor | null,
-    staleTime: 0,
     queryFn: userId
       ? ({ pageParam, signal }) => searchExpenses(text, filters, pageParam, PAGE_SIZE, signal)
       : skipToken,

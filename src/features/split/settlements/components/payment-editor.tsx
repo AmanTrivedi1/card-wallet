@@ -14,11 +14,8 @@ import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import { usePaymentAction } from "@/features/split/settlements/hooks/use-settlements";
-import {
-  recordPayment,
-  type PaymentEntry,
-} from "@/features/split/settlements/services/settlements.service";
+import { useRecordPayment } from "@/features/split/settlements/hooks/use-settlements";
+import type { PaymentEntry } from "@/features/split/settlements/services/settlements.service";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
 import {
   methodSchema,
@@ -38,7 +35,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
   const [preview, setPreview] = useState<PaymentEntry | null>(null);
   const [reminder, setReminder] = useState(false);
   const [leaving, setLeaving] = useState(false);
-  const { submit, busy, uncertain, rejection, error, clearRejection } = usePaymentAction();
+  const { record, busy, uncertain, rejection, error, clearRejection } = useRecordPayment();
   const max = Math.abs(payment?.amount ?? 0);
   const currency = payment?.currency ?? "INR";
   const { control, handleSubmit } = useForm<PaymentForm, unknown, ReviewedPayment>({
@@ -99,7 +96,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
   });
   async function confirm() {
     if (!preview) return;
-    const id = await submit((userId, signal) => recordPayment(userId, preview, signal));
+    const id = await record(preview);
     if (id) onSaved(id);
   }
   return (

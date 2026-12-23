@@ -8,8 +8,7 @@ import { isMemberSettled } from "@/features/split/balances/utils/balances";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
-import { useGroupAction } from "@/features/split/groups/hooks/use-group-action";
-import { removeMember } from "@/features/split/groups/services/group-lifecycle.service";
+import { useLeaveGroup } from "@/features/split/groups/hooks/use-group-action";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { GroupCover } from "./group-cover";
 
@@ -17,14 +16,11 @@ export type LeaveGroupProps = { group: Group };
 export function LeaveGroup({ group }: LeaveGroupProps) {
   const user = useSplitUser();
   const rows = useBalances().data?.groups.get(group.id);
-  const { submit, busy, error } = useGroupAction();
+  const { leave, busy, error } = useLeaveGroup(group.id);
   const allowLeaving = usePreventRemove(busy);
   const isSettled = !rows || !user || isMemberSettled(rows, user.id);
-  async function leave() {
-    const hasLeft = await submit((userId, signal) =>
-      removeMember(userId, group.id, userId, signal),
-    );
-    if (!hasLeft) return;
+  async function confirm() {
+    if (!(await leave())) return;
     allowLeaving();
     router.dismissTo("/split");
   }
@@ -38,7 +34,7 @@ export function LeaveGroup({ group }: LeaveGroupProps) {
               title: messages.leave,
               variant: "danger",
               loading: busy,
-              onPress: () => void leave(),
+              onPress: () => void confirm(),
             }
           : {
               title: messages.reviewBalances,

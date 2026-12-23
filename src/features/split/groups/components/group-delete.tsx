@@ -8,24 +8,20 @@ import { ExpenseHeading } from "@/features/split/expenses/components/expense-hea
 import { TrashBadge } from "@/features/split/expenses/components/trash-badge";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import type { Group } from "@/features/split/groups/groups.schemas";
-import { useGroupAction } from "@/features/split/groups/hooks/use-group-action";
-import { useGroup } from "@/features/split/groups/hooks/use-groups";
-import { setGroupDeleted } from "@/features/split/groups/services/group-lifecycle.service";
+import { useSetGroupDeleted } from "@/features/split/groups/hooks/use-group-action";
 
 export type GroupDeleteProps = { group: Group };
 
 export function GroupDelete({ group }: GroupDeleteProps) {
   const rows = useBalances().data?.groups.get(group.id) ?? [];
-  const { refetch } = useGroup(group.id);
-  const { submit, busy, error } = useGroupAction(refetch);
+  const { save, busy, error } = useSetGroupDeleted(group, true);
   const allowLeaving = usePreventRemove(busy);
   const hasOpenBalances = rows.some(({ ledger }) =>
     ledger.members.some((member) => !isMemberSettled(rows, member.id)),
   );
 
   async function remove() {
-    const change = { groupId: group.id, revision: group.revision, deleted: true };
-    if (!(await submit((userId, signal) => setGroupDeleted(userId, change, signal)))) return;
+    if (!(await save())) return;
     allowLeaving();
     router.dismissTo({ pathname: "/split/groups/[groupId]", params: { groupId: group.id } });
   }

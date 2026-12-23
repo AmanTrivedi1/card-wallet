@@ -15,11 +15,14 @@ export function useSplitRealtime() {
 
     let closed = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    const queryKey = ["split", userId];
     const refresh = () => {
       if (closed || timer) return;
       timer = setTimeout(() => {
         timer = undefined;
-        void client.invalidateQueries({ queryKey: ["split", userId] });
+        // Let a running reload finish first. Restarting it would only delay the screen.
+        if (client.isFetching({ queryKey })) refresh();
+        else void client.invalidateQueries({ queryKey });
       }, REFRESH_DELAY_MS);
     };
 

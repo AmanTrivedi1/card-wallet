@@ -1,8 +1,7 @@
 import { UserMinus } from "lucide-react-native";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
-import { useGroupAction } from "@/features/split/groups/hooks/use-group-action";
-import { removeMember } from "@/features/split/groups/services/group-lifecycle.service";
+import { useRemoveMember } from "@/features/split/groups/hooks/use-group-action";
 
 export type RemoveMemberSheetProps = {
   groupId: string;
@@ -11,12 +10,9 @@ export type RemoveMemberSheetProps = {
   onRemoved: () => void;
 };
 export function RemoveMemberSheet({ groupId, member, onClose, onRemoved }: RemoveMemberSheetProps) {
-  const { submit, busy, error } = useGroupAction();
-  async function remove() {
-    const isRemoved = await submit((userId, signal) =>
-      removeMember(userId, groupId, member.id, signal),
-    );
-    if (isRemoved) onRemoved();
+  const { remove, busy, error } = useRemoveMember(groupId, member.id);
+  async function confirm() {
+    if (await remove()) onRemoved();
   }
   return (
     <ConfirmSheet
@@ -28,7 +24,7 @@ export function RemoveMemberSheet({ groupId, member, onClose, onRemoved }: Remov
       cancelLabel={messages.cancel}
       isConfirming={busy}
       error={error}
-      onConfirm={() => void remove()}
+      onConfirm={() => void confirm()}
       onClose={() => {
         if (!busy) onClose();
       }}

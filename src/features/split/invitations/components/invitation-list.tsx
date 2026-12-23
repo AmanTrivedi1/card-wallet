@@ -6,10 +6,9 @@ import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
 import {
   useConnections,
-  useInviteAction,
+  useRevokeInvite,
 } from "@/features/split/invitations/hooks/use-invitations";
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
-import { revokeInvite } from "@/features/split/invitations/services/invitations.service";
 import { showInvite } from "@/features/split/invitations/utils/invite-link";
 import { useTheme } from "@/theme/use-theme";
 
@@ -17,7 +16,7 @@ export type InvitationListProps = { groups: boolean; children: ReactNode };
 export function InvitationList({ groups, children }: InvitationListProps) {
   const { colors } = useTheme();
   const query = useConnections();
-  const { busy, failed, run } = useInviteAction();
+  const { revoke, busy, failed } = useRevokeInvite();
   const incoming = query.data?.incoming.filter((item) => Boolean(item.group_name) === groups) ?? [];
   const outgoing = query.data?.outgoing.filter((item) => Boolean(item.group_name) === groups) ?? [];
   return (
@@ -73,7 +72,7 @@ export function InvitationList({ groups, children }: InvitationListProps) {
             variant="link"
             title={messages.revoke}
             disabled={busy}
-            onPress={() => void run((user, signal) => revokeInvite(user, signal, item.id))}
+            onPress={() => void revoke(item.id)}
           />
         </View>
       ))}

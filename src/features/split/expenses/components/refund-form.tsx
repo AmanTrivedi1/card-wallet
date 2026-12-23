@@ -15,8 +15,7 @@ import {
   type RefundFormValues,
 } from "@/features/split/expenses/expenses.schemas";
 import type { Member, Payment, RefundDraft } from "@/features/split/expenses/expenses.types";
-import { useSaveEntry } from "@/features/split/expenses/hooks/use-save-entry";
-import { recordRefund } from "@/features/split/expenses/services/expenses.service";
+import { useRecordRefund } from "@/features/split/expenses/hooks/use-expenses";
 import { allocateRefund } from "@/features/split/expenses/utils/refunds";
 import { toTripDate } from "@/features/split/groups/utils/trip-date";
 import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
@@ -28,7 +27,7 @@ export type RefundFormProps = { original: Expense; members: Member[]; remaining:
 export function RefundForm({ original, members, remaining }: RefundFormProps) {
   const { currency } = original;
   const limit = remaining.reduce((sum, share) => sum + share.paise, 0);
-  const { save, saving, uncertain, error } = useSaveEntry(recordRefund);
+  const { save, saving, uncertain, error } = useRecordRefund(original.id);
   const [receiverId, setReceiverId] = useState(original.split_expense_payers[0]?.member_id);
   const [sent, setSent] = useState<RefundDraft | null>(null);
   const [leaving, setLeaving] = useState(false);

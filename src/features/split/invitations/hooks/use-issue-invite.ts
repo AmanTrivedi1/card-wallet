@@ -10,12 +10,12 @@ import {
 } from "@/features/split/invitations/invitations.schemas";
 import { issueInvite } from "@/features/split/invitations/services/invitations.service";
 import { INVITE_PREFIX } from "@/features/split/invitations/utils/invite-link";
+import { useSplitAction } from "@/features/split/shared/use-split-action";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
-import { useInviteAction } from "./use-invitations";
 
 export function useIssueInvite(groupId?: string) {
   const user = useSplitUser();
-  const { run, busy, failed } = useInviteAction();
+  const { run, busy, failed } = useSplitAction();
   const { control, handleSubmit, setError } = useForm<InviteFormValues>({
     resolver: zodResolver(inviteFormSchema),
     defaultValues: { name: "", email: "" },

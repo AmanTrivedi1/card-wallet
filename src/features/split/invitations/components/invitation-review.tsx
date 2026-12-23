@@ -1,62 +1,15 @@
-import { router } from "expo-router";
-import { useEffect, useState } from "react";
 import { ActivityIndicator, ScrollView, Text, View } from "react-native";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { GroupCover } from "@/features/split/groups/components/group-cover";
-import { useInviteAction } from "@/features/split/invitations/hooks/use-invitations";
+import { useInviteReview } from "@/features/split/invitations/hooks/use-invitations";
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
-import type {
-  InviteAction,
-  InviteResponse,
-  InviteTarget,
-} from "@/features/split/invitations/invitations.schemas";
-import { respondToInvite } from "@/features/split/invitations/services/invitations.service";
-import { currentInvite, showInvite } from "@/features/split/invitations/utils/invite-link";
-import { useSplitUser } from "@/features/split/shared/use-split-user";
+import type { InviteTarget } from "@/features/split/invitations/invitations.schemas";
 
 export type InvitationReviewProps = { target: InviteTarget };
 export function InvitationReview({ target }: InvitationReviewProps) {
-  const userId = useSplitUser()?.id;
-  const { busy, failed, run } = useInviteAction();
-  const [result, setResult] = useState<InviteResponse>();
-  const [retry, setRetry] = useState(0);
-  const [loadFailed, setLoadFailed] = useState(false);
-
-  useEffect(() => {
-    if (!userId) return;
-    const controller = new AbortController();
-    const { signal } = controller;
-    respondToInvite(userId, signal, target, "review")
-      .then((data) => {
-        if (!signal.aborted) setResult(data);
-      })
-      .catch(() => {
-        if (!signal.aborted) setLoadFailed(true);
-      });
-    return () => controller.abort();
-  }, [target, userId, retry]);
-
-  const close = () => showInvite(null);
-  async function respond(action: InviteAction) {
-    const response = await run((id, signal) => respondToInvite(id, signal, target, action));
-    if (!response || currentInvite() !== target) return;
-    if (response.status === "accepted" && response.group_id) {
-      close();
-      router.navigate({
-        pathname: "/split/groups/[groupId]",
-        params: { groupId: response.group_id },
-      });
-    } else if (
-      response.status === "accepted" ||
-      response.status === "declined" ||
-      response.status === "blocked"
-    ) {
-      close();
-      router.navigate("/split");
-    } else setResult(response);
-  }
+  const { result, loadFailed, retry, respond, close, busy, failed } = useInviteReview(target);
   return (
     <BottomSheet isOpen onClose={close}>
       <ScrollView contentContainerClassName="gap-4">
@@ -64,15 +17,7 @@ export function InvitationReview({ target }: InvitationReviewProps) {
           <ActivityIndicator accessibilityLabel={messages.loading} className="text-accent" />
         )}
         {(failed || loadFailed) && <Notice message={messages.failed} />}
-        {loadFailed && (
-          <Button
-            title={messages.retry}
-            onPress={() => {
-              setLoadFailed(false);
-              setRetry(retry + 1);
-            }}
-          />
-        )}
+        {loadFailed && <Button title={messages.retry} onPress={retry} />}
         {result && result.status !== "pending" && (
           <Notice message={messages.statuses[result.status]} />
         )}

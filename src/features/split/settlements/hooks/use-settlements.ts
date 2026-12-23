@@ -3,6 +3,9 @@ import { useState } from "react";
 import {
   fetchPayment,
   fetchPayments,
+  recordPayment,
+  reversePayment,
+  type PaymentEntry,
   type PaymentResult,
 } from "@/features/split/settlements/services/settlements.service";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
@@ -21,7 +24,6 @@ export function usePaymentHistory(scope: Scope) {
       ? ({ pageParam, signal }) => fetchPayments(userId, scope, pageParam, signal)
       : skipToken,
     getNextPageParam: (page) => (page.length === PAGE_SIZE ? page.at(-1) : undefined),
-    staleTime: 0,
   });
 }
 
@@ -30,12 +32,11 @@ export function usePayment(paymentId: string) {
   return useQuery({
     queryKey: ["split", userId, "payment", paymentId],
     queryFn: userId ? ({ signal }) => fetchPayment(userId, paymentId, signal) : skipToken,
-    staleTime: 0,
   });
 }
 
-export function usePaymentAction() {
-  const { run, busy, failed: uncertain } = useSplitAction();
+export function usePaymentAction(refetch?: () => Promise<unknown>) {
+  const { run, busy, failed: uncertain } = useSplitAction(refetch);
   const [rejection, setRejection] = useState<Rejection | null>(null);
 
   async function submit(action: (userId: string, signal: AbortSignal) => Promise<PaymentResult>) {
@@ -54,4 +55,18 @@ export function usePaymentAction() {
     error: uncertain ? messages.uncertain : rejection && messages.rejections[rejection],
     clearRejection: () => setRejection(null),
   };
+}
+
+export function useRecordPayment() {
+  const { submit, ...state } = usePaymentAction();
+  const record = (entry: PaymentEntry) =>
+    submit((userId, signal) => recordPayment(userId, entry, signal));
+  return { ...state, record };
+}
+
+export function useReversePayment(paymentId: string) {
+  const { refetch } = usePayment(paymentId);
+  const { submit, busy, error } = usePaymentAction(refetch);
+  const reverse = () => submit((userId, signal) => reversePayment(userId, paymentId, signal));
+  return { reverse, busy, error };
 }

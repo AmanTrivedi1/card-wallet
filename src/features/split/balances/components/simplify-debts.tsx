@@ -1,24 +1,21 @@
-import { useState } from "react";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
-import { setSimplification } from "@/features/split/balances/services/balances.service";
+import { useSimplifyDebts } from "@/features/split/balances/hooks/use-balances";
 import type { Breakdown } from "@/features/split/balances/utils/balances";
 import { simplifyDebts } from "@/features/split/balances/utils/simplify-debts";
 import { ExpenseHeading } from "@/features/split/expenses/components/expense-heading";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
-import { useSplitAction } from "@/features/split/shared/use-split-action";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { PaymentList } from "./payment-list";
 
 export type SimplifyDebtsProps = { rows: Breakdown[]; close: () => void };
 export function SimplifyDebts({ rows, close }: SimplifyDebtsProps) {
   const user = useSplitUser();
-  const { run, busy, failed } = useSplitAction();
-  const [refusal, setRefusal] = useState<"conflict" | "departed" | null>(null);
   const ledger = rows[0].ledger;
+  const { toggle, busy, failed, refusal } = useSimplifyDebts(ledger);
   const enabled = ledger.simplify_debts;
   const previews = rows.map(({ ledger }) => ({
     currency: ledger.currency,
@@ -31,9 +28,7 @@ export function SimplifyDebts({ rows, close }: SimplifyDebtsProps) {
   const fewer = previews.some((p) => p.simpler.length < p.original.length);
   const canChange = enabled || fewer;
   async function save() {
-    const result = await run((id, signal) => setSimplification(id, signal, ledger, !enabled));
-    if (result === "saved") close();
-    else if (result) setRefusal(result);
+    if (await toggle()) close();
   }
   return (
     <Screen contentClassName="gap-5">

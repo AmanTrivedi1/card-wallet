@@ -3,6 +3,7 @@ import { ActivityIndicator, FlatList, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
+import { isOutdated } from "@/lib/query-client";
 import { formatMonth, startsMonth } from "./expense-month";
 
 // Keep only rows near the screen mounted, so a long history scrolls smoothly.
@@ -10,7 +11,8 @@ const WINDOW_SIZE = 5;
 
 type HistoryItem = { id: string; occurred_on?: string };
 type PagedQuery = {
-  isPending: boolean;
+  isStale: boolean;
+  isFetchedAfterMount: boolean;
   isError: boolean;
   isFetching: boolean;
   isFetchNextPageError: boolean;
@@ -41,9 +43,10 @@ export function HistoryList<T extends HistoryItem>({
   moreLabel = messages.earlier,
   renderItem,
 }: HistoryListProps<T>) {
+  const isLoading = isOutdated(query);
   return (
     <FlatList
-      data={items}
+      data={isLoading ? [] : items}
       windowSize={WINDOW_SIZE}
       ListHeaderComponent={header}
       contentContainerClassName="pb-28"
@@ -66,7 +69,7 @@ export function HistoryList<T extends HistoryItem>({
         </>
       )}
       ListEmptyComponent={
-        query.isPending ? (
+        isLoading ? (
           <ActivityIndicator className="my-6 text-accent" />
         ) : !query.isError ? (
           <Text className="p-4 font-body text-muted-foreground">{emptyMessage}</Text>

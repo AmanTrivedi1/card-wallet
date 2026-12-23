@@ -4,12 +4,8 @@ import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { Notice } from "@/components/ui/notice";
 import type { Breakdown } from "@/features/split/balances/utils/balances";
-import {
-  useConnections,
-  useInviteAction,
-} from "@/features/split/invitations/hooks/use-invitations";
+import { useConnections, useSetBlock } from "@/features/split/invitations/hooks/use-invitations";
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
-import { setBlock } from "@/features/split/invitations/services/invitations.service";
 import { cn } from "@/utils/cn";
 import { FriendInitials } from "./friend-initials";
 import { FriendRow } from "./friend-row";
@@ -17,7 +13,7 @@ import { FriendRow } from "./friend-row";
 export type FriendsListProps = { empty: ReactNode; balances?: Map<string, Breakdown[]> };
 export function FriendsList({ empty, balances }: FriendsListProps) {
   const query = useConnections();
-  const { busy, failed, run } = useInviteAction();
+  const { save, busy, failed } = useSetBlock();
   const { friends = [], blocked = [] } = query.data ?? {};
   const active = friends.filter((friend) => !blocked.some((item) => item.id === friend.id));
   return (
@@ -64,9 +60,7 @@ export function FriendsList({ empty, balances }: FriendsListProps) {
                   disabled={busy}
                   title={messages.unblock}
                   accessibilityLabel={messages.unblock + " · " + person.name}
-                  onPress={() =>
-                    void run((user, signal) => setBlock(user, signal, person.id, false))
-                  }
+                  onPress={() => void save(person.id, false)}
                 />
               </View>
             ))}
