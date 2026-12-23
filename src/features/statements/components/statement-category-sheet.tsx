@@ -49,11 +49,11 @@ export function StatementCategorySheet({
         {CATEGORY_MESSAGES.titleStart}
         <AccentText>{CATEGORY_MESSAGES.titleAccent}</AccentText>
       </Text>
-      <Text numberOfLines={1} className="mt-2 font-body text-md text-muted-foreground">
+      <Text numberOfLines={1} className="mt-space-xs font-body text-md text-muted-foreground">
         {transaction.description}
       </Text>
 
-      <View className="mt-5 rounded-xl border border-border bg-card">
+      <View className="mt-space-lg rounded-xl border border-border bg-card">
         {APP_CATEGORIES.map((option, index) => {
           const Icon = CATEGORY_ICONS[option];
           const isSelected = option === category;
@@ -64,7 +64,7 @@ export function StatementCategorySheet({
               accessibilityState={{ checked: isSelected }}
               onPress={() => setCategory(option)}
               className={cn(
-                "min-h-12 flex-row items-center gap-3.5 px-4 py-3 active:opacity-70",
+                "min-h-touch flex-row items-center gap-space-md px-space-md py-space-sm active:opacity-70",
                 index > 0 && "border-t border-border",
               )}
             >
@@ -80,16 +80,16 @@ export function StatementCategorySheet({
 
       {merchant ? (
         <Checkbox
-          className="mt-5"
+          className="mt-space-lg"
           checked={shouldRemember}
           onCheckedChange={setShouldRemember}
           label={CATEGORY_MESSAGES.remember(merchant)}
           description={CATEGORY_MESSAGES.rememberHint}
         />
       ) : null}
-      {error ? <Notice className="mt-4" message={error} /> : null}
+      {error ? <Notice className="mt-space-md" message={error} /> : null}
 
-      <View className="mt-6 gap-2">
+      <View className="mt-space-xl gap-space-xs">
         <Button
           title={CATEGORY_MESSAGES.save}
           loading={isSaving}

@@ -39,7 +39,7 @@ export function FriendLedger({ friend }: FriendLedgerProps) {
             <Pressable
               accessibilityLabel={INVITE_MESSAGES.block}
               accessibilityRole="button"
-              className="size-12 items-center justify-center active:opacity-70"
+              className="size-touch items-center justify-center active:opacity-70"
               onPress={() => setIsBlocking(true)}
             >
               <Ban color="white" size={23} />
@@ -49,7 +49,7 @@ export function FriendLedger({ friend }: FriendLedgerProps) {
       >
         <Text
           numberOfLines={1}
-          className="min-h-10 max-w-1/2 py-2 font-body-semibold text-sm text-white"
+          className="min-h-10 max-w-1/2 py-space-xs font-body-semibold text-sm text-white"
         >
           {rows ? sharedGroupsLabel(rows) : INVITE_MESSAGES.friends}
         </Text>
@@ -57,7 +57,7 @@ export function FriendLedger({ friend }: FriendLedgerProps) {
       <FriendBalanceLink friendId={friend.id} />
       <Text
         accessibilityRole="header"
-        className="mx-4 border-b border-border py-3 font-display text-xl text-foreground"
+        className="mx-space-md border-b border-border py-space-sm font-display text-xl text-foreground"
       >
         {latest ? formatMonth(latest.occurred_on) : EXPENSE_MESSAGES.history}
       </Text>

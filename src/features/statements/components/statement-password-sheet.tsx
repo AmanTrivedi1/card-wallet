@@ -41,15 +41,15 @@ export function StatementPasswordSheet({
   return (
     <BottomSheet isOpen={isOpen} onClose={cancel}>
       <LockKeyhole color={colors.accent} size={26} strokeWidth={1.8} />
-      <Text className="mt-3 font-display text-display-sm tracking-display text-foreground">
+      <Text className="mt-space-sm font-display text-display-sm tracking-display text-foreground">
         {STATEMENT_PASSWORD_MESSAGES.titleStart}
         <AccentText>{STATEMENT_PASSWORD_MESSAGES.titleAccent}</AccentText>
       </Text>
 
-      <StatementFileRow className="mt-5" file={file} />
-      {errorMessage ? <Notice className="mt-4" message={errorMessage} /> : null}
+      <StatementFileRow className="mt-space-lg" file={file} />
+      {errorMessage ? <Notice className="mt-space-md" message={errorMessage} /> : null}
 
-      <View className="mt-5">
+      <View className="mt-space-lg">
         <FormField
           control={control}
           name="password"
@@ -75,7 +75,7 @@ export function StatementPasswordSheet({
         name="shouldRemember"
         render={({ field }) => (
           <Checkbox
-            className="mt-5"
+            className="mt-space-lg"
             checked={field.value}
             onCheckedChange={field.onChange}
             label={STATEMENT_PASSWORD_MESSAGES.remember}
@@ -84,7 +84,7 @@ export function StatementPasswordSheet({
         )}
       />
 
-      <View className="mt-7 gap-2">
+      <View className="mt-space-2xl gap-space-xs">
         <Button title={STATEMENT_PASSWORD_MESSAGES.unlock} onPress={submit} />
         <Button variant="link" title={STATEMENT_PASSWORD_MESSAGES.cancel} onPress={cancel} />
       </View>

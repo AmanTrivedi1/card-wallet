@@ -22,7 +22,7 @@ export function PaymentHistory({ scope }: PaymentHistoryProps) {
     <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
       <HistoryList
         header={
-          <View className="px-4 pt-8 pb-4">
+          <View className="px-space-md pt-space-3xl pb-space-md">
             <ExpenseHeading title={messages.prefix} accent={messages.historyAccent} />
           </View>
         }
@@ -32,7 +32,7 @@ export function PaymentHistory({ scope }: PaymentHistoryProps) {
         errorMessage={messages.failed}
         moreLabel={messages.more}
         renderItem={(payment) => (
-          <View className="mx-4">
+          <View className="mx-space-md">
             <ExpenseRow
               title={receiptTitle(payment, user?.id)}
               detail={[

@@ -31,7 +31,7 @@ export function SelectSheet({
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose}>
       <Text className="font-display text-display-sm tracking-display text-foreground">{title}</Text>
-      <ScrollView className="mt-4 max-h-96 rounded-xl border border-border bg-card">
+      <ScrollView className="mt-space-md max-h-96 rounded-xl border border-border bg-card">
         {options.map((option, index) => {
           const isSelected = option.id === selectedId;
           return (
@@ -44,7 +44,7 @@ export function SelectSheet({
                 onClose();
               }}
               className={cn(
-                "min-h-13 flex-row items-center gap-3 px-4 py-3 active:opacity-70",
+                "min-h-row-compact flex-row items-center gap-space-sm px-space-md py-space-sm active:opacity-70",
                 index > 0 && "border-t border-border",
               )}
             >

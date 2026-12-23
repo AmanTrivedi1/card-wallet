@@ -14,7 +14,7 @@ export function MemberList({ groupId, onSelect }: MemberListProps) {
   const user = useSplitUser();
   const query = useMembers(groupId);
   return (
-    <View className="gap-3">
+    <View className="gap-space-sm">
       <FieldLabel label={messages.members} />
       {query.isPending && <ActivityIndicator className="text-accent" />}
       {query.isError && (
@@ -28,7 +28,7 @@ export function MemberList({ groupId, onSelect }: MemberListProps) {
           key={member.user_id}
           accessibilityRole={member.user_id === user?.id ? "text" : "button"}
           disabled={member.user_id === user?.id}
-          className="flex-row items-center gap-3 rounded-xl border border-border bg-card p-4 active:opacity-70"
+          className="flex-row items-center gap-space-sm rounded-xl border border-border bg-card p-card active:opacity-70"
           onPress={() => onSelect(member.user_id)}
         >
           <View className="size-10 items-center justify-center rounded-full bg-accent/10">

@@ -37,15 +37,22 @@ export function CardCameraSheet({ camera }: CardCameraSheetProps) {
           accessibilityRole="button"
           accessibilityLabel={CAMERA_MESSAGES.close}
           onPress={close}
-          className="size-12 items-center justify-center"
+          className="size-touch items-center justify-center"
         >
           <X color={colors.foreground} size={24} />
         </Pressable>
       </View>
-      <Text className="mt-5 font-display text-display-sm text-foreground">{title}</Text>
-      <Text className="mt-3 mb-7 font-body text-md text-muted-foreground">{message}</Text>
+      <Text className="mt-space-lg font-display text-display-sm text-foreground">{title}</Text>
+      <Text className="mt-space-sm mb-space-2xl font-body text-md text-muted-foreground">
+        {message}
+      </Text>
       <Button title={action} onPress={proceed} />
-      <Button className="mt-3" variant="secondary" title={CAMERA_MESSAGES.manual} onPress={close} />
+      <Button
+        className="mt-space-sm"
+        variant="secondary"
+        title={CAMERA_MESSAGES.manual}
+        onPress={close}
+      />
     </BottomSheet>
   );
 }

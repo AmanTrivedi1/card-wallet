@@ -33,8 +33,8 @@ export default function ProfileScreen() {
   } = useProfile();
 
   return (
-    <Screen contentClassName="pt-6 pb-32">
-      <View className="flex-row items-center gap-4 rounded-2xl border border-border bg-card p-5">
+    <Screen contentClassName="pt-space-xl pb-tab-bar">
+      <View className="flex-row items-center gap-space-md rounded-2xl border border-border bg-card p-space-lg">
         <View className="size-16 items-center justify-center rounded-full border border-accent/50 bg-raised">
           <Text className="font-body-semibold text-lg text-accent">{initials}</Text>
         </View>
@@ -51,7 +51,7 @@ export default function ProfileScreen() {
         </View>
       </View>
       <UpdateBanner />
-      <FieldLabel className="mt-7 mb-3" label={PROFILE_MESSAGES.preferences} />
+      <FieldLabel className="mt-space-2xl mb-space-sm" label={PROFILE_MESSAGES.preferences} />
       <View className="overflow-hidden rounded-xl border border-border bg-card">
         <SettingsRow
           label={PROFILE_MESSAGES.appearance}
@@ -59,7 +59,7 @@ export default function ProfileScreen() {
           value={`${PROFILE_MESSAGES.modes[mode]} · ${customColor ?? PROFILE_MESSAGES.accents[accent]}`}
         />
       </View>
-      <FieldLabel className="mt-7 mb-3" label={PROFILE_MESSAGES.security} />
+      <FieldLabel className="mt-space-2xl mb-space-sm" label={PROFILE_MESSAGES.security} />
       <View className="overflow-hidden rounded-xl border border-border bg-card">
         <SettingsRow label={PROFILE_MESSAGES.lockVault} onPress={lockVault} />
         <SettingsRow
@@ -70,15 +70,15 @@ export default function ProfileScreen() {
       </View>
 
       <Button
-        className="mt-7"
+        className="mt-space-2xl"
         variant="destructive"
         icon={LogOut}
         title={PROFILE_MESSAGES.logOut}
         onPress={openLogOut}
         loading={isSigningOut}
       />
-      {signOutError ? <Notice className="mt-4" message={signOutError} /> : null}
-      <View className="mt-4 gap-1">
+      {signOutError ? <Notice className="mt-space-md" message={signOutError} /> : null}
+      <View className="mt-space-md gap-space-2xs">
         <Text className="text-center font-body text-caption text-muted-foreground">
           {versionLabel}
         </Text>

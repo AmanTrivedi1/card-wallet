@@ -24,7 +24,7 @@ export default function SignUpScreen() {
       >
         <BackButton fallback="/welcome" />
         <ScreenHeading
-          className="my-7"
+          className="my-space-2xl"
           start="check your "
           accent="email"
           subtitle="Your account is not signed in yet."
@@ -41,13 +41,13 @@ export default function SignUpScreen() {
     <FormScreen sensitive action={{ title: "Continue", loading: isSubmitting, onPress: submit }}>
       <BackButton fallback="/welcome" />
       <ScreenHeading
-        className="my-7"
+        className="my-space-2xl"
         start="create your "
         accent="vault"
         subtitle="Takes less than a minute."
       />
 
-      <View className="gap-4">
+      <View className="gap-space-md">
         <FormField control={control} name="fullName" label="Full name">
           {(input) => (
             <Input
@@ -92,9 +92,9 @@ export default function SignUpScreen() {
         </FormField>
       </View>
 
-      {submitError ? <Notice className="mt-4" message={submitError} /> : null}
+      {submitError ? <Notice className="mt-space-md" message={submitError} /> : null}
 
-      <ScreenActions className="pt-12 pb-0">
+      <ScreenActions className="pt-space-5xl pb-0">
         <AuthFooter prompt="Already a member?" action="Log in" href="/login" />
       </ScreenActions>
     </FormScreen>

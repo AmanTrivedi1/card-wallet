@@ -33,28 +33,32 @@ export function StatementDetailsView({ content, details }: StatementDetailsViewP
 
   const header = (
     <>
-      <View className="flex-row items-center gap-3">
+      <View className="flex-row items-center gap-space-sm">
         <BackButton fallback="/home" />
         <Text className="flex-1 font-display text-display-md tracking-display text-foreground">
           {STATEMENT_DETAILS_MESSAGES.titleStart}
           <AccentText>{STATEMENT_DETAILS_MESSAGES.titleAccent}</AccentText>
         </Text>
       </View>
-      <Text className="mt-1.5 mb-6 font-body text-sm text-muted-foreground">{period}</Text>
+      <Text className="mt-space-xs mb-space-xl font-body text-sm text-muted-foreground">
+        {period}
+      </Text>
 
       <StatementCardRow card={details.card} statementLastFour={payload.cardLastFour} />
       {payload.verification === "unverified" ? (
-        <Text className="mt-3 font-body text-caption text-muted-foreground">
+        <Text className="mt-space-sm font-body text-caption text-muted-foreground">
           {STATEMENT_DETAILS_MESSAGES.unverified}
         </Text>
       ) : null}
-      <StatementSpendCard className="mt-4" spend={spend} />
+      <StatementSpendCard className="mt-space-md" spend={spend} />
     </>
   );
 
   const footer = (
     <>
-      {details.deleteError ? <Notice className="mt-6" message={details.deleteError} /> : null}
+      {details.deleteError ? (
+        <Notice className="mt-space-xl" message={details.deleteError} />
+      ) : null}
       <ScreenActions>
         <Button
           variant="destructive"

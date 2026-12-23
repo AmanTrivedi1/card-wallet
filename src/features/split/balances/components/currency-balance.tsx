@@ -20,7 +20,7 @@ export function CurrencyBalance({ total, others, isFriend, action }: CurrencyBal
   const direction = net > 0 ? messages.receive : messages.owe;
   const status = net ? direction : receive ? messages.even : messages.settled;
   return (
-    <View className="gap-2 rounded-xl border border-border bg-card p-4">
+    <View className="gap-space-xs rounded-xl border border-border bg-card p-card">
       <View className="flex-row flex-wrap items-center justify-between">
         <FieldLabel label={messages.net} hint={currency} />
         {action}
@@ -41,7 +41,7 @@ export function CurrencyBalance({ total, others, isFriend, action }: CurrencyBal
             <Text className="font-body text-sm text-muted-foreground">{messages.offset}</Text>
           )}
           {!isFriend && !others.length && (
-            <View className="mt-2 flex-row flex-wrap gap-5 border-t border-border pt-3">
+            <View className="mt-space-xs flex-row flex-wrap gap-space-lg border-t border-border pt-space-sm">
               <View>
                 <Text className="font-body text-sm text-muted-foreground">{messages.receive}</Text>
                 <Text className="font-body-semibold text-accent">
@@ -59,7 +59,7 @@ export function CurrencyBalance({ total, others, isFriend, action }: CurrencyBal
         </>
       )}
       {others.length > 0 && (
-        <View className="mt-2 flex-row flex-wrap gap-x-5 gap-y-1 border-t border-border pt-3">
+        <View className="mt-space-xs flex-row flex-wrap gap-x-space-lg gap-y-space-2xs border-t border-border pt-space-sm">
           {others.map((other) => (
             <OtherCurrency key={other.currency} total={other} />
           ))}

@@ -52,7 +52,7 @@ export function OpenInvite({ onClose }: OpenInviteProps) {
 
   return (
     <BottomSheet isOpen onClose={onClose}>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="gap-4">
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="gap-space-md">
         <View className="flex-row items-center justify-between">
           <Text
             accessibilityRole="header"
@@ -64,14 +64,14 @@ export function OpenInvite({ onClose }: OpenInviteProps) {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={messages.cancel}
-            className="size-12 items-center justify-center active:opacity-70"
+            className="size-touch items-center justify-center active:opacity-70"
             onPress={onClose}
           >
             <X color={colors.mutedForeground} size={22} />
           </Pressable>
         </View>
         <Text className="font-body text-md text-muted-foreground">{messages.pasteHint}</Text>
-        <View className="gap-2">
+        <View className="gap-space-xs">
           <FieldLabel label={messages.link} />
           <View className="flex-row items-center rounded-md border border-border-strong">
             <View className="flex-1">
@@ -94,7 +94,7 @@ export function OpenInvite({ onClose }: OpenInviteProps) {
             </View>
             {!link && (
               <Button
-                className="min-h-12 px-3"
+                className="min-h-touch px-space-sm"
                 icon={ClipboardIcon}
                 variant="link"
                 title={messages.pasteAction}

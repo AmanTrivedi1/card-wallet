@@ -26,13 +26,13 @@ export function CategorySpendRow({ category, paise, maxPaise, className }: Categ
     <View
       accessible
       accessibilityLabel={`${label}, ${amount}`}
-      className={cn("flex-row items-center gap-4", className)}
+      className={cn("flex-row items-center gap-space-md", className)}
     >
       <View className="size-11 items-center justify-center rounded-lg border border-border bg-background">
         <Icon color={colors.accent} size={20} strokeWidth={1.8} />
       </View>
-      <View className="flex-1 gap-2">
-        <View className="flex-row justify-between gap-3">
+      <View className="flex-1 gap-space-xs">
+        <View className="flex-row justify-between gap-space-sm">
           <Text className="font-body-semibold text-base text-foreground">{label}</Text>
           <Text className="font-body-semibold text-base text-foreground">{amount}</Text>
         </View>

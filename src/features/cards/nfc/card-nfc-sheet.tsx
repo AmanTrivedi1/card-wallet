@@ -23,7 +23,7 @@ export function CardNfcSheet({ nfc }: { nfc: CardNfc }) {
           accessibilityLabel="Close"
           accessibilityRole="button"
           onPress={close}
-          className="absolute top-0 right-0 size-12 items-center justify-center"
+          className="absolute top-0 right-0 size-touch items-center justify-center"
         >
           <X size={24} color={colors.foreground} />
         </Pressable>
@@ -37,13 +37,15 @@ export function CardNfcSheet({ nfc }: { nfc: CardNfc }) {
         </View>
         <Text
           accessibilityLiveRegion="polite"
-          className="mt-5 text-center font-display text-display-sm tracking-display text-foreground"
+          className="mt-space-lg text-center font-display text-display-sm tracking-display text-foreground"
         >
           {title}
         </Text>
-        <Text className="mt-3 text-center font-body text-md text-muted-foreground">{message}</Text>
+        <Text className="mt-space-sm text-center font-body text-md text-muted-foreground">
+          {message}
+        </Text>
       </View>
-      <View className="mt-7 gap-3">
+      <View className="mt-space-2xl gap-space-sm">
         {state === "disabled" && <Button title={NFC_MESSAGES.settings} onPress={openSettings} />}
         {state === "failed" && <Button title={NFC_MESSAGES.retry} onPress={scan} />}
         <Button variant="secondary" title={NFC_MESSAGES.manual} onPress={close} />

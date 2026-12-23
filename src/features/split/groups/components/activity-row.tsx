@@ -19,7 +19,7 @@ export type ActivityRowProps = {
 export function ActivityRow({ event, userId, showGroup, className }: ActivityRowProps) {
   const { expense_id: expenseId, settlement_id: paymentId } = event;
   return (
-    <View className={cn("gap-1 rounded-xl border border-border bg-card p-4", className)}>
+    <View className={cn("gap-space-2xs rounded-xl border border-border bg-card p-card", className)}>
       {showGroup && (
         <Text className="font-body-semibold text-md text-foreground">
           {event.split_ledgers.name}

@@ -20,14 +20,14 @@ export function CardSpending({ dashboard, summary }: CardSpendingProps) {
   return (
     <>
       <SpendingSummaryCard
-        className="mt-6"
+        className="mt-space-xl"
         summary={summary}
         onSelectMonth={dashboard.selectMonth}
       />
 
-      <FieldLabel className="mt-8 mb-3" label={ANALYTICS_MESSAGES.byCard} />
+      <FieldLabel className="mt-space-3xl mb-space-sm" label={ANALYTICS_MESSAGES.byCard} />
       {dashboard.cardSpends.length > 0 ? (
-        <View className="gap-3">
+        <View className="gap-space-sm">
           {dashboard.cardSpends.map((spend) => (
             <CardSpendRow
               key={spend.cardId}
@@ -45,13 +45,13 @@ export function CardSpending({ dashboard, summary }: CardSpendingProps) {
 
       {dashboard.topCategories.length > 0 ? (
         <>
-          <View className="mt-8 mb-3 flex-row items-center justify-between">
+          <View className="mt-space-3xl mb-space-sm flex-row items-center justify-between">
             <FieldLabel label={ANALYTICS_MESSAGES.topCategories} />
             <Pressable
               accessibilityRole="button"
               hitSlop={8}
               onPress={dashboard.openBreakdown}
-              className="flex-row items-center gap-1 active:opacity-70"
+              className="flex-row items-center gap-space-2xs active:opacity-70"
             >
               <Text className="font-body-medium text-sm text-accent">
                 {ANALYTICS_MESSAGES.viewAll}
@@ -59,7 +59,7 @@ export function CardSpending({ dashboard, summary }: CardSpendingProps) {
               <ChevronRight color={colors.accent} size={16} strokeWidth={2} />
             </Pressable>
           </View>
-          <View className="gap-5 rounded-xl border border-border bg-card p-4">
+          <View className="gap-space-lg rounded-xl border border-border bg-card p-card">
             {dashboard.topCategories.map((spend) => (
               <CategorySpendRow
                 key={spend.category}

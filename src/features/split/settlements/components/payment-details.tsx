@@ -46,7 +46,7 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
     ]);
   }
   return (
-    <Screen contentClassName="gap-4">
+    <Screen contentClassName="gap-space-md">
       <ExpenseHeading title={messages.prefix} accent={messages.details} />
       {query.isError && (
         <>
@@ -60,7 +60,7 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
         </>
       )}
       {error && <Notice message={error} />}
-      <View className="gap-2 rounded-xl border border-border bg-card p-4">
+      <View className="gap-space-xs rounded-xl border border-border bg-card p-card">
         <Text className="font-body-semibold text-foreground">{receiptTitle(payment, userId)}</Text>
         <Text className="font-display text-display-md text-foreground">
           {formatMoney(payment.amount_minor, payment.currency)}

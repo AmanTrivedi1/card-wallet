@@ -18,7 +18,7 @@ export function CardColorPicker({ value, onChange, className }: CardColorPickerP
   const { preference } = useTheme();
   const checkColor = getColors({ ...preference, mode: "dark" }).accent;
   return (
-    <View accessibilityRole="radiogroup" className={cn("flex-row gap-3", className)}>
+    <View accessibilityRole="radiogroup" className={cn("flex-row gap-space-sm", className)}>
       {CARD_COLORS.map((color) => {
         const isSelected = color === value;
         return (
@@ -29,7 +29,7 @@ export function CardColorPicker({ value, onChange, className }: CardColorPickerP
             accessibilityState={{ checked: isSelected }}
             onPress={() => onChange(color)}
             className={cn(
-              "size-12 items-center justify-center rounded-full border-2",
+              "size-touch items-center justify-center rounded-full border-2",
               CARD_COLOR_CLASSES[color],
               isSelected && "border-accent",
             )}

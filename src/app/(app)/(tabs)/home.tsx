@@ -35,7 +35,7 @@ export default function HomeScreen() {
   const hasCards = cards.length > 0;
 
   return (
-    <Screen contentClassName="pt-6 pb-32">
+    <Screen contentClassName="pt-space-xl pb-tab-bar">
       <WalletHeader
         greeting={greeting}
         firstName={firstName}
@@ -46,14 +46,14 @@ export default function HomeScreen() {
 
       {isRefetchError ? <CardRefreshNotice onRetry={retry} /> : null}
       {isLoading ? (
-        <View className="flex-1 items-center justify-center gap-3">
+        <View className="flex-1 items-center justify-center gap-space-sm">
           <ActivityIndicator className="text-accent" />
           <Text className="font-body text-sm text-muted-foreground">
             {CARD_HOME_MESSAGES.loading}
           </Text>
         </View>
       ) : isLoadingError ? (
-        <View className="flex-1 justify-center gap-4">
+        <View className="flex-1 justify-center gap-space-md">
           <Notice message={CARD_ERROR_MESSAGES.loadFailed} />
           <Button variant="secondary" title="Try again" onPress={retry} />
         </View>
@@ -61,20 +61,24 @@ export default function HomeScreen() {
         <EmptyVault onAddPress={openAddCard} />
       ) : (
         <>
-          <WalletStats className="mt-6" cardsCount={cards.length} nextBillLabel={nextBillLabel} />
+          <WalletStats
+            className="mt-space-xl"
+            cardsCount={cards.length}
+            nextBillLabel={nextBillLabel}
+          />
 
-          {upcomingBill ? <UpcomingBillBanner className="mt-4" bill={upcomingBill} /> : null}
+          {upcomingBill ? <UpcomingBillBanner className="mt-space-md" bill={upcomingBill} /> : null}
 
-          <View className="mt-7 mb-3 flex-row items-center justify-between">
+          <View className="mt-space-2xl mb-space-sm flex-row items-center justify-between">
             <FieldLabel label={CARD_HOME_MESSAGES.yourCards} />
             <Text className="font-body text-caption text-muted-foreground">
               {CARD_HOME_MESSAGES.tapToOpen}
             </Text>
           </View>
 
-          {copyError ? <Notice className="mb-4" message={copyError} /> : null}
+          {copyError ? <Notice className="mb-space-md" message={copyError} /> : null}
 
-          <View className="gap-4 pb-6">
+          <View className="gap-space-md pb-space-xl">
             {cards.map((card) => (
               <CardListItem
                 key={card.id}

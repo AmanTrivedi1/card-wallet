@@ -24,8 +24,13 @@ export function SplitSpendingContent({ spending }: SplitSpendingContentProps) {
   const { currencies, currency, isEmpty, view } = spending;
   return (
     <>
-      <SegmentedControl className="mt-5" segments={TABS} value={view} onChange={spending.setView} />
-      <View className="mt-4 flex-row gap-3">
+      <SegmentedControl
+        className="mt-space-lg"
+        segments={TABS}
+        value={view}
+        onChange={spending.setView}
+      />
+      <View className="mt-space-md flex-row gap-space-sm">
         <SelectField
           className="flex-1"
           label={messages.group}
@@ -45,7 +50,7 @@ export function SplitSpendingContent({ spending }: SplitSpendingContentProps) {
       </View>
       {currencies.length > 1 && (
         <SelectField
-          className="mt-3"
+          className="mt-space-sm"
           label={messages.currency}
           options={currencies.map((code) => ({ id: code, label: code }))}
           value={currency}
@@ -53,14 +58,16 @@ export function SplitSpendingContent({ spending }: SplitSpendingContentProps) {
         />
       )}
       {isEmpty ? (
-        <Text className="mt-8 font-body text-caption text-muted-foreground">{messages.empty}</Text>
+        <Text className="mt-space-3xl font-body text-caption text-muted-foreground">
+          {messages.empty}
+        </Text>
       ) : (
         <>
           {view === "trends" && <SplitTrend spending={spending} />}
           {view === "categories" && <SplitCategories spending={spending} />}
           {view === "totals" && <SplitTotals spending={spending} />}
           <Button
-            className="mt-4"
+            className="mt-space-md"
             title={messages.viewExpenses}
             variant="link"
             onPress={() => spending.openSearch()}

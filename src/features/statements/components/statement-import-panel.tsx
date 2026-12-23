@@ -20,19 +20,19 @@ export function StatementImportPanel({ statementImport }: StatementImportPanelPr
   return (
     <>
       {state.step === "idle" || state.step === "parsed" ? (
-        <StatementImportIntro className="mt-10" />
+        <StatementImportIntro className="mt-space-4xl" />
       ) : (
-        <View className="mt-8 gap-3">
+        <View className="mt-space-3xl gap-space-sm">
           <StatementFileRow file={state.file} />
           <StatementImportStatus state={state} />
         </View>
       )}
 
       {statementImport.fileError ? (
-        <Notice className="mt-6" message={statementImport.fileError} />
+        <Notice className="mt-space-xl" message={statementImport.fileError} />
       ) : null}
 
-      <ScreenActions className="gap-3">
+      <ScreenActions className="gap-space-sm">
         {state.step === "locked" ? (
           <Button
             icon={LockKeyhole}
@@ -59,7 +59,7 @@ export function StatementImportPanel({ statementImport }: StatementImportPanelPr
           disabled={state.step === "reading"}
           onPress={statementImport.chooseFile}
         />
-        <StatementPrivacyNote className="mt-2" />
+        <StatementPrivacyNote className="mt-space-xs" />
       </ScreenActions>
     </>
   );

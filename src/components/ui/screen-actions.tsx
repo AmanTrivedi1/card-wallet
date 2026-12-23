@@ -7,5 +7,9 @@ export type ScreenActionsProps = PropsWithChildren<{
 }>;
 
 export function ScreenActions({ children, className }: ScreenActionsProps) {
-  return <View className={cn("flex-1 justify-end gap-7 pt-10 pb-3", className)}>{children}</View>;
+  return (
+    <View className={cn("flex-1 justify-end gap-space-2xl pt-space-4xl pb-space-sm", className)}>
+      {children}
+    </View>
+  );
 }

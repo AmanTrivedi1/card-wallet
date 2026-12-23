@@ -12,7 +12,7 @@ type EmptyVaultProps = {
 export function EmptyVault({ onAddPress }: EmptyVaultProps) {
   const { colors } = useTheme();
   return (
-    <View className="flex-1 items-center justify-center gap-7">
+    <View className="flex-1 items-center justify-center gap-space-2xl">
       <View className="h-56 w-full items-center justify-center">
         <View className="absolute h-40 w-4/5 -rotate-[8deg] rounded-xl border border-dashed border-border-strong" />
         <View className="h-40 w-3/4 items-center justify-center rounded-xl border border-border bg-card shadow-card">
@@ -22,7 +22,7 @@ export function EmptyVault({ onAddPress }: EmptyVaultProps) {
         </View>
       </View>
 
-      <View className="items-center gap-3">
+      <View className="items-center gap-space-sm">
         <Text className="text-center font-display text-display-md tracking-display text-foreground">
           {CARD_HOME_MESSAGES.emptyTitleStart}
           <AccentText>{CARD_HOME_MESSAGES.emptyTitleAccent}</AccentText>

@@ -82,16 +82,19 @@ export function FormScreen({
           onScroll={action ? handleScroll : undefined}
           scrollEventThrottle={action ? 16 : undefined}
           className="flex-1"
-          contentContainerClassName={cn("grow px-6 pt-8 pb-5", contentClassName)}
+          contentContainerClassName={cn(
+            "grow px-screen pt-space-3xl pb-space-lg",
+            contentClassName,
+          )}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
           {children}
         </ScrollView>
         {action ? (
-          <View className="gap-3 border-t border-border bg-background px-6 py-3">
+          <View className="gap-space-sm border-t border-border bg-background px-screen py-footer">
             {actionHint}
-            <View className="flex-row gap-3">
+            <View className="flex-row gap-space-sm">
               {secondaryAction ? (
                 <Button
                   className="flex-1"

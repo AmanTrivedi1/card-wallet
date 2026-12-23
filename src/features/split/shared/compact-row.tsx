@@ -25,7 +25,7 @@ export function CompactRow({
     <Pressable
       accessibilityRole="button"
       className={cn(
-        "min-h-15 flex-row items-center gap-2 py-2 active:opacity-70",
+        "min-h-row flex-row items-center gap-space-xs py-space-xs active:opacity-70",
         hasDivider && "border-t border-border",
       )}
       onPress={onPress}

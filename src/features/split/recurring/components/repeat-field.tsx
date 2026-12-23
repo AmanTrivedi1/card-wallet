@@ -34,7 +34,7 @@ export function RepeatField({ value, disabled, onChange }: RepeatFieldProps) {
           Keyboard.dismiss();
           setIsOpen(true);
         }}
-        className="min-h-13 flex-row items-center gap-3 rounded-md border border-border bg-card px-4 py-3 active:opacity-70"
+        className="min-h-input flex-row items-center gap-space-sm rounded-md border border-border bg-card px-space-md py-space-sm active:opacity-70"
       >
         <Repeat color={colors.accent} size={20} />
         <Text className="flex-1 font-body-medium text-md text-foreground">{label}</Text>

@@ -19,12 +19,14 @@ export function SplitCategories({ spending }: SplitCategoriesProps) {
 
   if (!categories.length)
     return (
-      <Text className="mt-8 font-body text-caption text-muted-foreground">{messages.noShare}</Text>
+      <Text className="mt-space-3xl font-body text-caption text-muted-foreground">
+        {messages.noShare}
+      </Text>
     );
   return (
     <>
       {categoryShares ? (
-        <View className="mt-6">
+        <View className="mt-space-xl">
           <DonutChart
             slices={categoryShares.map((row) => ({
               id: row.category,
@@ -38,15 +40,15 @@ export function SplitCategories({ spending }: SplitCategoriesProps) {
         </View>
       ) : (
         <>
-          <Text className="mt-6 font-display text-display-sm tracking-display text-foreground">
+          <Text className="mt-space-xl font-display text-display-sm tracking-display text-foreground">
             {share}
           </Text>
-          <Text className="mt-2 font-body text-caption text-muted-foreground">
+          <Text className="mt-space-xs font-body text-caption text-muted-foreground">
             {BREAKDOWN_MESSAGES.sharesUnavailable}
           </Text>
         </>
       )}
-      <View className="mt-6 rounded-xl border border-border bg-card">
+      <View className="mt-space-xl rounded-xl border border-border bg-card">
         {categories.map((row, index) => (
           <BreakdownRow
             key={row.category}

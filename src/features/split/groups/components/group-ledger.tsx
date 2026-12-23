@@ -58,14 +58,14 @@ export function GroupLedger({ group }: GroupLedgerProps) {
         onSettings={() => setSheet("settings")}
       />
       <GroupBalanceLink groupId={group.id} />
-      <View className="mx-4 min-h-14 flex-row items-center justify-between border-b border-border">
+      <View className="mx-space-md min-h-row-compact flex-row items-center justify-between border-b border-border">
         <Text accessibilityRole="header" className="flex-1 font-display text-xl text-foreground">
           {activity ? messages.activity : title}
         </Text>
         <Pressable
           accessibilityLabel={SEARCH_MESSAGES.open}
           accessibilityRole="button"
-          className="size-12 items-center justify-center active:opacity-70"
+          className="size-touch items-center justify-center active:opacity-70"
           onPress={() =>
             router.navigate({ pathname: "/split/search", params: { group: group.id } })
           }
@@ -75,7 +75,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
         <Pressable
           accessibilityLabel={messages.totals}
           accessibilityRole="button"
-          className="size-12 items-center justify-center active:opacity-70"
+          className="size-touch items-center justify-center active:opacity-70"
           onPress={() =>
             router.navigate({
               pathname: "/analytics/split",
@@ -89,7 +89,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
           accessibilityLabel={messages.filter}
           accessibilityRole="button"
           accessibilityState={{ expanded: filters }}
-          className="-mr-2 size-12 items-center justify-center active:opacity-70"
+          className="-mr-space-xs size-touch items-center justify-center active:opacity-70"
           onPress={() => setFilters(!filters)}
         >
           <SlidersHorizontal
@@ -100,7 +100,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
       </View>
       {filters && (
         <SegmentedControl<LedgerView>
-          className="mx-4 my-2"
+          className="mx-space-md my-space-xs"
           segments={views}
           value={view}
           onChange={setView}
@@ -123,7 +123,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
               errorMessage={messages.activityError}
               moreLabel={messages.moreActivity}
               renderItem={(event) => (
-                <ActivityRow className="mx-4 mt-3" event={event} userId={user.id} />
+                <ActivityRow className="mx-space-md mt-space-sm" event={event} userId={user.id} />
               )}
             />
           </>

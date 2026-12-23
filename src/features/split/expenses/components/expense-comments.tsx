@@ -66,7 +66,7 @@ export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={
         canPost
           ? {
@@ -79,7 +79,7 @@ export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
       actionHint={error ? <Notice message={error} /> : null}
     >
       <ExpenseHeading title={messages.commentsTitle} />
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         <ExpenseRow
           icon={CATEGORIES.find((item) => item.key === entry.category)?.icon}
           title={entryTitle(entry.type, entry.title)}
@@ -110,7 +110,7 @@ export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
         <Text className="font-body text-sm text-muted-foreground">{messages.noComments}</Text>
       )}
       {days.map((day) => (
-        <View key={day.key} className="gap-3">
+        <View key={day.key} className="gap-space-sm">
           <FieldLabel label={day.label} />
           {day.items.map((comment) => (
             <CommentRow

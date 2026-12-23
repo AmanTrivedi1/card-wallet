@@ -17,7 +17,7 @@ export function StatementImportStatus({ state }: StatementImportStatusProps) {
   switch (state.step) {
     case "reading":
       return (
-        <View accessibilityLiveRegion="polite" className="flex-row items-center gap-2.5">
+        <View accessibilityLiveRegion="polite" className="flex-row items-center gap-space-sm">
           <ActivityIndicator color={colors.accent} />
           <Text className="font-body text-caption text-muted-foreground">
             {state.pageCount

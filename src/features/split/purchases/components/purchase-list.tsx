@@ -24,10 +24,10 @@ export function PurchaseList({ cardId, purchases }: PurchaseListProps) {
       <FlatList
         data={onCard}
         keyExtractor={(purchase) => purchase.source}
-        contentContainerClassName="px-6 pt-8 pb-5"
+        contentContainerClassName="px-screen pt-space-3xl pb-space-lg"
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
-          <View className="gap-4">
+          <View className="gap-space-md">
             <ExpenseHeading title={messages.card} accent={messages.purchases} />
             {card && (
               <Text className="font-body text-sm text-muted-foreground">{getCardLabel(card)}</Text>
@@ -36,14 +36,14 @@ export function PurchaseList({ cardId, purchases }: PurchaseListProps) {
           </View>
         }
         ListEmptyComponent={
-          <Text className="mt-6 font-body text-sm text-muted-foreground">
+          <Text className="mt-space-xl font-body text-sm text-muted-foreground">
             {messages.noPurchases}
           </Text>
         }
         renderItem={({ item, index }) => (
           <>
             {item.date !== onCard[index - 1]?.date && (
-              <FieldLabel className="mt-5" label={formatStatementDate(item.date)} />
+              <FieldLabel className="mt-space-lg" label={formatStatementDate(item.date)} />
             )}
             <PurchaseRow purchase={item} />
           </>

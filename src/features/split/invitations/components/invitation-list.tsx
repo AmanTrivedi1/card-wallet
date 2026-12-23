@@ -21,17 +21,21 @@ export function InvitationList({ groups, children }: InvitationListProps) {
   const outgoing = query.data?.outgoing.filter((item) => Boolean(item.group_name) === groups) ?? [];
   return (
     <>
-      {query.isError && <Notice className="mt-3" message={messages.failed} />}
+      {query.isError && <Notice className="mt-space-sm" message={messages.failed} />}
       {query.isError && (
         <Button variant="link" title={messages.retry} onPress={() => void query.refetch()} />
       )}
       {incoming.length > 0 && (
-        <FieldLabel className="mt-4" label={messages.incoming} hint={String(incoming.length)} />
+        <FieldLabel
+          className="mt-space-md"
+          label={messages.incoming}
+          hint={String(incoming.length)}
+        />
       )}
       {incoming.map((item) => (
         <View
           key={item.id}
-          className="mt-2 flex-row items-center gap-3 rounded-xl border border-border bg-card p-3"
+          className="mt-space-xs flex-row items-center gap-space-sm rounded-xl border border-border bg-card p-space-sm"
         >
           <View className="size-10 items-center justify-center rounded-full bg-accent/10">
             <Mail color={colors.accent} size={20} />
@@ -45,19 +49,19 @@ export function InvitationList({ groups, children }: InvitationListProps) {
             </Text>
           </View>
           <Button
-            className="h-11 px-4"
+            className="h-11 px-space-md"
             title={messages.review}
             onPress={() => showInvite({ id: item.id })}
           />
         </View>
       ))}
       {children}
-      {failed && <Notice className="mt-3" message={messages.failed} />}
-      {outgoing.length > 0 && <FieldLabel className="mt-4" label={messages.outgoing} />}
+      {failed && <Notice className="mt-space-sm" message={messages.failed} />}
+      {outgoing.length > 0 && <FieldLabel className="mt-space-md" label={messages.outgoing} />}
       {outgoing.map((item) => (
         <View
           key={item.id}
-          className="mt-3 flex-row items-center gap-2 rounded-xl border border-border bg-card p-3"
+          className="mt-space-sm flex-row items-center gap-space-xs rounded-xl border border-border bg-card p-space-sm"
         >
           <View className="flex-1">
             <Text className="font-body-semibold text-md text-foreground">{item.name}</Text>

@@ -27,8 +27,8 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
   const { score, level } = getPasswordStrength(password);
 
   return (
-    <View className="mt-1.5 flex-row items-center gap-3">
-      <View className="flex-1 flex-row gap-1.5">
+    <View className="mt-space-xs flex-row items-center gap-space-sm">
+      <View className="flex-1 flex-row gap-space-xs">
         {Array.from({ length: BAR_COUNT }, (_, index) => (
           <View
             key={index}

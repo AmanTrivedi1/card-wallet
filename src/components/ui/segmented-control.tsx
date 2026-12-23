@@ -17,7 +17,7 @@ export function SegmentedControl<T extends string>({
   return (
     <View
       accessibilityRole="tablist"
-      className={cn("flex-row rounded-xl border border-border bg-card p-1", className)}
+      className={cn("flex-row rounded-xl border border-border bg-card p-space-2xs", className)}
     >
       {segments.map((segment) => {
         const isSelected = segment.value === value;

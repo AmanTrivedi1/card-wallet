@@ -67,7 +67,7 @@ export function SplitPicker({
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={{
         title: defaults ? messages.defaultAction : messages.apply,
         disabled: !!invalid,
@@ -99,7 +99,7 @@ export function SplitPicker({
         }}
       />
       <Text className="font-body text-sm text-muted-foreground">{messages.hints[method]}</Text>
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         {members.map((member, index) => {
           const share = result.shares?.[index];
           const amount = share ? formatMoney(share.paise, currency) : "";
@@ -108,7 +108,7 @@ export function SplitPicker({
           return (
             <View
               key={member.id}
-              className="flex-row items-center gap-2 border-b border-border py-2"
+              className="flex-row items-center gap-space-xs border-b border-border py-space-xs"
             >
               <View className="flex-1">
                 <Text className="font-body-semibold text-md text-foreground">{member.name}</Text>
@@ -137,7 +137,7 @@ export function SplitPicker({
       {result.shares && (
         <Text
           accessibilityLiveRegion="polite"
-          className="rounded-lg bg-accent/10 p-4 font-body text-sm text-foreground"
+          className="rounded-lg bg-accent/10 p-space-md font-body text-sm text-foreground"
         >
           {formatMoney(total, currency)} {messages.allocated} · {formatMoney(0, currency)}{" "}
           {messages.left}

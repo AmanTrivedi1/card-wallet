@@ -43,7 +43,7 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
     <>
       <FormScreen
         sensitive
-        contentClassName="gap-4"
+        contentClassName="gap-space-md"
         action={
           status === "open"
             ? {
@@ -68,7 +68,7 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
         }
       >
         <ExpenseHeading title={name} />
-        <View className="gap-1 rounded-xl border border-border bg-card p-4">
+        <View className="gap-space-2xs rounded-xl border border-border bg-card p-card">
           {balances.map((row) => (
             <Text
               key={row.ledger.currency}
@@ -83,7 +83,7 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
           </Text>
         </View>
         {status === "open" && (
-          <Text className="rounded-lg bg-accent/10 p-4 font-body text-sm text-foreground">
+          <Text className="rounded-lg bg-accent/10 p-space-md font-body text-sm text-foreground">
             {messages.memberUnsettled}
           </Text>
         )}

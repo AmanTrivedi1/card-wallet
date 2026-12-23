@@ -22,19 +22,19 @@ export function SplitTotals({ spending }: SplitTotalsProps) {
   ];
   return (
     <>
-      <View className="mt-4 rounded-2xl border border-border bg-card p-5">
+      <View className="mt-space-md rounded-2xl border border-border bg-card p-space-lg">
         <FieldLabel label={messages.total} hint={month ? formatMonth(month) : messages.allTime} />
-        <Text className="mt-2 font-display text-display-md tracking-display text-foreground">
+        <Text className="mt-space-xs font-display text-display-md tracking-display text-foreground">
           {formatMoney(totals.total, currency)}
         </Text>
       </View>
-      <View className="mt-3 rounded-xl border border-border bg-card px-4">
+      <View className="mt-space-sm rounded-xl border border-border bg-card px-card">
         {lines.map(({ label, value, tone }, index) => (
           <View
             key={label}
             accessible
             className={cn(
-              "min-h-13 flex-row items-center justify-between gap-3 py-3",
+              "min-h-row-compact flex-row items-center justify-between gap-space-sm py-space-sm",
               index > 0 && "border-t border-border",
             )}
           >
@@ -43,7 +43,9 @@ export function SplitTotals({ spending }: SplitTotalsProps) {
           </View>
         ))}
       </View>
-      <Text className="mt-3 font-body text-caption text-muted-foreground">{messages.note}</Text>
+      <Text className="mt-space-sm font-body text-caption text-muted-foreground">
+        {messages.note}
+      </Text>
     </>
   );
 }

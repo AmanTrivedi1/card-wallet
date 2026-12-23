@@ -38,13 +38,15 @@ export function ConfirmSheet({
         <View className="size-18 items-center justify-center rounded-full border border-destructive/40 bg-destructive/10">
           <Icon color={colors.destructive} size={26} strokeWidth={1.8} />
         </View>
-        <Text className="mt-5 text-center font-display text-display-sm tracking-display text-foreground">
+        <Text className="mt-space-lg text-center font-display text-display-sm tracking-display text-foreground">
           {title}
         </Text>
-        <Text className="mt-3 text-center font-body text-md text-muted-foreground">{message}</Text>
+        <Text className="mt-space-sm text-center font-body text-md text-muted-foreground">
+          {message}
+        </Text>
       </View>
 
-      <View className="mt-7 gap-3">
+      <View className="mt-space-2xl gap-space-sm">
         {error ? <Notice message={error} /> : null}
         <Button variant="danger" title={confirmLabel} loading={isConfirming} onPress={onConfirm} />
         <Button variant="secondary" title={cancelLabel} disabled={isConfirming} onPress={onClose} />

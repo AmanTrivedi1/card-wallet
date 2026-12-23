@@ -39,7 +39,7 @@ export function ExpenseDetails(props: ExpenseDetailsProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={
         actions.canSettle
           ? {
@@ -79,7 +79,7 @@ export function ExpenseDetails(props: ExpenseDetailsProps) {
       </Text>
       {entry.note ? <Text className="font-body text-md text-foreground">{entry.note}</Text> : null}
       {repeat && (
-        <View className="rounded-xl border border-border bg-card px-4">
+        <View className="rounded-xl border border-border bg-card px-card">
           <ExpenseRow
             icon={Repeat}
             title={RECURRING_MESSAGES.frequencies[repeat.frequency]}
@@ -88,7 +88,7 @@ export function ExpenseDetails(props: ExpenseDetailsProps) {
         </View>
       )}
       <FieldLabel label={LABELS[entry.type].payers} />
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         {payments.map((item) => (
           <ExpenseRow
             key={item.id}
@@ -98,7 +98,7 @@ export function ExpenseDetails(props: ExpenseDetailsProps) {
         ))}
       </View>
       <FieldLabel label={LABELS[entry.type].shares} />
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         {shares.map((item) => (
           <ExpenseRow
             key={item.id}
@@ -110,7 +110,7 @@ export function ExpenseDetails(props: ExpenseDetailsProps) {
       {actions.refunds.length > 0 && (
         <>
           <FieldLabel label={messages.refunds} />
-          <View className="rounded-xl border border-border bg-card px-4">
+          <View className="rounded-xl border border-border bg-card px-card">
             {actions.refunds.map((refund) => (
               <ExpenseRow
                 key={refund.id}

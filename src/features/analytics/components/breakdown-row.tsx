@@ -26,7 +26,7 @@ export function BreakdownRow({
   const { colors } = useTheme();
   const percent = share === null ? null : BREAKDOWN_MESSAGES.share(Math.round(share * 100));
   const className = cn(
-    "min-h-15 flex-row items-center gap-3 px-4 py-3",
+    "min-h-row flex-row items-center gap-space-sm px-space-md py-space-sm",
     hasDivider && "border-t border-border",
   );
   const content = (

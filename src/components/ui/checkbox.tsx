@@ -31,20 +31,20 @@ export function Checkbox({
       disabled={disabled}
       onPress={() => onCheckedChange(!checked)}
       className={cn(
-        "flex-row gap-3.5 py-1",
+        "flex-row gap-space-md py-space-2xs",
         disabled ? "opacity-60" : "active:opacity-70",
         className,
       )}
     >
       <View
         className={cn(
-          "mt-0.5 size-6 items-center justify-center rounded-md border",
+          "mt-space-3xs size-6 items-center justify-center rounded-md border",
           checked ? "border-primary bg-primary" : "border-border-strong bg-card",
         )}
       >
         {checked ? <Check color={colors.primaryForeground} size={16} strokeWidth={2.6} /> : null}
       </View>
-      <View className="flex-1 gap-0.5">
+      <View className="flex-1 gap-space-3xs">
         <Text className="font-body-medium text-base text-foreground">{label}</Text>
         {description ? (
           <Text className="font-body text-caption text-muted-foreground">{description}</Text>

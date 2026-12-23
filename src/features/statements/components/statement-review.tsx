@@ -55,7 +55,7 @@ export function StatementReview({
 
   if (state.step === "saved") {
     return (
-      <Screen contentClassName="pt-6">
+      <Screen contentClassName="pt-space-xl">
         {header}
         <StatementSaveResult
           outcome={state.outcome}
@@ -75,18 +75,18 @@ export function StatementReview({
         disabled={isSaving}
         onPress={review.canChooseCard ? review.openPicker : undefined}
       />
-      <StatementWarnings className="mt-4" warnings={review.warnings} />
-      <StatementSpendCard className="mt-4" spend={review.spend} />
+      <StatementWarnings className="mt-space-md" warnings={review.warnings} />
+      <StatementSpendCard className="mt-space-md" spend={review.spend} />
     </>
   );
 
   const actions = (
     <>
       {state.step === "failed" ? (
-        <Notice className="mt-6" message={STATEMENT_SAVE_ERROR_MESSAGES[state.error]} />
+        <Notice className="mt-space-xl" message={STATEMENT_SAVE_ERROR_MESSAGES[state.error]} />
       ) : null}
 
-      <ScreenActions className="gap-3">
+      <ScreenActions className="gap-space-sm">
         {state.step === "failed" && state.error === "network" ? (
           <Button
             icon={RefreshCw}

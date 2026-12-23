@@ -18,7 +18,7 @@ export default function CardDetailsScreen() {
       details={details}
       extraSections={
         details.card.cardType === "credit" ? (
-          <CardStatementsSection className="mt-6" cardId={details.card.id} />
+          <CardStatementsSection className="mt-space-xl" cardId={details.card.id} />
         ) : null
       }
     />

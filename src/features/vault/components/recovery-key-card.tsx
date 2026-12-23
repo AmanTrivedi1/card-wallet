@@ -23,11 +23,11 @@ export function RecoveryKeyCard({ recoveryKey }: RecoveryKeyCardProps) {
   const rows = [groups.slice(0, 4).join("  "), groups.slice(4).join("  ")];
 
   return (
-    <View className="gap-4 rounded-xl border border-border bg-card p-5">
+    <View className="gap-space-md rounded-xl border border-border bg-card p-space-lg">
       <Text className="font-body-semibold text-xs tracking-label text-muted-foreground uppercase">
         Recovery key
       </Text>
-      <View accessible accessibilityLabel={`Recovery key ${recoveryKey}`} className="gap-1">
+      <View accessible accessibilityLabel={`Recovery key ${recoveryKey}`} className="gap-space-2xs">
         {rows.map((row) => (
           <Text
             key={row}

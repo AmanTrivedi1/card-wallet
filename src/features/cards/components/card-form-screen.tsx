@@ -21,12 +21,12 @@ export function CardFormScreen({ form, children }: CardFormScreenProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="pt-6"
+      contentClassName="pt-space-xl"
       action={action}
       actionHint={
         <>
           {form.submitError ? <Notice message={form.submitError} /> : null}
-          <View className="flex-row items-center justify-center gap-2">
+          <View className="flex-row items-center justify-center gap-space-xs">
             <Lock color={colors.success} size={14} strokeWidth={2} />
             <Text className="font-body text-caption text-muted-foreground">
               {CARD_SCREEN_MESSAGES.encryptedBeforeSave}

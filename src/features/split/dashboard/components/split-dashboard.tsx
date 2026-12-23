@@ -32,7 +32,7 @@ const segments = [
 type Segment = (typeof segments)[number]["value"];
 
 const ICONS = { groups: UsersRound, friends: UserPlus, activity: History };
-const FLOATING_BUTTON_CLASS = "h-12 px-5 shadow-md";
+const FLOATING_BUTTON_CLASS = "h-touch px-space-lg shadow-md";
 
 export function SplitDashboard() {
   const [segment, setSegment] = useState<Segment>("groups");
@@ -45,25 +45,29 @@ export function SplitDashboard() {
   const hasFloatingAction = segment !== "activity";
 
   const emptyState = (
-    <View className="items-center py-8">
+    <View className="items-center py-space-3xl">
       <View className="size-28 items-center justify-center rounded-full border border-accent/20">
         <View className="size-20 items-center justify-center rounded-full border border-accent bg-accent/10">
           <Icon color={colors.accent} size={32} strokeWidth={1.8} />
         </View>
       </View>
-      <Text className="mt-5 text-center font-display text-display-sm tracking-display text-foreground">
+      <Text className="mt-space-lg text-center font-display text-display-sm tracking-display text-foreground">
         {empty.title}
         <AccentText>{empty.accent}</AccentText>
       </Text>
-      <Text className="mt-2 max-w-xs text-center font-body text-sm text-muted-foreground">
+      <Text className="mt-space-xs max-w-xs text-center font-body text-sm text-muted-foreground">
         {empty.description}
       </Text>
     </View>
   );
   return (
     <>
-      <Screen contentClassName={hasFloatingAction ? "pt-6 pb-40" : "pt-6 pb-32"}>
-        <View className="flex-row items-center justify-between gap-2">
+      <Screen
+        contentClassName={
+          hasFloatingAction ? "pt-space-xl pb-tab-bar-action" : "pt-space-xl pb-tab-bar"
+        }
+      >
+        <View className="flex-row items-center justify-between gap-space-xs">
           <Text
             accessibilityRole="header"
             className="flex-1 font-display text-display-md tracking-display text-foreground"
@@ -74,7 +78,7 @@ export function SplitDashboard() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={SEARCH_MESSAGES.open}
-            className="size-12 items-center justify-center rounded-full border border-border-strong bg-card active:opacity-70"
+            className="size-touch items-center justify-center rounded-full border border-border-strong bg-card active:opacity-70"
             onPress={() => router.navigate("/split/search")}
           >
             <Search color={colors.accent} size={22} />
@@ -82,7 +86,7 @@ export function SplitDashboard() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={INVITE_MESSAGES.paste}
-            className="size-12 items-center justify-center rounded-full border border-border-strong bg-card active:opacity-70"
+            className="size-touch items-center justify-center rounded-full border border-border-strong bg-card active:opacity-70"
             onPress={() => setInviteOpen(true)}
           >
             <Link2 color={colors.accent} size={24} />
@@ -90,7 +94,7 @@ export function SplitDashboard() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={EXPENSE_MESSAGES.add}
-            className="size-12 items-center justify-center rounded-full bg-primary active:opacity-70"
+            className="size-touch items-center justify-center rounded-full bg-primary active:opacity-70"
             onPress={() => router.navigate("/split/expenses/choose")}
           >
             <Plus color={colors.primaryForeground} size={24} />
@@ -98,7 +102,7 @@ export function SplitDashboard() {
         </View>
         <BalanceSummary />
         <SegmentedControl<Segment>
-          className="mt-5"
+          className="mt-space-lg"
           segments={segments}
           value={segment}
           onChange={setSegment}
@@ -119,8 +123,9 @@ export function SplitDashboard() {
       {inviteOpen && <OpenInvite onClose={() => setInviteOpen(false)} />}
       {hasFloatingAction && (
         <View
-          className="absolute"
-          style={{ bottom: TAB_BAR_HEIGHT + insets.bottom + 16, right: insets.right + 16 }}
+          pointerEvents="box-none"
+          className="absolute pr-space-md pb-space-md"
+          style={{ bottom: TAB_BAR_HEIGHT + insets.bottom, right: insets.right }}
         >
           {segment === "friends" ? (
             <InviteButton className={FLOATING_BUTTON_CLASS} />

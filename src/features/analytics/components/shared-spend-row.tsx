@@ -16,7 +16,7 @@ export function SharedSpendRow({ item }: SharedSpendRowProps) {
     <Pressable
       accessibilityRole="button"
       onPress={() => router.navigate({ pathname: "/split/purchases/[source]", params: { source } })}
-      className="flex-row items-center gap-4 rounded-xl border border-border bg-card p-4 active:opacity-70"
+      className="flex-row items-center gap-space-md rounded-xl border border-border bg-card p-card active:opacity-70"
     >
       <View className="size-11 items-center justify-center rounded-lg border border-border bg-background">
         <Icon color={colors.accent} size={20} strokeWidth={1.8} />
@@ -25,7 +25,7 @@ export function SharedSpendRow({ item }: SharedSpendRowProps) {
         <Text numberOfLines={1} className="font-body-semibold text-base text-foreground">
           {shared.title}
         </Text>
-        <Text className="mt-0.5 font-body text-caption text-muted-foreground">
+        <Text className="mt-space-3xs font-body text-caption text-muted-foreground">
           {[ANALYTICS_MESSAGES.charged(formatPaise(item.amountPaise)), shared.group_name]
             .filter(Boolean)
             .join(" · ")}

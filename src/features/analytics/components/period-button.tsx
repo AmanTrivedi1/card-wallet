@@ -28,8 +28,8 @@ export function PeriodButton({
       hitSlop={6}
       onPress={onPress}
       className={cn(
-        "flex-row items-center gap-1.5 active:opacity-70",
-        isOutlined && "min-h-11 rounded-xl border border-border bg-card px-4",
+        "flex-row items-center gap-space-xs active:opacity-70",
+        isOutlined && "min-h-11 rounded-xl border border-border bg-card px-card",
         className,
       )}
     >

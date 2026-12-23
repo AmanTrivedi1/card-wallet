@@ -15,7 +15,7 @@ export function RecurringBills({ className }: RecurringBillsProps) {
   const { data: bills, isError, isFetching, refetch } = useRecurringBills();
   if (!isError && !bills?.length) return null;
   return (
-    <View className={cn("gap-3", className)}>
+    <View className={cn("gap-space-sm", className)}>
       <FieldLabel label={messages.title} />
       {isError && (
         <>
@@ -31,7 +31,7 @@ export function RecurringBills({ className }: RecurringBillsProps) {
       {!!bills?.length && (
         <>
           <ScreenCaptureGuard />
-          <View className="rounded-xl border border-border bg-card px-4">
+          <View className="rounded-xl border border-border bg-card px-card">
             {bills.map((bill, index) => (
               <RecurringBillRow
                 key={bill.expense_id}

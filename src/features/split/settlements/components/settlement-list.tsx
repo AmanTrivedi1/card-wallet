@@ -17,7 +17,7 @@ export function SettlementList({ scope }: SettlementListProps) {
   useSensitiveScreen();
   const { toPay, toReceive, isEmpty, isPending, hasFailed, retry } = useSettlementList(scope);
   return (
-    <Screen contentClassName="gap-5">
+    <Screen contentClassName="gap-space-lg">
       <ExpenseHeading title={messages.title} accent={messages.up} />
       {isPending ? (
         <ActivityIndicator className="text-accent" />
@@ -35,14 +35,14 @@ export function SettlementList({ scope }: SettlementListProps) {
       ].map(
         ({ label, rows }) =>
           rows.length > 0 && (
-            <View key={label} className="gap-2">
+            <View key={label} className="gap-space-xs">
               <FieldLabel label={label} />
-              <View className="rounded-xl border border-border bg-card px-4">
+              <View className="rounded-xl border border-border bg-card px-card">
                 {rows.map(({ ledgerId, friendId, name, groupName, currency, amount }) => (
                   <Pressable
                     key={ledgerId + friendId + currency}
                     accessibilityRole="button"
-                    className="min-h-16 flex-row items-center gap-3 border-b border-border py-3 active:opacity-70"
+                    className="min-h-row flex-row items-center gap-space-sm border-b border-border py-space-sm active:opacity-70"
                     onPress={() =>
                       router.navigate({
                         pathname: "/split/settlements/new",

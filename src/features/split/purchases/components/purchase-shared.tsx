@@ -16,7 +16,7 @@ export function PurchaseShared({ shared }: PurchaseSharedProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-5"
+      contentClassName="gap-space-lg"
       action={
         shared.can_open
           ? {
@@ -31,7 +31,7 @@ export function PurchaseShared({ shared }: PurchaseSharedProps) {
       }
     >
       <ExpenseHeading title={messages.already} accent={messages.shared} />
-      <View className="items-center gap-4 py-4">
+      <View className="items-center gap-space-md py-space-md">
         <View className="size-20 items-center justify-center rounded-full border border-accent bg-accent/10">
           <Copy color={colors.accent} size={32} strokeWidth={1.8} />
         </View>
@@ -39,7 +39,7 @@ export function PurchaseShared({ shared }: PurchaseSharedProps) {
           {shared.can_open ? messages.linked : messages.left}
         </Text>
       </View>
-      <View className="flex-row items-center gap-4 rounded-xl border border-border bg-card p-4">
+      <View className="flex-row items-center gap-space-md rounded-xl border border-border bg-card p-card">
         <View className="flex-1">
           <Text className="font-body-semibold text-md text-foreground">{shared.title}</Text>
           {shared.group_name && (

@@ -13,7 +13,7 @@
  * The theme provider supplies shared palette variables from src/theme/colors.ts.
  * Card artwork stays dark across display modes.
  *
- * Spacing uses Tailwind's default scale: 1 unit = 4px (p-4 = 16px, h-14 = 56px).
+ * Spacing uses the --spacing-* tokens below (p-card, gap-space-sm). ESLint rejects p-4.
  */
 
 @theme inline {
@@ -85,6 +85,31 @@
   --tracking-label: 1px;
   --tracking-card: 2px;
   --tracking-card-number: 3px;
+  --spacing-space-3xs: 2px;
+  --spacing-space-2xs: 4px;
+  --spacing-space-xs: 8px;
+  --spacing-space-sm: 12px;
+  --spacing-space-md: 16px;
+  --spacing-space-lg: 20px;
+  --spacing-space-xl: 24px;
+  --spacing-space-2xl: 28px;
+  --spacing-space-3xl: 32px;
+  --spacing-space-4xl: 40px;
+  --spacing-space-5xl: 48px;
+  /* Spacing with one purpose. */
+  --spacing-screen: var(--spacing-space-xl);
+  --spacing-card: var(--spacing-space-md);
+  --spacing-footer: var(--spacing-space-sm);
+  --spacing-field-icon: 56px;
+  --spacing-list-end: 112px;
+  --spacing-tab-bar: 128px;
+  --spacing-tab-bar-action: 160px;
+  /* Heights and tap areas. */
+  --spacing-button: 56px;
+  --spacing-input: 52px;
+  --spacing-touch: 48px;
+  --spacing-row: 64px;
+  --spacing-row-compact: 56px;
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 14px;

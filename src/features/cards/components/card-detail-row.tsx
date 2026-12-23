@@ -28,11 +28,11 @@ export function CardDetailRow({
   return (
     <View
       className={cn(
-        "min-h-16 flex-row items-center gap-3 px-4",
+        "min-h-row flex-row items-center gap-space-sm px-space-md",
         hasDivider && "border-t border-border",
       )}
     >
-      <View className="min-w-0 flex-1 gap-0.5 py-3">
+      <View className="min-w-0 flex-1 gap-space-3xs py-space-sm">
         <Text className="font-body text-caption text-muted-foreground">{label}</Text>
         <Text
           className={cn("font-body-medium text-base text-foreground", isNumeric && "tracking-card")}

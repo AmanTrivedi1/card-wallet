@@ -20,8 +20,8 @@ export function CustomColorInput({ value, onChange, invalid, disabled }: CustomC
   const adjusted = original && original !== colors.accent;
 
   return (
-    <View className="mt-6">
-      <FieldLabel label={messages.customColor} className="mb-3" />
+    <View className="mt-space-xl">
+      <FieldLabel label={messages.customColor} className="mb-space-sm" />
       <View className="relative">
         <Input
           accessibilityLabel={messages.customColor}
@@ -34,8 +34,8 @@ export function CustomColorInput({ value, onChange, invalid, disabled }: CustomC
           onChangeText={onChange}
           returnKeyType="done"
           className={cn(
-            "bg-input pr-14",
-            original && "border-accent pl-14",
+            "bg-input pr-field-icon",
+            original && "border-accent pl-field-icon",
             invalid && "border-destructive focus:border-destructive",
           )}
         />
@@ -54,7 +54,7 @@ export function CustomColorInput({ value, onChange, invalid, disabled }: CustomC
             accessibilityLabel={messages.clearColor}
             disabled={disabled}
             onPress={() => onChange("")}
-            className="absolute top-0.5 right-0.5 size-12 items-center justify-center active:opacity-70"
+            className="absolute top-0.5 right-0.5 size-touch items-center justify-center active:opacity-70"
           >
             <X size={20} color={colors.mutedForeground} />
           </Pressable>
@@ -63,12 +63,12 @@ export function CustomColorInput({ value, onChange, invalid, disabled }: CustomC
       {invalid ? (
         <Text
           accessibilityLiveRegion="polite"
-          className="mt-2 font-body text-caption text-destructive"
+          className="mt-space-xs font-body text-caption text-destructive"
         >
           {messages.invalidColor}
         </Text>
       ) : original ? (
-        <View className="mt-2 flex-row items-center gap-2">
+        <View className="mt-space-xs flex-row items-center gap-space-xs">
           {adjusted ? <View className="size-3 rounded-full bg-accent" /> : null}
           <Text
             accessibilityLiveRegion="polite"

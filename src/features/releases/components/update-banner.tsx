@@ -14,10 +14,10 @@ export function UpdateBanner() {
     <Link href="/release" asChild>
       <Pressable
         accessibilityRole="link"
-        className="mt-4 flex-row items-center gap-4 rounded-xl border border-accent/20 bg-accent/10 p-4 active:opacity-70"
+        className="mt-space-md flex-row items-center gap-space-md rounded-xl border border-accent/20 bg-accent/10 p-space-md active:opacity-70"
       >
         <Download size={24} color={colors.accent} />
-        <View className="min-w-0 flex-1 gap-1">
+        <View className="min-w-0 flex-1 gap-space-2xs">
           <Text className="font-body-semibold text-base text-foreground">
             {RELEASE_MESSAGES.ready(release.versionLabel)}
           </Text>

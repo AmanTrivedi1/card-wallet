@@ -33,7 +33,7 @@ export function FormField<
   const { field, fieldState } = useController({ control, name });
 
   return (
-    <View className="gap-2">
+    <View className="gap-space-xs">
       <FieldLabel label={label} />
       {children({
         value: field.value,

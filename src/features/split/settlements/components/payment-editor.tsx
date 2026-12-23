@@ -27,7 +27,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
     return (
       <FormScreen sensitive>
         <ExpenseHeading title={messages.record} accent={messages.payment} />
-        <Notice className="mt-5" message={messages.rejections.changed} />
+        <Notice className="mt-space-lg" message={messages.rejections.changed} />
       </FormScreen>
     );
   if (editor.isReminding)
@@ -35,7 +35,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={
         preview
           ? {
@@ -50,7 +50,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
         title={preview ? messages.review : messages.record}
         accent={messages.payment}
       />
-      <View className="gap-2 rounded-xl border border-border bg-card p-4">
+      <View className="gap-space-xs rounded-xl border border-border bg-card p-card">
         <FieldLabel label={paymentDirection(payment)} />
         <Text className="font-display text-display-md text-foreground">
           {formatMoney(editor.amount, payment.currency)}
@@ -67,7 +67,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
             control={control}
             name="amount"
             render={({ field, fieldState }) => (
-              <View className="gap-2">
+              <View className="gap-space-xs">
                 <Input
                   accessibilityLabel={messages.amount}
                   keyboardType="decimal-pad"
@@ -83,7 +83,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
             control={control}
             name="method"
             render={({ field }) => (
-              <View className="rounded-xl border border-border bg-card px-4">
+              <View className="rounded-xl border border-border bg-card px-card">
                 {methodSchema.options.map((method) => (
                   <ExpenseRow
                     key={method}
@@ -98,7 +98,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
           />
         </>
       )}
-      <Text className="rounded-md bg-accent/10 p-4 font-body text-sm text-foreground">
+      <Text className="rounded-md bg-accent/10 p-space-md font-body text-sm text-foreground">
         {messages.note}
       </Text>
       {error && <Notice message={error} />}

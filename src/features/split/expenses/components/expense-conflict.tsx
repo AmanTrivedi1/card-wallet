@@ -45,7 +45,7 @@ export function ExpenseConflict({
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={
         isDeleted
           ? { title: messages.view, onPress: openLatest }

@@ -12,13 +12,13 @@ export type StatementSpendCardProps = {
 
 export function StatementSpendCard({ spend, className }: StatementSpendCardProps) {
   return (
-    <View className={cn("rounded-xl border border-border bg-card p-5", className)}>
+    <View className={cn("rounded-xl border border-border bg-card p-space-lg", className)}>
       <FieldLabel label={STATEMENT_REVIEW_MESSAGES.netSpend} />
-      <Text className="mt-2 font-display text-display-md tracking-display text-foreground">
+      <Text className="mt-space-xs font-display text-display-md tracking-display text-foreground">
         {formatPaise(spend.netSpendPaise)}
       </Text>
 
-      <View className="mt-4 gap-2.5 border-t border-border pt-4">
+      <View className="mt-space-md gap-space-sm border-t border-border pt-space-md">
         <View className="flex-row justify-between">
           <Text className="font-body text-md text-foreground">
             {STATEMENT_REVIEW_MESSAGES.purchases}
@@ -37,7 +37,7 @@ export function StatementSpendCard({ spend, className }: StatementSpendCardProps
         </View>
       </View>
 
-      <Text className="mt-4 border-t border-border pt-3 font-body text-caption text-muted-foreground">
+      <Text className="mt-space-md border-t border-border pt-space-sm font-body text-caption text-muted-foreground">
         {STATEMENT_REVIEW_MESSAGES.paymentsExcluded}
       </Text>
     </View>

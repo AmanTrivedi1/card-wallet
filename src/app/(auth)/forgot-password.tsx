@@ -20,7 +20,7 @@ export default function ForgotPasswordScreen() {
     >
       <BackButton fallback="/login" />
       <ScreenHeading
-        className="my-7"
+        className="my-space-2xl"
         start="reset your "
         accent="password"
         subtitle="We'll send you a secure recovery link."
@@ -38,10 +38,10 @@ export default function ForgotPasswordScreen() {
         )}
       </FormField>
 
-      {submitError ? <Notice className="mt-4" message={submitError} /> : null}
+      {submitError ? <Notice className="mt-space-md" message={submitError} /> : null}
       {isSent ? (
         <Notice
-          className="mt-4"
+          className="mt-space-md"
           message="If an account exists for this address, you'll receive an email with a recovery link. Your password has not changed yet."
           variant="success"
         />

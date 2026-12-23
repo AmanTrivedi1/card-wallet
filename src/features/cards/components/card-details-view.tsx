@@ -54,8 +54,8 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
         : CARD_DETAILS_MESSAGES.reminderOff;
 
   return (
-    <Screen contentClassName="pt-6">
-      <View className="flex-row items-center gap-3">
+    <Screen contentClassName="pt-space-xl">
+      <View className="flex-row items-center gap-space-sm">
         <BackButton fallback="/home" />
         <Text className="flex-1 font-display text-display-md tracking-display text-foreground">
           {CARD_DETAILS_MESSAGES.titleStart}
@@ -64,7 +64,7 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
       </View>
 
       <CardFace
-        className="mt-5"
+        className="mt-space-lg"
         issuerName={card.issuerName}
         subtitle={getCardSubtitle(card.cardName, card.cardType)}
         numberText={numberText}
@@ -75,21 +75,21 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
       />
 
       <Button
-        className="mt-4"
+        className="mt-space-md"
         variant="secondary"
         icon={revealed ? EyeOff : Eye}
         title={revealed ? CARD_DETAILS_MESSAGES.hide : CARD_DETAILS_MESSAGES.reveal}
         onPress={toggleReveal}
       />
       {revealed ? (
-        <Text className="mt-2 text-center font-body text-caption text-muted-foreground">
+        <Text className="mt-space-xs text-center font-body text-caption text-muted-foreground">
           {CARD_DETAILS_MESSAGES.revealHint}
         </Text>
       ) : null}
 
-      {error ? <Notice className="mt-4" message={error} /> : null}
+      {error ? <Notice className="mt-space-md" message={error} /> : null}
 
-      <View className="mt-5 rounded-xl border border-border bg-card">
+      <View className="mt-space-lg rounded-xl border border-border bg-card">
         <CardDetailRow
           hasDivider={false}
           isNumeric
@@ -122,13 +122,13 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
       {copiedField ? (
         <Text
           accessibilityLiveRegion="polite"
-          className="mt-2 text-center font-body text-caption text-success"
+          className="mt-space-xs text-center font-body text-caption text-success"
         >
           {CARD_COPY_MESSAGES.copied(CARD_COPY_MESSAGES[copiedField])}
         </Text>
       ) : null}
 
-      <View className="mt-4 rounded-xl border border-border bg-card">
+      <View className="mt-space-md rounded-xl border border-border bg-card">
         <CardDetailRow
           hasDivider={false}
           label={CARD_DETAILS_MESSAGES.cardType}
@@ -151,7 +151,7 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
 
       {extraSections}
 
-      <View className="mt-6 gap-3 pb-2">
+      <View className="mt-space-xl gap-space-sm pb-space-xs">
         {card.cardType === "credit" ? (
           <Button
             variant="secondary"

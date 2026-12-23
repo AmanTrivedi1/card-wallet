@@ -15,11 +15,16 @@ export function GroupActivity({ empty }: GroupActivityProps) {
   const query = useGroupActivity();
   const user = useSplitUser();
   if (query.isPending)
-    return <ActivityIndicator className="my-8 text-accent" accessibilityLabel={messages.history} />;
+    return (
+      <ActivityIndicator
+        className="my-space-3xl text-accent"
+        accessibilityLabel={messages.history}
+      />
+    );
   const events = query.data?.pages.flat() ?? [];
   if (!query.isError && !events.length) return empty;
   return (
-    <View className="mt-4 gap-3">
+    <View className="mt-space-md gap-space-sm">
       {events.some((event) => event.expense_id) && <ScreenCaptureGuard />}
       <FieldLabel label={messages.recent} />
       {query.isError && (

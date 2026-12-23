@@ -17,14 +17,14 @@ export function FriendsList({ empty, balances }: FriendsListProps) {
   const { friends = [], blocked = [] } = query.data ?? {};
   const active = friends.filter((friend) => !friend.isBlocked);
   return (
-    <View className="mt-4 gap-3">
+    <View className="mt-space-md gap-space-sm">
       {query.isPending && <ActivityIndicator className="text-accent" />}
       {failed && <Notice message={messages.failed} />}
       {query.data && !friends.length && !blocked.length ? empty : null}
       {active.length > 0 && (
         <>
           <FieldLabel label={messages.friends} />
-          <View className="overflow-hidden rounded-xl border border-border bg-card px-3">
+          <View className="overflow-hidden rounded-xl border border-border bg-card px-space-sm">
             {active.map((friend, index) => (
               <FriendRow
                 key={friend.id}
@@ -39,12 +39,12 @@ export function FriendsList({ empty, balances }: FriendsListProps) {
       {blocked.length > 0 && (
         <>
           <FieldLabel label={messages.blocked} />
-          <View className="overflow-hidden rounded-xl border border-border bg-card px-3">
+          <View className="overflow-hidden rounded-xl border border-border bg-card px-space-sm">
             {blocked.map((person, index) => (
               <View
                 key={person.id}
                 className={cn(
-                  "min-h-15 flex-row items-center gap-2 py-2",
+                  "min-h-row flex-row items-center gap-space-xs py-space-xs",
                   index > 0 && "border-t border-border",
                 )}
               >
@@ -56,7 +56,7 @@ export function FriendsList({ empty, balances }: FriendsListProps) {
                 </Text>
                 <Button
                   variant="link"
-                  className="min-h-12"
+                  className="min-h-touch"
                   disabled={busy}
                   title={messages.unblock}
                   accessibilityLabel={messages.unblock + " · " + person.name}

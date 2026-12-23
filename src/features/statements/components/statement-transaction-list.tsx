@@ -33,7 +33,7 @@ export function StatementTransactionList({
   const listHeader = (
     <>
       {header}
-      <View className="mt-6 flex-row items-center justify-between">
+      <View className="mt-space-xl flex-row items-center justify-between">
         <FieldLabel label={STATEMENT_REVIEW_MESSAGES.transactions} />
         {hasMore ? (
           <Pressable
@@ -57,7 +57,7 @@ export function StatementTransactionList({
   return (
     <FlatList
       className="flex-1"
-      contentContainerClassName="grow px-6 pt-6 pb-5"
+      contentContainerClassName="grow px-screen pt-space-xl pb-space-lg"
       showsVerticalScrollIndicator={false}
       ListHeaderComponent={listHeader}
       ListFooterComponent={footer}
@@ -68,7 +68,7 @@ export function StatementTransactionList({
         const category = categoryOf(item);
         return (
           <StatementTransactionRow
-            className="mt-3"
+            className="mt-space-sm"
             transaction={item}
             category={category}
             onPress={category && onPressTransaction ? () => onPressTransaction(item) : undefined}

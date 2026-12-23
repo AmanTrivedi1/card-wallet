@@ -31,7 +31,7 @@ export function PurchaseDetails({ purchase }: PurchaseDetailsProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={{
         title: messages.splitAction,
         onPress: () =>
@@ -42,20 +42,20 @@ export function PurchaseDetails({ purchase }: PurchaseDetailsProps) {
       }}
     >
       <ExpenseHeading title={messages.card} accent={messages.purchase} />
-      <View className="rounded-xl border border-border bg-card p-4">
+      <View className="rounded-xl border border-border bg-card p-card">
         <FieldLabel label={purchase.name} />
-        <Text className="mt-1 font-display text-display-md text-foreground">{amount}</Text>
+        <Text className="mt-space-2xs font-display text-display-md text-foreground">{amount}</Text>
         {card && (
           <Text className="font-body text-sm text-muted-foreground">{getCardLabel(card)}</Text>
         )}
       </View>
       <FieldLabel label={messages.shareTitle} />
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         {sharedDetails.map(({ label, value }) => (
           <View
             key={label}
             accessible
-            className="min-h-12 flex-row items-center justify-between gap-4 border-b border-border py-3"
+            className="min-h-touch flex-row items-center justify-between gap-space-md border-b border-border py-space-sm"
           >
             <Text className="font-body-semibold text-md text-foreground">{label}</Text>
             <Text className="flex-1 text-right font-body text-md text-foreground">{value}</Text>

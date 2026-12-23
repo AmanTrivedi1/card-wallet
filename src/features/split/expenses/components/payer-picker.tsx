@@ -46,7 +46,7 @@ export function PayerPicker({
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-5"
+      contentClassName="gap-space-lg"
       action={{ title: messages.usePayers, disabled: !!error, onPress: () => onApply(selection) }}
       actionHint={error ? <Notice message={error} /> : null}
     >
@@ -62,7 +62,7 @@ export function PayerPicker({
         </Text>
       </View>
       <SegmentedControl segments={PAYER_MODES} value={mode} onChange={setMode} />
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         {members.map((member) =>
           mode === "single" ? (
             <ExpenseRow
@@ -74,7 +74,7 @@ export function PayerPicker({
           ) : (
             <View
               key={member.id}
-              className="flex-row items-center gap-2 border-b border-border py-2"
+              className="flex-row items-center gap-space-xs border-b border-border py-space-xs"
             >
               <Text className="flex-1 font-body-semibold text-md text-foreground">
                 {member.name}
@@ -94,7 +94,7 @@ export function PayerPicker({
         )}
       </View>
       {mode === "single" ? (
-        <Text className="rounded-lg bg-accent/10 p-4 font-body text-sm text-foreground">
+        <Text className="rounded-lg bg-accent/10 p-space-md font-body text-sm text-foreground">
           {messages.payerHint}
         </Text>
       ) : (
@@ -102,7 +102,7 @@ export function PayerPicker({
         paid !== undefined && (
           <Text
             accessibilityLiveRegion="polite"
-            className="rounded-lg bg-accent/10 p-4 font-body text-sm text-foreground"
+            className="rounded-lg bg-accent/10 p-space-md font-body text-sm text-foreground"
           >
             {formatMoney(paid, currency)} {messages.paidLabel} ·{" "}
             {formatMoney(Math.abs(remaining), currency)}{" "}

@@ -10,9 +10,9 @@ const SHOWCASE_CARD_CLASSES = "absolute h-42 w-4/5 rounded-xl border shadow-card
 
 export default function WelcomeScreen() {
   return (
-    <FormScreen contentClassName="px-7 pt-10">
+    <FormScreen contentClassName="px-space-2xl pt-space-4xl">
       <CardSurface>
-        <View className="mt-2 h-79">
+        <View className="mt-space-xs h-79">
           <View
             className={cn(
               SHOWCASE_CARD_CLASSES,
@@ -28,7 +28,7 @@ export default function WelcomeScreen() {
           <View
             className={cn(
               SHOWCASE_CARD_CLASSES,
-              "top-34 left-[19%] rotate-6 justify-between border-border-strong bg-card-graphite p-5",
+              "top-34 left-[19%] rotate-6 justify-between border-border-strong bg-card-graphite p-space-lg",
             )}
           >
             <View className="flex-row items-center justify-between">
@@ -43,12 +43,12 @@ export default function WelcomeScreen() {
           </View>
         </View>
       </CardSurface>
-      <View className="flex-1 justify-end gap-3.5">
+      <View className="flex-1 justify-end gap-space-md">
         <Text className="font-display text-display-lg tracking-hero text-foreground">
           all your cards.{"\n"}
           <AccentText>one quiet vault.</AccentText>
         </Text>
-        <Text className="mb-5 font-body text-md text-muted-foreground">
+        <Text className="mb-space-lg font-body text-md text-muted-foreground">
           Store every credit card securely, see bill dates at a glance and get nudged before a due
           date slips.
         </Text>

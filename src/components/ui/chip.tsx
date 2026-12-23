@@ -15,7 +15,7 @@ export function Chip({ label, selected = false, onPress, className }: ChipProps)
       accessibilityState={{ checked: selected }}
       onPress={onPress}
       className={cn(
-        "h-12 flex-row items-center justify-center rounded-lg border px-3 active:opacity-70",
+        "h-touch flex-row items-center justify-center rounded-lg border px-space-sm active:opacity-70",
         selected ? "border-accent bg-accent" : "border-border bg-card",
         className,
       )}

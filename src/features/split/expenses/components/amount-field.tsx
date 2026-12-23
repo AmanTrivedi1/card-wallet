@@ -25,7 +25,7 @@ export function AmountField({ control, currency, disabled, onChooseCurrency }: A
             accessibilityRole="button"
             accessibilityLabel={messages.changeCurrency(name)}
             disabled={disabled}
-            className="min-h-12 min-w-12 flex-row items-center justify-end gap-1 active:opacity-70"
+            className="min-h-touch min-w-touch flex-row items-center justify-end gap-space-2xs active:opacity-70"
             onPress={onChooseCurrency}
           >
             <ChevronDown color={colors.accent} size={18} />
@@ -37,7 +37,7 @@ export function AmountField({ control, currency, disabled, onChooseCurrency }: A
             editable={!disabled}
             keyboardType="decimal-pad"
             placeholder="0"
-            className="h-16 max-w-[70%] min-w-16 border-0 bg-background px-1 text-center font-display text-display-md"
+            className="h-16 max-w-[70%] min-w-16 border-0 bg-background px-space-2xs text-center font-display text-display-md"
           />
         </View>
       )}

@@ -12,7 +12,12 @@ export type BalanceSummaryProps = { friendId?: string };
 export function BalanceSummary({ friendId }: BalanceSummaryProps) {
   const { main, others, canSettle, isError, ...summary } = useBalanceSummary(friendId);
   if (summary.isPending)
-    return <ActivityIndicator accessibilityLabel={messages.loading} className="mt-4 text-accent" />;
+    return (
+      <ActivityIndicator
+        accessibilityLabel={messages.loading}
+        className="mt-space-md text-accent"
+      />
+    );
   if (!isError && !friendId && !main) return null;
   const settle = canSettle && (
     <Button
@@ -27,7 +32,7 @@ export function BalanceSummary({ friendId }: BalanceSummaryProps) {
     />
   );
   return (
-    <View className="mt-4 gap-3">
+    <View className="mt-space-md gap-space-sm">
       <ScreenCaptureGuard />
       {isError && (
         <>

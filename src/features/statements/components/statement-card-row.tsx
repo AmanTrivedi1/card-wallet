@@ -36,7 +36,7 @@ export function StatementCardRow({
       ? STATEMENT_REVIEW_MESSAGES.chooseCardHint(statementLastFour)
       : null;
   const rowClassName = cn(
-    "flex-row items-center gap-4 rounded-xl border border-border bg-card p-4",
+    "flex-row items-center gap-space-md rounded-xl border border-border bg-card p-card",
     className,
   );
 
@@ -54,7 +54,9 @@ export function StatementCardRow({
           {title}
         </Text>
         {subtitle ? (
-          <Text className="mt-0.5 font-body text-caption text-muted-foreground">{subtitle}</Text>
+          <Text className="mt-space-3xs font-body text-caption text-muted-foreground">
+            {subtitle}
+          </Text>
         ) : null}
       </View>
       {isSelected ? (

@@ -24,7 +24,7 @@ export function GroupForm({ group }: GroupFormProps) {
   const saveTitle = group ? messages.save : messages.create;
   return (
     <FormScreen
-      contentClassName="gap-6"
+      contentClassName="gap-space-xl"
       action={{
         title: uncertain ? messages.retry : saveTitle,
         onPress: submit,
@@ -32,7 +32,7 @@ export function GroupForm({ group }: GroupFormProps) {
       }}
       actionHint={error ? <Notice message={error} /> : null}
     >
-      <View className="flex-row items-center gap-3">
+      <View className="flex-row items-center gap-space-sm">
         <BackButton fallback="/split" />
         <Text
           accessibilityRole="header"
@@ -53,13 +53,13 @@ export function GroupForm({ group }: GroupFormProps) {
           />
         )}
       </FormField>
-      <View className="gap-2" pointerEvents={isLocked ? "none" : "auto"}>
+      <View className="gap-space-xs" pointerEvents={isLocked ? "none" : "auto"}>
         <FieldLabel label={messages.type} />
         <SegmentedControl segments={GROUP_TYPES} value={type} onChange={changeType} />
       </View>
       <GroupCover type={type} name={name.trim()} />
       {type === "trip" && (
-        <View className="gap-3 rounded-xl border border-border bg-card p-4">
+        <View className="gap-space-sm rounded-xl border border-border bg-card p-card">
           <FieldLabel label={messages.tripDates} />
           <FormField control={control} name="start" label={messages.start}>
             {(input) => (

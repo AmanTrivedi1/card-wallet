@@ -23,11 +23,11 @@ export function ExpenseHistory({ entry, userId }: ExpenseHistoryProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={{ title: messages.viewCurrent, onPress: () => router.back() }}
     >
       <ExpenseHeading title={messages.historyTitle} accent={messages.historyAccent} />
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         <ExpenseRow
           icon={CATEGORIES.find((item) => item.key === entry.category)?.icon}
           title={entryTitle(entry.type, entry.title)}
@@ -36,9 +36,9 @@ export function ExpenseHistory({ entry, userId }: ExpenseHistoryProps) {
       </View>
       {query.isPending && <ActivityIndicator className="text-accent" />}
       {days.map((day) => (
-        <View key={day.key} className="gap-3">
+        <View key={day.key} className="gap-space-sm">
           <FieldLabel label={day.label} />
-          <View className="rounded-xl border border-border bg-card px-4">
+          <View className="rounded-xl border border-border bg-card px-card">
             {day.items.map((event, index) => (
               <ExpenseHistoryRow
                 key={event.id}

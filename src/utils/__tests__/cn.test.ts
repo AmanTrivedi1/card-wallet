@@ -14,3 +14,8 @@ describe("cn", () => {
     expect(cn("flex-1", false, undefined, "gap-2")).toBe("flex-1 gap-2");
   });
 });
+
+it("lets a caller replace a shared size", () => {
+  expect(cn("h-button px-6", "h-touch")).toBe("px-6 h-touch");
+  expect(cn("px-screen", "px-space-2xl")).toBe("px-space-2xl");
+});

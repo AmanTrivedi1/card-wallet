@@ -17,7 +17,7 @@ export function PurchaseRow({ purchase }: PurchaseRowProps) {
     <Pressable
       accessibilityRole="button"
       onPress={() => router.navigate({ pathname: "/split/purchases/[source]", params: { source } })}
-      className="min-h-16 flex-row items-center gap-3 border-b border-border py-2 active:opacity-70"
+      className="min-h-row flex-row items-center gap-space-sm border-b border-border py-space-xs active:opacity-70"
     >
       <View className="size-10 items-center justify-center rounded-lg bg-secondary">
         <Icon color={colors.accent} size={20} strokeWidth={1.8} />
@@ -31,7 +31,7 @@ export function PurchaseRow({ purchase }: PurchaseRowProps) {
         </Text>
       </View>
       {shared ? (
-        <Text className="rounded-lg bg-accent/10 px-2.5 py-1 font-body-semibold text-xs text-accent">
+        <Text className="rounded-lg bg-accent/10 px-space-sm py-space-2xs font-body-semibold text-xs text-accent">
           {messages.split}
         </Text>
       ) : (

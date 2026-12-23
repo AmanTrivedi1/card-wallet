@@ -30,13 +30,13 @@ export function ReleaseDetails() {
   }
 
   return (
-    <Screen contentClassName="pt-6">
+    <Screen contentClassName="pt-space-xl">
       <BackButton fallback="/profile" />
-      <Text className="mt-6 font-display text-display-md tracking-display text-foreground">
+      <Text className="mt-space-xl font-display text-display-md tracking-display text-foreground">
         {RELEASE_MESSAGES.titleStart}
         <AccentText>{RELEASE_MESSAGES.titleAccent}</AccentText>
       </Text>
-      <View className="mt-5 gap-3 overflow-hidden rounded-2xl bg-primary p-6">
+      <View className="mt-space-lg gap-space-sm overflow-hidden rounded-2xl bg-primary p-space-xl">
         {RINGS.map((size) => (
           <View
             key={size}
@@ -53,14 +53,14 @@ export function ReleaseDetails() {
         </Text>
       </View>
       {release.notes.map((note, index) => (
-        <View key={index} className="mt-6 flex-row items-start gap-3">
+        <View key={index} className="mt-space-xl flex-row items-start gap-space-sm">
           <View className="size-8 items-center justify-center rounded-lg bg-accent/10">
             <Check color={colors.accent} size={18} />
           </View>
-          <Text className="flex-1 pt-1 font-body text-base text-foreground">{note}</Text>
+          <Text className="flex-1 pt-space-2xs font-body text-base text-foreground">{note}</Text>
         </View>
       ))}
-      <ScreenActions className="gap-3">
+      <ScreenActions className="gap-space-sm">
         <Text className="text-center font-body text-sm text-muted-foreground">
           {RELEASE_MESSAGES.installed(installed)}
         </Text>

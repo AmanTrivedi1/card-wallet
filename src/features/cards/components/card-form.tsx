@@ -45,9 +45,9 @@ export function CardForm({ form }: CardFormProps) {
 
   return (
     <>
-      <CardPreview className="mt-5" {...preview} />
+      <CardPreview className="mt-space-lg" {...preview} />
 
-      <View className="mt-6 gap-4">
+      <View className="mt-space-xl gap-space-md">
         <FormField control={control} name="number" label="Card number">
           {(input) => (
             <Input
@@ -84,7 +84,7 @@ export function CardForm({ form }: CardFormProps) {
           )}
         </FormField>
 
-        <View className="flex-row gap-3">
+        <View className="flex-row gap-space-sm">
           <View className="min-w-0 flex-1">
             <FormField control={control} name="expiry" label="Expiry">
               {(input) => (
@@ -124,13 +124,13 @@ export function CardForm({ form }: CardFormProps) {
           </View>
         </View>
 
-        <View className="gap-2">
+        <View className="gap-space-xs">
           <FieldLabel label="Card type" />
           <Controller
             control={control}
             name="cardType"
             render={({ field }) => (
-              <View className="flex-row gap-3">
+              <View className="flex-row gap-space-sm">
                 {CARD_TYPES.map((type) => (
                   <Chip
                     key={type}
@@ -148,7 +148,7 @@ export function CardForm({ form }: CardFormProps) {
           />
         </View>
 
-        <View className="gap-2">
+        <View className="gap-space-xs">
           <FormField control={control} name="issuerName" label="Bank">
             {(input) => (
               <Input
@@ -190,7 +190,7 @@ export function CardForm({ form }: CardFormProps) {
           )}
         </FormField>
 
-        <View className="gap-2">
+        <View className="gap-space-xs">
           <FieldLabel label={CARD_SCREEN_MESSAGES.cardColor} />
           <Controller
             control={control}
@@ -202,20 +202,20 @@ export function CardForm({ form }: CardFormProps) {
         </View>
 
         {isCredit ? (
-          <View className="gap-2">
+          <View className="gap-space-xs">
             <FieldLabel label="Bill date" hint="day of every month" />
-            <View className="flex-row gap-2">
+            <View className="flex-row gap-space-xs">
               {BILL_DAY_PRESETS.map((day) => (
                 <Chip
                   key={day}
-                  className="min-w-0 flex-1 px-2"
+                  className="min-w-0 flex-1 px-space-xs"
                   label={String(day)}
                   selected={isBillDaySelected(day)}
                   onPress={() => selectBillDay(day)}
                 />
               ))}
               <Chip
-                className="min-w-0 flex-1 px-2"
+                className="min-w-0 flex-1 px-space-xs"
                 label="Other"
                 selected={isOtherDaySelected}
                 onPress={toggleOtherDay}
@@ -240,14 +240,14 @@ export function CardForm({ form }: CardFormProps) {
         ) : null}
 
         {isCredit && hasBillDay ? (
-          <View className="gap-2">
+          <View className="gap-space-xs">
             <FieldLabel
               label={CARD_FORM_MESSAGES.reminder}
               hint={CARD_FORM_MESSAGES.reminderHint}
             />
-            <View className="flex-row gap-2">
+            <View className="flex-row gap-space-xs">
               <Chip
-                className="min-w-0 flex-1 px-2"
+                className="min-w-0 flex-1 px-space-xs"
                 label={CARD_FORM_MESSAGES.reminderOff}
                 selected={isReminderSelected(null)}
                 onPress={() => selectReminder(null)}
@@ -255,7 +255,7 @@ export function CardForm({ form }: CardFormProps) {
               {REMINDER_DAY_PRESETS.map((days) => (
                 <Chip
                   key={days}
-                  className="min-w-0 flex-1 px-2"
+                  className="min-w-0 flex-1 px-space-xs"
                   label={CARD_FORM_MESSAGES.reminderDays(days)}
                   selected={isReminderSelected(days)}
                   onPress={() => selectReminder(days)}

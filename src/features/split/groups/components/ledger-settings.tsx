@@ -40,7 +40,7 @@ export function LedgerSettings({ group, membersOnly, onClose, onInvite }: Ledger
   }
   return (
     <BottomSheet isOpen onClose={onClose}>
-      <ScrollView style={{ maxHeight: height * 0.72 }} contentContainerClassName="gap-4">
+      <ScrollView style={{ maxHeight: height * 0.72 }} contentContainerClassName="gap-space-md">
         {!membersOnly && (
           <>
             <Text

@@ -29,29 +29,29 @@ export default function BillsScreen() {
   const { data: sharedBills } = useRecurringBills();
 
   return (
-    <Screen contentClassName="pt-6 pb-32">
+    <Screen contentClassName="pt-space-xl pb-tab-bar">
       <Text className="font-body text-caption text-muted-foreground">{monthLabel}</Text>
-      <Text className="mt-1 font-display text-display-sm tracking-display text-foreground">
+      <Text className="mt-space-2xs font-display text-display-sm tracking-display text-foreground">
         {CARD_BILLS_MESSAGES.titleStart}
         <AccentText>{CARD_BILLS_MESSAGES.titleAccent}</AccentText>
       </Text>
 
       {isRefetchError ? <CardRefreshNotice onRetry={retry} /> : null}
       {isLoading ? (
-        <View className="mt-10 items-center gap-3">
+        <View className="mt-space-4xl items-center gap-space-sm">
           <ActivityIndicator className="text-accent" />
           <Text className="font-body text-sm text-muted-foreground">
             {CARD_HOME_MESSAGES.loading}
           </Text>
         </View>
       ) : isLoadingError ? (
-        <View className="mt-8 gap-4">
+        <View className="mt-space-3xl gap-space-md">
           <Notice message={CARD_ERROR_MESSAGES.loadFailed} />
           <Button variant="secondary" title="Try again" onPress={retry} />
         </View>
       ) : bills.length === 0 ? (
         sharedBills?.length === 0 && (
-          <View className="mt-10 items-center gap-2 px-4">
+          <View className="mt-space-4xl items-center gap-space-xs px-space-md">
             <Text className="text-center font-display text-display-sm text-foreground">
               {CARD_BILLS_MESSAGES.emptyTitle}
             </Text>
@@ -62,8 +62,8 @@ export default function BillsScreen() {
         )
       ) : (
         <>
-          <FieldLabel className="mt-7 mb-3" label={CARD_BILLS_MESSAGES.comingUp} />
-          <View className="gap-2.5">
+          <FieldLabel className="mt-space-2xl mb-space-sm" label={CARD_BILLS_MESSAGES.comingUp} />
+          <View className="gap-space-sm">
             {bills.map((bill) => (
               <BillRow
                 key={bill.card.id}
@@ -74,7 +74,7 @@ export default function BillsScreen() {
             ))}
           </View>
           {areRemindersBlocked ? (
-            <View className="mt-4 gap-1">
+            <View className="mt-space-md gap-space-2xs">
               <Notice message={CARD_BILLS_MESSAGES.reminderBlocked} />
               <Button
                 variant="link"
@@ -83,11 +83,11 @@ export default function BillsScreen() {
               />
             </View>
           ) : (
-            <BillReminderNote className="mt-4" reminderDays={reminderDays} />
+            <BillReminderNote className="mt-space-md" reminderDays={reminderDays} />
           )}
         </>
       )}
-      <RecurringBills className="mt-7" />
+      <RecurringBills className="mt-space-2xl" />
     </Screen>
   );
 }

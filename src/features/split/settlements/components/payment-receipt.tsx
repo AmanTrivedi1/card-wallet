@@ -13,7 +13,7 @@ export function PaymentReceipt({ paymentId, onDone }: PaymentReceiptProps) {
   return (
     <FormScreen sensitive action={{ title: messages.return, onPress: onDone }}>
       <ExpenseHeading title={messages.prefix} accent={messages.recorded} />
-      <View className="mt-10 items-center gap-4">
+      <View className="mt-space-4xl items-center gap-space-md">
         <View className="size-24 items-center justify-center rounded-full border border-accent bg-accent/10">
           <Check size={44} color={colors.accent} />
         </View>

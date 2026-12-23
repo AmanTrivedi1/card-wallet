@@ -33,8 +33,8 @@ export function StatementPasswordSetting({ cardId, className }: StatementPasswor
   };
 
   return (
-    <View className={cn("gap-3", className)}>
-      <View className="flex-row items-center gap-3 rounded-xl border border-border bg-card px-5 py-4">
+    <View className={cn("gap-space-sm", className)}>
+      <View className="flex-row items-center gap-space-sm rounded-xl border border-border bg-card px-space-lg py-space-md">
         <KeyRound color={colors.accent} size={18} strokeWidth={1.8} />
         <View className="flex-1">
           <Text className="font-body text-md text-foreground">

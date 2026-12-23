@@ -4,14 +4,14 @@ import type { LucideIcon } from "lucide-react-native";
 import { cva, type VariantProps } from "class-variance-authority";
 import { ActivityIndicator, Pressable, Text, type PressableProps } from "react-native";
 
-const buttonVariants = cva("flex-row items-center justify-center gap-2", {
+const buttonVariants = cva("flex-row items-center justify-center gap-space-xs", {
   variants: {
     variant: {
-      primary: "h-14 rounded-lg bg-primary px-6",
-      secondary: "h-14 rounded-lg border border-border bg-card px-6",
-      link: "self-center py-2",
-      destructive: "h-14 rounded-lg border border-destructive/40 px-6",
-      danger: "h-14 rounded-lg bg-destructive px-6",
+      primary: "h-button rounded-lg bg-primary px-space-xl",
+      secondary: "h-button rounded-lg border border-border bg-card px-space-xl",
+      link: "self-center py-space-xs",
+      destructive: "h-button rounded-lg border border-destructive/40 px-space-xl",
+      danger: "h-button rounded-lg bg-destructive px-space-xl",
     },
   },
   defaultVariants: {

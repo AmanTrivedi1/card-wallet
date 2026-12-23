@@ -34,13 +34,13 @@ export function CardCameraScreen({ camera }: CardCameraScreenProps) {
   if (!CardCameraView) return null;
 
   return (
-    <SafeAreaView className="flex-1 bg-background px-5 pb-4">
-      <View className="mt-3 flex-row justify-between">
+    <SafeAreaView className="flex-1 bg-background px-space-lg pb-space-md">
+      <View className="mt-space-sm flex-row justify-between">
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={CAMERA_MESSAGES.close}
           onPress={camera.close}
-          className="size-12 items-center justify-center rounded-md border border-border bg-card"
+          className="size-touch items-center justify-center rounded-md border border-border bg-card"
         >
           <X size={22} color={colors.foreground} />
         </Pressable>
@@ -50,14 +50,14 @@ export function CardCameraScreen({ camera }: CardCameraScreenProps) {
             accessibilityState={{ checked: torch }}
             accessibilityLabel={CAMERA_MESSAGES.torch}
             onPress={() => setTorch(!torch)}
-            className="size-12 items-center justify-center rounded-md border border-border bg-card"
+            className="size-touch items-center justify-center rounded-md border border-border bg-card"
           >
             <Flashlight size={22} color={torch ? colors.primary : colors.foreground} />
           </Pressable>
         )}
       </View>
-      <View className="my-3 flex-1 items-center gap-3">
-        <View className="gap-2">
+      <View className="my-space-sm flex-1 items-center gap-space-sm">
+        <View className="gap-space-xs">
           <Text className="text-center font-display text-display-md text-foreground">
             {CAMERA_MESSAGES.title}
             <AccentText>{CAMERA_MESSAGES.accent}</AccentText>
@@ -111,7 +111,7 @@ export function CardCameraScreen({ camera }: CardCameraScreenProps) {
         accessibilityState={{ busy, disabled: busy }}
         disabled={busy}
         onPress={() => camera.capture(view.current)}
-        className="mb-4 size-20 items-center justify-center self-center rounded-full border-4 border-foreground active:opacity-70"
+        className="mb-space-md size-20 items-center justify-center self-center rounded-full border-4 border-foreground active:opacity-70"
       >
         {busy ? (
           <ActivityIndicator color={colors.foreground} />

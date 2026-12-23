@@ -27,7 +27,7 @@ export function CopyButton({
       accessibilityRole="button"
       onPress={onPress}
       className={cn(
-        "min-h-12 flex-1 flex-row items-center justify-center gap-2 active:bg-raised",
+        "min-h-touch flex-1 flex-row items-center justify-center gap-space-xs active:bg-raised",
         hasDivider && "border-l border-border",
       )}
     >

@@ -24,7 +24,7 @@ export default function VaultUnlockScreen() {
   return (
     <FormScreen sensitive action={{ title: "Unlock", loading: isSubmitting, onPress: submit }}>
       <ScreenHeading
-        className="my-7"
+        className="my-space-2xl"
         start="unlock your "
         accent="vault"
         subtitle="Your cards are encrypted on this phone."
@@ -42,7 +42,7 @@ export default function VaultUnlockScreen() {
         )}
       </FormField>
 
-      {submitError ? <Notice className="mt-4" message={submitError} /> : null}
+      {submitError ? <Notice className="mt-space-md" message={submitError} /> : null}
 
       <ScreenActions>
         {canUnlockWithBiometrics ? (

@@ -10,7 +10,7 @@ export type AddExpenseButtonProps = {
 export function AddExpenseButton({ params }: AddExpenseButtonProps) {
   return (
     <Button
-      className="absolute right-4 bottom-4 h-12 px-5 shadow-md"
+      className="absolute right-4 bottom-4 h-touch px-space-lg shadow-md"
       icon={Plus}
       title={EXPENSE_MESSAGES.add}
       onPress={() => router.navigate({ pathname: "/split/expenses/new", params })}

@@ -11,14 +11,14 @@ type WalletStatsProps = {
 
 export function WalletStats({ cardsCount, nextBillLabel, className }: WalletStatsProps) {
   return (
-    <View className={cn("flex-row gap-3", className)}>
-      <View className="flex-1 gap-2 rounded-xl border border-border bg-card p-4">
+    <View className={cn("flex-row gap-space-sm", className)}>
+      <View className="flex-1 gap-space-xs rounded-xl border border-border bg-card p-card">
         <FieldLabel label={CARD_HOME_MESSAGES.cardsSaved} />
         <Text className="font-display text-display-sm text-foreground">{cardsCount}</Text>
       </View>
       <View
         className={cn(
-          "flex-1 gap-2 rounded-xl border p-4",
+          "flex-1 gap-space-xs rounded-xl border p-space-md",
           nextBillLabel ? "border-destructive/25 bg-destructive/10" : "border-border bg-card",
         )}
       >

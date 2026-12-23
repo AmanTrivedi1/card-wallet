@@ -64,7 +64,7 @@ export function TripDateField({ input, label, minimum, maximum, disabled }: Trip
         accessibilityValue={{ text: display }}
         disabled={disabled}
         onPress={open}
-        className="min-h-13 flex-row items-center gap-3 rounded-md border border-border bg-card px-4 py-3 active:opacity-70"
+        className="min-h-input flex-row items-center gap-space-sm rounded-md border border-border bg-card px-space-md py-space-sm active:opacity-70"
       >
         <CalendarDays color={colors.accent} size={20} />
         <Text className="flex-1 font-body-medium text-md text-foreground">{display}</Text>
@@ -97,7 +97,7 @@ export function TripDateField({ input, label, minimum, maximum, disabled }: Trip
             maximumDate={maximumDate}
             onValueChange={(_, selected) => setDraft(selected)}
           />
-          <View className="flex-row gap-3">
+          <View className="flex-row gap-space-sm">
             <Button
               variant="secondary"
               className="flex-1"

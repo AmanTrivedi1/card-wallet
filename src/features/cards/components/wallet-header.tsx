@@ -29,7 +29,7 @@ export function WalletHeader({
           {firstName}
         </Text>
       </View>
-      <View className="flex-row items-center gap-3">
+      <View className="flex-row items-center gap-space-sm">
         {onAddPress ? (
           <Pressable
             accessibilityLabel="Add a card"

@@ -16,7 +16,7 @@ export function UpcomingBillBanner({ bill, className }: UpcomingBillBannerProps)
   return (
     <View
       className={cn(
-        "flex-row items-center gap-4 rounded-xl border border-border bg-card p-4",
+        "flex-row items-center gap-space-md rounded-xl border border-border bg-card p-card",
         className,
       )}
     >
@@ -26,7 +26,7 @@ export function UpcomingBillBanner({ bill, className }: UpcomingBillBannerProps)
           {formatShortMonth(dueDate)}
         </Text>
       </View>
-      <View className="min-w-0 flex-1 gap-0.5">
+      <View className="min-w-0 flex-1 gap-space-3xs">
         <Text className="font-body-semibold text-md text-foreground" numberOfLines={1}>
           {CARD_HOME_MESSAGES.billTitle(cardTitle)}
         </Text>

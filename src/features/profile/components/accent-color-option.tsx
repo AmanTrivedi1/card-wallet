@@ -28,11 +28,11 @@ export function AccentColorOption({
       accessibilityState={{ checked: selected }}
       disabled={disabled}
       onPress={() => onSelect(accent)}
-      className="w-1/5 items-center gap-1 active:opacity-70"
+      className="w-1/5 items-center gap-space-2xs active:opacity-70"
     >
       <View
         className={cn(
-          "size-12 items-center justify-center rounded-full border-2",
+          "size-touch items-center justify-center rounded-full border-2",
           selected ? "border-accent" : "border-transparent",
         )}
       >

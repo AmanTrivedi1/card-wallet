@@ -14,11 +14,11 @@ export function FriendBalances({ friend }: FriendBalancesProps) {
   const query = useBalances();
   const rows = query.data?.friends.get(friend.id);
   return (
-    <Screen contentClassName="gap-3">
+    <Screen contentClassName="gap-space-sm">
       <ExpenseHeading title={friend.name + " "} accent={messages.balances} />
       <BalanceSummary friendId={friend.id} />
       {!!rows?.length && (
-        <View className="rounded-xl border border-border bg-card px-4">
+        <View className="rounded-xl border border-border bg-card px-card">
           {rows.map((row) => (
             <ExpenseRow
               key={row.ledger.id + row.ledger.currency}

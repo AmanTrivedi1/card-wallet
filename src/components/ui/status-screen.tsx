@@ -25,7 +25,7 @@ export function StatusScreen({
 }: StatusScreenProps) {
   return (
     <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
-      <View className="flex-1 items-center justify-center gap-3 px-6">
+      <View className="flex-1 items-center justify-center gap-space-sm px-screen">
         {loading ? <ActivityIndicator className="text-accent" /> : null}
         {title ? (
           <Text className="text-center font-display text-display-sm text-foreground">{title}</Text>
@@ -33,12 +33,12 @@ export function StatusScreen({
         <Text className="text-center font-body text-sm text-muted-foreground">{message}</Text>
         {action ? (
           <Link href={action.href} asChild>
-            <Pressable accessibilityRole="link" className="mt-4 py-3">
+            <Pressable accessibilityRole="link" className="mt-space-md py-space-sm">
               <Text className="font-body-semibold text-md text-accent">{action.label}</Text>
             </Pressable>
           </Link>
         ) : null}
-        {children ? <View className="mt-4 self-stretch">{children}</View> : null}
+        {children ? <View className="mt-space-md self-stretch">{children}</View> : null}
       </View>
     </SafeAreaView>
   );

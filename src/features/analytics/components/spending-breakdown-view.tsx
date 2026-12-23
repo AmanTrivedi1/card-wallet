@@ -31,7 +31,7 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
 
   if (breakdown.isLoading || breakdown.hasFailed || !month) {
     return (
-      <Screen contentClassName="pt-6">
+      <Screen contentClassName="pt-space-xl">
         <BackButton fallback="/analytics" />
         <AnalyticsLoadState isLoading={breakdown.isLoading} onRetry={breakdown.retry} />
       </Screen>
@@ -51,12 +51,12 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
   const total = formatPaise(breakdown.totalPaise);
 
   return (
-    <Screen contentClassName="pt-6">
+    <Screen contentClassName="pt-space-xl">
       <BackButton fallback="/analytics" />
-      <Text className="mt-4 font-body text-caption text-muted-foreground">
+      <Text className="mt-space-md font-body text-caption text-muted-foreground">
         {formatMonth(month)}
       </Text>
-      <Text className="mt-1 font-display text-display-md tracking-display text-foreground">
+      <Text className="mt-space-2xs font-display text-display-md tracking-display text-foreground">
         {BREAKDOWN_MESSAGES.titleStart}
         <AccentText>{BREAKDOWN_MESSAGES.titleAccent}</AccentText>
       </Text>
@@ -64,13 +64,13 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
 
       <PeriodButton
         isOutlined
-        className="mt-5 justify-between"
+        className="mt-space-lg justify-between"
         label={selectedCard ? getCardLabel(selectedCard) : ANALYTICS_MESSAGES.allCards}
         accessibilityHint={BREAKDOWN_MESSAGES.chooseCard}
         onPress={() => setIsCardSheetOpen(true)}
       />
       <SegmentedControl
-        className="mt-3"
+        className="mt-space-sm"
         segments={[
           { value: "categories", label: BREAKDOWN_MESSAGES.categories },
           { value: "merchants", label: BREAKDOWN_MESSAGES.merchants },
@@ -80,13 +80,13 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
       />
 
       {isEmpty ? (
-        <Text className="mt-8 font-body text-caption text-muted-foreground">
+        <Text className="mt-space-3xl font-body text-caption text-muted-foreground">
           {ANALYTICS_MESSAGES.noSpending}
         </Text>
       ) : (
         <>
           {isCategories && breakdown.categoryShares ? (
-            <View className="mt-6">
+            <View className="mt-space-xl">
               <DonutChart
                 slices={breakdown.categoryShares.map((row) => ({
                   id: row.category,
@@ -99,17 +99,17 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
               />
             </View>
           ) : (
-            <Text className="mt-6 font-display text-display-sm tracking-display text-foreground">
+            <Text className="mt-space-xl font-display text-display-sm tracking-display text-foreground">
               {total}
             </Text>
           )}
           {shares === null ? (
-            <Text className="mt-2 font-body text-caption text-muted-foreground">
+            <Text className="mt-space-xs font-body text-caption text-muted-foreground">
               {BREAKDOWN_MESSAGES.sharesUnavailable}
             </Text>
           ) : null}
 
-          <View className="mt-6 mb-4 rounded-xl border border-border bg-card">
+          <View className="mt-space-xl mb-space-md rounded-xl border border-border bg-card">
             {isCategories
               ? breakdown.categories.map((row, index) => (
                   <BreakdownRow

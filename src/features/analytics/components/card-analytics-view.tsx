@@ -36,7 +36,7 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
 
   if (analytics.isLoading || analytics.hasFailed) {
     return (
-      <Screen contentClassName="pt-6">
+      <Screen contentClassName="pt-space-xl">
         <BackButton fallback="/analytics" />
         <AnalyticsLoadState isLoading={analytics.isLoading} onRetry={analytics.retry} />
       </Screen>
@@ -56,8 +56,8 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
   const maxCategory = analytics.byCategory[0]?.paise ?? 0;
 
   return (
-    <Screen contentClassName="pt-6">
-      <View className="flex-row items-center justify-between gap-3">
+    <Screen contentClassName="pt-space-xl">
+      <View className="flex-row items-center justify-between gap-space-sm">
         <BackButton fallback="/analytics" />
         <PeriodButton
           isOutlined
@@ -66,14 +66,14 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
           onPress={() => setIsPeriodSheetOpen(true)}
         />
       </View>
-      <Text className="mt-4 font-display text-display-md tracking-display text-foreground">
+      <Text className="mt-space-md font-display text-display-md tracking-display text-foreground">
         {CARD_ANALYTICS_MESSAGES.titleStart}
         <AccentText>{CARD_ANALYTICS_MESSAGES.titleAccent}</AccentText>
       </Text>
       {analytics.isRefetchError ? <CardRefreshNotice onRetry={analytics.retry} /> : null}
 
-      <View className="mt-5 rounded-2xl border border-border bg-card p-5">
-        <View className="flex-row items-center gap-4">
+      <View className="mt-space-lg rounded-2xl border border-border bg-card p-space-lg">
+        <View className="flex-row items-center gap-space-md">
           <View className="h-12 w-16 items-center justify-center rounded-lg border border-border bg-background">
             {card.network !== "other" ? (
               <NetworkMark network={card.network} width={34} />
@@ -85,12 +85,12 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
             <Text numberOfLines={1} className="font-body-semibold text-base text-foreground">
               {name}
             </Text>
-            <Text className="mt-0.5 font-body text-caption text-muted-foreground">
+            <Text className="mt-space-3xs font-body text-caption text-muted-foreground">
               •• {card.lastFour}
             </Text>
           </View>
         </View>
-        <Text className="mt-5 font-display text-display-md tracking-display text-foreground">
+        <Text className="mt-space-lg font-display text-display-md tracking-display text-foreground">
           {formatPaise(analytics.totalPaise)}
         </Text>
         <Text className="font-body text-sm text-muted-foreground">
@@ -100,8 +100,11 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
 
       {analytics.byCategory.length > 0 ? (
         <>
-          <FieldLabel className="mt-8 mb-3" label={CARD_ANALYTICS_MESSAGES.byCategory} />
-          <View className="gap-5 rounded-xl border border-border bg-card p-4">
+          <FieldLabel
+            className="mt-space-3xl mb-space-sm"
+            label={CARD_ANALYTICS_MESSAGES.byCategory}
+          />
+          <View className="gap-space-lg rounded-xl border border-border bg-card p-card">
             {analytics.byCategory.map((spend) => (
               <CategorySpendRow
                 key={spend.category}
@@ -113,20 +116,20 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
           </View>
         </>
       ) : (
-        <Text className="mt-8 font-body text-caption text-muted-foreground">
+        <Text className="mt-space-3xl font-body text-caption text-muted-foreground">
           {ANALYTICS_MESSAGES.noSpending}
         </Text>
       )}
 
       {analytics.recent.length > 0 ? (
         <>
-          <View className="mt-8 mb-3 flex-row items-center justify-between">
+          <View className="mt-space-3xl mb-space-sm flex-row items-center justify-between">
             <FieldLabel label={CARD_ANALYTICS_MESSAGES.recentTransactions} />
             <Pressable
               accessibilityRole="button"
               hitSlop={8}
               onPress={analytics.openTransactions}
-              className="flex-row items-center gap-1 active:opacity-70"
+              className="flex-row items-center gap-space-2xs active:opacity-70"
             >
               <Text className="font-body-medium text-sm text-accent">
                 {CARD_ANALYTICS_MESSAGES.viewAll}
@@ -134,7 +137,7 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
               <ChevronRight color={colors.accent} size={16} strokeWidth={2} />
             </Pressable>
           </View>
-          <View className="gap-3 pb-4">
+          <View className="gap-space-sm pb-space-md">
             {analytics.recent.map((transaction) => (
               <StatementTransactionRow
                 key={transaction.key}

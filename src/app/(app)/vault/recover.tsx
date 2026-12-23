@@ -34,13 +34,13 @@ export default function VaultRecoverScreen() {
         }}
       >
         <ScreenHeading
-          className="my-7"
+          className="my-space-2xl"
           start="choose a new "
           accent="passphrase"
           subtitle="Your cards stay exactly as they are, and your recovery key keeps working."
         />
 
-        <View className="gap-4">
+        <View className="gap-space-md">
           <FormField control={passphraseControl} name="passphrase" label="New passphrase">
             {(input) => (
               <Input
@@ -69,7 +69,7 @@ export default function VaultRecoverScreen() {
           </FormField>
         </View>
 
-        {submitError ? <Notice className="mt-4" message={submitError} /> : null}
+        {submitError ? <Notice className="mt-space-md" message={submitError} /> : null}
 
         <ScreenActions>
           <Button variant="link" title="Back" disabled={isResetting} onPress={backToRecoveryKey} />
@@ -82,7 +82,7 @@ export default function VaultRecoverScreen() {
     <FormScreen sensitive action={{ title: "Continue", onPress: submitRecoveryKey }}>
       <BackButton fallback="/vault/unlock" />
       <ScreenHeading
-        className="my-7"
+        className="my-space-2xl"
         start="use your "
         accent="recovery key"
         subtitle="Enter the recovery key you saved when you created your vault."
@@ -102,7 +102,7 @@ export default function VaultRecoverScreen() {
         )}
       </FormField>
 
-      {submitError ? <Notice className="mt-4" message={submitError} /> : null}
+      {submitError ? <Notice className="mt-space-md" message={submitError} /> : null}
     </FormScreen>
   );
 }

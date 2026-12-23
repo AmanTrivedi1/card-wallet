@@ -35,7 +35,7 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
   if (review && balances.isAvailable)
     return <SimplifyDebts rows={rows} close={() => router.back()} />;
   return (
-    <Screen contentClassName="gap-5">
+    <Screen contentClassName="gap-space-lg">
       <ExpenseHeading title={messages.group} accent={messages.balances} />
       <GroupCover type={group.type} name={group.name} />
       {balances.hasExpenses && (
@@ -59,10 +59,10 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
         const { members, currency } = ledger;
         if (!ledger.available) return <Notice key={currency} message={messages.unavailable} />;
         return (
-          <View key={currency} className="gap-5">
-            <View className="gap-4 rounded-xl border border-border bg-card p-4">
+          <View key={currency} className="gap-space-lg">
+            <View className="gap-space-md rounded-xl border border-border bg-card p-card">
               {members.map((member) => (
-                <View key={member.id} className="flex-row flex-wrap justify-between gap-2">
+                <View key={member.id} className="flex-row flex-wrap justify-between gap-space-xs">
                   <Text className="shrink font-body-semibold text-foreground">
                     {names.get(member.id)}
                   </Text>

@@ -10,7 +10,7 @@ export function ExpenseLinks({ entry, canRefund }: ExpenseLinksProps) {
   const params = { expenseId: entry.id };
   const originalId = entry.original_expense_id;
   return (
-    <View className="rounded-xl border border-border bg-card px-4">
+    <View className="rounded-xl border border-border bg-card px-card">
       {originalId && (
         <ExpenseRow
           icon={ReceiptText}

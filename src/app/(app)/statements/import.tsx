@@ -29,14 +29,14 @@ export default function ImportStatementScreen() {
 
   const header = (
     <>
-      <View className="flex-row items-center gap-3">
+      <View className="flex-row items-center gap-space-sm">
         <BackButton fallback="/home" />
         <Text className="flex-1 font-display text-display-md tracking-display text-foreground">
           {heading.titleStart}
           <AccentText>{heading.titleAccent}</AccentText>
         </Text>
       </View>
-      <Text className="mt-1.5 mb-6 font-body text-sm text-muted-foreground">
+      <Text className="mt-space-xs mb-space-xl font-body text-sm text-muted-foreground">
         {state.step === "parsed"
           ? formatStatementCoverage(state.statement)
           : STATEMENT_IMPORT_MESSAGES.subtitle}
@@ -59,7 +59,7 @@ export default function ImportStatementScreen() {
   }
 
   return (
-    <Screen contentClassName="pt-6">
+    <Screen contentClassName="pt-space-xl">
       {header}
       <StatementImportPanel statementImport={statementImport} />
       {state.step === "idle" ? null : (

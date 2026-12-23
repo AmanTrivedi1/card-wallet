@@ -24,7 +24,7 @@ export function ExpenseDelete({ entry, userId }: ExpenseDeleteProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={{
         title: isRefund ? messages.deleteRefund : messages.deleteAction,
         variant: "danger",

@@ -12,7 +12,7 @@ export function InviteSheet({ groupId, onClose }: InviteSheetProps) {
   const { control, busy, failed, issued, submit } = useIssueInvite(groupId);
   return (
     <BottomSheet isOpen onClose={onClose}>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="gap-4">
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="gap-space-md">
         <Text accessibilityRole="header" className="font-display text-display-sm text-foreground">
           {groupId ? messages.invite : messages.add}
         </Text>

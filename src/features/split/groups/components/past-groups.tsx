@@ -6,7 +6,7 @@ import { ExpenseHeading } from "@/features/split/expenses/components/expense-hea
 
 export function PastGroups() {
   return (
-    <Screen contentClassName="gap-2">
+    <Screen contentClassName="gap-space-xs">
       <ExpenseHeading title={messages.pastTitle} accent={messages.pastAccent} />
       <GroupList
         isPast

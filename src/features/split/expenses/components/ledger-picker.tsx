@@ -26,10 +26,10 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
       params: purchase ? { ...ledger, purchase } : ledger,
     });
   return (
-    <FormScreen sensitive contentClassName="gap-4">
+    <FormScreen sensitive contentClassName="gap-space-md">
       <ExpenseHeading title={messages.split} accent={messages.with} />
       {!purchase && (
-        <View className="rounded-xl border border-border bg-card px-4">
+        <View className="rounded-xl border border-border bg-card px-card">
           <ExpenseRow
             title={messages.fromCard}
             detail={messages.fromCardHint}
@@ -57,7 +57,7 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
       {groups.length > 0 && (
         <>
           <FieldLabel label={messages.groups} />
-          <View className="rounded-xl border border-border bg-card px-4">
+          <View className="rounded-xl border border-border bg-card px-card">
             {groups.map((group) => (
               <ExpenseRow
                 key={group.id}
@@ -80,7 +80,7 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
       {friends.length > 0 && (
         <>
           <FieldLabel label={messages.friends} />
-          <View className="rounded-xl border border-border bg-card px-4">
+          <View className="rounded-xl border border-border bg-card px-card">
             {friends.map((friend) => (
               <ExpenseRow
                 key={friend.id}

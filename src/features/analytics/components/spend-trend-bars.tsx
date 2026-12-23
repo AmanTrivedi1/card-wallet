@@ -20,7 +20,7 @@ export function SpendTrendBars({ points, selected, formatAmount, onSelect }: Spe
   const max = Math.max(...points.map((point) => point.paise), 1);
 
   return (
-    <View className="mt-5 flex-row items-end gap-2">
+    <View className="mt-space-lg flex-row items-end gap-space-xs">
       {points.map((point) => {
         const isMissing = point.coverage === "missing";
         const isSelected = point.month === selected;
@@ -39,7 +39,7 @@ export function SpendTrendBars({ points, selected, formatAmount, onSelect }: Spe
             accessibilityState={{ selected: isSelected, disabled: isMissing }}
             disabled={isMissing}
             onPress={() => onSelect(point.month)}
-            className="flex-1 items-center gap-2"
+            className="flex-1 items-center gap-space-xs"
           >
             <View className="w-full justify-end" style={{ height: CHART_HEIGHT }}>
               {isMissing ? (

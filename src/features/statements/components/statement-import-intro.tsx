@@ -18,7 +18,7 @@ export function StatementImportIntro({
   const { colors } = useTheme();
 
   return (
-    <View className={cn("items-center gap-6", className)}>
+    <View className={cn("items-center gap-space-xl", className)}>
       <View
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
@@ -29,7 +29,7 @@ export function StatementImportIntro({
         </View>
       </View>
 
-      <View className="items-center gap-2">
+      <View className="items-center gap-space-xs">
         <Text className="text-center font-display text-display-sm tracking-display text-foreground">
           {title}
         </Text>

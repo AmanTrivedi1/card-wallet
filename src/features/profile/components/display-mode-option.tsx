@@ -23,7 +23,7 @@ export function DisplayModeOption({ mode, selected, disabled, onSelect }: Displa
       disabled={disabled}
       onPress={() => onSelect(mode)}
       className={cn(
-        "flex-1 items-center gap-2 rounded-lg border-2 py-4 active:opacity-70",
+        "flex-1 items-center gap-space-xs rounded-lg border-2 py-space-md active:opacity-70",
         selected ? "border-accent bg-accent/10" : "border-border bg-muted",
       )}
     >

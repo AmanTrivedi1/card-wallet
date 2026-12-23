@@ -109,7 +109,7 @@ export function ExpenseForm(props: ExpenseFormProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={{
         title: original ? messages.reviewChanges : messages.reviewAction,
         onPress: () => void draft.submit(),
@@ -150,7 +150,7 @@ export function ExpenseForm(props: ExpenseFormProps) {
       </FormField>
       <FieldLabel label={draft.type === "iou" ? messages.lender : messages.participants} />
       {draft.type === "purchase" && draft.requiresReview && <Notice message={messages.staleRule} />}
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         {draft.type === "iou" ? (
           members.map((member) => (
             <ExpenseRow
@@ -198,7 +198,7 @@ export function ExpenseForm(props: ExpenseFormProps) {
         {(input) => <TripDateField input={input} label={messages.date} disabled={isSubmitting} />}
       </FormField>
       {!props.purchase && (
-        <View className="gap-2">
+        <View className="gap-space-xs">
           <FieldLabel label={RECURRING_MESSAGES.repeat} />
           <RepeatField value={draft.repeat} disabled={isSubmitting} onChange={draft.chooseRepeat} />
           {original?.split_recurring && (
@@ -217,14 +217,14 @@ export function ExpenseForm(props: ExpenseFormProps) {
             multiline
             maxLength={500}
             placeholder={messages.noteHint}
-            className="h-20 py-3"
+            className="h-20 py-space-sm"
             textAlignVertical="top"
           />
         )}
       </FormField>
       {original && (
         <>
-          <Text className="rounded-lg bg-accent/10 p-4 font-body text-sm text-foreground">
+          <Text className="rounded-lg bg-accent/10 p-space-md font-body text-sm text-foreground">
             {messages.editNote}
           </Text>
           <Button

@@ -22,7 +22,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={{
         title: uncertain ? messages.retry : messages.recordRefund,
         loading: form.saving,
@@ -32,7 +32,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
     >
       <ExpenseHeading title={messages.refundTitle} accent={messages.refundAccent} />
       <FieldLabel label={messages.original} />
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         <ExpenseRow
           title={original.title}
           detail={formatMoney(original.total_minor, currency) + " · " + original.occurred_on}
@@ -53,7 +53,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
         {formatMoney(limit, currency)} {messages.remainingRefund}
       </Text>
       <FieldLabel label={messages.receiver} />
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         {members.map((member) => (
           <ExpenseRow
             key={member.id}
@@ -66,7 +66,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
       {shares.length > 0 && (
         <>
           <FieldLabel label={messages.shareCuts} />
-          <View className="rounded-xl border border-border bg-card px-4">
+          <View className="rounded-xl border border-border bg-card px-card">
             {shares.map((share) => (
               <ExpenseRow
                 key={share.id}
@@ -77,7 +77,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
           </View>
         </>
       )}
-      <Text className="rounded-lg bg-accent/10 p-4 font-body text-sm text-foreground">
+      <Text className="rounded-lg bg-accent/10 p-space-md font-body text-sm text-foreground">
         {messages.refundNote}
       </Text>
     </FormScreen>

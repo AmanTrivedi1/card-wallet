@@ -14,9 +14,9 @@ export type BalanceStripProps = {
 export function BalanceStrip({ balance, isPending, onPress }: BalanceStripProps) {
   const { colors } = useTheme();
   return (
-    <View className="min-h-12 flex-row items-center justify-between gap-2 border-b border-border bg-card px-4">
+    <View className="min-h-touch flex-row items-center justify-between gap-space-xs border-b border-border bg-card px-space-md">
       <ScreenCaptureGuard />
-      <View className="flex-1 flex-row items-center gap-2 py-2">
+      <View className="flex-1 flex-row items-center gap-space-xs py-space-xs">
         {balance?.state === "settled" && <CircleCheck color={colors.success} size={20} />}
         {balance ? (
           <CompactBalanceText isInline balance={balance} />
@@ -28,7 +28,7 @@ export function BalanceStrip({ balance, isPending, onPress }: BalanceStripProps)
       </View>
       <Pressable
         accessibilityRole="button"
-        className="min-h-12 flex-row items-center gap-1 active:opacity-70"
+        className="min-h-touch flex-row items-center gap-space-2xs active:opacity-70"
         onPress={onPress}
       >
         <Text className="font-body-semibold text-sm text-accent">{messages.view}</Text>

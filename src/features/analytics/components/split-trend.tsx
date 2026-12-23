@@ -11,13 +11,13 @@ export type SplitTrendProps = { spending: SplitSpendingState };
 export function SplitTrend({ spending }: SplitTrendProps) {
   const { currency, month, changeFromLastMonth, totals, trend } = spending;
   return (
-    <View className="mt-4 rounded-2xl border border-border bg-card p-5">
+    <View className="mt-space-md rounded-2xl border border-border bg-card p-space-lg">
       <FieldLabel label={messages.yourShare} hint={month ? formatMonth(month) : messages.allTime} />
-      <Text className="mt-2 font-display text-display-md tracking-display text-foreground">
+      <Text className="mt-space-xs font-display text-display-md tracking-display text-foreground">
         {formatMoney(totals.share, currency)}
       </Text>
       {month && (
-        <Text className="mt-1 font-body text-sm text-muted-foreground">
+        <Text className="mt-space-2xs font-body text-sm text-muted-foreground">
           {messages.compare(
             changeFromLastMonth,
             formatMoney(Math.abs(changeFromLastMonth), currency),

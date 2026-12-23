@@ -30,8 +30,8 @@ export function CommentRow({ comment, isMine, refetch }: CommentRowProps) {
     ]);
   }
   return (
-    <View className="gap-3 rounded-xl border border-border bg-card p-4">
-      <View className="flex-row items-center gap-3">
+    <View className="gap-space-sm rounded-xl border border-border bg-card p-card">
+      <View className="flex-row items-center gap-space-sm">
         <View className="size-10 items-center justify-center rounded-full bg-secondary">
           <Text className="font-body-semibold text-xs text-accent">{getInitials(author)}</Text>
         </View>
@@ -48,7 +48,7 @@ export function CommentRow({ comment, isMine, refetch }: CommentRowProps) {
             accessibilityRole="button"
             accessibilityLabel={messages.deleteComment}
             accessibilityState={{ disabled: busy, busy }}
-            className="-mr-2 size-12 items-center justify-center active:opacity-70"
+            className="-mr-space-xs size-touch items-center justify-center active:opacity-70"
             disabled={busy}
             onPress={confirmDelete}
           >

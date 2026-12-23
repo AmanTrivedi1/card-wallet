@@ -33,13 +33,13 @@ export function StatementSaveResult({
   const passwordMessage = PASSWORD_MESSAGES[passwordStatus];
 
   return (
-    <View className="gap-4">
+    <View className="gap-space-md">
       <Notice variant="success" message={OUTCOME_MESSAGES[outcome]} />
       {passwordMessage ? (
         <Text className="font-body text-caption text-muted-foreground">{passwordMessage}</Text>
       ) : null}
       {passwordStatus === "failed" ? (
-        <View className="gap-3">
+        <View className="gap-space-sm">
           <Notice message={STATEMENT_REVIEW_MESSAGES.passwordFailed} />
           <Button
             variant="secondary"

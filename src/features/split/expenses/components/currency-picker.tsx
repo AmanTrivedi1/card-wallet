@@ -17,7 +17,7 @@ export function CurrencyPicker({ currency, onApply }: CurrencyPickerProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={{ title: messages.useCurrency, onPress: () => onApply(selected) }}
     >
       <ExpenseHeading title={messages.select} accent={messages.currency} />
@@ -29,7 +29,7 @@ export function CurrencyPicker({ currency, onApply }: CurrencyPickerProps) {
         onChangeText={setSearch}
       />
       {codes.length ? (
-        <View className="rounded-xl border border-border bg-card px-4">
+        <View className="rounded-xl border border-border bg-card px-card">
           {codes.map((code) => (
             <ExpenseRow
               key={code}

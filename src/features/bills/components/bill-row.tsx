@@ -25,7 +25,7 @@ export function BillRow({ bill, isNext, onPress }: BillRowProps) {
       accessibilityRole="button"
       onPress={onPress}
       className={cn(
-        "flex-row items-center gap-3.5 rounded-xl border bg-card px-4 py-3.5 active:opacity-80",
+        "flex-row items-center gap-space-md rounded-xl border bg-card px-space-md py-space-md active:opacity-80",
         isNext ? "border-destructive/30" : "border-border",
       )}
     >
@@ -45,7 +45,10 @@ export function BillRow({ bill, isNext, onPress }: BillRowProps) {
         </Text>
       </View>
       <View
-        className={cn("rounded-full px-2.5 py-1.5", isNext ? "bg-destructive/15" : "bg-raised")}
+        className={cn(
+          "rounded-full px-space-sm py-space-xs",
+          isNext ? "bg-destructive/15" : "bg-raised",
+        )}
       >
         <Text
           className={cn(

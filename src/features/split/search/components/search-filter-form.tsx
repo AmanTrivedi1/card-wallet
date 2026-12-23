@@ -40,7 +40,7 @@ export function SearchFilterForm({ filters, options, onApply }: SearchFilterForm
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-5"
+      contentClassName="gap-space-lg"
       action={{ title: messages.show, onPress: apply }}
       secondaryAction={{ title: messages.clear, onPress: () => onApply(NO_FILTERS) }}
     >
@@ -87,7 +87,7 @@ export function SearchFilterForm({ filters, options, onApply }: SearchFilterForm
         />
       )}
       <FieldLabel
-        className="-mb-3"
+        className="-mb-space-sm"
         label={messages.minimum}
         hint={options.currencies.length > 1 ? messages.minimumHint : undefined}
       />

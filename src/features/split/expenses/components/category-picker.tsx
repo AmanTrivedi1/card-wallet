@@ -13,11 +13,11 @@ export function CategoryPicker({ category, onApply }: CategoryPickerProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-5"
+      contentClassName="gap-space-lg"
       action={{ title: messages.useCategory, onPress: () => onApply(selected) }}
     >
       <ExpenseHeading title={messages.choose} accent={messages.category} />
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         {CATEGORIES.map(({ key, icon }) => (
           <ExpenseRow
             key={key}

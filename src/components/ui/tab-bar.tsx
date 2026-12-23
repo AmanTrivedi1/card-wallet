@@ -38,7 +38,7 @@ export function TabBar({ state, descriptors, navigateToTab }: BottomTabBarProps)
             accessibilityRole="tab"
             accessibilityState={{ selected: isFocused }}
             onPress={onPress}
-            className="flex-1 items-center justify-center gap-1 active:opacity-70"
+            className="flex-1 items-center justify-center gap-space-2xs active:opacity-70"
           >
             {options.tabBarIcon?.({
               focused: isFocused,

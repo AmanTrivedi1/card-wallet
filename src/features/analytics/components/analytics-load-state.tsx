@@ -14,7 +14,7 @@ export function AnalyticsLoadState({ isLoading, onRetry }: AnalyticsLoadStatePro
 
   if (isLoading) {
     return (
-      <View accessibilityLiveRegion="polite" className="mt-10 items-center gap-3">
+      <View accessibilityLiveRegion="polite" className="mt-space-4xl items-center gap-space-sm">
         <ActivityIndicator color={colors.accent} />
         <Text className="font-body text-sm text-muted-foreground">
           {ANALYTICS_MESSAGES.loading}
@@ -23,7 +23,7 @@ export function AnalyticsLoadState({ isLoading, onRetry }: AnalyticsLoadStatePro
     );
   }
   return (
-    <View className="mt-8 gap-4">
+    <View className="mt-space-3xl gap-space-md">
       <Notice message={ANALYTICS_MESSAGES.loadFailed} />
       {onRetry ? (
         <Button variant="secondary" title={ANALYTICS_MESSAGES.retry} onPress={onRetry} />

@@ -23,18 +23,18 @@ export function SharedSpending({ month }: SharedSpendingProps) {
   return (
     <>
       {isRefetchError ? <CardRefreshNotice onRetry={retry} /> : null}
-      <View className="mt-6 rounded-2xl border border-border bg-card p-5">
+      <View className="mt-space-xl rounded-2xl border border-border bg-card p-space-lg">
         <FieldLabel label={ANALYTICS_MESSAGES.yourShare} />
-        <Text className="mt-2 font-display text-display-md tracking-display text-foreground">
+        <Text className="mt-space-xs font-display text-display-md tracking-display text-foreground">
           {formatPaise(sharePaise)}
         </Text>
-        <Text className="mt-1 font-body text-caption text-muted-foreground">
+        <Text className="mt-space-2xs font-body text-caption text-muted-foreground">
           {ANALYTICS_MESSAGES.shareHint(formatPaise(chargedPaise))}
         </Text>
       </View>
-      <FieldLabel className="mt-8 mb-3" label={ANALYTICS_MESSAGES.sharedPurchases} />
+      <FieldLabel className="mt-space-3xl mb-space-sm" label={ANALYTICS_MESSAGES.sharedPurchases} />
       {items.length > 0 ? (
-        <View className="gap-3">
+        <View className="gap-space-sm">
           {items.map((item) => (
             <SharedSpendRow key={item.source} item={item} />
           ))}
@@ -45,7 +45,7 @@ export function SharedSpending({ month }: SharedSpendingProps) {
         </Text>
       )}
       <Button
-        className="mt-4"
+        className="mt-space-md"
         title={SPLIT_SPENDING_MESSAGES.open}
         variant="link"
         onPress={() => router.navigate({ pathname: "/analytics/split", params: { month } })}

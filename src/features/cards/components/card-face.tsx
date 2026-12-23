@@ -56,9 +56,9 @@ export function CardFace({
           accessibilityRole={onPress ? "button" : undefined}
           disabled={!onPress}
           onPress={onPress}
-          className="h-52 justify-between p-5 active:opacity-80"
+          className="h-52 justify-between p-space-lg active:opacity-80"
         >
-          <View className="flex-row items-start justify-between gap-3">
+          <View className="flex-row items-start justify-between gap-space-sm">
             <View className="min-w-0 flex-1">
               <Text className="font-body-semibold text-base text-foreground" numberOfLines={1}>
                 {issuerName}
@@ -80,7 +80,7 @@ export function CardFace({
             {numberText}
           </Text>
 
-          <View className="flex-row items-end justify-between gap-3">
+          <View className="flex-row items-end justify-between gap-space-sm">
             <View className="min-w-0 flex-1">
               <Text
                 className="font-body text-caption text-muted-foreground uppercase"
@@ -93,7 +93,7 @@ export function CardFace({
               </Text>
             </View>
             {badge ? (
-              <View className="rounded-full bg-destructive/15 px-3 py-1.5">
+              <View className="rounded-full bg-destructive/15 px-space-sm py-space-xs">
                 <Text className="font-body-semibold text-caption text-destructive">{badge}</Text>
               </View>
             ) : null}

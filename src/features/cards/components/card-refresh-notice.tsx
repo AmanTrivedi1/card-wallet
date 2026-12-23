@@ -7,7 +7,7 @@ type CardRefreshNoticeProps = { onRetry: () => void };
 
 export function CardRefreshNotice({ onRetry }: CardRefreshNoticeProps) {
   return (
-    <View className="mt-4 gap-1">
+    <View className="mt-space-md gap-space-2xs">
       <Notice message={CARD_ERROR_MESSAGES.refreshFailed} />
       <Button variant="link" title="Try again" onPress={onRetry} />
     </View>

@@ -22,7 +22,7 @@ export default function ResetPasswordScreen() {
       >
         <BackButton fallback="/login" />
         <ScreenHeading
-          className="my-7"
+          className="my-space-2xl"
           start="recovery "
           accent="link"
           subtitle="Open a valid password recovery email to continue."
@@ -39,13 +39,13 @@ export default function ResetPasswordScreen() {
     >
       <BackButton fallback="/login" />
       <ScreenHeading
-        className="my-7"
+        className="my-space-2xl"
         start="choose a new "
         accent="password"
         subtitle={`Use at least ${MIN_PASSWORD_LENGTH} characters to protect your vault.`}
       />
 
-      <View className="gap-4">
+      <View className="gap-space-md">
         <FormField control={control} name="password" label="New password">
           {(input) => (
             <Input
@@ -73,7 +73,7 @@ export default function ResetPasswordScreen() {
         </FormField>
       </View>
 
-      {submitError ? <Notice className="mt-4" message={submitError} /> : null}
+      {submitError ? <Notice className="mt-space-md" message={submitError} /> : null}
     </FormScreen>
   );
 }

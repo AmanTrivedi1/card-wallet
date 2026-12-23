@@ -18,12 +18,12 @@ export function PaymentReminder({ payment, onClose }: PaymentReminderProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={{ title: messages.share, loading: share.isPending, onPress: () => share.mutate() }}
     >
       <ExpenseHeading title={messages.send} accent={messages.reminder} />
       <FieldLabel label={messages.to} />
-      <View className="gap-3 rounded-xl border border-border bg-card p-4">
+      <View className="gap-space-sm rounded-xl border border-border bg-card p-card">
         <Text className="font-body-semibold text-foreground">{payment.name}</Text>
         <Text className="font-body text-foreground">{message}</Text>
       </View>

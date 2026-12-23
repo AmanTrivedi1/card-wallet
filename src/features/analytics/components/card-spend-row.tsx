@@ -25,7 +25,7 @@ export function CardSpendRow({ card, paise, onPress, className }: CardSpendRowPr
       accessibilityLabel={`${name}, •• ${card.lastFour}, ${amount}`}
       onPress={onPress}
       className={cn(
-        "flex-row items-center gap-4 rounded-xl border border-border bg-card p-4 active:opacity-70",
+        "flex-row items-center gap-space-md rounded-xl border border-border bg-card p-card active:opacity-70",
         className,
       )}
     >
@@ -40,7 +40,7 @@ export function CardSpendRow({ card, paise, onPress, className }: CardSpendRowPr
         <Text numberOfLines={1} className="font-body-semibold text-base text-foreground">
           {name}
         </Text>
-        <Text className="mt-0.5 font-body text-caption text-muted-foreground">
+        <Text className="mt-space-3xs font-body text-caption text-muted-foreground">
           •• {card.lastFour}
         </Text>
       </View>

@@ -21,7 +21,10 @@ export function CardStatementsSection({ cardId, className }: CardStatementsSecti
   const renderBody = () => {
     if (history.isLoading) {
       return (
-        <View accessibilityLiveRegion="polite" className="flex-row items-center gap-2.5 px-5 py-4">
+        <View
+          accessibilityLiveRegion="polite"
+          className="flex-row items-center gap-space-sm px-space-lg py-space-md"
+        >
           <ActivityIndicator color={colors.accent} />
           <Text className="font-body text-caption text-muted-foreground">
             {STATEMENT_HISTORY_MESSAGES.loading}
@@ -31,7 +34,7 @@ export function CardStatementsSection({ cardId, className }: CardStatementsSecti
     }
     if (history.hasFailed) {
       return (
-        <View className="gap-3 px-5 py-4">
+        <View className="gap-space-sm px-space-lg py-space-md">
           <Text className="font-body text-caption text-muted-foreground">
             {STATEMENT_HISTORY_MESSAGES.loadFailed}
           </Text>
@@ -41,7 +44,7 @@ export function CardStatementsSection({ cardId, className }: CardStatementsSecti
     }
     if (history.items.length === 0) {
       return (
-        <Text className="px-5 py-4 font-body text-caption text-muted-foreground">
+        <Text className="px-space-lg py-space-md font-body text-caption text-muted-foreground">
           {STATEMENT_HISTORY_MESSAGES.empty}
         </Text>
       );
@@ -58,7 +61,7 @@ export function CardStatementsSection({ cardId, className }: CardStatementsSecti
         <Text
           key={item.id}
           className={cn(
-            "px-5 py-4 font-body text-caption text-muted-foreground",
+            "px-space-lg py-space-md font-body text-caption text-muted-foreground",
             index > 0 && "border-t border-border",
           )}
         >
@@ -69,7 +72,7 @@ export function CardStatementsSection({ cardId, className }: CardStatementsSecti
   };
 
   return (
-    <View className={cn("gap-3", className)}>
+    <View className={cn("gap-space-sm", className)}>
       <FieldLabel label={STATEMENT_HISTORY_MESSAGES.title} />
       {history.isRefetchError ? <CardRefreshNotice onRetry={history.retry} /> : null}
       <View className="rounded-xl border border-border bg-card">{renderBody()}</View>

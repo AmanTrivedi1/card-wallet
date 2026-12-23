@@ -74,6 +74,19 @@ module.exports = defineConfig([
     },
   },
   {
+    files: ["src/**/*.tsx"],
+    ignores: ["**/__tests__/**"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        ...["Literal[value=", "TemplateElement[value.raw="].map((node) => ({
+          selector: `${node}/(^|\\s|:)-?(p[xytblr]?|m[xytblr]?|gap(-[xy])?)-(\\[|[1-9]|0\\.|px(\\s|$))/]`,
+          message: "Use a spacing token from global.css, such as p-card or gap-space-sm.",
+        })),
+      ],
+    },
+  },
+  {
     // Components render and handle taps. A hook in the feature calls the service.
     files: ["src/app/**/*.tsx", "src/**/components/**/*.tsx"],
     rules: {

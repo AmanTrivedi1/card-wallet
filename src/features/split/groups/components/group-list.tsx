@@ -19,11 +19,16 @@ export type GroupListProps = {
 export function GroupList({ empty, balances, isPast = false }: GroupListProps) {
   const query = useGroups(isPast);
   if (query.isPending)
-    return <ActivityIndicator accessibilityLabel={messages.loading} className="my-8 text-accent" />;
+    return (
+      <ActivityIndicator
+        accessibilityLabel={messages.loading}
+        className="my-space-3xl text-accent"
+      />
+    );
   const groups = query.data?.pages.flat();
   const hasGroups = !!groups?.length;
   return (
-    <View className="mt-4 gap-3">
+    <View className="mt-space-md gap-space-sm">
       {query.isError && (
         <>
           <Notice message={groups ? messages.refreshError : messages.loadError} />
@@ -40,7 +45,7 @@ export function GroupList({ empty, balances, isPast = false }: GroupListProps) {
           {hasGroups ? (
             <>
               <FieldLabel label={isPast ? messages.pastList : messages.list} />
-              <View className="overflow-hidden rounded-xl border border-border bg-card px-3">
+              <View className="overflow-hidden rounded-xl border border-border bg-card px-space-sm">
                 {groups.map((group, index) => (
                   <GroupRow
                     key={group.id}

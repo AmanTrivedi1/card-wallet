@@ -40,7 +40,7 @@ export function StatementTransactionRow({
   const amount = `${isCredit ? "+" : ""}${formatPaise(transaction.amountPaise)}`;
   const label = `${transaction.description}, ${detail}, ${amount}`;
   const rowClassName = cn(
-    "flex-row items-center gap-4 rounded-xl border border-border bg-card p-4",
+    "flex-row items-center gap-space-md rounded-xl border border-border bg-card p-card",
     className,
   );
 
@@ -53,7 +53,7 @@ export function StatementTransactionRow({
         <Text numberOfLines={1} className="font-body-semibold text-base text-foreground">
           {transaction.description}
         </Text>
-        <Text className="mt-0.5 font-body text-caption text-muted-foreground">{detail}</Text>
+        <Text className="mt-space-3xs font-body text-caption text-muted-foreground">{detail}</Text>
       </View>
       <Text
         className={cn(

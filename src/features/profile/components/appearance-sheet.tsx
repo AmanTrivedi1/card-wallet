@@ -48,16 +48,16 @@ export function AppearanceSheet({ appearance }: AppearanceSheetProps) {
             accessibilityLabel={messages.closeAppearance}
             disabled={isSaving}
             onPress={close}
-            className="size-12 items-center justify-center active:opacity-70"
+            className="size-touch items-center justify-center active:opacity-70"
           >
             <X color={colors.foreground} size={24} />
           </Pressable>
         </View>
-        <FieldLabel className="mt-5 mb-3" label={messages.displayMode} />
+        <FieldLabel className="mt-space-lg mb-space-sm" label={messages.displayMode} />
         <View
           accessibilityRole="radiogroup"
           accessibilityLabel={messages.displayMode}
-          className="flex-row gap-3"
+          className="flex-row gap-space-sm"
         >
           {THEME_MODES.map((mode) => (
             <DisplayModeOption
@@ -69,11 +69,11 @@ export function AppearanceSheet({ appearance }: AppearanceSheetProps) {
             />
           ))}
         </View>
-        <FieldLabel className="mt-6 mb-3" label={messages.accentColor} />
+        <FieldLabel className="mt-space-xl mb-space-sm" label={messages.accentColor} />
         <View
           accessibilityRole="radiogroup"
           accessibilityLabel={messages.accentColor}
-          className="flex-row flex-wrap gap-y-3"
+          className="flex-row flex-wrap gap-y-space-sm"
         >
           {THEME_ACCENTS.map((accent) => (
             <AccentColorOption
@@ -96,13 +96,13 @@ export function AppearanceSheet({ appearance }: AppearanceSheetProps) {
         {saveFailed ? (
           <Text
             accessibilityRole="alert"
-            className="mt-4 text-center font-body text-sm text-destructive"
+            className="mt-space-md text-center font-body text-sm text-destructive"
           >
             {messages.saveAppearanceFailed}
           </Text>
         ) : null}
         <Button
-          className="mt-7"
+          className="mt-space-2xl"
           title={messages.done}
           disabled={appearance.invalid}
           onPress={confirm}

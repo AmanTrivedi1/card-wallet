@@ -67,11 +67,11 @@ export function ExpenseReview({
     return (
       <FormScreen
         sensitive
-        contentClassName="gap-5"
+        contentClassName="gap-space-lg"
         action={{ title: messages.view, onPress: viewSaved }}
       >
         <ExpenseHeading title={messages.expense + " "} accent={messages.saved} />
-        <View className="items-center gap-4 py-4">
+        <View className="items-center gap-space-md py-space-md">
           <View className="size-20 items-center justify-center rounded-full border border-accent bg-accent/10">
             <Check color={colors.accent} size={34} />
           </View>
@@ -88,7 +88,7 @@ export function ExpenseReview({
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={{
         title: editing ? messages.saveChanges : saveLabel,
         onPress: onSave,
@@ -105,7 +105,7 @@ export function ExpenseReview({
       </Text>
       {draft.note ? <Text className="font-body text-md text-foreground">{draft.note}</Text> : null}
       <FieldLabel label={iou ? messages.lender : messages.payers} />
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         {draft.payments.map((payment) => (
           <ExpenseRow
             key={payment.id}
@@ -115,7 +115,7 @@ export function ExpenseReview({
         ))}
       </View>
       <FieldLabel label={iou ? messages.borrower : messages.participants} />
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         {draft.shares.map((share) => (
           <ExpenseRow
             key={share.id}

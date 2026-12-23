@@ -31,13 +31,13 @@ export function SelectField<T extends string>({
   const selected = find(value)?.label ?? anyLabel;
 
   return (
-    <View className={cn("gap-2", className)}>
+    <View className={cn("gap-space-xs", className)}>
       <FieldLabel label={label} />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
         accessibilityValue={{ text: selected }}
-        className="min-h-13 flex-row items-center gap-2 rounded-md border border-border bg-card px-4 active:opacity-70"
+        className="min-h-input flex-row items-center gap-space-xs rounded-md border border-border bg-card px-space-md active:opacity-70"
         onPress={() => setIsOpen(true)}
       >
         <Text numberOfLines={1} className="flex-1 font-body-medium text-md text-foreground">

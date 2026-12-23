@@ -24,14 +24,14 @@ export function StatementHistoryRow({ item, onPress, hasDivider }: StatementHist
       accessibilityLabel={`${period}, ${detail}`}
       onPress={onPress}
       className={cn(
-        "min-h-16 flex-row items-center gap-3.5 px-5 py-3.5 active:opacity-70",
+        "min-h-row flex-row items-center gap-space-md px-space-lg py-space-md active:opacity-70",
         hasDivider && "border-t border-border",
       )}
     >
       <FileText color={colors.accent} size={20} strokeWidth={1.8} />
       <View className="flex-1">
         <Text className="font-body-semibold text-md text-foreground">{period}</Text>
-        <Text className="mt-0.5 font-body text-caption text-muted-foreground">{detail}</Text>
+        <Text className="mt-space-3xs font-body text-caption text-muted-foreground">{detail}</Text>
       </View>
       <ChevronRight color={colors.mutedForeground} size={18} strokeWidth={2} />
     </Pressable>

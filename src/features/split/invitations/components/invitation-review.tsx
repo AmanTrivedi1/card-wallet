@@ -12,7 +12,7 @@ export function InvitationReview({ target }: InvitationReviewProps) {
   const { result, loadFailed, retry, respond, close, busy, failed } = useInviteReview(target);
   return (
     <BottomSheet isOpen onClose={close}>
-      <ScrollView contentContainerClassName="gap-4">
+      <ScrollView contentContainerClassName="gap-space-md">
         {!result && !loadFailed && (
           <ActivityIndicator accessibilityLabel={messages.loading} className="text-accent" />
         )}
@@ -32,7 +32,7 @@ export function InvitationReview({ target }: InvitationReviewProps) {
             {result.group_type && result.group_name && (
               <GroupCover type={result.group_type} name={result.group_name} />
             )}
-            <View className="gap-2 rounded-xl border border-border bg-card p-4">
+            <View className="gap-space-xs rounded-xl border border-border bg-card p-card">
               <Text className="font-body-semibold text-md text-foreground">
                 {messages.from} {result.inviter}
               </Text>

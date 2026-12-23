@@ -16,13 +16,13 @@ export default function LoginScreen() {
     <FormScreen sensitive action={{ title: "Log in", loading: isSubmitting, onPress: submit }}>
       <BackButton fallback="/welcome" />
       <ScreenHeading
-        className="my-7"
+        className="my-space-2xl"
         start="welcome "
         accent="back"
         subtitle="Log in to unlock your vault."
       />
 
-      <View className="gap-4">
+      <View className="gap-space-md">
         <FormField control={control} name="email" label="Email">
           {(input) => (
             <Input
@@ -40,7 +40,7 @@ export default function LoginScreen() {
         </FormField>
       </View>
 
-      <View className="mt-2 self-end py-1">
+      <View className="mt-space-xs self-end py-space-2xs">
         <Link href="/forgot-password" asChild>
           <Pressable accessibilityRole="link" hitSlop={4}>
             <Text className="font-body-semibold text-caption text-accent">Forgot password?</Text>
@@ -48,10 +48,10 @@ export default function LoginScreen() {
         </Link>
       </View>
 
-      {submitError ? <Notice className="mt-4" message={submitError} /> : null}
+      {submitError ? <Notice className="mt-space-md" message={submitError} /> : null}
 
       <AuthFooter
-        className="mt-auto pt-7"
+        className="mt-auto pt-space-2xl"
         prompt="New here?"
         action="Create an account"
         href="/signup"

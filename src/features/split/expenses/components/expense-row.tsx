@@ -18,7 +18,7 @@ export function ExpenseRow({ title, detail, icon: Icon, selected, onPress }: Exp
       accessibilityRole={selected !== undefined ? "checkbox" : onPress ? "button" : "text"}
       accessibilityState={{ checked: selected }}
       onPress={onPress}
-      className="min-h-16 flex-row items-center gap-3 border-b border-border py-3 active:opacity-70"
+      className="min-h-row flex-row items-center gap-space-sm border-b border-border py-space-sm active:opacity-70"
     >
       <View className="size-10 items-center justify-center rounded-lg bg-secondary">
         {Icon ? (

@@ -13,23 +13,29 @@ export type SplitSpendingViewProps = { spending: SplitSpendingState };
 export function SplitSpendingView({ spending }: SplitSpendingViewProps) {
   const { hasData, hasFailed, isLoading } = spending;
   return (
-    <Screen contentClassName="pt-6">
+    <Screen contentClassName="pt-space-xl">
       <BackButton fallback="/analytics" />
       <Text
         accessibilityRole="header"
-        className="mt-4 font-display text-display-md tracking-display text-foreground"
+        className="mt-space-md font-display text-display-md tracking-display text-foreground"
       >
         {messages.titleStart}
         <AccentText>{messages.titleAccent}</AccentText>
       </Text>
       {hasFailed && (
         <>
-          <Notice className="mt-4" message={hasData ? messages.refreshFailed : messages.failed} />
+          <Notice
+            className="mt-space-md"
+            message={hasData ? messages.refreshFailed : messages.failed}
+          />
           <Button title={messages.retry} variant="link" onPress={spending.retry} />
         </>
       )}
       {isLoading && !hasFailed && (
-        <ActivityIndicator accessibilityLabel={messages.loading} className="mt-10 text-accent" />
+        <ActivityIndicator
+          accessibilityLabel={messages.loading}
+          className="mt-space-4xl text-accent"
+        />
       )}
       {hasData && <SplitSpendingContent spending={spending} />}
     </Screen>

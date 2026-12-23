@@ -19,7 +19,7 @@ export function ExpenseRemoved({ entry, userId }: ExpenseRemovedProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={
         entry.split_ledgers.archived_at
           ? undefined

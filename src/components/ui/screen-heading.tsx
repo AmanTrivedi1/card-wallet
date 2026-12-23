@@ -15,7 +15,7 @@ export function ScreenHeading({ start, accent, subtitle, className }: ScreenHead
         {start}
         <AccentText>{accent}</AccentText>
       </Text>
-      <Text className="mt-1.5 font-body text-sm text-muted-foreground">{subtitle}</Text>
+      <Text className="mt-space-xs font-body text-sm text-muted-foreground">{subtitle}</Text>
     </View>
   );
 }

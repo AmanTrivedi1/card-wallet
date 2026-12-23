@@ -17,7 +17,7 @@ export function EditCardForm({ card }: EditCardFormProps) {
 
   return (
     <CardFormScreen form={form}>
-      <View className="flex-row items-center gap-3">
+      <View className="flex-row items-center gap-space-sm">
         <BackButton fallback="/home" />
         <Text className="flex-1 font-display text-display-md tracking-display text-foreground">
           {CARD_FORM_MESSAGES.editTitleStart}
@@ -26,7 +26,7 @@ export function EditCardForm({ card }: EditCardFormProps) {
       </View>
 
       {form.loadError ? (
-        <Notice className="mt-5" message={form.loadError} />
+        <Notice className="mt-space-lg" message={form.loadError} />
       ) : (
         <CardForm form={form} />
       )}

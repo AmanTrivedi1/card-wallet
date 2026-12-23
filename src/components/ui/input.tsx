@@ -46,8 +46,8 @@ export function Input({ type = "text", className, ...props }: InputProps) {
       {...props}
       secureTextEntry={isPassword && !isPasswordVisible}
       className={cn(
-        "h-13 min-w-0 rounded-md border border-border bg-card px-4 font-body-medium text-md text-foreground focus:border-accent",
-        isPassword && "pr-14",
+        "h-input min-w-0 rounded-md border border-border bg-card px-space-md font-body-medium text-md text-foreground focus:border-accent",
+        isPassword && "pr-field-icon",
         className,
       )}
     />
@@ -67,7 +67,7 @@ export function Input({ type = "text", className, ...props }: InputProps) {
         accessibilityRole="button"
         hitSlop={4}
         onPress={() => setIsPasswordVisible((current) => !current)}
-        className="absolute top-0.5 right-0.5 size-12 items-center justify-center active:opacity-70"
+        className="absolute top-0.5 right-0.5 size-touch items-center justify-center active:opacity-70"
       >
         <ToggleIcon color={colors.mutedForeground} size={20} strokeWidth={1.8} />
       </Pressable>

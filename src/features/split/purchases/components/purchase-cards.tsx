@@ -18,13 +18,15 @@ export function PurchaseCards({ purchases }: PurchaseCardsProps) {
   const counts = new Map<string, number>();
   for (const { cardId } of purchases) counts.set(cardId, (counts.get(cardId) ?? 0) + 1);
   return (
-    <FormScreen sensitive contentClassName="gap-4">
+    <FormScreen sensitive contentClassName="gap-space-md">
       <ExpenseHeading title={messages.importTitle} accent={messages.purchase} />
-      <View className="rounded-xl border border-border bg-card p-4">
+      <View className="rounded-xl border border-border bg-card p-card">
         <Text className="font-display text-display-sm text-foreground">{messages.walletTitle}</Text>
-        <Text className="mt-1 font-body text-sm text-muted-foreground">{messages.walletHint}</Text>
+        <Text className="mt-space-2xs font-body text-sm text-muted-foreground">
+          {messages.walletHint}
+        </Text>
       </View>
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         {cards.map((card) => {
           const count = counts.get(card.id);
           if (!count) return null;

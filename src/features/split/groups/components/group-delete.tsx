@@ -27,7 +27,7 @@ export function GroupDelete({ group }: GroupDeleteProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={
         isUnavailable
           ? { title: messages.retry, onPress: retry }

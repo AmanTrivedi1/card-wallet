@@ -24,7 +24,7 @@ export function GroupRemoved({ group }: GroupRemovedProps) {
   const { save, busy, error } = useSetGroupDeleted(group, false);
   usePreventRemove(busy);
   const header = (
-    <View className="gap-4 px-4 pt-8">
+    <View className="gap-space-md px-space-md pt-space-3xl">
       <ExpenseHeading title={messages.pastTitle} accent={messages.group} />
       <TrashBadge title={group.name + " "} accent={messages.deleted} hint={messages.restoreHint} />
       <FieldLabel label={messages.history} />
@@ -42,11 +42,11 @@ export function GroupRemoved({ group }: GroupRemovedProps) {
           errorMessage={messages.activityError}
           moreLabel={messages.moreActivity}
           renderItem={(event) => (
-            <ActivityRow className="mx-4 mt-3" event={event} userId={user?.id} />
+            <ActivityRow className="mx-space-md mt-space-sm" event={event} userId={user?.id} />
           )}
         />
       </View>
-      <View className="gap-3 border-t border-border px-6 py-3">
+      <View className="gap-space-sm border-t border-border px-screen py-footer">
         {error && <Notice message={error} />}
         <Button title={messages.restore} loading={busy} onPress={() => void save()} />
       </View>

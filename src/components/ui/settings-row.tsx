@@ -20,7 +20,7 @@ export function SettingsRow({ label, value, onPress, hasDivider = false }: Setti
     </>
   );
   const className = cn(
-    "min-h-15 flex-row items-center gap-3 px-5",
+    "min-h-row flex-row items-center gap-space-sm px-space-lg",
     hasDivider && "border-t border-border",
   );
 

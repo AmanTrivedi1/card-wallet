@@ -42,7 +42,7 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
   const isReady = !dashboard.isLoading && !dashboard.hasFailed;
 
   const heading = (
-    <View className="flex-row items-start justify-between gap-3">
+    <View className="flex-row items-start justify-between gap-space-sm">
       <View className="flex-1">
         {summary ? (
           <PeriodButton
@@ -55,7 +55,7 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
             {ANALYTICS_MESSAGES.eyebrow}
           </Text>
         )}
-        <Text className="mt-1 font-display text-display-md tracking-display text-foreground">
+        <Text className="mt-space-2xs font-display text-display-md tracking-display text-foreground">
           {ANALYTICS_MESSAGES.titleStart}
           <AccentText>{ANALYTICS_MESSAGES.titleAccent}</AccentText>
         </Text>
@@ -65,7 +65,7 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
           accessibilityRole="button"
           accessibilityLabel={ANALYTICS_MESSAGES.importStatement}
           onPress={dashboard.openImport}
-          className="size-12 items-center justify-center rounded-full border border-border bg-card active:opacity-70"
+          className="size-touch items-center justify-center rounded-full border border-border bg-card active:opacity-70"
         >
           <Plus color={colors.foreground} size={22} strokeWidth={1.8} />
         </Pressable>
@@ -79,7 +79,7 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
 
   if (!isReady) {
     return (
-      <Screen contentClassName="pt-6 pb-32">
+      <Screen contentClassName="pt-space-xl pb-tab-bar">
         {heading}
         <AnalyticsLoadState isLoading={dashboard.isLoading} onRetry={dashboard.retry} />
       </Screen>
@@ -88,15 +88,15 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
 
   if (!dashboard.hasStatements || !summary) {
     return (
-      <Screen contentClassName="pt-6 pb-32">
+      <Screen contentClassName="pt-space-xl pb-tab-bar">
         {heading}
         {refreshNotice}
         <StatementImportIntro
-          className="mt-12"
+          className="mt-space-5xl"
           title={ANALYTICS_MESSAGES.emptyTitle}
           body={ANALYTICS_MESSAGES.emptyBody}
         />
-        <View className="flex-1 justify-end gap-5 pt-10">
+        <View className="flex-1 justify-end gap-space-lg pt-space-4xl">
           <Button
             icon={Upload}
             title={ANALYTICS_MESSAGES.choosePdf}
@@ -114,16 +114,21 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
   }
 
   return (
-    <Screen contentClassName="pt-6 pb-32">
+    <Screen contentClassName="pt-space-xl pb-tab-bar">
       {heading}
       {dashboard.unreadableCount > 0 ? (
         <Notice
-          className="mt-4"
+          className="mt-space-md"
           message={ANALYTICS_MESSAGES.unreadable(dashboard.unreadableCount)}
         />
       ) : null}
 
-      <SegmentedControl className="mt-6" segments={SEGMENTS} value={view} onChange={setView} />
+      <SegmentedControl
+        className="mt-space-xl"
+        segments={SEGMENTS}
+        value={view}
+        onChange={setView}
+      />
       {view === "shared" ? (
         <SharedSpending month={summary.month} />
       ) : (

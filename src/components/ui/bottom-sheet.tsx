@@ -27,11 +27,11 @@ export function BottomSheet({ isOpen, onClose, children }: BottomSheetProps) {
           className="absolute inset-0 bg-black/60"
         />
         <View
-          className="rounded-t-3xl border border-b-0 border-border-strong bg-card px-6 pt-3"
-          style={{ paddingBottom: insets.bottom + 24 }}
+          className="rounded-t-3xl border border-b-0 border-border-strong bg-card px-screen pt-space-sm"
+          style={{ paddingBottom: insets.bottom }}
         >
-          <View className="mb-6 h-1 w-10 self-center rounded-full bg-border-strong" />
-          {children}
+          <View className="mb-space-xl h-1 w-10 self-center rounded-full bg-border-strong" />
+          <View className="shrink pb-screen">{children}</View>
         </View>
       </KeyboardAvoidingView>
     </Modal>

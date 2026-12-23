@@ -17,9 +17,9 @@ export function StatementWarnings({ warnings, className }: StatementWarningsProp
   }
 
   return (
-    <View className={cn("gap-2.5 rounded-xl border border-border bg-card p-4", className)}>
+    <View className={cn("gap-space-sm rounded-xl border border-border bg-card p-card", className)}>
       {warnings.map((warning) => (
-        <View key={warning} className="flex-row gap-2.5">
+        <View key={warning} className="flex-row gap-space-sm">
           <TriangleAlert color={colors.accent} size={16} strokeWidth={2} />
           <Text className="flex-1 font-body text-caption text-foreground">
             {STATEMENT_WARNING_MESSAGES[warning]}

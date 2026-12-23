@@ -6,7 +6,7 @@ import { BackButton } from "@/components/ui/back-button";
 export type ExpenseHeadingProps = { title: string; accent?: string; action?: ReactNode };
 export function ExpenseHeading({ title, accent, action }: ExpenseHeadingProps) {
   return (
-    <View className="flex-row items-center gap-3">
+    <View className="flex-row items-center gap-space-sm">
       <BackButton fallback="/split" />
       <Text
         accessibilityRole="header"

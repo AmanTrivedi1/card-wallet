@@ -47,7 +47,7 @@ export function HistoryList<T extends HistoryItem>({
       data={isLoading ? [] : items}
       windowSize={WINDOW_SIZE}
       ListHeaderComponent={header}
-      contentContainerClassName="pb-28"
+      contentContainerClassName="pb-list-end"
       keyboardShouldPersistTaps="handled"
       onEndReached={() => {
         if (query.hasNextPage && !query.isFetching && !query.isError) void query.fetchNextPage();
@@ -58,7 +58,7 @@ export function HistoryList<T extends HistoryItem>({
           {item.occurred_on && startsMonth(items, index) ? (
             <Text
               accessibilityRole="header"
-              className="mx-4 pt-5 pb-2 font-display text-xl text-foreground"
+              className="mx-space-md pt-space-lg pb-space-xs font-display text-xl text-foreground"
             >
               {formatMonth(item.occurred_on)}
             </Text>
@@ -68,13 +68,13 @@ export function HistoryList<T extends HistoryItem>({
       )}
       ListEmptyComponent={
         isLoading ? (
-          <ActivityIndicator className="my-6 text-accent" />
+          <ActivityIndicator className="my-space-xl text-accent" />
         ) : !query.isError ? (
-          <Text className="p-4 font-body text-muted-foreground">{emptyMessage}</Text>
+          <Text className="p-space-md font-body text-muted-foreground">{emptyMessage}</Text>
         ) : undefined
       }
       ListFooterComponent={
-        <View className="mx-4 mt-3">
+        <View className="mx-space-md mt-space-sm">
           {query.isError ? (
             <>
               <Notice message={errorMessage} />

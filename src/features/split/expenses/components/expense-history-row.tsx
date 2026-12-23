@@ -21,7 +21,9 @@ export function ExpenseHistoryRow({ event, isMine, hasDivider }: ExpenseHistoryR
   const action = messages.events[event.event_type];
   const actor = isMine ? messages.you : (event.actor_alias ?? GROUP_MESSAGES.formerMember);
   return (
-    <View className={cn("flex-row gap-3 py-3", hasDivider && "border-t border-border")}>
+    <View
+      className={cn("flex-row gap-space-sm py-space-sm", hasDivider && "border-t border-border")}
+    >
       <View className="size-9 items-center justify-center rounded-full bg-secondary">
         {isAutomatic ? (
           <Repeat color={colors.accent} size={16} />

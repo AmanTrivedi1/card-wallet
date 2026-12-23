@@ -24,11 +24,11 @@ export function ParticipantPicker({ members, selected, onApply }: ParticipantPic
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-5"
+      contentClassName="gap-space-lg"
       action={{ title: messages.usePeople, disabled: !ids.length, onPress: () => onApply(ids) }}
     >
       <ExpenseHeading title={messages.split} accent={messages.with} />
-      <View className="rounded-xl border border-border bg-card px-4">
+      <View className="rounded-xl border border-border bg-card px-card">
         {members.map((member) => (
           <ExpenseRow
             key={member.id}

@@ -20,7 +20,7 @@ export function BackButton({ fallback = "/login" }: BackButtonProps) {
           router.replace(fallback);
         }
       }}
-      className="size-12 items-center justify-center rounded-md border border-border bg-card active:opacity-70"
+      className="size-touch items-center justify-center rounded-md border border-border bg-card active:opacity-70"
     >
       <ChevronLeft color={colors.foreground} size={22} strokeWidth={2} />
     </Pressable>

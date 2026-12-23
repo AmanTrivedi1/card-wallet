@@ -14,7 +14,7 @@ export function ErrorScreen({ retry }: ErrorScreenProps) {
     <StatusScreen title="Something went wrong" message="Try again, or restart the app.">
       <Pressable
         accessibilityRole="button"
-        className="items-center py-3 active:opacity-70"
+        className="items-center py-space-sm active:opacity-70"
         onPress={() => void retry()}
       >
         <Text className="font-body-semibold text-md text-accent">Try again</Text>

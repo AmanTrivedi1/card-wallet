@@ -20,7 +20,7 @@ export function StatementFileRow({ file, className }: StatementFileRowProps) {
       accessible
       accessibilityLabel={`${STATEMENT_IMPORT_MESSAGES.selectedFile}: ${file.name}, ${size}`}
       className={cn(
-        "flex-row items-center gap-4 rounded-xl border border-border bg-card p-4",
+        "flex-row items-center gap-space-md rounded-xl border border-border bg-card p-card",
         className,
       )}
     >
@@ -35,7 +35,7 @@ export function StatementFileRow({ file, className }: StatementFileRowProps) {
         >
           {file.name}
         </Text>
-        <Text className="mt-0.5 font-body text-caption text-muted-foreground">{size}</Text>
+        <Text className="mt-space-3xs font-body text-caption text-muted-foreground">{size}</Text>
       </View>
     </View>
   );

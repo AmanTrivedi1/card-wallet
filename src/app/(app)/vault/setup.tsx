@@ -36,17 +36,17 @@ export default function VaultSetupScreen() {
         }}
       >
         <ScreenHeading
-          className="my-7"
+          className="my-space-2xl"
           start="save your "
           accent="recovery key"
           subtitle="It's the only way back into your vault if you forget your passphrase."
         />
         <RecoveryKeyCard recoveryKey={recoveryKey} />
         <Notice
-          className="mt-4"
+          className="mt-space-md"
           message="Write it down and keep it somewhere safe and offline. We can't show it again, and we can't recover your cards without it."
         />
-        {submitError ? <Notice className="mt-4" message={submitError} /> : null}
+        {submitError ? <Notice className="mt-space-md" message={submitError} /> : null}
 
         <ScreenActions>
           <Button variant="link" title="Back" disabled={isCreating} onPress={backToPassphrase} />
@@ -58,13 +58,13 @@ export default function VaultSetupScreen() {
   return (
     <FormScreen sensitive action={{ title: "Continue", onPress: continueToRecoveryKey }}>
       <ScreenHeading
-        className="my-7"
+        className="my-space-2xl"
         start="secure your "
         accent="vault"
         subtitle="Create a vault passphrase. It encrypts your cards on this phone, and we never see it."
       />
 
-      <View className="gap-4">
+      <View className="gap-space-md">
         <FormField control={control} name="passphrase" label="Vault passphrase">
           {(input) => (
             <Input
@@ -94,7 +94,7 @@ export default function VaultSetupScreen() {
       </View>
 
       <Notice
-        className="mt-4"
+        className="mt-space-md"
         message="This is different from your login password. If you forget it and lose your recovery key, no one can recover your cards, not even us."
       />
 

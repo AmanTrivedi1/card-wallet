@@ -28,17 +28,17 @@ export function LedgerHeader({ group, count, onMembers, onSettings }: LedgerHead
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={messages.settings}
-          className="size-12 items-center justify-center active:opacity-70"
+          className="size-touch items-center justify-center active:opacity-70"
           onPress={onSettings}
         >
           <Settings color="white" size={23} />
         </Pressable>
       }
     >
-      <View className="max-w-3/5 flex-row flex-wrap items-center gap-x-2">
+      <View className="max-w-3/5 flex-row flex-wrap items-center gap-x-space-xs">
         <Pressable
           accessibilityRole="button"
-          className="min-h-10 flex-row items-center gap-1 active:opacity-70"
+          className="min-h-10 flex-row items-center gap-space-2xs active:opacity-70"
           hitSlop={4}
           onPress={onMembers}
         >

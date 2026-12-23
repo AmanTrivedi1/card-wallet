@@ -13,14 +13,17 @@ export type PaymentListProps = {
 };
 export function PaymentList({ title, debts, names, currency }: PaymentListProps) {
   return (
-    <View className="gap-2">
+    <View className="gap-space-xs">
       <FieldLabel label={title} hint={String(debts.length)} />
-      <View className="gap-4 rounded-xl border border-border bg-card p-4">
+      <View className="gap-space-md rounded-xl border border-border bg-card p-card">
         {!debts.length && (
           <Text className="font-body text-muted-foreground">{messages.noPayments}</Text>
         )}
         {debts.map(({ from, to, amount }) => (
-          <View key={from + to} className="flex-row flex-wrap items-center justify-between gap-2">
+          <View
+            key={from + to}
+            className="flex-row flex-wrap items-center justify-between gap-space-xs"
+          >
             <Text className="shrink font-body-semibold text-foreground">
               {names.get(from)} → {names.get(to)}
             </Text>

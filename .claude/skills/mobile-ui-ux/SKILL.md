@@ -24,14 +24,16 @@ description: Card Wallet design system and mobile UX standard. Use whenever crea
 
 Every shared value has exactly one definition. Use NativeWind with Tailwind and the existing theme. Never add a second styling framework or theme file.
 
-| Values                                                      | Only source                                   | How to use them                                                       |
-| ----------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------- |
-| Colours, light and dark, and accents                        | [colors.ts](../../../src/theme/colors.ts)     | `bg-card`, `text-accent`, or `useTheme().colors` for native props     |
-| Chart colours                                               | `CHART_SERIES_COLORS` in the same file        | `useCategoryColors` and `useSplitCategoryColors`                      |
-| Font families, sizes, line heights, tracking, radii, shadow | `@theme` in [global.css](../../../global.css) | `font-body`, `text-md`, `tracking-label`, `rounded-xl`, `shadow-card` |
-| Card artwork colours                                        | `:root` in `global.css`                       | `bg-card-gold`                                                        |
-| Spacing and most dimensions                                 | Tailwind's scale, 1 unit = 4 px               | `gap-3`, `p-4`, `h-14`                                                |
-| Heights, padding, icon size and states of a control         | Its component in `src/components/ui/`         | Use the component, never copy its classes                             |
+| Values                                                           | Only source                                   | How to use them                                                       |
+| ---------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------- |
+| Colours, light and dark, and accents                             | [colors.ts](../../../src/theme/colors.ts)     | `bg-card`, `text-accent`, or `useTheme().colors` for native props     |
+| Chart colours                                                    | `CHART_SERIES_COLORS` in the same file        | `useCategoryColors` and `useSplitCategoryColors`                      |
+| Font families, sizes, line heights, tracking, radii, shadow      | `@theme` in [global.css](../../../global.css) | `font-body`, `text-md`, `tracking-label`, `rounded-xl`, `shadow-card` |
+| Card artwork colours                                             | `:root` in `global.css`                       | `bg-card-gold`                                                        |
+| Padding, margin and gap                                          | `--spacing-*` in `global.css`                 | `gap-space-sm`, `p-card`, `px-screen`, `pb-tab-bar`                   |
+| Shared heights: `button`, `input`, `touch`, `row`, `row-compact` | `--spacing-*` in `global.css`                 | `h-button`, `size-touch`, `min-h-row`                                 |
+| Other widths and heights                                         | Tailwind's scale, 1 unit = 4 px               | `w-16`, `size-9`                                                      |
+| Heights, padding, icon size and states of a control              | Its component in `src/components/ui/`         | Use the component, never copy its classes                             |
 
 Colours flow one way: `colors.ts` → `getThemeVariables()` → CSS variables → classes. Native props and navigation read the same object. That is why an accent change reaches everything. `cn()` must know every custom token name, so register new ones in `src/utils/cn.ts`.
 
@@ -47,24 +49,25 @@ Semantic and component tokens refer to primitives instead of repeating their val
 
 Use these for new UI. They are what most of the app already uses.
 
-| Thing                      | Value                                                                          |
-| -------------------------- | ------------------------------------------------------------------------------ |
-| Screen horizontal padding  | `px-6` from `Screen` and `FormScreen`. Edge-to-edge Split lists use `px-4`     |
-| Gap between sections       | `gap-5` or `gap-6`. Inside a group `gap-3` or `gap-4`. Label to field `gap-2`  |
-| Card                       | `rounded-xl border border-border bg-card p-4`. Hero summary `rounded-2xl p-5`  |
-| Bottom sheet               | `BottomSheet`, `rounded-t-3xl`                                                 |
-| Button, input, icon button | 56, 52 and 48 px high                                                          |
-| List row                   | `min-h-16`, or `min-h-15` for settings                                         |
-| Screen title               | `font-display text-display-sm` or `text-display-md`, with `tracking-display`   |
-| Row title, body, detail    | `text-md`, `text-sm`, `text-caption`                                           |
-| Section label              | `FieldLabel`                                                                   |
-| Icon size                  | 16 inline, 18 trailing, 20 in rows and buttons, 22 in headers, 24–26 in badges |
-| Icon stroke                | 1.8, or 2 for chevrons and small icons                                         |
-| Pressed, disabled          | `active:opacity-70`, `opacity-60`                                              |
-| Divider and border         | 1 px `border-border`, `border-border-strong` for emphasis                      |
+| Thing                      | Value                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Screen horizontal padding  | `px-screen`, already set by `Screen` and `FormScreen`. Edge-to-edge Split lists use `px-space-md`                |
+| Gap between sections       | `gap-space-lg` or `gap-space-xl`. Inside a group `gap-space-sm` or `gap-space-md`. Label to field `gap-space-xs` |
+| Card                       | `rounded-xl border border-border bg-card p-card`. Hero summary `rounded-2xl p-space-lg`                          |
+| Bottom sheet               | `BottomSheet`, `rounded-t-3xl`                                                                                   |
+| Button, input, icon button | `h-button` 56, `h-input` 52, `size-touch` 48                                                                     |
+| List row                   | `min-h-row` 64, or `min-h-row-compact` 56                                                                        |
+| Screen title               | `font-display text-display-sm` or `text-display-md`, with `tracking-display`                                     |
+| Row title, body, detail    | `text-md`, `text-sm`, `text-caption`                                                                             |
+| Section label              | `FieldLabel`                                                                                                     |
+| Icon size                  | 16 inline, 18 trailing, 20 in rows and buttons, 22 in headers, 24–26 in badges                                   |
+| Icon stroke                | 1.8, or 2 for chevrons and small icons                                                                           |
+| Pressed, disabled          | `active:opacity-70`, `opacity-60`                                                                                |
+| Divider and border         | 1 px `border-border`, `border-border-strong` for emphasis                                                        |
 
 ### Adding or changing a token
 
+- Never write Tailwind's numbered spacing, such as `py-3`, `mt-4` or `gap-[10px]`. ESLint rejects it. Use a name with one purpose when it fits, otherwise a step of the `space-3xs` to `space-5xl` scale. When you add a spacing token, add it to `src/utils/cn.ts` too.
 - Reuse an existing token first. Add one when several places must change together, not for each isolated number.
 - Name it for its purpose, not its value: `screen-padding`, not `space-24`.
 - Define a value used only in classes in `global.css`. Define a value that native code also needs, such as an icon size, once in `src/theme/` and pass it to classes through the theme variables, the way colours work. Never type the same number in both.
@@ -72,7 +75,7 @@ Use these for new UI. They are what most of the app already uses.
 
 ### Known gaps
 
-These shared values have no token yet and repeat in the code: icon sizes and strokes, screen padding, row heights, card padding, category tints in `dated-expense-row.tsx`, and white text over artwork. In normal work, use the standard values above and do not add new variants. Consolidate them only when asked, one kind at a time, with no visual change.
+These shared values have no token yet and repeat in the code: icon sizes and strokes, the card shell, category tints in `dated-expense-row.tsx`, and white text over artwork. In normal work, use the standard values above and do not add new variants. Consolidate them only when asked, one kind at a time, with no visual change.
 
 ## Must: components
 
@@ -109,17 +112,17 @@ These are fine when needed: safe-area and window calculations, chart and SVG geo
 
 Start from the matching pattern. Do not invent a new header, padding or action position.
 
-| Pattern             | Structure                                                                                                  | Follow                                             |
-| ------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| **Tab home**        | Small context line, title with accent word, summary, sections. Bottom padding clears the tab bar (`pb-32`) | `app/(app)/(tabs)/bills.tsx`                       |
-| **Form**            | Back and title, fields with labels, one action fixed in the footer, problem shown just above it            | `split/groups/components/group-form.tsx`           |
-| **Details**         | Back and title, main fact in large type, grouped facts, related links, destructive action last             | `split/settlements/components/payment-details.tsx` |
-| **Long list**       | List header with title and filters, rows, loading, empty and error inside the list, more on scroll         | `split/shared/history-list.tsx`                    |
-| **Group or friend** | Artwork cover with name, balance strip, dated rows, floating add button                                    | `split/groups/components/group-ledger.tsx`         |
-| **Review**          | What will happen in plain words, the exact amount, confirm in the footer, edit as a link                   | `split/settlements/components/payment-editor.tsx`  |
-| **Destructive**     | Title, badge, consequence, warning if money is owed, red action in the footer, cancel as a link            | `split/groups/components/group-delete.tsx`         |
-| **Sheet**           | Handle, title, short content, action. Taller content scrolls inside                                        | `components/ui/confirm-sheet.tsx`                  |
-| **Status**          | Centred message, one way forward                                                                           | `components/ui/status-screen.tsx`                  |
+| Pattern             | Structure                                                                                                       | Follow                                             |
+| ------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| **Tab home**        | Small context line, title with accent word, summary, sections. Bottom padding clears the tab bar (`pb-tab-bar`) | `app/(app)/(tabs)/bills.tsx`                       |
+| **Form**            | Back and title, fields with labels, one action fixed in the footer, problem shown just above it                 | `split/groups/components/group-form.tsx`           |
+| **Details**         | Back and title, main fact in large type, grouped facts, related links, destructive action last                  | `split/settlements/components/payment-details.tsx` |
+| **Long list**       | List header with title and filters, rows, loading, empty and error inside the list, more on scroll              | `split/shared/history-list.tsx`                    |
+| **Group or friend** | Artwork cover with name, balance strip, dated rows, floating add button                                         | `split/groups/components/group-ledger.tsx`         |
+| **Review**          | What will happen in plain words, the exact amount, confirm in the footer, edit as a link                        | `split/settlements/components/payment-editor.tsx`  |
+| **Destructive**     | Title, badge, consequence, warning if money is owed, red action in the footer, cancel as a link                 | `split/groups/components/group-delete.tsx`         |
+| **Sheet**           | Handle, title, short content, action. Taller content scrolls inside                                             | `components/ui/confirm-sheet.tsx`                  |
+| **Status**          | Centred message, one way forward                                                                                | `components/ui/status-screen.tsx`                  |
 
 - One purpose and one primary action per screen. The most important number or decision comes first.
 - The primary action sits in the footer on forms, reviews and destructive screens. Secondary actions are links below or beside it.

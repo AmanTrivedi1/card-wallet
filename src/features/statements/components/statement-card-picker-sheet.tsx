@@ -39,10 +39,10 @@ export function StatementCardPickerSheet({
 
       {candidates.length > 0 ? (
         <>
-          <Text className="mt-2 font-body text-md text-muted-foreground">
+          <Text className="mt-space-xs font-body text-md text-muted-foreground">
             {STATEMENT_REVIEW_MESSAGES.pickerBody(statementLastFour)}
           </Text>
-          <View className="mt-5 gap-3">
+          <View className="mt-space-lg gap-space-sm">
             {candidates.map((card) => (
               <StatementCardRow
                 key={card.id}
@@ -56,11 +56,11 @@ export function StatementCardPickerSheet({
         </>
       ) : (
         <>
-          <Text className="mt-2 font-body text-md text-muted-foreground">
+          <Text className="mt-space-xs font-body text-md text-muted-foreground">
             {STATEMENT_REVIEW_MESSAGES.noMatchingCard(statementLastFour)}
           </Text>
           <Button
-            className="mt-6"
+            className="mt-space-xl"
             icon={Plus}
             title={STATEMENT_REVIEW_MESSAGES.addCard}
             onPress={addCard}

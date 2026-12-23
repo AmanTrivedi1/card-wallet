@@ -15,16 +15,16 @@ export function SimplifyDebts({ rows, close }: SimplifyDebtsProps) {
     if (await toggle()) close();
   }
   return (
-    <Screen contentClassName="gap-5">
+    <Screen contentClassName="gap-space-lg">
       <ExpenseHeading title={messages.simplify} accent={messages.debts} />
       <Text className="font-body text-muted-foreground">{messages.explain}</Text>
       {previews.map(({ currency, names, original, simpler }) => (
-        <View key={currency} className="gap-5">
+        <View key={currency} className="gap-space-lg">
           <PaymentList title={messages.before} debts={original} names={names} currency={currency} />
           <PaymentList title={messages.after} debts={simpler} names={names} currency={currency} />
         </View>
       ))}
-      <Text className="rounded-lg bg-accent/10 p-4 font-body text-sm text-foreground">
+      <Text className="rounded-lg bg-accent/10 p-space-md font-body text-sm text-foreground">
         {canChange ? messages.shared : messages.unchanged}
       </Text>
       {error && <Notice message={error} />}

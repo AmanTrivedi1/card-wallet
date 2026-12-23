@@ -19,7 +19,7 @@ export function CompactBalanceText({ balance, isInline }: CompactBalanceTextProp
       >
         {status}
       </Text>
-      <View className={isInline ? "flex-row flex-wrap items-center gap-x-2" : "items-end"}>
+      <View className={isInline ? "flex-row flex-wrap items-center gap-x-space-xs" : "items-end"}>
         {amount && (
           <Text
             adjustsFontSizeToFit

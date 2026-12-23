@@ -27,7 +27,7 @@ export function LeaveGroup({ group }: LeaveGroupProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-4"
+      contentClassName="gap-space-md"
       action={
         status === "open"
           ? {
@@ -51,7 +51,7 @@ export function LeaveGroup({ group }: LeaveGroupProps) {
     >
       <ExpenseHeading title={messages.leaveTitle} accent={messages.group} />
       <GroupCover type={group.type} name={group.name} />
-      <Text className="rounded-lg bg-accent/10 p-4 font-body text-sm text-foreground">
+      <Text className="rounded-lg bg-accent/10 p-space-md font-body text-sm text-foreground">
         {status === "open" ? messages.leaveUnsettled : messages.leaveHint}
       </Text>
       <Button variant="link" title={messages.stay} disabled={busy} onPress={() => router.back()} />

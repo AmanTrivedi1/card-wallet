@@ -48,7 +48,7 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
   const latest = expenses[0];
   const summary = describeFilters(filters, options.groups, options.people);
   const header = (
-    <View className="gap-3 px-4 pt-4">
+    <View className="gap-space-sm px-space-md pt-space-md">
       <ExpenseHeading title={messages.title} accent={messages.titleAccent} />
       <Input
         accessibilityLabel={messages.placeholder}
@@ -63,7 +63,7 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
         accessibilityRole="button"
         accessibilityLabel={messages.filters}
         accessibilityValue={{ text: summary ?? messages.allExpenses }}
-        className="min-h-12 flex-row items-center gap-3 rounded-md border border-border bg-card px-4 py-2 active:opacity-70"
+        className="min-h-touch flex-row items-center gap-space-sm rounded-md border border-border bg-card px-space-md py-space-xs active:opacity-70"
         onPress={() => setIsFiltering(true)}
       >
         <SlidersHorizontal color={summary ? colors.accent : colors.mutedForeground} size={20} />
@@ -77,7 +77,7 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
       )}
       <Text
         accessibilityRole="header"
-        className="border-b border-border py-2 font-display text-xl text-foreground"
+        className="border-b border-border py-space-xs font-display text-xl text-foreground"
       >
         {latest ? formatMonth(latest.occurred_on) : messages.results}
       </Text>

@@ -45,7 +45,7 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
 
   const header = (
     <>
-      <View className="flex-row items-center justify-between gap-3">
+      <View className="flex-row items-center justify-between gap-space-sm">
         <BackButton fallback="/analytics" />
         {period ? (
           <PeriodButton
@@ -56,13 +56,13 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
           />
         ) : null}
       </View>
-      <Text className="mt-4 font-display text-display-md tracking-display text-foreground">
+      <Text className="mt-space-md font-display text-display-md tracking-display text-foreground">
         {ANALYTICS_TRANSACTIONS_MESSAGES.titleStart}
         <AccentText>{ANALYTICS_TRANSACTIONS_MESSAGES.titleAccent}</AccentText>
       </Text>
       {history.isRefetchError ? <CardRefreshNotice onRetry={history.retry} /> : null}
       <Input
-        className="mt-5"
+        className="mt-space-lg"
         value={history.search}
         onChangeText={history.setSearch}
         placeholder={ANALYTICS_TRANSACTIONS_MESSAGES.search}
@@ -70,7 +70,7 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
         autoCorrect={false}
         returnKeyType="search"
       />
-      <View className="mt-3 flex-row gap-3">
+      <View className="mt-space-sm flex-row gap-space-sm">
         <PeriodButton
           isOutlined
           className="flex-1 justify-between"
@@ -91,7 +91,7 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
         />
       </View>
       {history.isEmpty ? (
-        <Text className="mt-8 font-body text-caption text-muted-foreground">
+        <Text className="mt-space-3xl font-body text-caption text-muted-foreground">
           {ANALYTICS_TRANSACTIONS_MESSAGES.empty}
         </Text>
       ) : null}
@@ -100,7 +100,10 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
 
   if (history.isLoading || history.hasFailed) {
     return (
-      <SafeAreaView className="flex-1 bg-background px-6 pt-6" edges={["top", "bottom"]}>
+      <SafeAreaView
+        className="flex-1 bg-background px-screen pt-space-xl"
+        edges={["top", "bottom"]}
+      >
         <BackButton fallback="/analytics" />
         <AnalyticsLoadState isLoading={history.isLoading} onRetry={history.retry} />
       </SafeAreaView>
@@ -111,7 +114,7 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
     <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
       <FlatList
         className="flex-1"
-        contentContainerClassName="px-6 pt-6 pb-8"
+        contentContainerClassName="px-screen pt-space-xl pb-space-3xl"
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={header}
@@ -120,13 +123,16 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
         renderItem={({ item }) => {
           if (item.type === "date") {
             return (
-              <FieldLabel className="mt-6 mb-1" label={formatDayMonth(toLocalDate(item.date))} />
+              <FieldLabel
+                className="mt-space-xl mb-space-2xs"
+                label={formatDayMonth(toLocalDate(item.date))}
+              />
             );
           }
           const card = cardOf(item.transaction.cardId);
           return (
             <StatementTransactionRow
-              className="mt-2"
+              className="mt-space-xs"
               transaction={item.transaction}
               category={item.transaction.appCategory}
               leadingDetail={card ? getCardLabel(card) : undefined}

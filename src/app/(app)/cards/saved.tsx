@@ -25,19 +25,19 @@ export default function CardSavedScreen() {
       : "";
 
   return (
-    <Screen contentClassName="items-center pt-10 pb-6">
+    <Screen contentClassName="items-center pt-space-4xl pb-space-xl">
       <View className="w-full flex-1 items-center">
         <SuccessMark />
-        <Text className="mt-7 text-center font-display text-display-md tracking-display text-foreground">
+        <Text className="mt-space-2xl text-center font-display text-display-md tracking-display text-foreground">
           card <Text className="font-display-italic text-success">secured</Text>
         </Text>
-        <Text className="mt-3 max-w-80 text-center font-body text-md text-muted-foreground">
+        <Text className="mt-space-sm max-w-80 text-center font-body text-md text-muted-foreground">
           {CARD_SCREEN_MESSAGES.savedSummary(cardTitle, card.lastFour)}
           {reminder}
         </Text>
       </View>
 
-      <ScreenActions className="w-full gap-3 pt-10 pb-0">
+      <ScreenActions className="w-full gap-space-sm pt-space-4xl pb-0">
         <Button title="Go to my cards" onPress={() => router.replace("/home")} />
         <Button
           title="Add another card"

@@ -17,7 +17,7 @@ import { CardFormScreen } from "@/features/cards/components/card-form-screen";
 import { CARD_FORM_MESSAGES, NFC_MESSAGES } from "@/features/cards/cards.messages";
 
 const SCAN_BUTTON_CLASS =
-  "size-12 items-center justify-center rounded-md border border-border bg-card active:opacity-70";
+  "size-touch items-center justify-center rounded-md border border-border bg-card active:opacity-70";
 
 export default function AddCardScreen() {
   const { colors } = useTheme();
@@ -33,7 +33,7 @@ export default function AddCardScreen() {
 
   return (
     <CardFormScreen form={form}>
-      <View className="flex-row items-center gap-2">
+      <View className="flex-row items-center gap-space-xs">
         <BackButton fallback="/home" />
         <Text
           adjustsFontSizeToFit
@@ -70,7 +70,7 @@ export default function AddCardScreen() {
       </View>
 
       {camera.review && (
-        <Notice variant="success" className="mt-4" message={CAMERA_MESSAGES.review} />
+        <Notice variant="success" className="mt-space-md" message={CAMERA_MESSAGES.review} />
       )}
       <CardCameraSheet camera={camera} />
       <CardForm form={form} />

@@ -14,7 +14,7 @@ export function BillReminderNote({ reminderDays, className }: BillReminderNotePr
   return (
     <View
       className={cn(
-        "flex-row items-center gap-3 rounded-xl border border-dashed border-border-strong px-4 py-3.5",
+        "flex-row items-center gap-space-sm rounded-xl border border-dashed border-border-strong px-space-md py-space-md",
         className,
       )}
     >

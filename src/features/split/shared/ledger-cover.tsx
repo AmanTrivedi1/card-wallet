@@ -15,12 +15,12 @@ export type LedgerCoverProps = PropsWithChildren<{
 
 export function LedgerCover({ title, art, titleClassName, action, children }: LedgerCoverProps) {
   return (
-    <View className="min-h-40 justify-between overflow-hidden bg-card px-4 pt-1 pb-3">
+    <View className="min-h-40 justify-between overflow-hidden bg-card px-space-md pt-space-2xs pb-space-sm">
       <View className="absolute inset-0" pointerEvents="none">
         <CoverPicture art={art} />
         <View className="absolute inset-0 bg-black/20" />
       </View>
-      <View className="-mx-2 flex-row justify-between">
+      <View className="-mx-space-xs flex-row justify-between">
         <BackButton fallback="/split" />
         {action}
       </View>

@@ -28,7 +28,7 @@ export function ExpenseSummary({
 }: ExpenseSummaryProps) {
   const net = netEffect(type, paid, owed);
   return (
-    <View className="gap-2 rounded-xl border border-border bg-card p-4">
+    <View className="gap-space-xs rounded-xl border border-border bg-card p-card">
       <FieldLabel label={label} />
       <Text
         adjustsFontSizeToFit
@@ -41,7 +41,7 @@ export function ExpenseSummary({
       <Text className="font-body text-sm text-muted-foreground">
         {date} · {currency}
       </Text>
-      <View className="flex-row justify-between border-t border-border pt-3">
+      <View className="flex-row justify-between border-t border-border pt-space-sm">
         <Text className="font-body text-sm text-muted-foreground">
           {type === "refund" ? messages.yourRefund : messages.yourShare}
         </Text>

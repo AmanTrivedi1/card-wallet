@@ -41,7 +41,7 @@ export default function RootLayout() {
   if (fontError) {
     return (
       <View className="flex-1 items-center justify-center bg-background">
-        <Text className="px-6 text-center text-foreground">
+        <Text className="px-screen text-center text-foreground">
           The app fonts could not be loaded. Restart the app to try again.
         </Text>
       </View>
