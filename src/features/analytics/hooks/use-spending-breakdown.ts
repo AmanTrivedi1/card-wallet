@@ -34,6 +34,7 @@ export function useSpendingBreakdown(monthParam: unknown, cardParam: unknown) {
     isLoading: data.isLoading,
     hasFailed: data.hasFailed,
     isRefetchError: data.isRefetchError,
+    isRetrying: data.isRetrying,
     retry: data.retry,
     month,
     cards: data.cards,

@@ -1,5 +1,4 @@
 import { Stack } from "expo-router";
-import { Button } from "@/components/ui/button";
 import { useVault } from "@/features/vault/hooks/use-vault";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { useAppUpdate } from "@/features/releases/hooks/use-app-update";
@@ -28,9 +27,8 @@ export default function AppLayout() {
       <StatusScreen
         title="Vault unavailable"
         message="We couldn't reach your vault. Check your connection and try again."
-      >
-        <Button variant="secondary" title="Try again" onPress={retry} />
-      </StatusScreen>
+        onRetry={retry}
+      />
     );
   }
 

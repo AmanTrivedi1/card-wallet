@@ -6,7 +6,8 @@ import { decryptStatementPayload } from "@/features/statements/services/statemen
 
 export function useStatementHistory(cardId: string) {
   const { getVaultKey } = useVault();
-  const { data, isLoading, isLoadingError, isRefetchError, refetch } = useCardStatements(cardId);
+  const { data, isLoading, isLoadingError, isRefetchError, isFetching, refetch } =
+    useCardStatements(cardId);
   const items = (data ?? []).map((saved) =>
     toStatementHistoryItem(saved, (statement) => decryptStatementPayload(getVaultKey(), statement)),
   );
@@ -16,6 +17,7 @@ export function useStatementHistory(cardId: string) {
     isLoading,
     hasFailed: isLoadingError,
     isRefetchError,
+    isRetrying: isFetching,
     retry: () => void refetch(),
     openStatement: (statementId: string) =>
       router.navigate({ pathname: "/statements/[statementId]", params: { statementId } }),

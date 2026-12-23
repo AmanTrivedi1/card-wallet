@@ -1,12 +1,13 @@
 import { router } from "expo-router";
 import { Button } from "@/components/ui/button";
-import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
+import { Pressable, Text, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
+import { RetryNotice } from "@/components/ui/retry-notice";
 import { formatMoney } from "@/features/split/shared/money";
+import { LoadingState } from "@/components/ui/loading-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import type { Scope } from "@/features/split/settlements/settlements.schemas";
 import { useSettlementList } from "@/features/split/settlements/hooks/use-settlements";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
@@ -15,17 +16,15 @@ import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/se
 export type SettlementListProps = { scope: Scope };
 export function SettlementList({ scope }: SettlementListProps) {
   useSensitiveScreen();
-  const { toPay, toReceive, isEmpty, isPending, hasFailed, retry } = useSettlementList(scope);
+  const { toPay, toReceive, isEmpty, isPending, hasFailed, isRetrying, retry } =
+    useSettlementList(scope);
   return (
     <Screen contentClassName="gap-space-lg">
       <ScreenHeader back="/split" title={messages.title} accent={messages.up} />
       {isPending ? (
-        <ActivityIndicator className="text-accent" />
+        <LoadingState />
       ) : hasFailed ? (
-        <>
-          <Notice message={balances.unavailable} />
-          <Button title={balances.retry} variant="link" onPress={retry} />
-        </>
+        <RetryNotice message={balances.unavailable} isRetrying={isRetrying} onRetry={retry} />
       ) : isEmpty ? (
         <Text className="type-description text-muted-foreground">{balances.noPayments}</Text>
       ) : null}

@@ -1,10 +1,9 @@
 import { cn } from "@/utils/cn";
 import { router } from "expo-router";
 import { Text, View } from "react-native";
-import { Button } from "@/components/ui/button";
-import { Notice } from "@/components/ui/notice";
 import { RecurringBillRow } from "./recurring-bill-row";
 import { FieldLabel } from "@/components/ui/field-label";
+import { RetryNotice } from "@/components/ui/retry-notice";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import { useRecurringBills } from "@/features/split/recurring/hooks/use-recurring-bills";
 import { RECURRING_MESSAGES as messages } from "@/features/split/recurring/recurring.messages";
@@ -18,15 +17,11 @@ export function RecurringBills({ className }: RecurringBillsProps) {
     <View className={cn("gap-space-sm", className)}>
       <FieldLabel label={messages.title} />
       {isError && (
-        <>
-          <Notice message={messages.loadFailed} />
-          <Button
-            variant="link"
-            title={messages.retry}
-            loading={isFetching}
-            onPress={() => void refetch()}
-          />
-        </>
+        <RetryNotice
+          message={messages.loadFailed}
+          isRetrying={isFetching}
+          onRetry={() => void refetch()}
+        />
       )}
       {!!bills?.length && (
         <>

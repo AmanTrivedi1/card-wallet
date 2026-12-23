@@ -61,7 +61,9 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
         accent={BREAKDOWN_MESSAGES.titleAccent}
         subtitle={formatMonth(month)}
       />
-      {breakdown.isRefetchError ? <CardRefreshNotice onRetry={breakdown.retry} /> : null}
+      {breakdown.isRefetchError ? (
+        <CardRefreshNotice isRetrying={breakdown.isRetrying} onRetry={breakdown.retry} />
+      ) : null}
 
       <PeriodButton
         isOutlined

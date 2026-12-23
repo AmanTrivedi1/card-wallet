@@ -9,7 +9,13 @@ export default function CardDetailsScreen() {
   const details = useCardDetails(cardId);
 
   if (!details.card) {
-    return <CardStatusScreen isLoading={details.isLoading} isError={details.isError} />;
+    return (
+      <CardStatusScreen
+        isLoading={details.isLoading}
+        isError={details.isError}
+        onRetry={details.retry}
+      />
+    );
   }
 
   return (

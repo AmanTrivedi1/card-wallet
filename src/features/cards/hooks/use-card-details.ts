@@ -12,7 +12,7 @@ import { CARD_DETAILS_MESSAGES, CARD_ERROR_MESSAGES } from "@/features/cards/car
 
 export function useCardDetails(cardId: string) {
   useSensitiveScreen();
-  const { data: card, isLoading, isError } = useCard(cardId);
+  const { data: card, isLoading, isError, refetch } = useCard(cardId);
   const { revealSecrets } = useCardSecrets();
   const { copyDetail, copied, copyError } = useCopyCardDetail();
   const deleteCard = useDeleteCard();
@@ -77,6 +77,7 @@ export function useCardDetails(cardId: string) {
     card,
     isLoading,
     isError,
+    retry: () => void refetch(),
     revealed,
     toggleReveal,
     copyDetail: (...args: Parameters<typeof copyDetail>) => void copyDetail(...args),

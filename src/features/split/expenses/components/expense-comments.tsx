@@ -12,12 +12,14 @@ import { FormField } from "@/components/ui/form-field";
 import type { SavedExpenseView } from "./saved-expense";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
+import { RetryNotice } from "@/components/ui/retry-notice";
+import { Alert, Keyboard, Text, View } from "react-native";
 import { formatMoney } from "@/features/split/shared/money";
+import { LoadingState } from "@/components/ui/loading-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import { groupByDay } from "@/features/split/expenses/utils/expense-history";
-import { ActivityIndicator, Alert, Keyboard, Text, View } from "react-native";
 import { useAddComment, useComments } from "@/features/split/expenses/hooks/use-comments";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import {
@@ -86,17 +88,13 @@ export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
           detail={entry.occurred_on + " · " + formatMoney(entry.total_minor, entry.currency)}
         />
       </View>
-      {query.isPending && <ActivityIndicator className="text-accent" />}
+      {query.isPending && <LoadingState />}
       {query.isError && (
-        <>
-          <Notice message={messages.commentsError} />
-          <Button
-            variant="link"
-            title={messages.retry}
-            loading={query.isFetching}
-            onPress={() => retryPage(query)}
-          />
-        </>
+        <RetryNotice
+          message={messages.commentsError}
+          isRetrying={query.isFetching}
+          onRetry={() => retryPage(query)}
+        />
       )}
       {query.hasNextPage && !query.isFetchNextPageError && (
         <Button

@@ -17,12 +17,12 @@ import {
 export type SharedSpendingProps = { month: MonthKey };
 
 export function SharedSpending({ month }: SharedSpendingProps) {
-  const { purchases, isLoading, hasFailed, isRefetchError, retry } = useCardPurchases();
+  const { purchases, isLoading, hasFailed, isRefetchError, isRetrying, retry } = useCardPurchases();
   if (isLoading || hasFailed) return <AnalyticsLoadState isLoading={isLoading} onRetry={retry} />;
   const { items, chargedPaise, sharePaise } = summarizeSharedSpending(purchases, month);
   return (
     <>
-      {isRefetchError ? <CardRefreshNotice onRetry={retry} /> : null}
+      {isRefetchError ? <CardRefreshNotice isRetrying={isRetrying} onRetry={retry} /> : null}
       <View className="mt-space-xl rounded-2xl border border-border bg-card p-space-lg">
         <FieldLabel label={ANALYTICS_MESSAGES.yourShare} />
         <Text className="mt-space-xs type-amount text-foreground">{formatPaise(sharePaise)}</Text>

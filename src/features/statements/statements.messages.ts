@@ -162,7 +162,6 @@ export const STATEMENT_HISTORY_MESSAGES = {
   loading: "Loading statements…",
   empty: "No statements yet. Import one to see your spending.",
   loadFailed: "We couldn't load your statements.",
-  retry: "Try again",
   transactionCount: (count: number) => `${count} ${count === 1 ? "transaction" : "transactions"}`,
   netSpend: (amount: string) => `${amount} net spend`,
   unreadable: "This statement couldn't be opened.",

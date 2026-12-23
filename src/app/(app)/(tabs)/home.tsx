@@ -1,10 +1,12 @@
+import { Text, View } from "react-native";
 import { Plus } from "lucide-react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { FieldLabel } from "@/components/ui/field-label";
 import { EmptyState } from "@/components/ui/empty-state";
-import { ActivityIndicator, Text, View } from "react-native";
+import { RetryNotice } from "@/components/ui/retry-notice";
+import { LoadingState } from "@/components/ui/loading-state";
 import { cardIllustration } from "@/components/ui/illustrations";
 import { useWalletHome } from "@/features/home/hooks/use-wallet-home";
 import { WalletStats } from "@/features/cards/components/wallet-stats";
@@ -23,6 +25,7 @@ export default function HomeScreen() {
     isLoading,
     isLoadingError,
     isRefetchError,
+    isRetrying,
     retry,
     copyDetail,
     getCopiedField,
@@ -46,19 +49,15 @@ export default function HomeScreen() {
         onAvatarPress={openProfile}
       />
 
-      {isRefetchError ? <CardRefreshNotice onRetry={retry} /> : null}
+      {isRefetchError ? <CardRefreshNotice isRetrying={isRetrying} onRetry={retry} /> : null}
       {isLoading ? (
-        <View className="flex-1 items-center justify-center gap-space-sm">
-          <ActivityIndicator className="text-accent" />
-          <Text className="type-description text-muted-foreground">
-            {CARD_HOME_MESSAGES.loading}
-          </Text>
-        </View>
+        <LoadingState className="mt-space-4xl" message={CARD_HOME_MESSAGES.loading} />
       ) : isLoadingError ? (
-        <View className="flex-1 justify-center gap-space-md">
-          <Notice message={CARD_ERROR_MESSAGES.loadFailed} />
-          <Button variant="secondary" title="Try again" onPress={retry} />
-        </View>
+        <RetryNotice
+          className="mt-space-3xl"
+          message={CARD_ERROR_MESSAGES.loadFailed}
+          onRetry={retry}
+        />
       ) : !hasCards ? (
         <EmptyState
           className="flex-1"

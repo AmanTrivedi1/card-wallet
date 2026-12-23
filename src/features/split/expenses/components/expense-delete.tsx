@@ -1,9 +1,10 @@
-import { TrashBadge } from "./trash-badge";
+import { Trash2 } from "lucide-react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { router, usePreventRemove } from "expo-router";
 import type { SavedExpenseView } from "./saved-expense";
 import { FormScreen } from "@/components/ui/form-screen";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { SavedExpenseSummary } from "./saved-expense-summary";
 import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
@@ -38,10 +39,11 @@ export function ExpenseDelete({ entry, userId }: ExpenseDeleteProps) {
         title={messages.deleteTitle}
         accent={isRefund ? messages.refundAccent : messages.expense}
       />
-      <TrashBadge
+      <StatusBadge
+        icon={Trash2}
         title={messages.removeTitle}
         accent={messages.removeAccent}
-        hint={
+        message={
           entry.split_recurring
             ? messages.deleteHint + " " + RECURRING_MESSAGES.deleteHint
             : messages.deleteHint

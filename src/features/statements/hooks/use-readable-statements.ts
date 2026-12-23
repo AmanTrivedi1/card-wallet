@@ -23,7 +23,8 @@ function openStatement(vaultKey: Uint8Array, saved: SavedStatement) {
 
 export function useReadableStatements() {
   const { getVaultKey } = useVault();
-  const { data, isLoading, isLoadingError, isRefetchError, refetch } = useAllStatements();
+  const { data, isLoading, isLoadingError, isRefetchError, isFetching, refetch } =
+    useAllStatements();
   const { data: cards } = useCards();
   // Deleting a card deletes its statements too. Skip any that are still cached.
   const statements = (data ?? []).filter(
@@ -42,6 +43,7 @@ export function useReadableStatements() {
     isLoading,
     hasFailed: isLoadingError,
     isRefetchError,
+    isRetrying: isFetching,
     retry: () => void refetch(),
   };
 }

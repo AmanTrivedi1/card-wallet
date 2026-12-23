@@ -1,12 +1,14 @@
+import { View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { CreditCard, Plus } from "lucide-react-native";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
+import { RetryNotice } from "@/components/ui/retry-notice";
 import { useBills } from "@/features/bills/hooks/use-bills";
+import { LoadingState } from "@/components/ui/loading-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
-import { ActivityIndicator, Text, View } from "react-native";
 import { BillRow } from "@/features/bills/components/bill-row";
 import { calendarIllustration } from "@/components/ui/illustrations";
 import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
@@ -26,6 +28,7 @@ export default function BillsScreen() {
     isLoading,
     isLoadingError,
     isRefetchError,
+    isRetrying,
     retry,
     openCard,
     hasCards,
@@ -42,19 +45,15 @@ export default function BillsScreen() {
         accent={CARD_BILLS_MESSAGES.titleAccent}
       />
 
-      {isRefetchError ? <CardRefreshNotice onRetry={retry} /> : null}
+      {isRefetchError ? <CardRefreshNotice isRetrying={isRetrying} onRetry={retry} /> : null}
       {isLoading ? (
-        <View className="mt-space-4xl items-center gap-space-sm">
-          <ActivityIndicator className="text-accent" />
-          <Text className="type-description text-muted-foreground">
-            {CARD_HOME_MESSAGES.loading}
-          </Text>
-        </View>
+        <LoadingState className="mt-space-4xl" message={CARD_HOME_MESSAGES.loading} />
       ) : isLoadingError ? (
-        <View className="mt-space-3xl gap-space-md">
-          <Notice message={CARD_ERROR_MESSAGES.loadFailed} />
-          <Button variant="secondary" title="Try again" onPress={retry} />
-        </View>
+        <RetryNotice
+          className="mt-space-3xl"
+          message={CARD_ERROR_MESSAGES.loadFailed}
+          onRetry={retry}
+        />
       ) : bills.length === 0 ? (
         sharedBills?.length === 0 && (
           <EmptyState

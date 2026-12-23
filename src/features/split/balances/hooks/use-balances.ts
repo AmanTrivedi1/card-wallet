@@ -69,7 +69,7 @@ export function useBalanceSummary(friendId?: string) {
 
 export function useGroupBalances(groupId: string) {
   const userId = useSplitUser()?.id;
-  const { data, isPending, isError, refetch } = useBalances();
+  const { data, isPending, isError, isFetching, refetch } = useBalances();
   const rows = data?.groups.get(groupId) ?? [];
   const isAvailable = rows.every(({ ledger }) => ledger.available);
 
@@ -86,6 +86,7 @@ export function useGroupBalances(groupId: string) {
       isAvailable && rows.some(({ ledger }) => ledger.debts.length > 0 || ledger.simplify_debts),
     isPending,
     isError,
+    isRetrying: isFetching,
     retry: () => void refetch(),
   };
 }

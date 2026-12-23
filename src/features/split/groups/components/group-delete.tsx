@@ -1,10 +1,11 @@
+import { Trash2 } from "lucide-react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { router, usePreventRemove } from "expo-router";
 import { FormScreen } from "@/components/ui/form-screen";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import type { Group } from "@/features/split/groups/groups.schemas";
-import { TrashBadge } from "@/features/split/expenses/components/trash-badge";
 import { BALANCE_MESSAGES } from "@/features/split/balances/balances.messages";
 import { useSettledStatus } from "@/features/split/balances/hooks/use-balances";
 import { useSetGroupDeleted } from "@/features/split/groups/hooks/use-group-action";
@@ -41,10 +42,11 @@ export function GroupDelete({ group }: GroupDeleteProps) {
       actionHint={notice ? <Notice message={notice} /> : null}
     >
       <ScreenHeader back="/split" title={messages.deleteTitle} accent={messages.group} />
-      <TrashBadge
+      <StatusBadge
+        icon={Trash2}
         title={messages.deleteTitle}
         accent={group.name + "?"}
-        hint={messages.deleteHint}
+        message={messages.deleteHint}
       />
       {status === "open" && <Notice message={messages.deleteUnsettled} />}
       <Button

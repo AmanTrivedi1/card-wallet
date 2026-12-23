@@ -15,7 +15,6 @@ export const INVITE_MESSAGES = {
   self: "Use another person’s email.",
   pendingInvite: "An invitation is already pending. Revoke it in Sent before sending another.",
   failed: "Couldn’t complete this action. Check your connection and try again.",
-  retry: "Try again",
   loading: "Checking access…",
   incoming: "Received invites",
   outgoing: "Sent",

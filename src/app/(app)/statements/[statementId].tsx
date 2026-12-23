@@ -8,7 +8,7 @@ export default function StatementDetailsScreen() {
   const details = useStatementDetails(statementId);
 
   if (details.content.status !== "ready") {
-    return <StatementStatusScreen status={details.content.status} />;
+    return <StatementStatusScreen status={details.content.status} onRetry={details.retry} />;
   }
 
   return <StatementDetailsView content={details.content} details={details} />;

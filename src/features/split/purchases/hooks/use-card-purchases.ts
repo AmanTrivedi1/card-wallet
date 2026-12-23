@@ -24,6 +24,7 @@ export function useCardPurchases() {
     isLoading: statements.isLoading || shared.isPending,
     hasFailed: statements.hasFailed || shared.isLoadingError,
     isRefetchError: statements.isRefetchError || shared.isRefetchError,
+    isRetrying: statements.isRetrying || shared.isFetching,
     retry: () => {
       statements.retry();
       void shared.refetch();

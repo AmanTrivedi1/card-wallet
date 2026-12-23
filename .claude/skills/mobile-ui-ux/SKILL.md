@@ -98,7 +98,10 @@ These shared values have no token yet and repeat in the code: icon sizes and str
 | Settings line                          | `SettingsRow`                                                                                                                                                |
 | Short task over a screen               | `BottomSheet`                                                                                                                                                |
 | Final or destructive choice            | `ConfirmSheet`                                                                                                                                               |
-| Whole-screen loading or problem        | `StatusScreen`                                                                                                                                               |
+| Whole-screen loading or problem        | `StatusScreen`. Pass `loading`, or `onRetry` when trying again can help                                                                                      |
+| Loading inside a screen                | `LoadingState`                                                                                                                                               |
+| Failed load inside a screen            | `RetryNotice`. Pass `isRetrying` when old data stays visible                                                                                                 |
+| Outcome of an action                   | `StatusBadge` with an icon and a message                                                                                                                     |
 | Inline problem or success              | `Notice`, and `CardRefreshNotice` for a failed refresh                                                                                                       |
 
 - Choose a variant instead of overriding a component's height, colour, radius or font through `className`. Pass only layout, such as margin, width and flex.
@@ -168,11 +171,11 @@ Design every state that can occur, with these patterns:
 
 | State              | Pattern                                                                                                    |
 | ------------------ | ---------------------------------------------------------------------------------------------------------- |
-| First load         | `StatusScreen loading`, or an `ActivityIndicator` in place. No empty message yet.                          |
+| First load         | `StatusScreen loading`, or `LoadingState` in place. No empty message yet.                                  |
 | Empty              | What belongs here and one action to add it. Tell "nothing yet" from "no match" and offer to clear filters. |
 | Success            | Show the result itself. Use a confirmation screen only for a major step, such as card saved.               |
-| First-load failure | Plain message and "Try again".                                                                             |
-| Refresh failure    | Keep the data, say it may be old, offer "Try again".                                                       |
+| First-load failure | `StatusScreen onRetry`, or `RetryNotice` in place.                                                         |
+| Refresh failure    | Keep the data and show `RetryNotice` saying it may be old.                                                 |
 | Refused save       | Why, and what to change. Keep what was typed.                                                              |
 | Unknown outcome    | "Couldn't confirm". Lock the fields, retry the same request, confirm before leaving.                       |
 | Offline            | Treated as a failed load or save. Never claim something was saved. There is no offline entry.              |

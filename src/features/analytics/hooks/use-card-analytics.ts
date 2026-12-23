@@ -33,6 +33,7 @@ export function useCardAnalytics(cardId: string, monthParam: unknown) {
     isLoading: data.isLoading,
     hasFailed: data.hasFailed,
     isRefetchError: data.isRefetchError,
+    isRetrying: data.isRetrying,
     retry: data.retry,
     card,
     period,

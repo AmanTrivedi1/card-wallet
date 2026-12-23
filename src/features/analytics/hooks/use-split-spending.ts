@@ -68,6 +68,7 @@ export function useSplitSpending(params: unknown) {
     isLoading: spending.isPending || balances.isPending,
     hasData: Boolean(spending.data && balances.data),
     hasFailed: spending.isError || balances.isError,
+    isRetrying: spending.isFetching || balances.isFetching,
     retry: () => {
       void spending.refetch();
       void balances.refetch();

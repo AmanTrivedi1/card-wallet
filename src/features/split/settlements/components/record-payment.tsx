@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { router } from "expo-router";
-import { Button } from "@/components/ui/button";
 import { PaymentEditor } from "./payment-editor";
 import { PaymentReceipt } from "./payment-receipt";
 import { StatusScreen } from "@/components/ui/status-screen";
@@ -20,9 +19,8 @@ export function RecordPayment({ target }: RecordPaymentProps) {
       <StatusScreen
         message={balances.unavailable}
         action={{ label: GROUP_MESSAGES.back, href: "/split" }}
-      >
-        <Button title={balances.retry} onPress={retry} />
-      </StatusScreen>
+        onRetry={retry}
+      />
     );
   return <PaymentEditor current={payment} onSaved={setReceipt} />;
 }

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/button";
 import { StatusScreen } from "@/components/ui/status-screen";
 import type { Member } from "@/features/split/expenses/expenses.types";
 import type { Expense } from "@/features/split/expenses/expenses.schemas";
@@ -13,6 +12,7 @@ export type SavedExpenseView = {
   hasDeparted: boolean;
   nameOf: (memberId: string | null) => string;
   isStale: boolean;
+  isRetrying: boolean;
   retry: () => void;
 };
 export type SavedExpenseProps = {
@@ -30,9 +30,8 @@ export function SavedExpense({ id, userId, children }: SavedExpenseProps) {
       <StatusScreen
         message={messages.unavailableExpense}
         action={{ label: messages.back, href: "/split" }}
-      >
-        <Button title={messages.retry} onPress={expense.retry} />
-      </StatusScreen>
+        onRetry={expense.retry}
+      />
     );
   return children(expense.view);
 }

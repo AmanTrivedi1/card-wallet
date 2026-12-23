@@ -11,10 +11,16 @@ import { CardStatusScreen } from "@/features/cards/components/card-status-screen
 
 export default function CardSavedScreen() {
   const { cardId } = useLocalSearchParams<{ cardId?: string }>();
-  const { data: card, isLoading, isFetching, isError } = useCard(cardId ?? "");
+  const { data: card, isLoading, isFetching, isError, refetch } = useCard(cardId ?? "");
 
   if (!card) {
-    return <CardStatusScreen isLoading={isLoading || isFetching} isError={isError} />;
+    return (
+      <CardStatusScreen
+        isLoading={isLoading || isFetching}
+        isError={isError}
+        onRetry={() => void refetch()}
+      />
+    );
   }
 
   const cardTitle = [card.issuerName, card.cardName].filter(Boolean).join(" ");

@@ -13,6 +13,5 @@ export const RECURRING_MESSAGES = {
   title: "Shared bills",
   hint: "Added and split automatically on each date. Upcoming bills aren’t in your balance yet.",
   loadFailed: "Couldn’t load shared bills.",
-  retry: "Try again",
   reminder: (when: string, dayMonth: string) => `Shared bill due ${when} · ${dayMonth}`,
 } as const;

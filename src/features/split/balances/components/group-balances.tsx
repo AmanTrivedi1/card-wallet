@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { SimplifyDebts } from "./simplify-debts";
+import { RetryNotice } from "@/components/ui/retry-notice";
 import { formatMoney } from "@/features/split/shared/money";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
@@ -20,7 +21,7 @@ export type GroupBalancesProps = { group: Group; review: boolean };
 export function GroupBalances({ group, review }: GroupBalancesProps) {
   useSensitiveScreen();
   const balances = useGroupBalances(group.id);
-  const { rows, sections, isError, retry } = balances;
+  const { rows, sections, isError, isRetrying, retry } = balances;
 
   if (balances.isPending) return <StatusScreen loading message={messages.loading} />;
   if (!rows.length)
@@ -28,9 +29,9 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
       <StatusScreen
         message={messages.unavailable}
         action={{ label: GROUP_MESSAGES.back, href: "/split" }}
-      >
-        <Button title={messages.retry} onPress={retry} />
-      </StatusScreen>
+        isRetrying={isRetrying}
+        onRetry={retry}
+      />
     );
   if (review && balances.isAvailable)
     return <SimplifyDebts rows={rows} close={() => router.back()} />;
@@ -50,10 +51,7 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
         />
       )}
       {isError && (
-        <>
-          <Notice message={messages.refresh} />
-          <Button variant="link" title={messages.retry} onPress={retry} />
-        </>
+        <RetryNotice message={messages.refresh} isRetrying={isRetrying} onRetry={retry} />
       )}
       {sections.map(({ ledger, names, debts }) => {
         const { members, currency } = ledger;

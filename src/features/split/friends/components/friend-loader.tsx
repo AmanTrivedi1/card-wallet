@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/button";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
@@ -21,11 +20,9 @@ export function FriendLoader({ friendId, children }: FriendLoaderProps) {
       <StatusScreen
         message={isError ? messages.friendError : messages.friendUnavailable}
         action={{ label: GROUP_MESSAGES.back, href: "/split" }}
-      >
-        {isError && (
-          <Button title={messages.retry} loading={isFetching} onPress={() => void refetch()} />
-        )}
-      </StatusScreen>
+        onRetry={isError ? () => void refetch() : undefined}
+        isRetrying={isFetching}
+      />
     );
   return children({
     id: friend.id,

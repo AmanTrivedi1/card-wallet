@@ -54,7 +54,7 @@ export function usePayment(paymentId: string) {
 }
 
 export function useSettlementList(scope: Scope) {
-  const { data, isPending, isError, refetch } = useBalances();
+  const { data, isPending, isError, isFetching, refetch } = useBalances();
   const payments = data ? outstandingPayments(data.friends, scope) : [];
   const totals = scope.groupId
     ? data?.groups.get(scope.groupId)
@@ -70,6 +70,7 @@ export function useSettlementList(scope: Scope) {
     isEmpty: !payments.length,
     isPending,
     hasFailed: isError || isUnavailable,
+    isRetrying: isFetching,
     retry: () => void refetch(),
   };
 }

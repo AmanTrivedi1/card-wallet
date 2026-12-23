@@ -8,6 +8,7 @@ import { Repeat, Undo2 } from "lucide-react-native";
 import type { SavedExpenseView } from "./saved-expense";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
+import { RetryNotice } from "@/components/ui/retry-notice";
 import { formatMoney } from "@/features/split/shared/money";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { SavedExpenseSummary } from "./saved-expense-summary";
@@ -25,7 +26,7 @@ const LABELS = {
 
 export type ExpenseDetailsProps = SavedExpenseView;
 export function ExpenseDetails(props: ExpenseDetailsProps) {
-  const { entry, userId, hasDeparted, nameOf, isStale, retry } = props;
+  const { entry, userId, hasDeparted, nameOf, isStale, isRetrying, retry } = props;
   const actions = useExpenseActions(props);
   const isRefund = entry.type === "refund";
   const {
@@ -68,10 +69,7 @@ export function ExpenseDetails(props: ExpenseDetailsProps) {
         accent={messages.details}
       />
       {isStale && (
-        <>
-          <Notice message={messages.refreshError} />
-          <Button variant="link" title={messages.retry} onPress={retry} />
-        </>
+        <RetryNotice message={messages.refreshError} isRetrying={isRetrying} onRetry={retry} />
       )}
       {actions.canSettle && hasDeparted && <Notice message={messages.rejections.departed} />}
       <SavedExpenseSummary entry={entry} userId={userId} />

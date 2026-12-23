@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/button";
 import { StatusScreen } from "@/components/ui/status-screen";
 import type { CardPurchase } from "@/features/split/purchases/purchases.types";
 import { useCardPurchases } from "@/features/split/purchases/hooks/use-card-purchases";
@@ -15,9 +14,8 @@ export function PurchasesLoader({ children }: PurchasesLoaderProps) {
       <StatusScreen
         message={messages.failed}
         action={{ label: messages.manual, href: "/split/expenses/choose" }}
-      >
-        <Button title={messages.retry} onPress={retry} />
-      </StatusScreen>
+        onRetry={retry}
+      />
     );
   return children(purchases);
 }

@@ -25,6 +25,7 @@ export function useAnalyticsDashboard() {
     isLoading: data.isLoading,
     hasFailed: data.hasFailed,
     isRefetchError: data.isRefetchError,
+    isRetrying: data.isRetrying,
     retry: data.retry,
     hasStatements: data.statements.length > 0,
     unreadableCount: data.unreadableCount,

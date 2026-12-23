@@ -3,6 +3,7 @@ import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { isOutdated } from "@/lib/query-client";
 import { Alert, Text, View } from "react-native";
+import { RetryNotice } from "@/components/ui/retry-notice";
 import { formatMoney } from "@/features/split/shared/money";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
@@ -25,15 +26,9 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
       <StatusScreen
         message={query.isError ? messages.failed : messages.unavailable}
         action={{ label: GROUP_MESSAGES.back, href: "/split" }}
-      >
-        {query.isError && (
-          <Button
-            title={balances.retry}
-            loading={query.isFetching}
-            onPress={() => void query.refetch()}
-          />
-        )}
-      </StatusScreen>
+        onRetry={query.isError ? () => void query.refetch() : undefined}
+        isRetrying={query.isFetching}
+      />
     );
   function confirmReverse() {
     Alert.alert(messages.confirmReverse, messages.reverseHint, [
@@ -49,15 +44,11 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
     <Screen contentClassName="gap-space-md">
       <ScreenHeader back="/split" title={messages.prefix} accent={messages.details} />
       {query.isError && (
-        <>
-          <Notice message={messages.failed} />
-          <Button
-            variant="link"
-            title={balances.retry}
-            loading={query.isFetching}
-            onPress={() => void query.refetch()}
-          />
-        </>
+        <RetryNotice
+          message={messages.failed}
+          isRetrying={query.isFetching}
+          onRetry={() => void query.refetch()}
+        />
       )}
       {error && <Notice message={error} />}
       <View className="gap-space-xs rounded-xl border border-border bg-card p-card">

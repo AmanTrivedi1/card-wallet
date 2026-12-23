@@ -1,7 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
+import { ScrollView, Text, View } from "react-native";
+import { RetryNotice } from "@/components/ui/retry-notice";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
-import { ActivityIndicator, ScrollView, Text, View } from "react-native";
+import { LoadingState } from "@/components/ui/loading-state";
 import { GroupCover } from "@/features/split/groups/components/group-cover";
 import { useInviteReview } from "@/features/split/invitations/hooks/use-invitations";
 import type { InviteTarget } from "@/features/split/invitations/invitations.schemas";
@@ -13,11 +15,9 @@ export function InvitationReview({ target }: InvitationReviewProps) {
   return (
     <BottomSheet isOpen onClose={close}>
       <ScrollView contentContainerClassName="gap-space-md">
-        {!result && !loadFailed && (
-          <ActivityIndicator accessibilityLabel={messages.loading} className="text-accent" />
-        )}
-        {(failed || loadFailed) && <Notice message={messages.failed} />}
-        {loadFailed && <Button title={messages.retry} onPress={retry} />}
+        {!result && !loadFailed && <LoadingState message={messages.loading} />}
+        {failed && <Notice message={messages.failed} />}
+        {loadFailed && <RetryNotice message={messages.failed} onRetry={retry} />}
         {result && result.status !== "pending" && (
           <Notice message={messages.statuses[result.status]} />
         )}

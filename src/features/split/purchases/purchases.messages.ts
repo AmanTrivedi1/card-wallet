@@ -36,5 +36,4 @@ export const PURCHASE_MESSAGES = {
   loading: "Loading your purchases…",
   failed: "We couldn’t load your card purchases. Check your connection and try again.",
   missing: "This purchase is no longer in your statements. You can enter it manually.",
-  retry: "Try again",
 } as const;

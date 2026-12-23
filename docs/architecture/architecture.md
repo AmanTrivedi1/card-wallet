@@ -218,6 +218,9 @@ src/
 │       ├── form-screen.tsx           # Safe area + keyboard + scroll layout for forms
 │       ├── input.tsx                 # type: text, email, password (with show/hide)
 │       ├── notice.tsx
+│       ├── retry-notice.tsx          # Failed load inside a screen, with Try again
+│       ├── loading-state.tsx         # Loading inside a screen
+│       ├── status-badge.tsx          # Outcome of an action: saved, removed
 │       ├── screen-actions.tsx        # Bottom-aligned actions inside scrollable forms
 │       ├── screen-header.tsx         # Screen title, with optional Back, small line above, subtitle and action
 │       ├── screen-footer.tsx         # Main action fixed below scrolling content

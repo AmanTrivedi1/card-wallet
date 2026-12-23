@@ -4,7 +4,6 @@ export const ANALYTICS_MESSAGES = {
   titleAccent: "spending",
   loading: "Loading your statements…",
   loadFailed: "We couldn't load your statements. Check your connection and try again.",
-  retry: "Try again",
   unreadable: (count: number) =>
     `${count} ${count === 1 ? "statement" : "statements"} couldn't be opened and ${count === 1 ? "isn't" : "aren't"} counted.`,
   emptyTitle: "start with a ",
@@ -93,5 +92,4 @@ export const SPLIT_SPENDING_MESSAGES = {
   loading: "Loading shared spending…",
   failed: "Couldn’t load shared spending. Check your connection and try again.",
   refreshFailed: "Couldn’t refresh. Showing the last available amounts.",
-  retry: "Try again",
 } as const;

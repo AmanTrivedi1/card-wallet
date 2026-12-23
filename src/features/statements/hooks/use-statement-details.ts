@@ -25,7 +25,7 @@ const leaveScreen = () => (router.canGoBack() ? router.back() : router.replace("
 export function useStatementDetails(statementId: string) {
   useSensitiveScreen();
   const { getVaultKey } = useVault();
-  const { data: saved, isLoading, isError } = useStatement(statementId);
+  const { data: saved, isLoading, isError, refetch } = useStatement(statementId);
   const { data: cards } = useCards();
   const deletion = useDeleteStatement();
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
@@ -59,6 +59,7 @@ export function useStatementDetails(statementId: string) {
   };
 
   return {
+    retry: () => void refetch(),
     content,
     card: cards?.find((card) => card.id === saved?.cardId) ?? null,
     splitPurchase,

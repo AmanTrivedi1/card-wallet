@@ -1,8 +1,10 @@
+import { View } from "react-native";
 import { router } from "expo-router";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { CurrencyBalance } from "./currency-balance";
-import { ActivityIndicator, View } from "react-native";
+import { RetryNotice } from "@/components/ui/retry-notice";
+import { LoadingState } from "@/components/ui/loading-state";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import { useBalanceSummary } from "@/features/split/balances/hooks/use-balances";
 import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
@@ -11,13 +13,7 @@ import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances
 export type BalanceSummaryProps = { friendId?: string };
 export function BalanceSummary({ friendId }: BalanceSummaryProps) {
   const { main, others, canSettle, isError, ...summary } = useBalanceSummary(friendId);
-  if (summary.isPending)
-    return (
-      <ActivityIndicator
-        accessibilityLabel={messages.loading}
-        className="mt-space-md text-accent"
-      />
-    );
+  if (summary.isPending) return <LoadingState className="mt-space-md" message={messages.loading} />;
   if (!isError && !friendId && !main) return null;
   const settle = canSettle && (
     <Button
@@ -35,15 +31,11 @@ export function BalanceSummary({ friendId }: BalanceSummaryProps) {
     <View className="mt-space-md gap-space-sm">
       <ScreenCaptureGuard />
       {isError && (
-        <>
-          <Notice message={summary.hasData ? messages.refresh : messages.unavailable} />
-          <Button
-            variant="link"
-            title={messages.retry}
-            loading={summary.isFetching}
-            onPress={summary.retry}
-          />
-        </>
+        <RetryNotice
+          message={summary.hasData ? messages.refresh : messages.unavailable}
+          isRetrying={summary.isFetching}
+          onRetry={summary.retry}
+        />
       )}
       {summary.isMissing && <Notice message={messages.unavailable} />}
       {main && (

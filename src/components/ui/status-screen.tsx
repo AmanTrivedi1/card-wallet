@@ -1,3 +1,4 @@
+import { Button } from "./button";
 import type { ReactNode } from "react";
 import { Link, type Href } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -13,6 +14,8 @@ export type StatusScreenProps = {
   message: string;
   action?: StatusAction;
   loading?: boolean;
+  onRetry?: () => void;
+  isRetrying?: boolean;
   children?: ReactNode;
 };
 
@@ -21,6 +24,8 @@ export function StatusScreen({
   message,
   action,
   loading = false,
+  onRetry,
+  isRetrying,
   children,
 }: StatusScreenProps) {
   return (
@@ -33,6 +38,14 @@ export function StatusScreen({
           </Text>
         ) : null}
         <Text className="text-center type-description text-muted-foreground">{message}</Text>
+        {onRetry ? (
+          <Button
+            className="mt-space-md self-stretch"
+            title="Try again"
+            loading={isRetrying}
+            onPress={onRetry}
+          />
+        ) : null}
         {action ? (
           <Link href={action.href} asChild>
             <Pressable accessibilityRole="link" className="mt-space-md py-space-sm">

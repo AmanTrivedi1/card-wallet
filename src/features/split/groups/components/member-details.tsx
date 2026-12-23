@@ -33,9 +33,8 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
       <StatusScreen
         message={query.isError ? INVITE_MESSAGES.failed : messages.memberUnavailable}
         action={{ label: messages.back, href: "/split" }}
-      >
-        {query.isError && <Button title={messages.retry} onPress={() => void query.refetch()} />}
-      </StatusScreen>
+        onRetry={query.isError ? () => void query.refetch() : undefined}
+      />
     );
   const name = member.display_alias;
   const joined = new Date(member.joined_at);

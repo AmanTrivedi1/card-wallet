@@ -1,11 +1,12 @@
 import { cn } from "@/utils/cn";
 import type { ReactNode } from "react";
 import { FriendRow } from "./friend-row";
+import { Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { FriendInitials } from "./friend-initials";
 import { FieldLabel } from "@/components/ui/field-label";
-import { ActivityIndicator, Text, View } from "react-native";
+import { LoadingState } from "@/components/ui/loading-state";
 import type { Breakdown } from "@/features/split/balances/utils/balances";
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 import { useConnections, useSetBlock } from "@/features/split/invitations/hooks/use-invitations";
@@ -18,7 +19,7 @@ export function FriendsList({ empty, balances }: FriendsListProps) {
   const active = friends.filter((friend) => !friend.isBlocked);
   return (
     <View className="mt-space-md gap-space-sm">
-      {query.isPending && <ActivityIndicator className="text-accent" />}
+      {query.isPending && <LoadingState />}
       {failed && <Notice message={messages.failed} />}
       {query.data && !friends.length && !blocked.length ? empty : null}
       {active.length > 0 && (

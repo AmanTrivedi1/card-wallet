@@ -1,15 +1,15 @@
-import { View } from "react-native";
-import { Button } from "@/components/ui/button";
-import { Notice } from "@/components/ui/notice";
+import { RetryNotice } from "@/components/ui/retry-notice";
 import { CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
 
-type CardRefreshNoticeProps = { onRetry: () => void };
+type CardRefreshNoticeProps = { isRetrying: boolean; onRetry: () => void };
 
-export function CardRefreshNotice({ onRetry }: CardRefreshNoticeProps) {
+export function CardRefreshNotice({ isRetrying, onRetry }: CardRefreshNoticeProps) {
   return (
-    <View className="mt-space-md gap-space-2xs">
-      <Notice message={CARD_ERROR_MESSAGES.refreshFailed} />
-      <Button variant="link" title="Try again" onPress={onRetry} />
-    </View>
+    <RetryNotice
+      className="mt-space-md"
+      message={CARD_ERROR_MESSAGES.refreshFailed}
+      isRetrying={isRetrying}
+      onRetry={onRetry}
+    />
   );
 }

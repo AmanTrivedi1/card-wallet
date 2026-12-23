@@ -33,9 +33,8 @@ export function ExpenseConflict({
       <StatusScreen
         message={messages.unavailableExpense}
         action={{ label: messages.back, href: "/split" }}
-      >
-        <Button title={messages.retry} onPress={() => void query.refetch()} />
-      </StatusScreen>
+        onRetry={() => void query.refetch()}
+      />
     );
   const isDeleted = !!latest.deleted_at;
   function openLatest() {

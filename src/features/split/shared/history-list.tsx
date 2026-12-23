@@ -1,10 +1,11 @@
 import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
-import { Notice } from "@/components/ui/notice";
+import { FlatList, Text, View } from "react-native";
+import { RetryNotice } from "@/components/ui/retry-notice";
 import { isOutdated, retryPage } from "@/lib/query-client";
 import { formatMonth, startsMonth } from "./expense-month";
+import { LoadingState } from "@/components/ui/loading-state";
 import { SHARED_MESSAGES as messages } from "./shared.messages";
-import { ActivityIndicator, FlatList, Text, View } from "react-native";
 
 // Keep only rows near the screen mounted, so a long history scrolls smoothly.
 const WINDOW_SIZE = 5;
@@ -68,7 +69,7 @@ export function HistoryList<T extends HistoryItem>({
       )}
       ListEmptyComponent={
         isLoading ? (
-          <ActivityIndicator className="my-space-xl text-accent" />
+          <LoadingState className="my-space-xl" />
         ) : query.isError ? undefined : typeof empty === "string" ? (
           <Text className="p-space-md type-description text-muted-foreground">{empty}</Text>
         ) : (
@@ -78,15 +79,11 @@ export function HistoryList<T extends HistoryItem>({
       ListFooterComponent={
         <View className="mx-space-md mt-space-sm">
           {query.isError ? (
-            <>
-              <Notice message={errorMessage} />
-              <Button
-                title={messages.retry}
-                variant="link"
-                loading={query.isFetching}
-                onPress={() => retryPage(query)}
-              />
-            </>
+            <RetryNotice
+              message={errorMessage}
+              isRetrying={query.isFetching}
+              onRetry={() => retryPage(query)}
+            />
           ) : query.hasNextPage ? (
             <Button
               variant="link"

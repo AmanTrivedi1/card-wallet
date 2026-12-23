@@ -44,6 +44,7 @@ export function useAnalyticsTransactions(params: RouteParams) {
     isLoading: data.isLoading,
     hasFailed: data.hasFailed,
     isRefetchError: data.isRefetchError,
+    isRetrying: data.isRetrying,
     retry: data.retry,
     cards: data.cards,
     period,

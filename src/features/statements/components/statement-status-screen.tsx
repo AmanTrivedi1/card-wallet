@@ -6,9 +6,10 @@ const BACK_TO_CARDS = { label: STATEMENT_DETAILS_MESSAGES.back, href: "/home" } 
 
 export type StatementStatusScreenProps = {
   status: StatementDetailsStatus;
+  onRetry: () => void;
 };
 
-export function StatementStatusScreen({ status }: StatementStatusScreenProps) {
+export function StatementStatusScreen({ status, onRetry }: StatementStatusScreenProps) {
   switch (status) {
     case "loading":
       return <StatusScreen loading message={STATEMENT_DETAILS_MESSAGES.opening} />;
@@ -17,6 +18,7 @@ export function StatementStatusScreen({ status }: StatementStatusScreenProps) {
         <StatusScreen
           title={STATEMENT_DETAILS_MESSAGES.unavailableTitle}
           message={STATEMENT_DETAILS_MESSAGES.loadFailed}
+          onRetry={onRetry}
           action={BACK_TO_CARDS}
         />
       );

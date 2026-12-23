@@ -65,7 +65,9 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
         title={CARD_ANALYTICS_MESSAGES.titleStart}
         accent={CARD_ANALYTICS_MESSAGES.titleAccent}
       />
-      {analytics.isRefetchError ? <CardRefreshNotice onRetry={analytics.retry} /> : null}
+      {analytics.isRefetchError ? (
+        <CardRefreshNotice isRetrying={analytics.isRetrying} onRetry={analytics.retry} />
+      ) : null}
       <PeriodButton
         isOutlined
         className="mt-space-lg justify-between"

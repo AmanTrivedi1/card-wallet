@@ -1,9 +1,9 @@
+import { View } from "react-native";
 import type { ReactNode } from "react";
 import { ActivityRow } from "./activity-row";
-import { Button } from "@/components/ui/button";
-import { Notice } from "@/components/ui/notice";
-import { ActivityIndicator, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
+import { RetryNotice } from "@/components/ui/retry-notice";
+import { LoadingState } from "@/components/ui/loading-state";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
@@ -14,13 +14,7 @@ export type GroupActivityProps = { empty: ReactNode };
 export function GroupActivity({ empty }: GroupActivityProps) {
   const query = useGroupActivity();
   const user = useSplitUser();
-  if (query.isPending)
-    return (
-      <ActivityIndicator
-        className="my-space-3xl text-accent"
-        accessibilityLabel={messages.history}
-      />
-    );
+  if (query.isPending) return <LoadingState className="my-space-3xl" />;
   const events = query.data?.pages.flat() ?? [];
   if (!query.isError && !events.length) return empty;
   return (
@@ -28,15 +22,11 @@ export function GroupActivity({ empty }: GroupActivityProps) {
       {events.some((event) => event.expense_id) && <ScreenCaptureGuard />}
       <FieldLabel label={messages.recent} />
       {query.isError && (
-        <>
-          <Notice message={messages.activityError} />
-          <Button
-            title={messages.retry}
-            loading={query.isFetching}
-            variant="secondary"
-            onPress={() => void query.refetch()}
-          />
-        </>
+        <RetryNotice
+          message={messages.activityError}
+          isRetrying={query.isFetching}
+          onRetry={() => void query.refetch()}
+        />
       )}
       {events.map((event) => (
         <ActivityRow key={event.id} event={event} userId={user?.id} showGroup />

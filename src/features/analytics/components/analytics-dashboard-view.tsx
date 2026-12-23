@@ -73,7 +73,7 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
   );
 
   const refreshNotice = dashboard.isRefetchError ? (
-    <CardRefreshNotice onRetry={dashboard.retry} />
+    <CardRefreshNotice isRetrying={dashboard.isRetrying} onRetry={dashboard.retry} />
   ) : null;
 
   if (!isReady) {

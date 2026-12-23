@@ -1,8 +1,8 @@
 import { cn } from "@/utils/cn";
-import { useTheme } from "@/theme/use-theme";
-import { Button } from "@/components/ui/button";
+import { Text, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
-import { ActivityIndicator, Text, View } from "react-native";
+import { RetryNotice } from "@/components/ui/retry-notice";
+import { LoadingState } from "@/components/ui/loading-state";
 import { StatementHistoryRow } from "./statement-history-row";
 import { StatementPasswordSetting } from "./statement-password-setting";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
@@ -15,31 +15,24 @@ export type CardStatementsSectionProps = {
 };
 
 export function CardStatementsSection({ cardId, className }: CardStatementsSectionProps) {
-  const { colors } = useTheme();
   const history = useStatementHistory(cardId);
 
   const renderBody = () => {
     if (history.isLoading) {
       return (
-        <View
-          accessibilityLiveRegion="polite"
-          className="flex-row items-center gap-space-sm px-space-lg py-space-md"
-        >
-          <ActivityIndicator color={colors.accent} />
-          <Text className="type-caption text-muted-foreground">
-            {STATEMENT_HISTORY_MESSAGES.loading}
-          </Text>
-        </View>
+        <LoadingState
+          className="px-space-lg py-space-md"
+          message={STATEMENT_HISTORY_MESSAGES.loading}
+        />
       );
     }
     if (history.hasFailed) {
       return (
-        <View className="gap-space-sm px-space-lg py-space-md">
-          <Text className="type-caption text-muted-foreground">
-            {STATEMENT_HISTORY_MESSAGES.loadFailed}
-          </Text>
-          <Button variant="link" title={STATEMENT_HISTORY_MESSAGES.retry} onPress={history.retry} />
-        </View>
+        <RetryNotice
+          className="px-space-lg py-space-md"
+          message={STATEMENT_HISTORY_MESSAGES.loadFailed}
+          onRetry={history.retry}
+        />
       );
     }
     if (history.items.length === 0) {
@@ -74,7 +67,9 @@ export function CardStatementsSection({ cardId, className }: CardStatementsSecti
   return (
     <View className={cn("gap-space-sm", className)}>
       <FieldLabel label={STATEMENT_HISTORY_MESSAGES.title} />
-      {history.isRefetchError ? <CardRefreshNotice onRetry={history.retry} /> : null}
+      {history.isRefetchError ? (
+        <CardRefreshNotice isRetrying={history.isRetrying} onRetry={history.retry} />
+      ) : null}
       <View className="rounded-xl border border-border bg-card">{renderBody()}</View>
       <StatementPasswordSetting cardId={cardId} />
     </View>

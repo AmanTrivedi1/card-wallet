@@ -1,14 +1,15 @@
+import { View } from "react-native";
 import { router } from "expo-router";
 import { ExpenseRow } from "./expense-row";
 import { retryPage } from "@/lib/query-client";
 import { Button } from "@/components/ui/button";
-import { Notice } from "@/components/ui/notice";
-import { ActivityIndicator, View } from "react-native";
 import type { SavedExpenseView } from "./saved-expense";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { ExpenseHistoryRow } from "./expense-history-row";
+import { RetryNotice } from "@/components/ui/retry-notice";
 import { formatMoney } from "@/features/split/shared/money";
+import { LoadingState } from "@/components/ui/loading-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
@@ -34,7 +35,7 @@ export function ExpenseHistory({ entry, userId }: ExpenseHistoryProps) {
           detail={entry.occurred_on + " · " + formatMoney(entry.total_minor, entry.currency)}
         />
       </View>
-      {query.isPending && <ActivityIndicator className="text-accent" />}
+      {query.isPending && <LoadingState />}
       {days.map((day) => (
         <View key={day.key} className="gap-space-sm">
           <FieldLabel label={day.label} />
@@ -51,15 +52,11 @@ export function ExpenseHistory({ entry, userId }: ExpenseHistoryProps) {
         </View>
       ))}
       {query.isError && (
-        <>
-          <Notice message={messages.historyError} />
-          <Button
-            variant="link"
-            title={messages.retry}
-            loading={query.isFetching}
-            onPress={() => retryPage(query)}
-          />
-        </>
+        <RetryNotice
+          message={messages.historyError}
+          isRetrying={query.isFetching}
+          onRetry={() => retryPage(query)}
+        />
       )}
       {query.hasNextPage && !query.isFetchNextPageError && (
         <Button

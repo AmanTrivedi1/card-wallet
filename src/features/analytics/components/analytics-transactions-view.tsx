@@ -49,7 +49,9 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
         title={ANALYTICS_TRANSACTIONS_MESSAGES.titleStart}
         accent={ANALYTICS_TRANSACTIONS_MESSAGES.titleAccent}
       />
-      {history.isRefetchError ? <CardRefreshNotice onRetry={history.retry} /> : null}
+      {history.isRefetchError ? (
+        <CardRefreshNotice isRetrying={history.isRetrying} onRetry={history.retry} />
+      ) : null}
       <Input
         className="mt-space-lg"
         value={history.search}

@@ -5,6 +5,7 @@ import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { FieldLabel } from "@/components/ui/field-label";
+import { RetryNotice } from "@/components/ui/retry-notice";
 import { showInvite } from "@/features/split/invitations/utils/invite-link";
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 import {
@@ -21,9 +22,13 @@ export function InvitationList({ groups, children }: InvitationListProps) {
   const outgoing = query.data?.outgoing.filter((item) => Boolean(item.group_name) === groups) ?? [];
   return (
     <>
-      {query.isError && <Notice className="mt-space-sm" message={messages.failed} />}
       {query.isError && (
-        <Button variant="link" title={messages.retry} onPress={() => void query.refetch()} />
+        <RetryNotice
+          className="mt-space-sm"
+          message={messages.failed}
+          isRetrying={query.isFetching}
+          onRetry={() => void query.refetch()}
+        />
       )}
       {incoming.length > 0 && (
         <FieldLabel

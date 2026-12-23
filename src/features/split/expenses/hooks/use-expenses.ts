@@ -113,12 +113,7 @@ export function useExpenseLedger({ ledgerId, userId, groupName, defaults }: Ledg
   }
 
   if (isOutdated(settings) || isOutdated(people)) return { status: "loading" } as const;
-  if (!people.data || settings.data === undefined)
-    return {
-      status: "failed",
-      retry,
-      isRetrying: people.isFetching || settings.isFetching,
-    } as const;
+  if (!people.data || settings.data === undefined) return { status: "failed", retry } as const;
 
   const members = people.data.map((member) => toMember(member, userId));
   const isDirect = settings.data?.kind === "direct" && members.length === 2;
@@ -172,6 +167,7 @@ export function useSavedExpense(id: string, userId: string) {
       nameOf: (memberId: string | null) =>
         everyone.find((member) => member.id === memberId)?.name ?? GROUP_MESSAGES.formerMember,
       isStale: query.isError || people.isError,
+      isRetrying: query.isFetching || people.isFetching,
       retry,
     },
   } as const;
@@ -311,6 +307,7 @@ export function useLedgerChoices(search: string) {
     hasFailed,
     isEmpty: !isLoading && !hasFailed && !matchingGroups.length && !matchingFriends.length,
     isFiltered: filter !== "",
+    isRetrying: groups.isFetching || connections.isFetching,
     retry: () => {
       if (groups.isError) void groups.refetch();
       if (connections.isError) void connections.refetch();

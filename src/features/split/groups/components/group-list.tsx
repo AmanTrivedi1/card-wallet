@@ -1,11 +1,12 @@
+import { View } from "react-native";
 import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { GroupRow } from "./group-row";
 import { retryPage } from "@/lib/query-client";
 import { Button } from "@/components/ui/button";
-import { Notice } from "@/components/ui/notice";
-import { ActivityIndicator, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
+import { RetryNotice } from "@/components/ui/retry-notice";
+import { LoadingState } from "@/components/ui/loading-state";
 import { useGroups } from "@/features/split/groups/hooks/use-groups";
 import type { Breakdown } from "@/features/split/balances/utils/balances";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
@@ -18,27 +19,17 @@ export type GroupListProps = {
 
 export function GroupList({ empty, balances, isPast = false }: GroupListProps) {
   const query = useGroups(isPast);
-  if (query.isPending)
-    return (
-      <ActivityIndicator
-        accessibilityLabel={messages.loading}
-        className="my-space-3xl text-accent"
-      />
-    );
+  if (query.isPending) return <LoadingState className="my-space-3xl" message={messages.loading} />;
   const groups = query.data?.pages.flat();
   const hasGroups = !!groups?.length;
   return (
     <View className="mt-space-md gap-space-sm">
       {query.isError && (
-        <>
-          <Notice message={groups ? messages.refreshError : messages.loadError} />
-          <Button
-            variant="secondary"
-            title={messages.retry}
-            loading={query.isFetching}
-            onPress={() => retryPage(query)}
-          />
-        </>
+        <RetryNotice
+          message={groups ? messages.refreshError : messages.loadError}
+          isRetrying={query.isFetching}
+          onRetry={() => retryPage(query)}
+        />
       )}
       {groups && (
         <>

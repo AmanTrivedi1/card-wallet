@@ -1,6 +1,5 @@
 import { ExpenseForm } from "./expense-form";
 import { DefaultSplit } from "./default-split";
-import { Button } from "@/components/ui/button";
 import { StatusScreen } from "@/components/ui/status-screen";
 import type { Expense } from "@/features/split/expenses/expenses.schemas";
 import { useExpenseLedger } from "@/features/split/expenses/hooks/use-expenses";
@@ -28,9 +27,11 @@ export function ExpenseLoader({
   if (ledger.status === "loading") return <StatusScreen loading message={messages.loading} />;
   if (ledger.status === "failed")
     return (
-      <StatusScreen message={messages.failed} action={{ label: messages.back, href: "/split" }}>
-        <Button title={messages.retry} onPress={ledger.retry} loading={ledger.isRetrying} />
-      </StatusScreen>
+      <StatusScreen
+        message={messages.failed}
+        action={{ label: messages.back, href: "/split" }}
+        onRetry={ledger.retry}
+      />
     );
   if (ledger.status === "unavailable")
     return (

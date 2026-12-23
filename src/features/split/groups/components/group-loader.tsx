@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/button";
 import { isOutdated } from "@/lib/query-client";
 import { StatusScreen } from "@/components/ui/status-screen";
 import type { Group } from "@/features/split/groups/groups.schemas";
@@ -20,15 +19,9 @@ export function GroupLoader({ groupId, children, allowDeleted }: GroupLoaderProp
       <StatusScreen
         message={query.isError ? messages.loadError : messages.unavailable}
         action={{ label: messages.back, href: "/split" }}
-      >
-        {query.isError && (
-          <Button
-            title={messages.retry}
-            loading={query.isFetching}
-            onPress={() => void query.refetch()}
-          />
-        )}
-      </StatusScreen>
+        onRetry={query.isError ? () => void query.refetch() : undefined}
+        isRetrying={query.isFetching}
+      />
     );
   return children(query.data);
 }

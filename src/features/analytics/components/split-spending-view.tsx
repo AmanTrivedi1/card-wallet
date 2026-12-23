@@ -1,7 +1,6 @@
-import { Button } from "@/components/ui/button";
-import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
-import { ActivityIndicator } from "react-native";
+import { RetryNotice } from "@/components/ui/retry-notice";
+import { LoadingState } from "@/components/ui/loading-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { SplitSpendingContent } from "./split-spending-content";
 import type { SplitSpendingState } from "@/features/analytics/hooks/use-split-spending";
@@ -15,19 +14,15 @@ export function SplitSpendingView({ spending }: SplitSpendingViewProps) {
     <Screen>
       <ScreenHeader back="/analytics" title={messages.titleStart} accent={messages.titleAccent} />
       {hasFailed && (
-        <>
-          <Notice
-            className="mt-space-md"
-            message={hasData ? messages.refreshFailed : messages.failed}
-          />
-          <Button title={messages.retry} variant="link" onPress={spending.retry} />
-        </>
+        <RetryNotice
+          className="mt-space-md"
+          message={hasData ? messages.refreshFailed : messages.failed}
+          isRetrying={spending.isRetrying}
+          onRetry={spending.retry}
+        />
       )}
       {isLoading && !hasFailed && (
-        <ActivityIndicator
-          accessibilityLabel={messages.loading}
-          className="mt-space-4xl text-accent"
-        />
+        <LoadingState className="mt-space-4xl" message={messages.loading} />
       )}
       {hasData && <SplitSpendingContent spending={spending} />}
     </Screen>

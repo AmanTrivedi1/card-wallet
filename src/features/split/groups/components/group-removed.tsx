@@ -1,9 +1,11 @@
 import { View } from "react-native";
+import { Trash2 } from "lucide-react-native";
 import { ActivityRow } from "./activity-row";
 import { usePreventRemove } from "expo-router";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { FieldLabel } from "@/components/ui/field-label";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { ScreenFooter } from "@/components/ui/screen-footer";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -12,7 +14,6 @@ import type { Group } from "@/features/split/groups/groups.schemas";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import { useGroupActivity } from "@/features/split/groups/hooks/use-groups";
-import { TrashBadge } from "@/features/split/expenses/components/trash-badge";
 import { useSetGroupDeleted } from "@/features/split/groups/hooks/use-group-action";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 
@@ -27,7 +28,12 @@ export function GroupRemoved({ group }: GroupRemovedProps) {
   const header = (
     <View className="gap-space-md px-space-md pt-screen-top">
       <ScreenHeader back="/split" title={messages.pastTitle} accent={messages.group} />
-      <TrashBadge title={group.name + " "} accent={messages.deleted} hint={messages.restoreHint} />
+      <StatusBadge
+        icon={Trash2}
+        title={group.name + " "}
+        accent={messages.deleted}
+        message={messages.restoreHint}
+      />
       <FieldLabel label={messages.history} />
     </View>
   );

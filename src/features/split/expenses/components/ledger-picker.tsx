@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { router } from "expo-router";
+import { Text, View } from "react-native";
 import { ExpenseRow } from "./expense-row";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Notice } from "@/components/ui/notice";
 import { CreditCard } from "lucide-react-native";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
+import { RetryNotice } from "@/components/ui/retry-notice";
+import { LoadingState } from "@/components/ui/loading-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
-import { ActivityIndicator, Text, View } from "react-native";
 import { peopleIllustration } from "@/components/ui/illustrations";
 import { GROUP_ICONS } from "@/features/split/groups/groups.constants";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
@@ -43,14 +44,13 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
       )}
       <FieldLabel label={messages.search} />
       <Input accessibilityLabel={messages.search} value={search} onChangeText={setSearch} />
-      {choices.isLoading && (
-        <ActivityIndicator accessibilityLabel={messages.loading} className="text-accent" />
-      )}
+      {choices.isLoading && <LoadingState message={messages.loading} />}
       {choices.hasFailed && (
-        <>
-          <Notice message={messages.failed} />
-          <Button title={messages.retry} variant="link" onPress={choices.retry} />
-        </>
+        <RetryNotice
+          message={messages.failed}
+          isRetrying={choices.isRetrying}
+          onRetry={choices.retry}
+        />
       )}
       {choices.isEmpty && choices.isFiltered && (
         <Text className="type-description text-muted-foreground">{messages.noMatch}</Text>

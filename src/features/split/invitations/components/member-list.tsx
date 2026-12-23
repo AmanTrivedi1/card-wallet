@@ -1,10 +1,10 @@
 import { useTheme } from "@/theme/use-theme";
-import { Button } from "@/components/ui/button";
-import { Notice } from "@/components/ui/notice";
 import { ChevronRight } from "lucide-react-native";
+import { Pressable, Text, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
+import { RetryNotice } from "@/components/ui/retry-notice";
+import { LoadingState } from "@/components/ui/loading-state";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 
@@ -16,12 +16,13 @@ export function MemberList({ groupId, onSelect }: MemberListProps) {
   return (
     <View className="gap-space-sm">
       <FieldLabel label={messages.members} />
-      {query.isPending && <ActivityIndicator className="text-accent" />}
+      {query.isPending && <LoadingState />}
       {query.isError && (
-        <>
-          <Notice message={messages.failed} />
-          <Button variant="link" title={messages.retry} onPress={() => void query.refetch()} />
-        </>
+        <RetryNotice
+          message={messages.failed}
+          isRetrying={query.isFetching}
+          onRetry={() => void query.refetch()}
+        />
       )}
       {query.data?.map((member) => (
         <Pressable

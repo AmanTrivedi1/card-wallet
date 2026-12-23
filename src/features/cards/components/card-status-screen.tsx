@@ -6,9 +6,10 @@ const BACK_TO_CARDS = { label: CARD_SCREEN_MESSAGES.backToCards, href: "/home" }
 export type CardStatusScreenProps = {
   isLoading: boolean;
   isError: boolean;
+  onRetry: () => void;
 };
 
-export function CardStatusScreen({ isLoading, isError }: CardStatusScreenProps) {
+export function CardStatusScreen({ isLoading, isError, onRetry }: CardStatusScreenProps) {
   if (isLoading) {
     return <StatusScreen loading message={CARD_SCREEN_MESSAGES.openingSavedCard} />;
   }
@@ -18,6 +19,7 @@ export function CardStatusScreen({ isLoading, isError }: CardStatusScreenProps) 
       <StatusScreen
         title={CARD_SCREEN_MESSAGES.cardUnavailableTitle}
         message={CARD_ERROR_MESSAGES.loadFailed}
+        onRetry={onRetry}
         action={BACK_TO_CARDS}
       />
     );

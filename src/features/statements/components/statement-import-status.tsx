@@ -1,6 +1,6 @@
-import { useTheme } from "@/theme/use-theme";
+import { Text } from "react-native";
 import { Notice } from "@/components/ui/notice";
-import { ActivityIndicator, Text, View } from "react-native";
+import { LoadingState } from "@/components/ui/loading-state";
 import type { StatementImportState } from "@/features/statements/hooks/use-statement-import";
 import {
   STATEMENT_IMPORT_MESSAGES,
@@ -12,19 +12,16 @@ export type StatementImportStatusProps = {
 };
 
 export function StatementImportStatus({ state }: StatementImportStatusProps) {
-  const { colors } = useTheme();
-
   switch (state.step) {
     case "reading":
       return (
-        <View accessibilityLiveRegion="polite" className="flex-row items-center gap-space-sm">
-          <ActivityIndicator color={colors.accent} />
-          <Text className="type-caption text-muted-foreground">
-            {state.pageCount
+        <LoadingState
+          message={
+            state.pageCount
               ? STATEMENT_IMPORT_MESSAGES.readingPage(state.page, state.pageCount)
-              : STATEMENT_IMPORT_MESSAGES.opening}
-          </Text>
-        </View>
+              : STATEMENT_IMPORT_MESSAGES.opening
+          }
+        />
       );
     case "locked":
       return (

@@ -8,7 +8,14 @@ import { getSharedReminderDays, getUpcomingBills } from "@/features/bills/bill-s
 
 export function useBills() {
   const today = new Date(useBillDate());
-  const { data: cards = [], isLoading, isLoadingError, isRefetchError, refetch } = useCards();
+  const {
+    data: cards = [],
+    isLoading,
+    isLoadingError,
+    isRefetchError,
+    isFetching,
+    refetch,
+  } = useCards();
 
   const reminderDays = getSharedReminderDays(cards);
   const areRemindersBlocked = useRemindersBlocked() && reminderDays !== null;
@@ -22,6 +29,7 @@ export function useBills() {
     isLoading,
     isLoadingError,
     isRefetchError,
+    isRetrying: isFetching,
     retry: () => void refetch(),
     hasCards: cards.length > 0,
     openWallet: () => router.navigate("/home"),

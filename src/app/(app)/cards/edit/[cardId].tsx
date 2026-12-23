@@ -5,10 +5,12 @@ import { CardStatusScreen } from "@/features/cards/components/card-status-screen
 
 export default function EditCardScreen() {
   const { cardId } = useLocalSearchParams<{ cardId: string }>();
-  const { data: card, isLoading, isError } = useCard(cardId);
+  const { data: card, isLoading, isError, refetch } = useCard(cardId);
 
   if (!card) {
-    return <CardStatusScreen isLoading={isLoading} isError={isError} />;
+    return (
+      <CardStatusScreen isLoading={isLoading} isError={isError} onRetry={() => void refetch()} />
+    );
   }
 
   return <EditCardForm card={card} />;

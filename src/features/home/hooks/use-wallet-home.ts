@@ -14,7 +14,14 @@ import { ensureNotificationPermission, scheduleTestNotification } from "@/lib/no
 export function useWalletHome() {
   const { firstName, initials } = useUserIdentity();
   const today = new Date(useBillDate());
-  const { data: cards = [], isLoading, isLoadingError, isRefetchError, refetch } = useCards();
+  const {
+    data: cards = [],
+    isLoading,
+    isLoadingError,
+    isRefetchError,
+    isFetching,
+    refetch,
+  } = useCards();
   const { copyDetail, copied, copyError } = useCopyCardDetail();
 
   const upcomingBill = getUpcomingBill(cards, today);
@@ -49,6 +56,7 @@ export function useWalletHome() {
     isLoading,
     isLoadingError,
     isRefetchError,
+    isRetrying: isFetching,
     retry: () => void refetch(),
     copyDetail: (...args: Parameters<typeof copyDetail>) => void copyDetail(...args),
     getCopiedField: (cardId: string) => (copied?.cardId === cardId ? copied.field : null),
