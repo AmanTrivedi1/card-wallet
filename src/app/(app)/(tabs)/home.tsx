@@ -20,7 +20,6 @@ export default function HomeScreen() {
   const {
     greeting,
     firstName,
-    initials,
     cards,
     isLoading,
     isLoadingError,
@@ -34,7 +33,6 @@ export default function HomeScreen() {
     nextBillLabel,
     openAddCard,
     openCard,
-    openProfile,
     sendTestNotification,
   } = useWalletHome();
   const hasCards = cards.length > 0;
@@ -44,9 +42,7 @@ export default function HomeScreen() {
       <WalletHeader
         greeting={greeting}
         firstName={firstName}
-        initials={initials}
         onAddPress={hasCards ? openAddCard : undefined}
-        onAvatarPress={openProfile}
       />
 
       {isRefetchError ? <CardRefreshNotice isRetrying={isRetrying} onRetry={retry} /> : null}

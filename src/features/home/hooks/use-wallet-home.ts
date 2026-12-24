@@ -12,7 +12,7 @@ import { useCopyCardDetail } from "@/features/cards/hooks/use-copy-card-detail";
 import { ensureNotificationPermission, scheduleTestNotification } from "@/lib/notifications";
 
 export function useWalletHome() {
-  const { firstName, initials } = useUserIdentity();
+  const { firstName } = useUserIdentity();
   const today = new Date(useBillDate());
   const {
     data: cards = [],
@@ -51,7 +51,6 @@ export function useWalletHome() {
   return {
     greeting: getGreeting(),
     firstName,
-    initials,
     cards,
     isLoading,
     isLoadingError,
@@ -66,7 +65,6 @@ export function useWalletHome() {
     openAddCard: () => router.navigate("/cards/add"),
     openCard: (cardId: string) =>
       router.navigate({ pathname: "/cards/[cardId]", params: { cardId } }),
-    openProfile: () => router.navigate("/profile"),
     sendTestNotification: () => void sendTestNotification().catch(() => undefined),
   };
 }

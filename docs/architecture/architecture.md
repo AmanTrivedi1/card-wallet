@@ -1414,7 +1414,7 @@ Still open:
 list of full cards (name and expiry decrypted in memory for display; number
 masked) with quick-copy buttons for Number · CVV · Expiry. Copy decrypts the
 payload locally and places only the selected value on the clipboard with 30 s cleanup (§6.3).
-The empty state offers "Add a card". Tapping the avatar opens Profile.
+The empty state offers "Add a card".
 
 All card art goes through one `CardFace` component (Home, Add card preview,
 later card details). Cards have five colors (graphite, gold, jade, navy,
@@ -1455,7 +1455,7 @@ single new EAS dev build covers this stage and reminders.
 custom floating `TabBar`; the Bills tab (design 11) shows upcoming credit-card bills soonest first (tap to
 open the card) and a note on when reminders go out. A simple Profile tab
 (design 12, trimmed) shows name, email, Lock vault now, auto-lock time and Log
-out with confirmation; the Home avatar opens it. `useUserIdentity` (auth)
+out with confirmation. The Profile tab opens it. `useUserIdentity` (auth)
 provides name, initials and email to Home and Profile.
 
 Polish after Stage 8: the intro screen (design 01, `(auth)/intro`, named
