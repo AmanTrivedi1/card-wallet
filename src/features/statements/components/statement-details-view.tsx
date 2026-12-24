@@ -4,10 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { StatementCardRow } from "./statement-card-row";
 import { AccentText } from "@/components/ui/accent-text";
+import { ScreenArea } from "@/components/ui/screen-area";
 import { StatementSpendCard } from "./statement-spend-card";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { StatementCategorySheet } from "./statement-category-sheet";
 import { StatementTransactionList } from "./statement-transaction-list";
@@ -68,7 +68,7 @@ export function StatementDetailsView({ content, details }: StatementDetailsViewP
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+    <ScreenArea>
       <StatementTransactionList
         transactions={payload.transactions}
         header={header}
@@ -115,6 +115,6 @@ export function StatementDetailsView({ content, details }: StatementDetailsViewP
         cancelLabel={STATEMENT_DETAILS_MESSAGES.cancel}
         isConfirming={details.isDeleting}
       />
-    </SafeAreaView>
+    </ScreenArea>
   );
 }

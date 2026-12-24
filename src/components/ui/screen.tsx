@@ -1,7 +1,7 @@
 import { cn } from "@/utils/cn";
 import { ScrollView } from "react-native";
+import { ScreenArea } from "./screen-area";
 import type { PropsWithChildren } from "react";
-import { SafeAreaView } from "react-native-safe-area-context";
 
 export type ScreenProps = PropsWithChildren<{
   contentClassName?: string;
@@ -9,7 +9,7 @@ export type ScreenProps = PropsWithChildren<{
 
 export function Screen({ children, contentClassName }: ScreenProps) {
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+    <ScreenArea>
       <ScrollView
         className="flex-1"
         contentContainerClassName={cn("grow px-screen pt-screen-top pb-space-lg", contentClassName)}
@@ -17,6 +17,6 @@ export function Screen({ children, contentClassName }: ScreenProps) {
       >
         {children}
       </ScrollView>
-    </SafeAreaView>
+    </ScreenArea>
   );
 }

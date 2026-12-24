@@ -231,6 +231,7 @@ Design every state that can occur, with these patterns:
 - Text stays readable at 200% font size. Use `min-h-*`, not `h-*`, for anything that holds sentences. Never turn off font scaling to protect a layout.
 - Focus order follows reading order. Announce errors with `Notice`, which is a live region.
 - Use flexible widths, not fixed ones. Support 320 dp phones, large phones, long names, large amounts and several currencies. Wrap or truncate names on purpose. Never hide an amount.
+- Every full screen starts with `Screen` or `FormScreen`, or with `ScreenArea` when it has its own list. Never use `SafeAreaView`: it adds its space after the first frame, so the screen opens too high and drops.
 - Preserve safe areas, system bars and scrolling with the keyboard open.
 
 ## Must: motion and feedback

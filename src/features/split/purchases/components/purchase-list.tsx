@@ -6,9 +6,9 @@ import { ListFilter } from "lucide-react-native";
 import { FlatList, Text, View } from "react-native";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
+import { ScreenArea } from "@/components/ui/screen-area";
 import { useCards } from "@/features/cards/hooks/use-cards";
 import { ScreenHeader } from "@/components/ui/screen-header";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useRowsAfterSlide } from "@/lib/use-rows-after-slide";
 import { getCardLabel } from "@/features/cards/utils/card-format";
 import { statementIllustration } from "@/components/ui/illustrations";
@@ -29,7 +29,7 @@ export function PurchaseList({ cardId, purchases }: PurchaseListProps) {
   const onCard = purchases.filter((purchase) => purchase.cardId === cardId);
   const rows = useRowsAfterSlide(onCard);
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+    <ScreenArea>
       <ScreenCaptureGuard />
       <FlatList
         data={rows}
@@ -75,6 +75,6 @@ export function PurchaseList({ cardId, purchases }: PurchaseListProps) {
           </>
         )}
       />
-    </SafeAreaView>
+    </ScreenArea>
   );
 }

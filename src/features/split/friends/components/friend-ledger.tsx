@@ -6,9 +6,9 @@ import { BlockFriendSheet } from "./block-friend-sheet";
 import { FriendExpenseRow } from "./friend-expense-row";
 import { IconButton } from "@/components/ui/icon-button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ScreenArea } from "@/components/ui/screen-area";
 import { FriendBalanceCard } from "./friend-balance-card";
 import { ScreenHeader } from "@/components/ui/screen-header";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { splitTitle } from "@/features/split/shared/split-title";
 import { ListHeading } from "@/features/split/shared/list-heading";
 import { HistoryList } from "@/features/split/shared/history-list";
@@ -54,7 +54,7 @@ export function FriendLedger({ friend }: FriendLedgerProps) {
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+    <ScreenArea>
       <View className="flex-1">
         <HistoryList
           header={header}
@@ -75,6 +75,6 @@ export function FriendLedger({ friend }: FriendLedgerProps) {
         <AddExpenseButton params={{ friendLedgerId: friend.ledgerId }} />
       </View>
       {isBlocking && <BlockFriendSheet friend={friend} onClose={() => setIsBlocking(false)} />}
-    </SafeAreaView>
+    </ScreenArea>
   );
 }

@@ -1,9 +1,9 @@
 import { cn } from "@/utils/cn";
+import { ScreenArea } from "./screen-area";
 import { ScreenFooter } from "./screen-footer";
 import { Button, type ButtonProps } from "./button";
 import { getFormScrollTarget } from "@/utils/form-scroll";
 import { ScreenCaptureGuard } from "./screen-capture-guard";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useRef, type ComponentRef, type PropsWithChildren, type ReactNode } from "react";
 import {
   KeyboardAvoidingView,
@@ -69,7 +69,7 @@ export function FormScreen({
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+    <ScreenArea>
       {sensitive ? <ScreenCaptureGuard /> : null}
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" || action ? "padding" : undefined}
@@ -117,6 +117,6 @@ export function FormScreen({
           </ScreenFooter>
         ) : null}
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </ScreenArea>
   );
 }

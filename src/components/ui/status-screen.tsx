@@ -1,7 +1,7 @@
 import { Button } from "./button";
 import type { ReactNode } from "react";
+import { ScreenArea } from "./screen-area";
 import { Link, type Href } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 
 type StatusAction = {
@@ -29,7 +29,7 @@ export function StatusScreen({
   children,
 }: StatusScreenProps) {
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+    <ScreenArea>
       <View className="flex-1 items-center justify-center gap-space-sm px-screen">
         {loading ? <ActivityIndicator className="text-accent" /> : null}
         {title ? (
@@ -55,6 +55,6 @@ export function StatusScreen({
         ) : null}
         {children ? <View className="mt-space-md self-stretch">{children}</View> : null}
       </View>
-    </SafeAreaView>
+    </ScreenArea>
   );
 }

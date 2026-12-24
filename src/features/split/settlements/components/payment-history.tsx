@@ -1,9 +1,9 @@
 import { View } from "react-native";
 import { router } from "expo-router";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ScreenArea } from "@/components/ui/screen-area";
 import { formatMoney } from "@/features/split/shared/money";
 import { ScreenHeader } from "@/components/ui/screen-header";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { HistoryList } from "@/features/split/shared/history-list";
@@ -23,7 +23,7 @@ export function PaymentHistory({ scope }: PaymentHistoryProps) {
   const user = useSplitUser();
   const query = usePaymentHistory(scope);
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+    <ScreenArea>
       <HistoryList
         header={
           <View className="pb-space-md">
@@ -67,6 +67,6 @@ export function PaymentHistory({ scope }: PaymentHistoryProps) {
           />
         )}
       />
-    </SafeAreaView>
+    </ScreenArea>
   );
 }

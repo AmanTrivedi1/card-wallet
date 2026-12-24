@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
+import { ScreenArea } from "@/components/ui/screen-area";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ScreenFooter } from "@/components/ui/screen-footer";
 import { ScreenHeader } from "@/components/ui/screen-header";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { ActivityRowsSkeleton } from "./activity-rows-skeleton";
 import { HistoryList } from "@/features/split/shared/history-list";
 import type { Group } from "@/features/split/groups/groups.schemas";
@@ -41,7 +41,7 @@ export function GroupRemoved({ group }: GroupRemovedProps) {
     </View>
   );
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+    <ScreenArea>
       {events.some((event) => event.expense_id) && <ScreenCaptureGuard />}
       <View className="flex-1">
         <HistoryList
@@ -72,6 +72,6 @@ export function GroupRemoved({ group }: GroupRemovedProps) {
         {error && <Notice message={error} />}
         <Button title={messages.restore} loading={busy} onPress={() => void save()} />
       </ScreenFooter>
-    </SafeAreaView>
+    </ScreenArea>
   );
 }

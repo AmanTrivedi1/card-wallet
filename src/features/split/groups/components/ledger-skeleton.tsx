@@ -2,7 +2,7 @@ import { View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
 import { Skeleton } from "@/components/ui/skeleton";
 import { IconButton } from "@/components/ui/icon-button";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ScreenArea } from "@/components/ui/screen-area";
 import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { ListHeading } from "@/features/split/shared/list-heading";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
@@ -26,7 +26,7 @@ export function LedgerSkeleton({ kind }: LedgerSkeletonProps) {
   const { colors } = useTheme();
   const isGroup = kind === "group";
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+    <ScreenArea>
       <View className="flex-1 px-screen pt-screen-top">
         <View className="gap-space-md">
           <ScreenHeaderSkeleton
@@ -58,6 +58,6 @@ export function LedgerSkeleton({ kind }: LedgerSkeletonProps) {
         <DatedExpenseRowsSkeleton hasContext={!isGroup} />
         <AddExpenseButton />
       </View>
-    </SafeAreaView>
+    </ScreenArea>
   );
 }

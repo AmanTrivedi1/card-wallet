@@ -6,9 +6,9 @@ import { Screen } from "@/components/ui/screen";
 import { StatementCardRow } from "./statement-card-row";
 import { AccentText } from "@/components/ui/accent-text";
 import { StatementWarnings } from "./statement-warnings";
+import { ScreenArea } from "@/components/ui/screen-area";
 import { StatementSpendCard } from "./statement-spend-card";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { StatementSaveResult } from "./statement-save-result";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { StepTransition } from "@/components/ui/step-transition";
@@ -114,7 +114,7 @@ export function StatementReview({
           />
         </Screen>
       ) : (
-        <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+        <ScreenArea>
           <StatementTransactionList
             transactions={statement.transactions}
             header={summary}
@@ -146,7 +146,7 @@ export function StatementReview({
             confirmLabel={STATEMENT_REVIEW_MESSAGES.replaceConfirm}
             cancelLabel={STATEMENT_REVIEW_MESSAGES.replaceCancel}
           />
-        </SafeAreaView>
+        </ScreenArea>
       )}
     </StepTransition>
   );

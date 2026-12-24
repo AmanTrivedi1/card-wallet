@@ -244,6 +244,7 @@ src/
 │       ├── settings-row.tsx          # Row in a grouped settings list
 │       ├── tab-bar.tsx               # Fixed bottom tab bar
 │       ├── screen.tsx                # Safe area + scroll layout for screens without a form
+│       ├── screen-area.tsx           # Safe area for screens with their own list
 │       └── status-screen.tsx         # Full-screen loading / message / error state
 ├── features/
 │   ├── analytics/

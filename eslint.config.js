@@ -85,6 +85,11 @@ module.exports = defineConfig([
       "no-restricted-imports": [
         "error",
         {
+          paths: ["react-native", "react-native-safe-area-context"].map((name) => ({
+            name,
+            importNames: ["SafeAreaView"],
+            message: "Use Screen, FormScreen or ScreenArea. SafeAreaView makes a new screen jump.",
+          })),
           patterns: [
             {
               regex: "^\\.\\./(?!.*\\.css$)",

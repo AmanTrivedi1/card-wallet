@@ -6,7 +6,7 @@ import { CAMERA_MESSAGES } from "./camera.messages";
 import type { CardCamera } from "./use-card-camera";
 import { IconButton } from "@/components/ui/icon-button";
 import { AccentText } from "@/components/ui/accent-text";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ScreenArea } from "@/components/ui/screen-area";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { CardCameraView, type CameraHandle } from "./card-camera-view";
@@ -35,90 +35,92 @@ export function CardCameraScreen({ camera }: CardCameraScreenProps) {
   if (!CardCameraView) return null;
 
   return (
-    <SafeAreaView className="flex-1 bg-background px-screen pt-screen-top pb-space-md">
-      <View className="flex-row justify-between">
-        <IconButton
-          icon={X}
-          label={CAMERA_MESSAGES.close}
-          variant="square"
-          onPress={camera.close}
-        />
-        {hasFlash && (
+    <ScreenArea>
+      <View className="flex-1 px-screen pt-screen-top pb-space-md">
+        <View className="flex-row justify-between">
           <IconButton
-            icon={Flashlight}
-            label={CAMERA_MESSAGES.torch}
+            icon={X}
+            label={CAMERA_MESSAGES.close}
             variant="square"
-            color={torch ? colors.primary : colors.foreground}
-            accessibilityRole="switch"
-            accessibilityState={{ checked: torch }}
-            onPress={() => setTorch(!torch)}
+            onPress={camera.close}
           />
-        )}
-      </View>
-      <View className="my-space-sm flex-1 items-center gap-space-sm">
-        <View className="gap-space-xs">
-          <Text accessibilityRole="header" className="text-center type-title-lg text-foreground">
-            {CAMERA_MESSAGES.title}
-            <AccentText>{CAMERA_MESSAGES.accent}</AccentText>
-          </Text>
-          <Text className="text-center type-body text-muted-foreground">
-            {vertical ? CAMERA_MESSAGES.verticalHelp : CAMERA_MESSAGES.help}
-          </Text>
-        </View>
-        {supportsLayout && (
-          <SegmentedControl
-            className="w-full max-w-md"
-            segments={SCAN_MODES}
-            value={camera.scanMode}
-            onChange={camera.selectMode}
-          />
-        )}
-        <View
-          className="w-full max-w-md flex-1 items-center justify-center"
-          onLayout={({ nativeEvent }) => setSpace(nativeEvent.layout)}
-        >
-          {frameWidth > 0 && (
-            <View
-              className="overflow-hidden rounded-xl border-2 border-accent"
-              style={{ aspectRatio, width: frameWidth }}
-            >
-              <CardCameraView
-                key={camera.scanMode}
-                ref={view}
-                style={{ flex: 1 }}
-                torch={torch}
-                onUnavailable={camera.unavailable}
-                onReady={({ nativeEvent }) => {
-                  setHasFlash(nativeEvent.hasFlash);
-                  setSupportsLayout(typeof view.current?.readWithLayout === "function");
-                  camera.ready();
-                }}
-              />
-            </View>
+          {hasFlash && (
+            <IconButton
+              icon={Flashlight}
+              label={CAMERA_MESSAGES.torch}
+              variant="square"
+              color={torch ? colors.primary : colors.foreground}
+              accessibilityRole="switch"
+              accessibilityState={{ checked: torch }}
+              onPress={() => setTorch(!torch)}
+            />
           )}
         </View>
-        <Text
-          accessibilityLiveRegion="polite"
-          className="text-center type-body text-muted-foreground"
+        <View className="my-space-sm flex-1 items-center gap-space-sm">
+          <View className="gap-space-xs">
+            <Text accessibilityRole="header" className="text-center type-title-lg text-foreground">
+              {CAMERA_MESSAGES.title}
+              <AccentText>{CAMERA_MESSAGES.accent}</AccentText>
+            </Text>
+            <Text className="text-center type-body text-muted-foreground">
+              {vertical ? CAMERA_MESSAGES.verticalHelp : CAMERA_MESSAGES.help}
+            </Text>
+          </View>
+          {supportsLayout && (
+            <SegmentedControl
+              className="w-full max-w-md"
+              segments={SCAN_MODES}
+              value={camera.scanMode}
+              onChange={camera.selectMode}
+            />
+          )}
+          <View
+            className="w-full max-w-md flex-1 items-center justify-center"
+            onLayout={({ nativeEvent }) => setSpace(nativeEvent.layout)}
+          >
+            {frameWidth > 0 && (
+              <View
+                className="overflow-hidden rounded-xl border-2 border-accent"
+                style={{ aspectRatio, width: frameWidth }}
+              >
+                <CardCameraView
+                  key={camera.scanMode}
+                  ref={view}
+                  style={{ flex: 1 }}
+                  torch={torch}
+                  onUnavailable={camera.unavailable}
+                  onReady={({ nativeEvent }) => {
+                    setHasFlash(nativeEvent.hasFlash);
+                    setSupportsLayout(typeof view.current?.readWithLayout === "function");
+                    camera.ready();
+                  }}
+                />
+              </View>
+            )}
+          </View>
+          <Text
+            accessibilityLiveRegion="polite"
+            className="text-center type-body text-muted-foreground"
+          >
+            {camera.state === "reading" ? CAMERA_MESSAGES.reading : CAMERA_MESSAGES.hint}
+          </Text>
+        </View>
+        <Pressable
+          accessibilityLabel={CAMERA_MESSAGES.shutter}
+          accessibilityRole="button"
+          accessibilityState={{ busy, disabled: busy }}
+          disabled={busy}
+          onPress={() => camera.capture(view.current)}
+          className="mb-space-md size-20 items-center justify-center self-center rounded-full border-4 border-foreground active:opacity-70"
         >
-          {camera.state === "reading" ? CAMERA_MESSAGES.reading : CAMERA_MESSAGES.hint}
-        </Text>
+          {busy ? (
+            <ActivityIndicator color={colors.foreground} />
+          ) : (
+            <View className="size-16 rounded-full bg-foreground" />
+          )}
+        </Pressable>
+        <Button title={CAMERA_MESSAGES.manual} onPress={camera.close} variant="link" />
       </View>
-      <Pressable
-        accessibilityLabel={CAMERA_MESSAGES.shutter}
-        accessibilityRole="button"
-        accessibilityState={{ busy, disabled: busy }}
-        disabled={busy}
-        onPress={() => camera.capture(view.current)}
-        className="mb-space-md size-20 items-center justify-center self-center rounded-full border-4 border-foreground active:opacity-70"
-      >
-        {busy ? (
-          <ActivityIndicator color={colors.foreground} />
-        ) : (
-          <View className="size-16 rounded-full bg-foreground" />
-        )}
-      </Pressable>
-      <Button title={CAMERA_MESSAGES.manual} onPress={camera.close} variant="link" />
-    </SafeAreaView>
+    </ScreenArea>
   );
 }

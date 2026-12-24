@@ -8,8 +8,8 @@ import { GroupBalanceCard } from "./group-balance-card";
 import { LedgerExpenseRow } from "./ledger-expense-row";
 import { IconButton } from "@/components/ui/icon-button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ScreenArea } from "@/components/ui/screen-area";
 import { ScreenHeader } from "@/components/ui/screen-header";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { ActivityRowsSkeleton } from "./activity-rows-skeleton";
 import { splitTitle } from "@/features/split/shared/split-title";
 import { ListHeading } from "@/features/split/shared/list-heading";
@@ -109,7 +109,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+    <ScreenArea>
       <View className="flex-1">
         {activity ? (
           <>
@@ -169,6 +169,6 @@ export function GroupLedger({ group }: GroupLedgerProps) {
         />
       )}
       {sheet === "invite" && <InviteSheet groupId={group.id} onClose={close} />}
-    </SafeAreaView>
+    </ScreenArea>
   );
 }

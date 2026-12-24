@@ -1,12 +1,12 @@
-import { FlatList } from "react-native";
+import { FlatList, View } from "react-native";
 import { formatDayMonth } from "@/utils/date";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
+import { ScreenArea } from "@/components/ui/screen-area";
 import { AnalyticsLoadState } from "./analytics-load-state";
 import { SearchHeader } from "@/components/ui/search-header";
 import { FilterButton } from "@/components/ui/filter-button";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useRowsAfterSlide } from "@/lib/use-rows-after-slide";
 import { TransactionsSkeleton } from "./transactions-skeleton";
 import { getCardLabel } from "@/features/cards/utils/card-format";
@@ -70,29 +70,28 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
 
   if (history.isLoading || history.hasFailed) {
     return (
-      <SafeAreaView
-        className="flex-1 bg-background px-screen pt-screen-top"
-        edges={["top", "bottom"]}
-      >
-        <SearchHeader
-          back="/analytics"
-          title={messages.titleStart}
-          accent={messages.titleAccent}
-          placeholder={messages.search}
-          search={history.search}
-          action={<FilterButton />}
-        />
-        <AnalyticsLoadState
-          isLoading={history.isLoading}
-          skeleton={<TransactionsSkeleton />}
-          onRetry={history.retry}
-        />
-      </SafeAreaView>
+      <ScreenArea>
+        <View className="flex-1 px-screen pt-screen-top">
+          <SearchHeader
+            back="/analytics"
+            title={messages.titleStart}
+            accent={messages.titleAccent}
+            placeholder={messages.search}
+            search={history.search}
+            action={<FilterButton />}
+          />
+          <AnalyticsLoadState
+            isLoading={history.isLoading}
+            skeleton={<TransactionsSkeleton />}
+            onRetry={history.retry}
+          />
+        </View>
+      </ScreenArea>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+    <ScreenArea>
       <FlatList
         className="flex-1"
         contentContainerClassName="px-screen pt-screen-top pb-space-3xl"
@@ -126,6 +125,6 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
         removeClippedSubviews
       />
       {history.isFiltering && <TransactionsFilterSheet history={history} />}
-    </SafeAreaView>
+    </ScreenArea>
   );
 }

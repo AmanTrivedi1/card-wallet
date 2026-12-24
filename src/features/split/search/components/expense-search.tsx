@@ -2,10 +2,10 @@ import { useState } from "react";
 import { View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ScreenArea } from "@/components/ui/screen-area";
 import { SearchFilterSheet } from "./search-filter-sheet";
 import { SearchHeader } from "@/components/ui/search-header";
 import { FilterButton } from "@/components/ui/filter-button";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useDebouncedValue } from "@/utils/use-debounced-value";
 import { searchIllustration } from "@/components/ui/illustrations";
 import { HistoryList } from "@/features/split/shared/history-list";
@@ -62,7 +62,7 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+    <ScreenArea>
       <ScreenCaptureGuard />
       <HistoryList
         header={header}
@@ -102,6 +102,6 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
           }}
         />
       )}
-    </SafeAreaView>
+    </ScreenArea>
   );
 }
