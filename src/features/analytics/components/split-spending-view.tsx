@@ -1,15 +1,26 @@
 import { Screen } from "@/components/ui/screen";
 import { RetryNotice } from "@/components/ui/retry-notice";
-import { LoadingState } from "@/components/ui/loading-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { SplitSpendingContent } from "./split-spending-content";
-import type { SplitSpendingState } from "@/features/analytics/hooks/use-split-spending";
+import { SplitSpendingSkeleton } from "./split-spending-skeleton";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SPLIT_SPENDING_MESSAGES as messages } from "@/features/analytics/analytics.messages";
+import type {
+  SplitSpendingState,
+  SplitSpendingTab,
+} from "@/features/analytics/hooks/use-split-spending";
+
+const TABS: readonly { value: SplitSpendingTab; label: string }[] = [
+  { value: "trends", label: messages.trends },
+  { value: "categories", label: messages.categories },
+  { value: "totals", label: messages.totals },
+];
 
 export type SplitSpendingViewProps = { spending: SplitSpendingState };
 
 export function SplitSpendingView({ spending }: SplitSpendingViewProps) {
-  const { hasData, hasFailed, isLoading } = spending;
+  const { hasData, hasFailed, month, view } = spending;
+  const isLoading = spending.isLoading && !hasFailed;
   return (
     <Screen>
       <ScreenHeader back="/analytics" title={messages.titleStart} accent={messages.titleAccent} />
@@ -21,9 +32,15 @@ export function SplitSpendingView({ spending }: SplitSpendingViewProps) {
           onRetry={spending.retry}
         />
       )}
-      {isLoading && !hasFailed && (
-        <LoadingState className="mt-space-4xl" message={messages.loading} />
+      {(hasData || isLoading) && (
+        <SegmentedControl
+          className="mt-space-lg"
+          segments={TABS}
+          value={view}
+          onChange={spending.setView}
+        />
       )}
+      {isLoading && <SplitSpendingSkeleton view={view} hasMonth={month !== null} />}
       {hasData && <SplitSpendingContent spending={spending} />}
     </Screen>
   );

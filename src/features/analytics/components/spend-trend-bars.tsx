@@ -13,7 +13,7 @@ export type SpendTrendBarsProps = {
   onSelect: (month: MonthKey) => void;
 };
 
-const CHART_HEIGHT = 112;
+export const CHART_HEIGHT = 112;
 const MIN_BAR_HEIGHT = 4;
 
 export function SpendTrendBars({ points, selected, formatAmount, onSelect }: SpendTrendBarsProps) {

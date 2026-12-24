@@ -99,7 +99,8 @@ The scrolling list in `SelectSheet` still writes its own card shell. Leave one-o
 | Short task over a screen               | `BottomSheet`                                                                                                                                                                                                                   |
 | Final or destructive choice            | `ConfirmSheet`                                                                                                                                                                                                                  |
 | Whole-screen loading or problem        | `StatusScreen`. Pass `loading`, or `onRetry` when trying again can help                                                                                                                                                         |
-| Loading inside a screen                | `LoadingState`                                                                                                                                                                                                                  |
+| Content loading for the first time     | A skeleton built from `Skeleton` inside one `SkeletonGroup`. See [Skeletons](#skeletons)                                                                                                                                        |
+| Loading with no known layout           | `LoadingState`, or `StatusScreen loading` for a whole screen                                                                                                                                                                    |
 | Failed load inside a screen            | `RetryNotice`. Pass `isRetrying` when old data stays visible                                                                                                                                                                    |
 | Outcome of an action                   | `StatusBadge` with an icon and a message                                                                                                                                                                                        |
 | Inline problem or success              | `Notice`, and `CardRefreshNotice` for a failed refresh                                                                                                                                                                          |
@@ -173,7 +174,7 @@ Design every state that can occur, with these patterns:
 
 | State              | Pattern                                                                                                    |
 | ------------------ | ---------------------------------------------------------------------------------------------------------- |
-| First load         | `StatusScreen loading`, or `LoadingState` in place. No empty message yet.                                  |
+| First load         | The screen's skeleton. Use a spinner only where [Skeletons](#skeletons) allows it. No empty message yet.   |
 | Empty              | What belongs here and one action to add it. Tell "nothing yet" from "no match" and offer to clear filters. |
 | Success            | Show the result itself. Use a confirmation screen only for a major step, such as card saved.               |
 | First-load failure | `StatusScreen onRetry`, or `RetryNotice` in place.                                                         |
@@ -183,6 +184,16 @@ Design every state that can occur, with these patterns:
 | Offline            | Treated as a failed load or save. Never claim something was saved. There is no offline entry.              |
 | Permission         | Explain before asking. When blocked, say what stops working and offer "Open settings" or manual entry.     |
 | Unavailable        | Deleted, left or no access. Say so and give a way back. Never show it as zero or settled.                  |
+
+### Skeletons
+
+- **When a data-dependent screen or component changes its layout, review and update its skeleton in the same change.** Its comment names the component it matches.
+- Keep it beside that component as `<name>-skeleton.tsx`. It only draws: no data, rules or navigation.
+- Match what will appear: the same `Card` variant, spacing, row heights and order, with 2–4 rows for a list. Give each tab or filter with a different layout its own skeleton.
+- Stand in for text with `<Skeleton text="type-amount" className="w-1/2" />`, using the real text's style. It keeps the line height when the style changes. Size other shapes with the real element's classes.
+- Keep titles, Back, tabs, filters and known labels as real elements. Keep anything tappable outside `SkeletonGroup`, because it reads as a single "Loading".
+- Show it only while there is no data. A refresh keeps the content. Never add a delay, and never use realistic card numbers, names or amounts.
+- Keep the spinner for buttons, reading a PDF, short checks before an action, and screens whose content is not known yet, such as opening the vault.
 
 ## Must: icons and illustrations
 
@@ -215,7 +226,7 @@ Design every state that can occur, with these patterns:
 ## Must: motion and feedback
 
 - Every press shows feedback through the shared opacity. Every wait over a moment shows progress on the control that started it.
-- Use small, functional motion only. Today that is the pressed state and the sheet slide. There are no duration or easing tokens yet, so define them once before adding a custom animation, and respect the system's reduced-motion setting.
+- Use small, functional motion only. Today that is the pressed state, the sheet slide and the skeleton pulse. The skeleton pulse is `--animate-skeleton` in `global.css`. Define any new animation there too, and respect the system's reduced-motion setting.
 - Keep feedback near its cause. Use an alert only when the person must decide.
 
 ## Must: privacy and trust

@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { FriendInitials } from "./friend-initials";
 import { FieldLabel } from "@/components/ui/field-label";
-import { LoadingState } from "@/components/ui/loading-state";
 import type { Breakdown } from "@/features/split/balances/utils/balances";
+import { CompactListSkeleton } from "@/features/split/shared/compact-list-skeleton";
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 import { useConnections, useSetBlock } from "@/features/split/invitations/hooks/use-invitations";
 
@@ -20,7 +20,7 @@ export function FriendsList({ empty, balances }: FriendsListProps) {
   const active = friends.filter((friend) => !friend.isBlocked);
   return (
     <View className="mt-space-md gap-space-sm">
-      {query.isPending && <LoadingState />}
+      {query.isPending && <CompactListSkeleton label={messages.friends} />}
       {failed && <Notice message={messages.failed} />}
       {query.data && !friends.length && !blocked.length ? empty : null}
       {active.length > 0 && (

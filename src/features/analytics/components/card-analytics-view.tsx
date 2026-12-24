@@ -13,6 +13,7 @@ import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { ChevronRight, CreditCard } from "lucide-react-native";
 import { formatPaise } from "@/features/statements/utils/money";
+import { CardAnalyticsSkeleton } from "./card-analytics-skeleton";
 import { getCardTitle } from "@/features/cards/utils/card-format";
 import { NetworkMark } from "@/features/cards/components/network-mark";
 import { periodId, periodLabel } from "@/features/analytics/utils/periods";
@@ -43,7 +44,11 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
           title={CARD_ANALYTICS_MESSAGES.titleStart}
           accent={CARD_ANALYTICS_MESSAGES.titleAccent}
         />
-        <AnalyticsLoadState isLoading={analytics.isLoading} onRetry={analytics.retry} />
+        <AnalyticsLoadState
+          isLoading={analytics.isLoading}
+          skeleton={<CardAnalyticsSkeleton />}
+          onRetry={analytics.retry}
+        />
       </Screen>
     );
   }

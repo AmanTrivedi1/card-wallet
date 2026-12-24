@@ -6,6 +6,7 @@ import { SharedSpendRow } from "./shared-spend-row";
 import { FieldLabel } from "@/components/ui/field-label";
 import { AnalyticsLoadState } from "./analytics-load-state";
 import { formatPaise } from "@/features/statements/utils/money";
+import { SharedSpendingSkeleton } from "./shared-spending-skeleton";
 import type { MonthKey } from "@/features/analytics/analytics.types";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
 import { summarizeSharedSpending } from "@/features/analytics/utils/shared-spending";
@@ -19,7 +20,14 @@ export type SharedSpendingProps = { month: MonthKey };
 
 export function SharedSpending({ month }: SharedSpendingProps) {
   const { purchases, isLoading, hasFailed, isRefetchError, isRetrying, retry } = useCardPurchases();
-  if (isLoading || hasFailed) return <AnalyticsLoadState isLoading={isLoading} onRetry={retry} />;
+  if (isLoading || hasFailed)
+    return (
+      <AnalyticsLoadState
+        isLoading={isLoading}
+        skeleton={<SharedSpendingSkeleton />}
+        onRetry={retry}
+      />
+    );
   const { items, chargedPaise, sharePaise } = summarizeSharedSpending(purchases, month);
   return (
     <>

@@ -1,12 +1,16 @@
+import type { ReactElement } from "react";
 import { RetryNotice } from "@/components/ui/retry-notice";
-import { LoadingState } from "@/components/ui/loading-state";
 import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
 
-export type AnalyticsLoadStateProps = { isLoading: boolean; onRetry: () => void };
+export type AnalyticsLoadStateProps = {
+  isLoading: boolean;
+  /** Matches the content that is about to appear. */
+  skeleton: ReactElement;
+  onRetry: () => void;
+};
 
-export function AnalyticsLoadState({ isLoading, onRetry }: AnalyticsLoadStateProps) {
-  if (isLoading)
-    return <LoadingState className="mt-space-4xl" message={ANALYTICS_MESSAGES.loading} />;
+export function AnalyticsLoadState({ isLoading, skeleton, onRetry }: AnalyticsLoadStateProps) {
+  if (isLoading) return skeleton;
   return (
     <RetryNotice
       className="mt-space-3xl"

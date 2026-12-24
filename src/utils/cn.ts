@@ -39,6 +39,7 @@ const twMerge = extendTailwindMerge<"type">({
         "touch",
         "row",
         "row-compact",
+        "card-face",
       ],
       text: ["2xs", "caption", "md", "display-sm", "display-md", "display-lg"],
       font: ["body", "body-medium", "body-semibold", "display", "display-italic"],

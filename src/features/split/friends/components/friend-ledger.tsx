@@ -22,6 +22,7 @@ import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messag
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 import { AddExpenseButton } from "@/features/split/expenses/components/add-expense-button";
 import { useBalances, useFriendHistory } from "@/features/split/balances/hooks/use-balances";
+import { DatedExpenseRowsSkeleton } from "@/features/split/expenses/components/dated-expense-rows-skeleton";
 
 export type FriendLedgerProps = { friend: FriendView };
 export function FriendLedger({ friend }: FriendLedgerProps) {
@@ -86,6 +87,7 @@ export function FriendLedger({ friend }: FriendLedgerProps) {
               description={GROUP_MESSAGES.emptyHint}
             />
           }
+          skeleton={<DatedExpenseRowsSkeleton hasContext />}
           errorMessage={messages.historyError}
           renderItem={(expense) => <FriendExpenseRow expense={expense} userId={user.id} />}
         />

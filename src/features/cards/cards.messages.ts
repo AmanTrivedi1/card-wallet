@@ -67,7 +67,6 @@ export const CARD_HOME_MESSAGES = {
   reminderSet: (daysBefore: number) =>
     `Reminder set · ${daysBefore} ${daysBefore === 1 ? "day" : "days"} before`,
   noReminder: "No reminder set",
-  loading: "Loading your cards…",
   testNotification: "Send test notification",
   testNotificationSent: "Test notification on its way",
   testNotificationSentBody: "Lock your phone or switch apps: it arrives in about 5 seconds.",

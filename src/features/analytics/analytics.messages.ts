@@ -2,7 +2,6 @@ export const ANALYTICS_MESSAGES = {
   eyebrow: "Analytics",
   titleStart: "your ",
   titleAccent: "spending",
-  loading: "Loading your statements…",
   loadFailed: "Couldn’t load your statements. Check your connection and try again.",
   unreadable: (count: number) =>
     `${count} ${count === 1 ? "statement" : "statements"} couldn’t be opened and ${count === 1 ? "isn’t" : "aren’t"} counted.`,
@@ -89,7 +88,6 @@ export const SPLIT_SPENDING_MESSAGES = {
   noShare: "You have no share in these expenses.",
   empty: "No shared expenses yet.",
   viewExpenses: "View these expenses",
-  loading: "Loading shared spending…",
   failed: "Couldn’t load shared spending. Check your connection and try again.",
   refreshFailed: "Couldn’t refresh. These details may be out of date.",
 } as const;

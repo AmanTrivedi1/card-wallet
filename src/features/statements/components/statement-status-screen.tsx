@@ -1,4 +1,5 @@
 import { StatusScreen } from "@/components/ui/status-screen";
+import { StatementDetailsSkeleton } from "./statement-details-skeleton";
 import { STATEMENT_DETAILS_MESSAGES } from "@/features/statements/statements.messages";
 import type { StatementDetailsStatus } from "@/features/statements/hooks/use-statement-details";
 
@@ -12,7 +13,7 @@ export type StatementStatusScreenProps = {
 export function StatementStatusScreen({ status, onRetry }: StatementStatusScreenProps) {
   switch (status) {
     case "loading":
-      return <StatusScreen loading message={STATEMENT_DETAILS_MESSAGES.opening} />;
+      return <StatementDetailsSkeleton />;
     case "error":
       return (
         <StatusScreen

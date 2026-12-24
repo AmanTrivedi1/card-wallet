@@ -3,6 +3,7 @@ import { router } from "expo-router";
 import { formatMoney } from "@/features/split/shared/money";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { HistoryList } from "@/features/split/shared/history-list";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
@@ -11,6 +12,7 @@ import type { Scope } from "@/features/split/settlements/settlements.schemas";
 import { receiptTitle } from "@/features/split/settlements/utils/settlements";
 import { usePaymentHistory } from "@/features/split/settlements/hooks/use-settlements";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
+import { ExpenseRowsSkeleton } from "@/features/split/expenses/components/expense-rows-skeleton";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
 
 export type PaymentHistoryProps = { scope: Scope };
@@ -29,6 +31,11 @@ export function PaymentHistory({ scope }: PaymentHistoryProps) {
         query={query}
         items={query.data?.pages.flat() ?? []}
         empty={messages.none}
+        skeleton={
+          <SkeletonGroup className="mx-space-md">
+            <ExpenseRowsSkeleton count={5} />
+          </SkeletonGroup>
+        }
         errorMessage={messages.failed}
         moreLabel={messages.more}
         renderItem={(payment) => (

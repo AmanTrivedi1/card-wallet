@@ -9,6 +9,7 @@ import { Pressable, Text, View } from "react-native";
 import { LedgerExpenseRow } from "./ledger-expense-row";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { ActivityRowsSkeleton } from "./activity-rows-skeleton";
 import { HistoryList } from "@/features/split/shared/history-list";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { formatMonth } from "@/features/split/shared/expense-month";
@@ -25,6 +26,7 @@ import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messa
 import { GroupBalanceLink } from "@/features/split/balances/components/group-balance-link";
 import { AddExpenseButton } from "@/features/split/expenses/components/add-expense-button";
 import { useGroupActivity, useGroupExpenses } from "@/features/split/groups/hooks/use-groups";
+import { DatedExpenseRowsSkeleton } from "@/features/split/expenses/components/dated-expense-rows-skeleton";
 
 const views = [
   { value: "expenses", label: EXPENSE_MESSAGES.history },
@@ -123,6 +125,11 @@ export function GroupLedger({ group }: GroupLedgerProps) {
               query={history}
               items={events}
               empty={messages.noActivity}
+              skeleton={
+                <View className="pt-space-sm">
+                  <ActivityRowsSkeleton className="mx-space-md" />
+                </View>
+              }
               errorMessage={messages.activityError}
               moreLabel={messages.moreActivity}
               renderItem={(event) => (
@@ -144,6 +151,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
                 description={messages.emptyHint}
               />
             }
+            skeleton={<DatedExpenseRowsSkeleton />}
             errorMessage={messages.expenseError}
             renderItem={(expense) => (
               <LedgerExpenseRow expense={expense} userId={user.id} names={names} />

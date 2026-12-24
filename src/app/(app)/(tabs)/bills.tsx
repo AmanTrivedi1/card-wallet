@@ -7,11 +7,11 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { useBills } from "@/features/bills/hooks/use-bills";
-import { LoadingState } from "@/components/ui/loading-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { BillRow } from "@/features/bills/components/bill-row";
 import { calendarIllustration } from "@/components/ui/illustrations";
 import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
+import { BillsSkeleton } from "@/features/bills/components/bills-skeleton";
 import { BillReminderNote } from "@/features/bills/components/bill-reminder-note";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
 import { RecurringBills } from "@/features/split/recurring/components/recurring-bills";
@@ -47,7 +47,7 @@ export default function BillsScreen() {
 
       {isRefetchError ? <CardRefreshNotice isRetrying={isRetrying} onRetry={retry} /> : null}
       {isLoading ? (
-        <LoadingState className="mt-space-4xl" message={CARD_HOME_MESSAGES.loading} />
+        <BillsSkeleton />
       ) : isLoadingError ? (
         <RetryNotice
           className="mt-space-3xl"

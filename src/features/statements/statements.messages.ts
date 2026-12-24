@@ -159,7 +159,6 @@ export const STATEMENT_PASSWORD_SETTING_MESSAGES = {
 
 export const STATEMENT_HISTORY_MESSAGES = {
   title: "Statements",
-  loading: "Loading statements…",
   empty: "No statements yet. Import one to see your spending.",
   loadFailed: "Couldn’t load your statements. Check your connection and try again.",
   transactionCount: (count: number) => `${count} ${count === 1 ? "transaction" : "transactions"}`,
@@ -170,7 +169,6 @@ export const STATEMENT_HISTORY_MESSAGES = {
 export const STATEMENT_DETAILS_MESSAGES = {
   titleStart: "statement ",
   titleAccent: "details",
-  opening: "Opening statement…",
   unavailableTitle: "Statement unavailable",
   loadFailed: "Couldn’t load this statement. Check your connection and try again.",
   notFoundTitle: "Statement not found",

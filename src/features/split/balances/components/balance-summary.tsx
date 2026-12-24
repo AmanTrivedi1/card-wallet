@@ -2,9 +2,9 @@ import { View } from "react-native";
 import { router } from "expo-router";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
+import { BalanceSkeleton } from "./balance-skeleton";
 import { CurrencyBalance } from "./currency-balance";
 import { RetryNotice } from "@/components/ui/retry-notice";
-import { LoadingState } from "@/components/ui/loading-state";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import { useBalanceSummary } from "@/features/split/balances/hooks/use-balances";
 import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
@@ -13,7 +13,7 @@ import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances
 export type BalanceSummaryProps = { friendId?: string };
 export function BalanceSummary({ friendId }: BalanceSummaryProps) {
   const { main, others, canSettle, isError, ...summary } = useBalanceSummary(friendId);
-  if (summary.isPending) return <LoadingState className="mt-space-md" message={messages.loading} />;
+  if (summary.isPending) return <BalanceSkeleton isFriend={!!friendId} />;
   if (!isError && !friendId && !main) return null;
   const settle = canSettle && (
     <Button

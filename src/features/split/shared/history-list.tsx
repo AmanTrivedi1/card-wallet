@@ -4,7 +4,6 @@ import { FlatList, Text, View } from "react-native";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { isOutdated, retryPage } from "@/lib/query-client";
 import { formatMonth, startsMonth } from "./expense-month";
-import { LoadingState } from "@/components/ui/loading-state";
 import { SHARED_MESSAGES as messages } from "./shared.messages";
 
 // Keep only rows near the screen mounted, so a long history scrolls smoothly.
@@ -28,6 +27,8 @@ export type HistoryListProps<T extends HistoryItem> = {
   query: PagedQuery;
   items: T[];
   empty: string | ReactElement;
+  /** Matches the rows that are about to appear. */
+  skeleton: ReactElement;
   errorMessage: string;
   moreLabel?: string;
   renderItem: (item: T) => ReactElement;
@@ -38,6 +39,7 @@ export function HistoryList<T extends HistoryItem>({
   query,
   items,
   empty,
+  skeleton,
   errorMessage,
   moreLabel = messages.earlier,
   renderItem,
@@ -69,7 +71,7 @@ export function HistoryList<T extends HistoryItem>({
       )}
       ListEmptyComponent={
         isLoading ? (
-          <LoadingState className="my-space-xl" />
+          skeleton
         ) : query.isError ? undefined : typeof empty === "string" ? (
           <Text className="p-space-md type-description text-muted-foreground">{empty}</Text>
         ) : (

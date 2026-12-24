@@ -220,7 +220,9 @@ src/
 │       ├── input.tsx                 # type: text, email, password (with show/hide)
 │       ├── notice.tsx
 │       ├── retry-notice.tsx          # Failed load inside a screen, with Try again
-│       ├── loading-state.tsx         # Loading inside a screen
+│       ├── loading-state.tsx         # Spinner for waits with no known layout
+│       ├── skeleton.tsx              # Grey shape for loading content; can take a text style
+│       ├── skeleton-group.tsx        # The pulse and the "Loading" label for its skeletons
 │       ├── status-badge.tsx          # Outcome of an action: saved, removed
 │       ├── screen-actions.tsx        # Bottom-aligned actions inside scrollable forms
 │       ├── screen-header.tsx         # Screen title, with optional Back, small line above, subtitle and action
@@ -305,6 +307,7 @@ supabase/
 - `src/features/<feature>/` groups related UI, hooks and services. Keep shared
   feature types, validation schemas, constants and copy at the feature root.
   Place tests in the feature's `__tests__/` folder.
+- Loading skeletons live beside the component they match, as `<name>-skeleton.tsx`.
 - `src/lib/` holds infrastructure such as Supabase, storage and notifications.
 - `src/theme/` owns appearance preferences, palettes, font names, icon sizes and navigation styling.
 - `src/utils/` holds helpers shared across features.

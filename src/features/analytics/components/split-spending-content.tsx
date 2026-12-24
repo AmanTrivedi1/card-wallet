@@ -5,18 +5,8 @@ import { Button } from "@/components/ui/button";
 import { SplitCategories } from "./split-categories";
 import { SelectField } from "@/components/ui/select-field";
 import { formatMonth } from "@/features/analytics/utils/months";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import type { SplitSpendingState } from "@/features/analytics/hooks/use-split-spending";
 import { SPLIT_SPENDING_MESSAGES as messages } from "@/features/analytics/analytics.messages";
-import type {
-  SplitSpendingState,
-  SplitSpendingTab,
-} from "@/features/analytics/hooks/use-split-spending";
-
-const TABS: readonly { value: SplitSpendingTab; label: string }[] = [
-  { value: "trends", label: messages.trends },
-  { value: "categories", label: messages.categories },
-  { value: "totals", label: messages.totals },
-];
 
 export type SplitSpendingContentProps = { spending: SplitSpendingState };
 
@@ -24,12 +14,6 @@ export function SplitSpendingContent({ spending }: SplitSpendingContentProps) {
   const { currencies, currency, isEmpty, view } = spending;
   return (
     <>
-      <SegmentedControl
-        className="mt-space-lg"
-        segments={TABS}
-        value={view}
-        onChange={spending.setView}
-      />
       <View className="mt-space-md flex-row gap-space-sm">
         <SelectField
           className="flex-1"

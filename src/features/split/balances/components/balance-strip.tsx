@@ -1,7 +1,9 @@
 import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Pressable, Text, View } from "react-native";
 import { CompactBalanceText } from "./compact-balance-text";
+import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { ChevronRight, CircleCheck } from "lucide-react-native";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import type { CompactBalance } from "@/features/split/balances/utils/compact-balance";
@@ -21,10 +23,12 @@ export function BalanceStrip({ balance, isPending, onPress }: BalanceStripProps)
         {balance?.state === "settled" && <CircleCheck color={colors.success} size={ICON_SIZE.lg} />}
         {balance ? (
           <CompactBalanceText isInline balance={balance} />
+        ) : isPending ? (
+          <SkeletonGroup className="flex-1">
+            <Skeleton text="type-strong" className="w-1/3" />
+          </SkeletonGroup>
         ) : (
-          <Text className="type-description text-muted-foreground">
-            {isPending ? messages.loading : messages.unavailable}
-          </Text>
+          <Text className="type-description text-muted-foreground">{messages.unavailable}</Text>
         )}
       </View>
       <Pressable

@@ -21,6 +21,7 @@ import { useSearchOptions } from "@/features/split/search/hooks/use-search-optio
 import { SEARCH_MESSAGES as messages } from "@/features/split/search/search.messages";
 import { LedgerExpenseRow } from "@/features/split/groups/components/ledger-expense-row";
 import { describeFilters, NO_FILTERS } from "@/features/split/search/utils/search-options";
+import { DatedExpenseRowsSkeleton } from "@/features/split/expenses/components/dated-expense-rows-skeleton";
 
 const TYPING_DELAY_MS = 400;
 
@@ -110,6 +111,7 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
             {(summary || text) && <Button title={messages.clear} onPress={clear} />}
           </EmptyState>
         }
+        skeleton={<DatedExpenseRowsSkeleton hasContext />}
         errorMessage={messages.failed}
         renderItem={(expense) => (
           <LedgerExpenseRow

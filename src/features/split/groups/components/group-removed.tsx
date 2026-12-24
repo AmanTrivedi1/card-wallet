@@ -9,6 +9,7 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { ScreenFooter } from "@/components/ui/screen-footer";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { ActivityRowsSkeleton } from "./activity-rows-skeleton";
 import { HistoryList } from "@/features/split/shared/history-list";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
@@ -46,6 +47,11 @@ export function GroupRemoved({ group }: GroupRemovedProps) {
           query={history}
           items={events}
           empty={messages.noActivity}
+          skeleton={
+            <View className="pt-space-sm">
+              <ActivityRowsSkeleton className="mx-space-md" />
+            </View>
+          }
           errorMessage={messages.activityError}
           moreLabel={messages.moreActivity}
           renderItem={(event) => (

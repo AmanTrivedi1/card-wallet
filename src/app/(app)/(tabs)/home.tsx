@@ -6,12 +6,12 @@ import { Screen } from "@/components/ui/screen";
 import { FieldLabel } from "@/components/ui/field-label";
 import { EmptyState } from "@/components/ui/empty-state";
 import { RetryNotice } from "@/components/ui/retry-notice";
-import { LoadingState } from "@/components/ui/loading-state";
 import { cardIllustration } from "@/components/ui/illustrations";
 import { useWalletHome } from "@/features/home/hooks/use-wallet-home";
 import { WalletStats } from "@/features/cards/components/wallet-stats";
 import { WalletHeader } from "@/features/cards/components/wallet-header";
 import { CardListItem } from "@/features/cards/components/card-list-item";
+import { CardsSkeleton } from "@/features/cards/components/cards-skeleton";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
 import { UpcomingBillBanner } from "@/features/bills/components/upcoming-bill-banner";
 import { CARD_ERROR_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
@@ -51,7 +51,7 @@ export default function HomeScreen() {
 
       {isRefetchError ? <CardRefreshNotice isRetrying={isRetrying} onRetry={retry} /> : null}
       {isLoading ? (
-        <LoadingState className="mt-space-4xl" message={CARD_HOME_MESSAGES.loading} />
+        <CardsSkeleton />
       ) : isLoadingError ? (
         <RetryNotice
           className="mt-space-3xl"

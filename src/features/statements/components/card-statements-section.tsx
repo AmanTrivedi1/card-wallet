@@ -3,8 +3,8 @@ import { Text, View } from "react-native";
 import { Card } from "@/components/ui/card";
 import { FieldLabel } from "@/components/ui/field-label";
 import { RetryNotice } from "@/components/ui/retry-notice";
-import { LoadingState } from "@/components/ui/loading-state";
 import { StatementHistoryRow } from "./statement-history-row";
+import { StatementHistorySkeleton } from "./statement-history-skeleton";
 import { StatementPasswordSetting } from "./statement-password-setting";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
 import { STATEMENT_HISTORY_MESSAGES } from "@/features/statements/statements.messages";
@@ -20,12 +20,7 @@ export function CardStatementsSection({ cardId, className }: CardStatementsSecti
 
   const renderBody = () => {
     if (history.isLoading) {
-      return (
-        <LoadingState
-          className="px-space-lg py-space-md"
-          message={STATEMENT_HISTORY_MESSAGES.loading}
-        />
-      );
+      return <StatementHistorySkeleton />;
     }
     if (history.hasFailed) {
       return (

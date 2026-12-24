@@ -17,16 +17,19 @@ export type DonutChartProps = {
 
 type Arc = DonutSlice & { start: number; end: number; middle: number };
 
-const SIZE = 240;
-const RADIUS = 110;
-const THICKNESS = 40;
+export const DONUT_SIZE = 240;
+export const DONUT_RADIUS = 110;
+export const DONUT_THICKNESS = 40;
 const GAP_DEGREES = 1.2;
 const MIN_LABEL_SHARE = 0.08;
 const FULL_SWEEP = 359.99;
 
 const point = (radius: number, degrees: number) => {
   const radians = ((degrees - 90) * Math.PI) / 180;
-  return { x: SIZE / 2 + radius * Math.cos(radians), y: SIZE / 2 + radius * Math.sin(radians) };
+  return {
+    x: DONUT_SIZE / 2 + radius * Math.cos(radians),
+    y: DONUT_SIZE / 2 + radius * Math.sin(radians),
+  };
 };
 
 function toArcs(slices: DonutSlice[], gap: number): Arc[] {
@@ -47,13 +50,13 @@ function toArcs(slices: DonutSlice[], gap: number): Arc[] {
 }
 
 function segmentPath(start: number, end: number) {
-  const inner = RADIUS - THICKNESS;
+  const inner = DONUT_RADIUS - DONUT_THICKNESS;
   const large = end - start > 180 ? 1 : 0;
-  const a = point(RADIUS, start);
-  const b = point(RADIUS, end);
+  const a = point(DONUT_RADIUS, start);
+  const b = point(DONUT_RADIUS, end);
   const c = point(inner, end);
   const d = point(inner, start);
-  return `M ${a.x} ${a.y} A ${RADIUS} ${RADIUS} 0 ${large} 1 ${b.x} ${b.y} L ${c.x} ${c.y} A ${inner} ${inner} 0 ${large} 0 ${d.x} ${d.y} Z`;
+  return `M ${a.x} ${a.y} A ${DONUT_RADIUS} ${DONUT_RADIUS} 0 ${large} 1 ${b.x} ${b.y} L ${c.x} ${c.y} A ${inner} ${inner} 0 ${large} 0 ${d.x} ${d.y} Z`;
 }
 
 export function DonutChart({
@@ -70,11 +73,11 @@ export function DonutChart({
       accessibilityRole="image"
       accessibilityLabel={accessibilityLabel}
       className="items-center justify-center self-center"
-      style={{ width: SIZE, height: SIZE }}
+      style={{ width: DONUT_SIZE, height: DONUT_SIZE }}
     >
-      <Svg width={SIZE} height={SIZE}>
+      <Svg width={DONUT_SIZE} height={DONUT_SIZE}>
         {arcs.map((arc) => {
-          const label = point(RADIUS - THICKNESS / 2, arc.middle);
+          const label = point(DONUT_RADIUS - DONUT_THICKNESS / 2, arc.middle);
           return (
             <G key={arc.id}>
               <Path d={segmentPath(arc.start, arc.end)} fill={arc.color} />

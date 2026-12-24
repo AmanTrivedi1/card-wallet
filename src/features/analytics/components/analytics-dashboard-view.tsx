@@ -14,7 +14,9 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { SelectSheet } from "@/components/ui/select-sheet";
 import { AnalyticsLoadState } from "./analytics-load-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
+import { CardSpendingSkeleton } from "./card-spending-skeleton";
 import { formatMonth } from "@/features/analytics/utils/months";
+import { SharedSpendingSkeleton } from "./shared-spending-skeleton";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { statementIllustration } from "@/components/ui/illustrations";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
@@ -77,11 +79,20 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
     <CardRefreshNotice isRetrying={dashboard.isRetrying} onRetry={dashboard.retry} />
   ) : null;
 
+  const tabs = (
+    <SegmentedControl className="mt-space-xl" segments={SEGMENTS} value={view} onChange={setView} />
+  );
+
   if (!isReady) {
     return (
       <Screen contentClassName="pb-tab-bar">
         {heading}
-        <AnalyticsLoadState isLoading={dashboard.isLoading} onRetry={dashboard.retry} />
+        {dashboard.isLoading ? tabs : null}
+        <AnalyticsLoadState
+          isLoading={dashboard.isLoading}
+          skeleton={view === "shared" ? <SharedSpendingSkeleton /> : <CardSpendingSkeleton />}
+          onRetry={dashboard.retry}
+        />
       </Screen>
     );
   }
@@ -124,12 +135,7 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
         />
       ) : null}
 
-      <SegmentedControl
-        className="mt-space-xl"
-        segments={SEGMENTS}
-        value={view}
-        onChange={setView}
-      />
+      {tabs}
       {view === "shared" ? (
         <SharedSpending month={summary.month} />
       ) : (

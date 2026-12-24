@@ -2,6 +2,7 @@ import { useLocalSearchParams } from "expo-router";
 import { useCardDetails } from "@/features/cards/hooks/use-card-details";
 import { CardDetailsView } from "@/features/cards/components/card-details-view";
 import { CardStatusScreen } from "@/features/cards/components/card-status-screen";
+import { CardDetailsSkeleton } from "@/features/cards/components/card-details-skeleton";
 import { CardStatementsSection } from "@/features/statements/components/card-statements-section";
 
 export default function CardDetailsScreen() {
@@ -14,6 +15,7 @@ export default function CardDetailsScreen() {
         isLoading={details.isLoading}
         isError={details.isError}
         onRetry={details.retry}
+        skeleton={<CardDetailsSkeleton />}
       />
     );
   }

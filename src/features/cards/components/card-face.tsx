@@ -56,7 +56,7 @@ export function CardFace({
           accessibilityRole={onPress ? "button" : undefined}
           disabled={!onPress}
           onPress={onPress}
-          className="h-52 justify-between p-space-lg active:opacity-80"
+          className="h-card-face justify-between p-space-lg active:opacity-80"
         >
           <View className="flex-row items-start justify-between gap-space-sm">
             <View className="min-w-0 flex-1">

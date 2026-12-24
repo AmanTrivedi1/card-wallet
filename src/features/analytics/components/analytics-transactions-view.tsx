@@ -8,6 +8,7 @@ import { SelectSheet } from "@/components/ui/select-sheet";
 import { AnalyticsLoadState } from "./analytics-load-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { TransactionsSkeleton } from "./transactions-skeleton";
 import { getCardLabel } from "@/features/cards/utils/card-format";
 import { toLocalDate } from "@/features/statements/utils/statement-date";
 import { periodId, periodLabel } from "@/features/analytics/utils/periods";
@@ -109,7 +110,11 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
           title={ANALYTICS_TRANSACTIONS_MESSAGES.titleStart}
           accent={ANALYTICS_TRANSACTIONS_MESSAGES.titleAccent}
         />
-        <AnalyticsLoadState isLoading={history.isLoading} onRetry={history.retry} />
+        <AnalyticsLoadState
+          isLoading={history.isLoading}
+          skeleton={<TransactionsSkeleton />}
+          onRetry={history.retry}
+        />
       </SafeAreaView>
     );
   }

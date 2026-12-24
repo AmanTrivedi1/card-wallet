@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
 import { isOutdated } from "@/lib/query-client";
+import type { ReactElement, ReactNode } from "react";
 import { StatusScreen } from "@/components/ui/status-screen";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { useGroup } from "@/features/split/groups/hooks/use-groups";
@@ -8,12 +8,14 @@ import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messa
 export type GroupLoaderProps = {
   groupId: string;
   allowDeleted?: boolean;
+  /** Matches the screen that is about to appear. Leave it out for a short check before an action. */
+  skeleton?: ReactElement;
   children: (group: Group) => ReactNode;
 };
 
-export function GroupLoader({ groupId, children, allowDeleted }: GroupLoaderProps) {
+export function GroupLoader({ groupId, children, allowDeleted, skeleton }: GroupLoaderProps) {
   const query = useGroup(groupId);
-  if (isOutdated(query)) return <StatusScreen loading message={messages.loading} />;
+  if (isOutdated(query)) return skeleton ?? <StatusScreen loading message={messages.loading} />;
   if (!query.data || (query.data.isDeleted && !allowDeleted))
     return (
       <StatusScreen
