@@ -35,7 +35,7 @@ description: Card Wallet rules for dependencies, native configuration, EAS build
 - Match the OTA channel, environment and runtime to the installed build.
 - Publish updates from `main` with the `Send update` workflow, so only pushed and checked code reaches people.
 - Keep the Android package name and signing key unchanged.
-- Test the signed preview APK on an ARM64 phone, including offline start, unlock, camera, NFC and PDF import, before publishing its `app_releases` row.
+- Test the signed preview APK on an ARM64 phone, including offline start, unlock, camera, NFC and PDF import, before publishing its GitHub release. Tag it `v<version>-<build>` and attach the APK, because the app reads both from there.
 - Apply required migrations and functions before releasing an app that needs them. Keep older installed versions working.
 - Regenerate the PDF host with `npm run build:pdf-host`. Never edit the generated file.
 

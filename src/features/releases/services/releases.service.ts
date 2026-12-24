@@ -1,36 +1,37 @@
 import { z } from "zod";
-import { env } from "@/lib/env";
 import * as Crypto from "expo-crypto";
 import { supabase } from "@/lib/supabase";
 import * as SecureStore from "expo-secure-store";
 import { isTrustedApkUrl } from "@/features/releases/utils/download-url";
 
+const LATEST_RELEASE_URL = "https://api.github.com/repos/AmanTrivedi1/card-wallet/releases/latest";
+// The tag holds both numbers: v1.0.2-6 is version 1.0.2, build 6.
+const RELEASE_TAG = /^v(\d+\.\d+\.\d+)-([1-9]\d*)$/;
+const NOT_FOUND = 404;
+
 const releaseSchema = z.object({
-  version: z.string(),
-  build_number: z.number().int().positive(),
-  download_url: z.string().refine((value) => isTrustedApkUrl(value, env.EXPO_PUBLIC_SUPABASE_URL)),
-  release_notes: z.string(),
+  tag_name: z.string().regex(RELEASE_TAG),
+  body: z.string().nullable(),
+  assets: z.array(z.object({ browser_download_url: z.string() })),
 });
 
+/** GitHub leaves drafts and pre-releases out of the latest release. */
 export async function fetchLatestRelease(signal: AbortSignal) {
-  const { data, error } = await supabase
-    .from("app_releases")
-    .select("version, build_number, download_url, release_notes")
-    .order("released_at", { ascending: false })
-    .limit(1)
-    .abortSignal(signal)
-    .maybeSingle();
+  const response = await fetch(LATEST_RELEASE_URL, { signal });
+  if (response.status === NOT_FOUND) return null;
+  if (!response.ok) throw new Error("Releases unavailable");
 
-  if (error) throw error;
-  if (!data) return null;
-  const release = releaseSchema.parse(data);
+  const { tag_name: tag, body, assets } = releaseSchema.parse(await response.json());
+  const [, version = "", build] = RELEASE_TAG.exec(tag) ?? [];
+  const downloadUrl = assets.map((asset) => asset.browser_download_url).find(isTrustedApkUrl);
+  if (!downloadUrl) throw new Error("Release has no APK");
   return {
-    version: release.version,
-    buildNumber: release.build_number,
-    downloadUrl: release.download_url,
-    notes: release.release_notes
+    version,
+    buildNumber: Number(build),
+    downloadUrl,
+    notes: (body ?? "")
       .split("\n")
-      .map((line) => line.trim())
+      .map((line) => line.replace(/^\s*[-*]\s+/, "").trim())
       .filter(Boolean),
   };
 }

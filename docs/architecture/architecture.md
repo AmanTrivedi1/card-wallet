@@ -883,7 +883,6 @@ direct grants.
 ## 7.1 Supabase tables
 
 All tables use Row Level Security. Personal data is scoped to its owner.
-Authenticated users can read published Android releases. Only administrators manage them.
 
 ### Android preview updates
 
@@ -899,7 +898,7 @@ The protected `/release` route is available after vault unlock.
 
 ```mermaid
 flowchart TD
-  A[Unlock Android vault] --> B[Read latest published app_releases row]
+  A[Unlock Android vault] --> B[Read the latest GitHub release]
   A --> C[Upsert user_app_versions independently on installed builds]
   B --> D{Higher APK version or same version with higher build?}
   D -->|Yes| E[Profile banner]
@@ -916,30 +915,18 @@ flowchart TD
   Tracking failures do not block checks. Compare major, minor and patch first. For equal versions,
   show the banner only when the published build exceeds the installed Android build number.
   An unknown installed build cannot trigger a same-version update. OTA IDs never trigger it.
-- Apply `supabase/migrations/20261221080000_create_app_releases.sql` once. In the Supabase SQL editor,
-  insert the latest signed APK after verifying the public download. Replace the example URL
-  with a real one before running this example. Notes are optional, one change per line.
-
-```sql
-insert into public.app_releases (version, build_number, download_url, release_notes)
-values ('1.0.2', 1, 'https://expo.dev/artifacts/eas/REPLACE_ME.apk',
-        E'Statement import support')
-on conflict (version) do update set
-  build_number = excluded.build_number,
-  download_url = excluded.download_url,
-  release_notes = excluded.release_notes,
-  released_at = now()
-where excluded.build_number > app_releases.build_number;
-```
-
-- The most recent `released_at` at or before server time wins. Edit that row to fix an expired
-  URL. For durable links use the project's public Supabase Storage bucket `app-releases`
-  with a root-level APK and admin-only uploads, or a public GitHub release under
-  `AmanTrivedi1/card-wallet`. Expo artifact URLs can expire. Never embed credentials in URLs.
+- To publish a version, create a GitHub release in `AmanTrivedi1/card-wallet`:
+  1. Tag it `v<version>-<build>`, such as `v1.0.2-6`. The app reads both numbers from the tag.
+  2. Write one change per line in the description.
+  3. Attach the signed APK, then publish. Drafts and pre-releases are ignored.
+- The app reads `releases/latest` from the public GitHub API without a token, so the repository
+  must stay public. It accepts only an APK attached to a release of this repository.
+- `supabase/migrations/20270107080000_drop_app_releases.sql` removes the old `app_releases` table.
+  Apply it only after `user_app_versions` shows that every installation has this update.
 - Keep the Android package and signing key unchanged. Increase the app version when changing
-  native runtime compatibility. For a compatible rebuild, update the existing version row. EAS increments the preview build number. Publish compatible JS separately for each
+  native runtime compatibility. For a compatible rebuild, publish a release with the same version and the new build number. EAS increments the preview build number. Publish compatible JS separately for each
   supported `preview` runtime using its own source and dependencies. Never change just the
-  version of a bundle that needs newer native modules. No database row is needed for an OTA.
+  version of a bundle that needs newer native modules. An OTA needs no release.
 
 ### `profiles`
 

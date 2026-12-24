@@ -1,12 +1,14 @@
 import * as Crypto from "expo-crypto";
 import * as SecureStore from "expo-secure-store";
-import { recordInstallation } from "@/features/releases/services/releases.service";
+import {
+  fetchLatestRelease,
+  recordInstallation,
+} from "@/features/releases/services/releases.service";
 
 const mockUpsert = jest.fn();
 jest.mock("@/lib/supabase", () => ({
   supabase: { from: () => ({ upsert: mockUpsert }) },
 }));
-jest.mock("@/lib/env", () => ({ env: { EXPO_PUBLIC_SUPABASE_URL: "https://example.test" } }));
 jest.mock("expo-crypto", () => ({ randomUUID: jest.fn() }));
 jest.mock("expo-secure-store", () => ({ getItemAsync: jest.fn(), setItemAsync: jest.fn() }));
 
@@ -45,4 +47,51 @@ it("keeps one installation per account across upgrades and records OTA identity 
       ota_update_id: null,
     },
   ]);
+});
+
+describe("latest release", () => {
+  const github = jest.spyOn(globalThis, "fetch");
+  const { signal } = new AbortController();
+  const apk =
+    "https://github.com/AmanTrivedi1/card-wallet/releases/download/v1.0.2-6/card-wallet.apk";
+  const release = {
+    tag_name: "v1.0.2-6",
+    body: "- Faster screens\r\n\r\n* New loading effect",
+    assets: [{ browser_download_url: apk }],
+  };
+  const answer = (body: object, status = 200) =>
+    github.mockResolvedValueOnce({
+      status,
+      ok: status === 200,
+      json: async () => body,
+    } as Response);
+
+  it("reads the version, build, notes and APK of a release", async () => {
+    answer(release);
+    await expect(fetchLatestRelease(signal)).resolves.toEqual({
+      version: "1.0.2",
+      buildNumber: 6,
+      downloadUrl: apk,
+      notes: ["Faster screens", "New loading effect"],
+    });
+  });
+
+  it("finds nothing before the first release", async () => {
+    answer({}, 404);
+    await expect(fetchLatestRelease(signal)).resolves.toBeNull();
+  });
+
+  it.each([
+    ["a tag without a build number", { ...release, tag_name: "v1.0.2" }, 200],
+    ["a release without an APK", { ...release, assets: [] }, 200],
+    [
+      "an APK from somewhere else",
+      { ...release, assets: [{ browser_download_url: "https://example.com/app.apk" }] },
+      200,
+    ],
+    ["a refused request", {}, 403],
+  ])("refuses %s", async (_, body, status) => {
+    answer(body, status);
+    await expect(fetchLatestRelease(signal)).rejects.toThrow();
+  });
 });
