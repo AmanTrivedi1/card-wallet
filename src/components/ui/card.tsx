@@ -5,7 +5,7 @@ import { Pressable, View, type PressableProps } from "react-native";
 const VARIANT_CLASSES = {
   content: "p-card",
   summary: "p-space-lg",
-  list: "px-card",
+  list: "overflow-hidden px-card",
   flush: "overflow-hidden",
 } as const;
 
@@ -38,10 +38,13 @@ export function Card({
     VARIANT_CLASSES[variant],
     className,
   );
+  // Rows draw a line below themselves. Shift the last one under the card's edge.
+  const content =
+    variant === "list" ? <View style={{ marginBottom: -1 }}>{children}</View> : children;
   if (!onPress)
     return (
       <View className={cardClassName} {...props}>
-        {children}
+        {content}
       </View>
     );
   return (
@@ -52,7 +55,7 @@ export function Card({
       className={cn(cardClassName, disabled ? "opacity-60" : "active:opacity-70")}
       {...props}
     >
-      {children}
+      {content}
     </Pressable>
   );
 }
