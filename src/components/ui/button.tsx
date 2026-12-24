@@ -8,15 +8,17 @@ import { ActivityIndicator, Pressable, Text, type PressableProps } from "react-n
 const buttonVariants = cva("flex-row items-center justify-center gap-space-xs", {
   variants: {
     variant: {
-      primary: "h-button rounded-lg bg-primary px-button-side",
-      secondary: "h-button rounded-lg border border-border bg-card px-button-side",
+      primary: "rounded-lg bg-primary px-button-side",
+      secondary: "rounded-lg border border-border bg-card px-button-side",
       link: "self-center py-space-xs",
-      destructive: "h-button rounded-lg border border-destructive/40 px-button-side",
-      danger: "h-button rounded-lg bg-destructive px-button-side",
+      destructive: "rounded-lg border border-destructive/40 px-button-side",
+      danger: "rounded-lg bg-destructive px-button-side",
     },
     size: {
-      default: "",
-      small: "h-button-small",
+      default: "h-button",
+      xs: "h-button-xs",
+      sm: "h-button-sm",
+      lg: "h-button-lg",
     },
   },
   defaultVariants: {
@@ -39,6 +41,8 @@ const labelVariants = cva("", {
     variant: "primary",
   },
 });
+
+export const BUTTON_HIT_SLOP = 3;
 
 export type ButtonProps = Omit<PressableProps, "children" | "style"> &
   VariantProps<typeof buttonVariants> & {
@@ -72,10 +76,11 @@ export function Button({
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled: isDisabled, busy: loading }}
+      hitSlop={BUTTON_HIT_SLOP}
       {...props}
       disabled={isDisabled}
       className={cn(
-        buttonVariants({ variant, size }),
+        buttonVariants({ variant, size: variant === "link" ? null : size }),
         isDisabled ? "opacity-60" : "active:opacity-70",
         className,
       )}

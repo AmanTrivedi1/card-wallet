@@ -1,5 +1,6 @@
 import { cn } from "@/utils/cn";
 import { ICON_SIZE } from "@/theme/icons";
+import { BUTTON_HIT_SLOP } from "./button";
 import { useTheme } from "@/theme/use-theme";
 import type { LucideIcon } from "lucide-react-native";
 import { Pressable, type PressableProps } from "react-native";
@@ -11,6 +12,13 @@ const VARIANT_CLASSES = {
   plain: "",
 } as const;
 
+const SIZE_CLASSES = {
+  default: "size-button",
+  xs: "size-button-xs",
+  sm: "size-button-sm",
+  lg: "size-button-lg",
+} as const;
+
 export type IconButtonProps = Omit<
   PressableProps,
   "children" | "style" | "disabled" | "accessibilityLabel"
@@ -18,6 +26,7 @@ export type IconButtonProps = Omit<
   icon: LucideIcon;
   label: string;
   variant?: keyof typeof VARIANT_CLASSES;
+  size?: keyof typeof SIZE_CLASSES;
   color?: string;
   disabled?: boolean;
   className?: string;
@@ -27,6 +36,7 @@ export function IconButton({
   icon: Icon,
   label,
   variant = "plain",
+  size = "default",
   color,
   disabled = false,
   accessibilityState,
@@ -43,12 +53,14 @@ export function IconButton({
   return (
     <Pressable
       accessibilityRole="button"
+      hitSlop={BUTTON_HIT_SLOP}
       {...props}
       accessibilityLabel={label}
       accessibilityState={{ ...accessibilityState, disabled }}
       disabled={disabled}
       className={cn(
-        "size-touch items-center justify-center",
+        "items-center justify-center",
+        SIZE_CLASSES[size],
         VARIANT_CLASSES[variant],
         disabled ? "opacity-60" : "active:opacity-70",
         className,

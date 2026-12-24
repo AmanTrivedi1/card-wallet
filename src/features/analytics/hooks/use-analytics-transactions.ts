@@ -50,6 +50,12 @@ export function useAnalyticsTransactions(params: RouteParams) {
     ? filterTransactions(data.transactions, { period, cardId, category, search })
     : [];
 
+  const isFiltered = cardId !== null || category !== null;
+  const clearFilters = () => {
+    setCardId(null);
+    setCategory(null);
+  };
+
   return {
     isLoading: data.isLoading,
     hasFailed: data.hasFailed,
@@ -64,10 +70,12 @@ export function useAnalyticsTransactions(params: RouteParams) {
         card: data.cards.find((card) => card.id === cardId),
         category,
       }),
-    isFiltered: cardId !== null || category !== null,
-    clearFilters: () => {
-      setCardId(null);
-      setCategory(null);
+    isFiltered,
+    clearFilters,
+    hasSearchOrFilter: isFiltered || search.trim() !== "",
+    clearAll: () => {
+      clearFilters();
+      setSearch("");
     },
     isFiltering,
     openFilters: () => setIsFiltering(true),

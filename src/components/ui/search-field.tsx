@@ -30,6 +30,7 @@ export function SearchField({ placeholder, value, onChange, onClose }: SearchFie
         icon={X}
         label="Close search"
         color={colors.mutedForeground}
+        size="sm"
         className="absolute top-space-3xs right-space-3xs"
         onPress={onClose}
       />

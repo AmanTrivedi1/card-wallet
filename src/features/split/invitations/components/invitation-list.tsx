@@ -52,11 +52,7 @@ export function InvitationList({ groups, children }: InvitationListProps) {
               {messages.from} {item.name}
             </Text>
           </View>
-          <Button
-            size="small"
-            title={messages.review}
-            onPress={() => showInvite({ id: item.id })}
-          />
+          <Button title={messages.review} onPress={() => showInvite({ id: item.id })} />
         </Card>
       ))}
       {children}

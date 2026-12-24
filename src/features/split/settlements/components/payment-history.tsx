@@ -1,11 +1,13 @@
 import { View } from "react-native";
 import { router } from "expo-router";
+import { EmptyState } from "@/components/ui/empty-state";
 import { formatMoney } from "@/features/split/shared/money";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { HistoryList } from "@/features/split/shared/history-list";
+import { timelineIllustration } from "@/components/ui/illustrations";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
 import type { Scope } from "@/features/split/settlements/settlements.schemas";
@@ -30,7 +32,15 @@ export function PaymentHistory({ scope }: PaymentHistoryProps) {
         }
         query={query}
         items={query.data?.pages.flat() ?? []}
-        empty={messages.none}
+        empty={
+          <EmptyState
+            className="px-screen"
+            illustration={timelineIllustration}
+            title={messages.emptyTitle}
+            accent={messages.emptyAccent}
+            description={messages.emptyHint}
+          />
+        }
         skeleton={
           <SkeletonGroup className="mx-space-md">
             <ExpenseRowsSkeleton count={5} />

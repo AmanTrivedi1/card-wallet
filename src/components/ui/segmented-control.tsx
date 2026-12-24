@@ -1,6 +1,8 @@
 import { cn } from "@/utils/cn";
 import { Pressable, Text, View } from "react-native";
 
+const TAB_HIT_SLOP = { top: 5, bottom: 5 };
+
 export type SegmentedControlProps<T extends string> = {
   segments: readonly { value: T; label: string }[];
   value: T;
@@ -17,7 +19,10 @@ export function SegmentedControl<T extends string>({
   return (
     <View
       accessibilityRole="tablist"
-      className={cn("flex-row rounded-xl border border-border bg-card p-space-2xs", className)}
+      className={cn(
+        "min-h-button flex-row rounded-xl border border-border bg-card p-space-2xs",
+        className,
+      )}
     >
       {segments.map((segment) => {
         const isSelected = segment.value === value;
@@ -27,8 +32,9 @@ export function SegmentedControl<T extends string>({
             accessibilityRole="tab"
             accessibilityState={{ selected: isSelected }}
             onPress={() => onChange(segment.value)}
+            hitSlop={TAB_HIT_SLOP}
             className={cn(
-              "min-h-11 flex-1 items-center justify-center rounded-lg active:opacity-70",
+              "flex-1 items-center justify-center rounded-lg py-space-2xs active:opacity-70",
               isSelected && "bg-foreground",
             )}
           >

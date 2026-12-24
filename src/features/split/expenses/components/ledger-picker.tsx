@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Text } from "react-native";
 import { router } from "expo-router";
 import { ExpenseRow } from "./expense-row";
 import { Card } from "@/components/ui/card";
@@ -14,10 +13,10 @@ import { RetryNotice } from "@/components/ui/retry-notice";
 import { SearchHeader } from "@/components/ui/search-header";
 import { ExpenseRowsSkeleton } from "./expense-rows-skeleton";
 import { SkeletonGroup } from "@/components/ui/skeleton-group";
-import { peopleIllustration } from "@/components/ui/illustrations";
 import { GROUP_ICONS } from "@/features/split/groups/groups.constants";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { useLedgerChoices } from "@/features/split/expenses/hooks/use-expenses";
+import { peopleIllustration, searchIllustration } from "@/components/ui/illustrations";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
 export type LedgerPickerProps = {
@@ -70,7 +69,12 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
         />
       )}
       {choices.isEmpty && choices.isFiltered && (
-        <Text className="type-description text-muted-foreground">{messages.noMatch}</Text>
+        <EmptyState
+          illustration={searchIllustration}
+          title={messages.noMatchTitle}
+          accent={messages.noMatchAccent}
+          description={messages.noMatch}
+        />
       )}
       {choices.isEmpty && !choices.isFiltered && (
         <EmptyState

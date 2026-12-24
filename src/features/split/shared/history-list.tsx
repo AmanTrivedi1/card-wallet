@@ -26,7 +26,7 @@ export type HistoryListProps<T extends HistoryItem> = {
   header: ReactElement;
   query: PagedQuery;
   items: T[];
-  empty: string | ReactElement;
+  empty: ReactElement;
   skeleton: ReactElement;
   errorMessage: string;
   moreLabel?: string;
@@ -68,15 +68,7 @@ export function HistoryList<T extends HistoryItem>({
           {renderItem(item)}
         </>
       )}
-      ListEmptyComponent={
-        isLoading ? (
-          skeleton
-        ) : query.isError ? undefined : typeof empty === "string" ? (
-          <Text className="p-space-md type-description text-muted-foreground">{empty}</Text>
-        ) : (
-          empty
-        )
-      }
+      ListEmptyComponent={isLoading ? skeleton : query.isError ? undefined : empty}
       ListFooterComponent={
         <View className="mx-space-md mt-space-sm">
           {query.isError ? (

@@ -21,12 +21,17 @@ export const ANALYTICS_MESSAGES = {
   topCategories: "Top categories",
   viewAll: "View all",
   noSpending: "No spending in this period.",
+  noSpendingTitle: "no ",
+  noSpendingAccent: "spending",
+  noSpendingHint: "There’s nothing to show for this period.",
   cardSpend: "Card spend",
   sharedSpend: "Shared spend",
   yourShare: "Your share",
   shareHint: (amount: string) => `Out of ${amount} charged to your cards.`,
   sharedPurchases: "Shared purchases",
   charged: (amount: string) => `${amount} charged`,
+  noSharedTitle: "nothing ",
+  noSharedAccent: "shared",
   noShared: "You haven’t split a card purchase from this month.",
 } as const;
 
@@ -65,7 +70,10 @@ export const ANALYTICS_TRANSACTIONS_MESSAGES = {
   category: "Category",
   allCategories: "All categories",
   show: "Show results",
-  empty: "No transactions match these filters.",
+  emptyTitle: "no ",
+  emptyAccent: "matches",
+  empty: "Try another word, month or filter.",
+  clear: "Clear filters",
 } as const;
 
 export const SPLIT_SPENDING_MESSAGES = {
@@ -91,8 +99,12 @@ export const SPLIT_SPENDING_MESSAGES = {
   owe: "You still owe",
   unavailable: "Unavailable",
   note: "Refunds are taken off. Payments between people don’t count as spending, but they lower what is still owed today.",
+  noShareTitle: "no ",
+  noShareAccent: "share",
   noShare: "You have no share in these expenses.",
-  empty: "No shared expenses yet.",
+  emptyTitle: "no shared ",
+  emptyAccent: "expenses",
+  empty: "Split an expense with a group or friend to see it here.",
   viewExpenses: "View these expenses",
   failed: "Couldn’t load shared spending. Check your connection and try again.",
   refreshFailed: "Couldn’t refresh. These details may be out of date.",

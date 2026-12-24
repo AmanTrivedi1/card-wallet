@@ -108,3 +108,23 @@ export const searchIllustration: Illustration = (c) =>
       line(c, 80, 87, 38) +
       `<g stroke="${c.accent}"><circle cx="152" cy="88" r="23" fill="${c.background}" stroke-width="2.4"/><path d="M169 105l16 16" stroke-width="5"/></g><path d="M145 88h14" stroke="${c.placeholder}" stroke-width="2.4"/>`,
   );
+
+export const settledIllustration: Illustration = (c) =>
+  draw(
+    outline(c, [42, 34, 156, 86], -8) +
+      solid(c, [42, 36, 156, 86]) +
+      `<g stroke="${c.placeholder}"><circle cx="120" cy="79" r="20" fill="${c.track}"/><path d="M58 60v-8h8M182 60v-8h-8M58 98v8h8"/></g><path d="M114 71h12M114 78h12M114 71c10 0 10 13 0 13l9 6" stroke="${c.accent}"/>` +
+      badge(c, 182, 112, 18) +
+      `<path d="M174 112l6 6 11-12" stroke="${c.accentForeground}" stroke-width="2.2"/>`,
+  );
+
+export const commentIllustration: Illustration = (c) =>
+  draw(
+    outline(c, [104, 24, 96, 56], 6) +
+      `<path d="M58 44h100a14 14 0 0 1 14 14v40a14 14 0 0 1-14 14H88l-18 18v-18H58a14 14 0 0 1-14-14V58a14 14 0 0 1 14-14z" fill="${c.card}" stroke="${c.trackStrong}"/>` +
+      line(c, 62, 62, 78) +
+      line(c, 62, 75, 52) +
+      line(c, 62, 88, 64) +
+      badge(c, 172, 108, 18) +
+      `<path d="M172 100v16M164 108h16" stroke="${c.accentForeground}" stroke-width="2.2"/>`,
+  );

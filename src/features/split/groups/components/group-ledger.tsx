@@ -116,7 +116,15 @@ export function GroupLedger({ group }: GroupLedgerProps) {
               header={header}
               query={history}
               items={events}
-              empty={messages.noActivity}
+              empty={
+                <EmptyState
+                  className="px-screen"
+                  illustration={timelineIllustration}
+                  title={messages.activityEmptyTitle}
+                  accent={messages.emptyAccent}
+                  description={messages.activityEmptyHint}
+                />
+              }
               skeleton={
                 <View className="pt-space-sm">
                   <ActivityRowsSkeleton className="mx-space-md" />

@@ -13,7 +13,12 @@ export const SETTLEMENT_MESSAGES = {
   return: "Back to balances",
   view: "View payment",
   more: "Earlier payments",
-  none: "No payments recorded.",
+  settledTitle: "all ",
+  settledAccent: "settled",
+  settledHint: "No payments are needed right now.",
+  emptyTitle: "no payments ",
+  emptyAccent: "yet",
+  emptyHint: "Recorded payments appear here.",
   unavailable: "This payment is unavailable.",
   failed: "Couldn’t load payments. Check your connection and try again.",
   rejections: {

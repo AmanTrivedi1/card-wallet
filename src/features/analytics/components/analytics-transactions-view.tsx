@@ -1,5 +1,7 @@
+import { FlatList } from "react-native";
 import { formatDayMonth } from "@/utils/date";
-import { FlatList, Text } from "react-native";
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
 import { AnalyticsLoadState } from "./analytics-load-state";
 import { SearchHeader } from "@/components/ui/search-header";
@@ -7,6 +9,7 @@ import { FilterButton } from "@/components/ui/filter-button";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TransactionsSkeleton } from "./transactions-skeleton";
 import { getCardLabel } from "@/features/cards/utils/card-format";
+import { searchIllustration } from "@/components/ui/illustrations";
 import { TransactionsFilterSheet } from "./transactions-filter-sheet";
 import { toLocalDate } from "@/features/statements/utils/statement-date";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
@@ -35,7 +38,7 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
         search={history.search}
         onSearch={history.setSearch}
         summary={history.summary}
-        onClearFilters={history.isFiltered ? history.clearFilters : undefined}
+        onClearFilters={history.isFiltered && !history.isEmpty ? history.clearFilters : undefined}
         action={
           <FilterButton
             value={history.summary ?? undefined}
@@ -48,7 +51,17 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
         <CardRefreshNotice isRetrying={history.isRetrying} onRetry={history.retry} />
       ) : null}
       {history.isEmpty ? (
-        <Text className="mt-space-3xl type-caption text-muted-foreground">{messages.empty}</Text>
+        <EmptyState
+          className="mt-space-xl"
+          illustration={searchIllustration}
+          title={messages.emptyTitle}
+          accent={messages.emptyAccent}
+          description={messages.empty}
+        >
+          {history.hasSearchOrFilter && (
+            <Button title={messages.clear} onPress={history.clearAll} />
+          )}
+        </EmptyState>
       ) : null}
     </>
   );

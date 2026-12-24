@@ -60,6 +60,7 @@ export function CustomColorInput({ value, onChange, invalid, disabled }: CustomC
             label={messages.clearColor}
             color={colors.mutedForeground}
             disabled={disabled}
+            size="sm"
             className="absolute top-space-3xs right-space-3xs"
             onPress={() => onChange("")}
           />

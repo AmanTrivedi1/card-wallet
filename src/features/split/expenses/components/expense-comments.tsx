@@ -8,17 +8,19 @@ import { usePreventRemove } from "expo-router";
 import { retryPage } from "@/lib/query-client";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
+import { Alert, Keyboard, View } from "react-native";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormField } from "@/components/ui/form-field";
 import type { SavedExpenseView } from "./saved-expense";
+import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { RetryNotice } from "@/components/ui/retry-notice";
-import { Alert, Keyboard, Text, View } from "react-native";
 import { formatMoney } from "@/features/split/shared/money";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { CommentRowsSkeleton } from "./comment-rows-skeleton";
 import { SkeletonGroup } from "@/components/ui/skeleton-group";
+import { commentIllustration } from "@/components/ui/illustrations";
 import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import { groupByDay } from "@/features/split/expenses/utils/expense-history";
@@ -111,7 +113,12 @@ export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
         />
       )}
       {query.isSuccess && !comments.length && (
-        <Text className="type-description text-muted-foreground">{messages.noComments}</Text>
+        <EmptyState
+          illustration={commentIllustration}
+          title={messages.noCommentsTitle}
+          accent={messages.noCommentsAccent}
+          description={messages.noComments}
+        />
       )}
       {days.map((day) => (
         <View key={day.key} className="gap-space-sm">

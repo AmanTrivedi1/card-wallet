@@ -5,6 +5,7 @@ import { Screen } from "@/components/ui/screen";
 import { Pressable, Text, View } from "react-native";
 import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { CategorySpendRow } from "./category-spend-row";
+import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
 import { SelectSheet } from "@/components/ui/select-sheet";
 import { AnalyticsLoadState } from "./analytics-load-state";
@@ -15,6 +16,7 @@ import { ChevronRight, CreditCard } from "lucide-react-native";
 import { formatPaise } from "@/features/statements/utils/money";
 import { CardAnalyticsSkeleton } from "./card-analytics-skeleton";
 import { getCardTitle } from "@/features/cards/utils/card-format";
+import { statementIllustration } from "@/components/ui/illustrations";
 import { NetworkMark } from "@/features/cards/components/network-mark";
 import { periodId, periodLabel } from "@/features/analytics/utils/periods";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
@@ -128,9 +130,13 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
           </Card>
         </>
       ) : (
-        <Text className="mt-space-3xl type-caption text-muted-foreground">
-          {ANALYTICS_MESSAGES.noSpending}
-        </Text>
+        <EmptyState
+          className="mt-space-xl"
+          illustration={statementIllustration}
+          title={ANALYTICS_MESSAGES.noSpendingTitle}
+          accent={ANALYTICS_MESSAGES.noSpendingAccent}
+          description={ANALYTICS_MESSAGES.noSpendingHint}
+        />
       )}
 
       {analytics.recent.length > 0 ? (

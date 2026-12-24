@@ -4,6 +4,7 @@ import { DonutChart } from "./donut-chart";
 import { Card } from "@/components/ui/card";
 import { BreakdownRow } from "./breakdown-row";
 import { Screen } from "@/components/ui/screen";
+import { EmptyState } from "@/components/ui/empty-state";
 import { BreakdownSkeleton } from "./breakdown-skeleton";
 import { SelectSheet } from "@/components/ui/select-sheet";
 import { AnalyticsLoadState } from "./analytics-load-state";
@@ -12,6 +13,7 @@ import { ScreenHeader } from "@/components/ui/screen-header";
 import { formatPaise } from "@/features/statements/utils/money";
 import { getCardLabel } from "@/features/cards/utils/card-format";
 import { SegmentedControl } from "@/components/ui/segmented-control";
+import { statementIllustration } from "@/components/ui/illustrations";
 import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
 import { describeCardFilters } from "@/features/analytics/utils/describe-filters";
 import { useCategoryColors } from "@/features/analytics/hooks/use-category-colors";
@@ -96,9 +98,13 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
       {tabs}
 
       {isEmpty ? (
-        <Text className="mt-space-3xl type-caption text-muted-foreground">
-          {ANALYTICS_MESSAGES.noSpending}
-        </Text>
+        <EmptyState
+          className="mt-space-xl"
+          illustration={statementIllustration}
+          title={ANALYTICS_MESSAGES.noSpendingTitle}
+          accent={ANALYTICS_MESSAGES.noSpendingAccent}
+          description={ANALYTICS_MESSAGES.noSpendingHint}
+        />
       ) : (
         <>
           {isCategories && breakdown.categoryShares ? (

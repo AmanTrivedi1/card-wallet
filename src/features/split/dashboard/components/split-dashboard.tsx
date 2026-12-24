@@ -63,9 +63,9 @@ export function SplitDashboard() {
       description={empty.description}
     >
       {segment === "groups" ? (
-        <Button size="small" icon={Plus} title={GROUP_MESSAGES.create} onPress={createGroup} />
+        <Button icon={Plus} title={GROUP_MESSAGES.create} onPress={createGroup} />
       ) : segment === "friends" ? (
-        <InviteButton size="small" />
+        <InviteButton />
       ) : null}
     </EmptyState>
   );
@@ -126,10 +126,9 @@ export function SplitDashboard() {
           style={{ bottom: TAB_BAR_HEIGHT + insets.bottom, right: insets.right }}
         >
           {segment === "friends" ? (
-            <InviteButton size="small" className="shadow-md" />
+            <InviteButton className="shadow-md" />
           ) : (
             <Button
-              size="small"
               className="shadow-md"
               icon={Plus}
               title={GROUP_MESSAGES.create}

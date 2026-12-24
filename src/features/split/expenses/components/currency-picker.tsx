@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Text } from "react-native";
 import { ExpenseRow } from "./expense-row";
 import { Card } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
 import { FormScreen } from "@/components/ui/form-screen";
 import { SearchHeader } from "@/components/ui/search-header";
+import { searchIllustration } from "@/components/ui/illustrations";
 import { CURRENCIES, type Currency } from "@/features/split/shared/currencies";
 import { searchCurrencies } from "@/features/split/expenses/utils/search-currencies";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
@@ -39,7 +40,12 @@ export function CurrencyPicker({ currency, onApply }: CurrencyPickerProps) {
           ))}
         </Card>
       ) : (
-        <Text className="type-description text-muted-foreground">{messages.noCurrency}</Text>
+        <EmptyState
+          illustration={searchIllustration}
+          title={messages.noMatchTitle}
+          accent={messages.noMatchAccent}
+          description={messages.noCurrency}
+        />
       )}
     </FormScreen>
   );

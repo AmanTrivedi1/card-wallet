@@ -68,6 +68,7 @@ export function Input({ type = "text", className, ...props }: InputProps) {
         label={isPasswordVisible ? "Hide password" : "Show password"}
         color={colors.mutedForeground}
         hitSlop={4}
+        size="sm"
         className="absolute top-space-3xs right-space-3xs"
         onPress={() => setIsPasswordVisible((current) => !current)}
       />

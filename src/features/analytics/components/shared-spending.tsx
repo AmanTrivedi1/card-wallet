@@ -3,9 +3,11 @@ import { Text, View } from "react-native";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SharedSpendRow } from "./shared-spend-row";
+import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
 import { AnalyticsLoadState } from "./analytics-load-state";
 import { formatPaise } from "@/features/statements/utils/money";
+import { peopleIllustration } from "@/components/ui/illustrations";
 import { SharedSpendingSkeleton } from "./shared-spending-skeleton";
 import type { MonthKey } from "@/features/analytics/analytics.types";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
@@ -39,15 +41,26 @@ export function SharedSpending({ month }: SharedSpendingProps) {
           {ANALYTICS_MESSAGES.shareHint(formatPaise(chargedPaise))}
         </Text>
       </Card>
-      <FieldLabel className="mt-space-3xl mb-space-sm" label={ANALYTICS_MESSAGES.sharedPurchases} />
       {items.length > 0 ? (
-        <View className="gap-space-sm">
-          {items.map((item) => (
-            <SharedSpendRow key={item.source} item={item} />
-          ))}
-        </View>
+        <>
+          <FieldLabel
+            className="mt-space-3xl mb-space-sm"
+            label={ANALYTICS_MESSAGES.sharedPurchases}
+          />
+          <View className="gap-space-sm">
+            {items.map((item) => (
+              <SharedSpendRow key={item.source} item={item} />
+            ))}
+          </View>
+        </>
       ) : (
-        <Text className="type-caption text-muted-foreground">{ANALYTICS_MESSAGES.noShared}</Text>
+        <EmptyState
+          className="mt-space-xl"
+          illustration={peopleIllustration}
+          title={ANALYTICS_MESSAGES.noSharedTitle}
+          accent={ANALYTICS_MESSAGES.noSharedAccent}
+          description={ANALYTICS_MESSAGES.noShared}
+        />
       )}
       <Button
         className="mt-space-md"
