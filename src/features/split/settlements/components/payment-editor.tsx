@@ -9,6 +9,7 @@ import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { formatMoney } from "@/features/split/shared/money";
 import { ScreenHeader } from "@/components/ui/screen-header";
+import { StepTransition } from "@/components/ui/step-transition";
 import { Banknote, Landmark, Smartphone } from "lucide-react-native";
 import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
 import { methodSchema } from "@/features/split/settlements/settlements.schemas";
@@ -31,89 +32,93 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
         <Notice className="mt-space-lg" message={messages.rejections.changed} />
       </FormScreen>
     );
-  if (editor.isReminding)
-    return <PaymentReminder payment={payment} onClose={() => editor.setIsReminding(false)} />;
   return (
-    <FormScreen
-      sensitive
-      contentClassName="gap-space-md"
-      action={
-        preview
-          ? {
-              title: uncertain ? balances.retry : messages.confirm,
-              loading: busy,
-              onPress: editor.confirm,
-            }
-          : { title: messages.preview, onPress: editor.review }
-      }
-    >
-      <ScreenHeader
-        back="/split"
-        title={preview ? messages.review : messages.record}
-        accent={messages.payment}
-      />
-      <Card className="gap-space-xs">
-        <FieldLabel label={paymentDirection(payment)} />
-        <Text className="type-amount text-foreground">
-          {formatMoney(editor.amount, payment.currency)}
-        </Text>
-        <Text className="type-description text-muted-foreground">
-          {payment.groupName ?? balances.direct} ·{" "}
-          {preview ? messages.methods[preview.method] : messages.partial}
-        </Text>
-      </Card>
-      {!preview && (
-        <>
-          <FieldLabel label={messages.amount} />
-          <Controller
-            control={control}
-            name="amount"
-            render={({ field, fieldState }) => (
-              <View className="gap-space-xs">
-                <Input
-                  accessibilityLabel={messages.amount}
-                  keyboardType="decimal-pad"
-                  value={field.value}
-                  onChangeText={field.onChange}
-                  onBlur={field.onBlur}
-                />
-                {fieldState.error && <Notice message={messages.invalid} />}
-              </View>
-            )}
+    <StepTransition step={editor.isReminding ? 1 : 0}>
+      {editor.isReminding ? (
+        <PaymentReminder payment={payment} onClose={() => editor.setIsReminding(false)} />
+      ) : (
+        <FormScreen
+          sensitive
+          contentClassName="gap-space-md"
+          action={
+            preview
+              ? {
+                  title: uncertain ? balances.retry : messages.confirm,
+                  loading: busy,
+                  onPress: editor.confirm,
+                }
+              : { title: messages.preview, onPress: editor.review }
+          }
+        >
+          <ScreenHeader
+            back="/split"
+            title={preview ? messages.review : messages.record}
+            accent={messages.payment}
           />
-          <Controller
-            control={control}
-            name="method"
-            render={({ field }) => (
-              <Card variant="list">
-                {methodSchema.options.map((method) => (
-                  <ExpenseRow
-                    key={method}
-                    title={messages.methods[method]}
-                    icon={icons[method]}
-                    selected={field.value === method}
-                    onPress={() => field.onChange(method)}
-                  />
-                ))}
-              </Card>
-            )}
-          />
-        </>
+          <Card className="gap-space-xs">
+            <FieldLabel label={paymentDirection(payment)} />
+            <Text className="type-amount text-foreground">
+              {formatMoney(editor.amount, payment.currency)}
+            </Text>
+            <Text className="type-description text-muted-foreground">
+              {payment.groupName ?? balances.direct} ·{" "}
+              {preview ? messages.methods[preview.method] : messages.partial}
+            </Text>
+          </Card>
+          {!preview && (
+            <>
+              <FieldLabel label={messages.amount} />
+              <Controller
+                control={control}
+                name="amount"
+                render={({ field, fieldState }) => (
+                  <View className="gap-space-xs">
+                    <Input
+                      accessibilityLabel={messages.amount}
+                      keyboardType="decimal-pad"
+                      value={field.value}
+                      onChangeText={field.onChange}
+                      onBlur={field.onBlur}
+                    />
+                    {fieldState.error && <Notice message={messages.invalid} />}
+                  </View>
+                )}
+              />
+              <Controller
+                control={control}
+                name="method"
+                render={({ field }) => (
+                  <Card variant="list">
+                    {methodSchema.options.map((method) => (
+                      <ExpenseRow
+                        key={method}
+                        title={messages.methods[method]}
+                        icon={icons[method]}
+                        selected={field.value === method}
+                        onPress={() => field.onChange(method)}
+                      />
+                    ))}
+                  </Card>
+                )}
+              />
+            </>
+          )}
+          <Text className="rounded-md bg-accent/10 p-space-md type-description text-foreground">
+            {messages.note}
+          </Text>
+          {error && <Notice message={error} />}
+          {preview && !uncertain && (
+            <Button disabled={busy} variant="link" title={messages.edit} onPress={editor.edit} />
+          )}
+          {!preview && payment.amount > 0 && (
+            <Button
+              variant="link"
+              title={messages.remind}
+              onPress={() => editor.setIsReminding(true)}
+            />
+          )}
+        </FormScreen>
       )}
-      <Text className="rounded-md bg-accent/10 p-space-md type-description text-foreground">
-        {messages.note}
-      </Text>
-      {error && <Notice message={error} />}
-      {preview && !uncertain && (
-        <Button disabled={busy} variant="link" title={messages.edit} onPress={editor.edit} />
-      )}
-      {!preview && payment.amount > 0 && (
-        <Button
-          variant="link"
-          title={messages.remind}
-          onPress={() => editor.setIsReminding(true)}
-        />
-      )}
-    </FormScreen>
+    </StepTransition>
   );
 }

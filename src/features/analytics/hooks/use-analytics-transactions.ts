@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { usePreventRemove } from "expo-router";
 import { useAnalyticsData } from "./use-analytics-data";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { groupByDate } from "@/features/analytics/utils/group-by-date";
@@ -42,7 +41,6 @@ export function useAnalyticsTransactions(params: RouteParams) {
   );
   const [search, setSearch] = useState("");
   const [isFiltering, setIsFiltering] = useState(false);
-  usePreventRemove(isFiltering, () => setIsFiltering(false));
   const period: AnalyticsPeriod | null =
     chosenPeriod ?? statementPeriod ?? (month ? { kind: "month", month } : null);
 
@@ -73,6 +71,7 @@ export function useAnalyticsTransactions(params: RouteParams) {
     },
     isFiltering,
     openFilters: () => setIsFiltering(true),
+    closeFilters: () => setIsFiltering(false),
     filters: { periodId: selectedPeriodId, cardId, category },
     periodOptions: options.filter(
       ({ id, period: { kind } }) => kind === "month" || id === selectedPeriodId,

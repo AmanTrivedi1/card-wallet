@@ -10,7 +10,7 @@
 
 ## Phase 13 — Search and charts
 
-- [x] **13.1** Search expenses by description from Split or from a group. Filter by month, category, group, payer, currency and minimum amount. The server searches and sends 30 at a time, newest first. A new search cancels the last one. An empty result offers to clear the filters. The owner chose search and filter icons beside the title over the boxes in designs 072, 025 and 073. Active filters show under the title.
+- [x] **13.1** Search expenses by description from Split or from a group. Filter by month, category, group, payer, currency and minimum amount. The server searches and sends 30 at a time, newest first. A new search cancels the last one. An empty result offers to clear the filters. The owner chose search and filter icons beside the title over the boxes in designs 072, 025 and 073. Active filters show under the title. The filters open in a sheet over the list instead of the full screen in design 073.
 - [x] **13.2** Shared spending in Analytics shows your share by month and by category, and the totals of all groups or one: total expenses, what you paid, your share and what is still owed today. Each currency has its own charts. Refunds lower the month they were recorded in. Payments between people are not spending. IOUs count as expenses, as in Splitwise, where a loan is an ordinary expense.
 - [x] Tapping a category, or View these expenses, opens the search with the same filters.
 - [x] **13.3** Lists are virtualized and load the next page near the end. The charts read totals added up in the database, not every expense.

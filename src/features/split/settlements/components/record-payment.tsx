@@ -3,6 +3,7 @@ import { router } from "expo-router";
 import { PaymentEditor } from "./payment-editor";
 import { PaymentReceipt } from "./payment-receipt";
 import { StatusScreen } from "@/components/ui/status-screen";
+import { StepTransition } from "@/components/ui/step-transition";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import type { Target } from "@/features/split/settlements/settlements.schemas";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
@@ -12,9 +13,8 @@ export type RecordPaymentProps = { target: Target };
 export function RecordPayment({ target }: RecordPaymentProps) {
   const { payment, isPending, isUnavailable, retry } = useOutstandingPayment(target);
   const [receipt, setReceipt] = useState<string | null>(null);
-  if (receipt) return <PaymentReceipt paymentId={receipt} onDone={() => router.back()} />;
-  if (isPending) return <StatusScreen loading message={balances.loading} />;
-  if (isUnavailable)
+  if (!receipt && isPending) return <StatusScreen loading message={balances.loading} />;
+  if (!receipt && isUnavailable)
     return (
       <StatusScreen
         message={balances.unavailable}
@@ -22,5 +22,13 @@ export function RecordPayment({ target }: RecordPaymentProps) {
         onRetry={retry}
       />
     );
-  return <PaymentEditor current={payment} onSaved={setReceipt} />;
+  return (
+    <StepTransition step={receipt ? 1 : 0}>
+      {receipt ? (
+        <PaymentReceipt paymentId={receipt} onDone={() => router.back()} />
+      ) : (
+        <PaymentEditor current={payment} onSaved={setReceipt} />
+      )}
+    </StepTransition>
+  );
 }

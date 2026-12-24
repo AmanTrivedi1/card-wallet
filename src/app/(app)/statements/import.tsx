@@ -1,6 +1,7 @@
 import { Screen } from "@/components/ui/screen";
 import { useLocalSearchParams } from "expo-router";
 import { ScreenHeader } from "@/components/ui/screen-header";
+import { StepTransition } from "@/components/ui/step-transition";
 import { PdfExtractorHost } from "@/features/statements/pdf/pdf-extractor-host";
 import { StatementReview } from "@/features/statements/components/statement-review";
 import { formatStatementCoverage } from "@/features/statements/utils/statement-date";
@@ -35,40 +36,40 @@ export default function ImportStatementScreen() {
     />
   );
 
-  if (state.step === "parsed") {
-    return (
-      <StatementReview
-        key={state.fingerprint}
-        header={header}
-        statement={state.statement}
-        fingerprint={state.fingerprint}
-        preferredCardId={cardId ?? null}
-        takeRememberedPassword={statementImport.takeRememberedPassword}
-        onChooseAnother={statementImport.chooseFile}
-      />
-    );
-  }
-
   return (
-    <Screen>
-      {header}
-      <StatementImportPanel statementImport={statementImport} />
-      {state.step === "idle" ? null : (
-        <StatementPasswordSheet
-          key={state.file.uri}
-          isOpen={state.step === "locked" && state.isSheetOpen}
-          file={state.file}
-          errorMessage={passwordError}
-          onUnlock={statementImport.unlock}
-          onCancel={statementImport.closePasswordSheet}
+    <StepTransition step={state.step === "parsed" ? 1 : 0}>
+      {state.step === "parsed" ? (
+        <StatementReview
+          key={state.fingerprint}
+          header={header}
+          statement={state.statement}
+          fingerprint={state.fingerprint}
+          preferredCardId={cardId ?? null}
+          takeRememberedPassword={statementImport.takeRememberedPassword}
+          onChooseAnother={statementImport.chooseFile}
         />
+      ) : (
+        <Screen>
+          {header}
+          <StatementImportPanel statementImport={statementImport} />
+          {state.step === "idle" ? null : (
+            <StatementPasswordSheet
+              key={state.file.uri}
+              isOpen={state.step === "locked" && state.isSheetOpen}
+              file={state.file}
+              errorMessage={passwordError}
+              onUnlock={statementImport.unlock}
+              onCancel={statementImport.closePasswordSheet}
+            />
+          )}
+          {statementImport.extractorHost ? (
+            <PdfExtractorHost
+              key={statementImport.extractorHost.key}
+              {...statementImport.extractorHost.props}
+            />
+          ) : null}
+        </Screen>
       )}
-      {statementImport.extractorHost ? (
-        <PdfExtractorHost
-          key={statementImport.extractorHost.key}
-          {...statementImport.extractorHost.props}
-        />
-      ) : null}
-    </Screen>
+    </StepTransition>
   );
 }

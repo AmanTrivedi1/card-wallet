@@ -7,7 +7,7 @@ import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { SplitSpendingContent } from "./split-spending-content";
 import { SplitSpendingSkeleton } from "./split-spending-skeleton";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { SplitSpendingFilterForm } from "./split-spending-filter-form";
+import { SplitSpendingFilterSheet } from "./split-spending-filter-sheet";
 import { SPLIT_SPENDING_MESSAGES as messages } from "@/features/analytics/analytics.messages";
 import type {
   SplitSpendingState,
@@ -25,7 +25,6 @@ export type SplitSpendingViewProps = { spending: SplitSpendingState };
 export function SplitSpendingView({ spending }: SplitSpendingViewProps) {
   const { hasData, hasFailed, month, view } = spending;
   const isLoading = spending.isLoading && !hasFailed;
-  if (spending.isFiltering) return <SplitSpendingFilterForm spending={spending} />;
   return (
     <Screen>
       <ScreenHeader
@@ -64,6 +63,7 @@ export function SplitSpendingView({ spending }: SplitSpendingViewProps) {
       )}
       {isLoading && <SplitSpendingSkeleton view={view} hasMonth={month !== null} />}
       {hasData && <SplitSpendingContent spending={spending} />}
+      {spending.isFiltering && <SplitSpendingFilterSheet spending={spending} />}
     </Screen>
   );
 }

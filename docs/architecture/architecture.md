@@ -216,6 +216,8 @@ src/
 │       ├── info-button.tsx           # Info icon that opens a short text in a sheet
 │       ├── search-header.tsx         # Screen title whose search icon opens a field in its place
 │       ├── filter-button.tsx         # Filter icon for the header; coloured when a filter is on
+│       ├── filter-sheet.tsx          # Several filters in a sheet over the list they change
+│       ├── step-transition.tsx       # Slide between the steps of one route
 │       ├── button.tsx                # variants: primary, secondary, link; optional icon
 │       ├── chip.tsx                  # Generic selectable pill
 │       ├── field-label.tsx           # Uppercase label (with optional hint) for fields and option groups

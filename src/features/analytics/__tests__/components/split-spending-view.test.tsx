@@ -6,6 +6,7 @@ import type { SplitSpendingState } from "@/features/analytics/hooks/use-split-sp
 import { SplitSpendingView } from "@/features/analytics/components/split-spending-view";
 import { SplitSpendingContent } from "@/features/analytics/components/split-spending-content";
 import { SplitSpendingSkeleton } from "@/features/analytics/components/split-spending-skeleton";
+import { SplitSpendingFilterSheet } from "@/features/analytics/components/split-spending-filter-sheet";
 
 jest.mock("@/lib/supabase", () => ({}));
 jest.mock("lucide-react-native", () => ({}));
@@ -41,6 +42,12 @@ it("offers the filters only once there is something to filter", () => {
     subtitle: "All",
     action: { props: { onPress: openFilters } },
   });
+});
+
+it("keeps the charts behind the open filters", () => {
+  expect(types({ hasData: true, isFiltering: true })).toEqual(
+    expect.arrayContaining([SplitSpendingContent, SplitSpendingFilterSheet]),
+  );
 });
 
 it("shows only the error when the first load fails", () => {

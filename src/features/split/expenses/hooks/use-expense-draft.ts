@@ -198,7 +198,10 @@ export function useExpenseDraft({
       ...edited,
     });
   });
+  const hasConflict = write.rejection === "outdated";
+  const isFinalStep = !!savedId || hasConflict;
   return {
+    step: isFinalStep ? 2 : picker || review ? 1 : 0,
     control,
     type,
     lender,
@@ -209,7 +212,7 @@ export function useExpenseDraft({
     saving: write.saving,
     saveError: write.error,
     uncertain: write.uncertain,
-    hasConflict: write.rejection === "outdated",
+    hasConflict,
     continueFrom: (revision: number) => {
       setBaseRevision(revision);
       closeReview();
@@ -278,3 +281,5 @@ export function useExpenseDraft({
     },
   };
 }
+
+export type ExpenseDraftState = ReturnType<typeof useExpenseDraft>;

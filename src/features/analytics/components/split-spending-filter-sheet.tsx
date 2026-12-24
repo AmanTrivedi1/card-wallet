@@ -1,14 +1,13 @@
 import { useState } from "react";
-import { FormScreen } from "@/components/ui/form-screen";
+import { FilterSheet } from "@/components/ui/filter-sheet";
 import { SelectField } from "@/components/ui/select-field";
-import { ScreenHeader } from "@/components/ui/screen-header";
 import { formatMonth } from "@/features/analytics/utils/months";
 import type { SplitSpendingState } from "@/features/analytics/hooks/use-split-spending";
 import { SPLIT_SPENDING_MESSAGES as messages } from "@/features/analytics/analytics.messages";
 
-export type SplitSpendingFilterFormProps = { spending: SplitSpendingState };
+export type SplitSpendingFilterSheetProps = { spending: SplitSpendingState };
 
-export function SplitSpendingFilterForm({ spending }: SplitSpendingFilterFormProps) {
+export function SplitSpendingFilterSheet({ spending }: SplitSpendingFilterSheetProps) {
   const [draft, setDraft] = useState(spending.filters);
   const { months, currencies } = spending.optionsFor(draft.groupId);
   const chooseGroup = (groupId: string | null) => {
@@ -16,12 +15,12 @@ export function SplitSpendingFilterForm({ spending }: SplitSpendingFilterFormPro
     setDraft({ ...draft, groupId, month: hasMonth ? draft.month : null });
   };
   return (
-    <FormScreen
-      sensitive
-      contentClassName="gap-space-lg"
+    <FilterSheet
+      title={messages.filterTitle}
+      accent={messages.titleAccent}
+      onClose={spending.closeFilters}
       action={{ title: messages.show, onPress: () => spending.applyFilters(draft) }}
     >
-      <ScreenHeader back="/analytics" title={messages.filterTitle} accent={messages.titleAccent} />
       <SelectField
         label={messages.group}
         anyLabel={messages.allGroups}
@@ -44,6 +43,6 @@ export function SplitSpendingFilterForm({ spending }: SplitSpendingFilterFormPro
           onChange={(currency) => currency && setDraft({ ...draft, currency })}
         />
       )}
-    </FormScreen>
+    </FilterSheet>
   );
 }

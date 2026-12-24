@@ -11,6 +11,7 @@ import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StatementSaveResult } from "./statement-save-result";
 import { ScreenActions } from "@/components/ui/screen-actions";
+import { StepTransition } from "@/components/ui/step-transition";
 import { StatementTransactionList } from "./statement-transaction-list";
 import { resolveCategory } from "@/features/statements/utils/categories";
 import { StatementCardPickerSheet } from "./statement-card-picker-sheet";
@@ -52,19 +53,6 @@ export function StatementReview({
   const { preferences } = useMerchantPreferences();
   const isSaving = state.step === "saving";
   const period = formatStatementCoverage(statement);
-
-  if (state.step === "saved") {
-    return (
-      <Screen>
-        {header}
-        <StatementSaveResult
-          outcome={state.outcome}
-          passwordStatus={review.passwordStatus}
-          onRetryPassword={review.retryPassword}
-        />
-      </Screen>
-    );
-  }
 
   const summary = (
     <>
@@ -115,38 +103,51 @@ export function StatementReview({
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
-      <StatementTransactionList
-        transactions={statement.transactions}
-        header={summary}
-        footer={actions}
-        previewCount={REVIEW_PREVIEW_ROWS}
-        categoryOf={(transaction) => resolveCategory(transaction, preferences)}
-      />
-      <StatementCardPickerSheet
-        isOpen={review.isPickerOpen}
-        candidates={review.candidates}
-        selectedCardId={review.card?.id ?? null}
-        statementLastFour={statement.cardLastFour}
-        onSelect={review.selectCard}
-        onClose={review.closePicker}
-      />
-      <ConfirmSheet
-        isOpen={state.step === "confirmReplace"}
-        onClose={review.cancelReplacement}
-        onConfirm={review.confirmReplacement}
-        icon={RefreshCw}
-        title={
-          <>
-            {STATEMENT_REVIEW_MESSAGES.replaceTitleStart}
-            <AccentText>{STATEMENT_REVIEW_MESSAGES.replaceTitleAccent}</AccentText>
-            {STATEMENT_REVIEW_MESSAGES.replaceTitleEnd}
-          </>
-        }
-        message={STATEMENT_REVIEW_MESSAGES.replaceBody(period)}
-        confirmLabel={STATEMENT_REVIEW_MESSAGES.replaceConfirm}
-        cancelLabel={STATEMENT_REVIEW_MESSAGES.replaceCancel}
-      />
-    </SafeAreaView>
+    <StepTransition step={state.step === "saved" ? 1 : 0}>
+      {state.step === "saved" ? (
+        <Screen>
+          {header}
+          <StatementSaveResult
+            outcome={state.outcome}
+            passwordStatus={review.passwordStatus}
+            onRetryPassword={review.retryPassword}
+          />
+        </Screen>
+      ) : (
+        <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
+          <StatementTransactionList
+            transactions={statement.transactions}
+            header={summary}
+            footer={actions}
+            previewCount={REVIEW_PREVIEW_ROWS}
+            categoryOf={(transaction) => resolveCategory(transaction, preferences)}
+          />
+          <StatementCardPickerSheet
+            isOpen={review.isPickerOpen}
+            candidates={review.candidates}
+            selectedCardId={review.card?.id ?? null}
+            statementLastFour={statement.cardLastFour}
+            onSelect={review.selectCard}
+            onClose={review.closePicker}
+          />
+          <ConfirmSheet
+            isOpen={state.step === "confirmReplace"}
+            onClose={review.cancelReplacement}
+            onConfirm={review.confirmReplacement}
+            icon={RefreshCw}
+            title={
+              <>
+                {STATEMENT_REVIEW_MESSAGES.replaceTitleStart}
+                <AccentText>{STATEMENT_REVIEW_MESSAGES.replaceTitleAccent}</AccentText>
+                {STATEMENT_REVIEW_MESSAGES.replaceTitleEnd}
+              </>
+            }
+            message={STATEMENT_REVIEW_MESSAGES.replaceBody(period)}
+            confirmLabel={STATEMENT_REVIEW_MESSAGES.replaceConfirm}
+            cancelLabel={STATEMENT_REVIEW_MESSAGES.replaceCancel}
+          />
+        </SafeAreaView>
+      )}
+    </StepTransition>
   );
 }

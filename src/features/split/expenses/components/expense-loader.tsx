@@ -1,4 +1,4 @@
-import { ExpenseForm } from "./expense-form";
+import { ExpenseSteps } from "./expense-steps";
 import { DefaultSplit } from "./default-split";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { ExpenseFormSkeleton } from "./expense-form-skeleton";
@@ -49,7 +49,7 @@ export function ExpenseLoader({
   const { settings, members } = ledger;
   if (defaults) return <DefaultSplit ledgerId={ledgerId} members={members} settings={settings} />;
   return (
-    <ExpenseForm
+    <ExpenseSteps
       direct={ledger.isDirect}
       defaultRule={settings.default_split}
       lastCurrency={ledger.lastCurrency}

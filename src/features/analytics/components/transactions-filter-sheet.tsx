@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { FormScreen } from "@/components/ui/form-screen";
+import { FilterSheet } from "@/components/ui/filter-sheet";
 import { SelectField } from "@/components/ui/select-field";
-import { ScreenHeader } from "@/components/ui/screen-header";
 import { getCardLabel } from "@/features/cards/utils/card-format";
 import { APP_CATEGORIES } from "@/features/statements/statements.constants";
 import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
@@ -13,17 +12,17 @@ import {
 
 const CATEGORY_OPTIONS = APP_CATEGORIES.map((id) => ({ id, label: APP_CATEGORY_LABELS[id] }));
 
-export type TransactionsFilterFormProps = { history: AnalyticsTransactionsState };
+export type TransactionsFilterSheetProps = { history: AnalyticsTransactionsState };
 
-export function TransactionsFilterForm({ history }: TransactionsFilterFormProps) {
+export function TransactionsFilterSheet({ history }: TransactionsFilterSheetProps) {
   const [draft, setDraft] = useState(history.filters);
   return (
-    <FormScreen
-      sensitive
-      contentClassName="gap-space-lg"
+    <FilterSheet
+      title={messages.filterTitle}
+      accent={messages.titleAccent}
+      onClose={history.closeFilters}
       action={{ title: messages.show, onPress: () => history.applyFilters(draft) }}
     >
-      <ScreenHeader back="/analytics" title={messages.filterTitle} accent={messages.titleAccent} />
       <SelectField
         label={messages.month}
         options={history.periodOptions}
@@ -44,6 +43,6 @@ export function TransactionsFilterForm({ history }: TransactionsFilterFormProps)
         value={draft.category}
         onChange={(category) => setDraft({ ...draft, category })}
       />
-    </FormScreen>
+    </FilterSheet>
   );
 }

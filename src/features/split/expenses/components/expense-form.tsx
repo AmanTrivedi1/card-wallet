@@ -3,31 +3,23 @@ import { Text, View } from "react-native";
 import { ExpenseRow } from "./expense-row";
 import { Card } from "@/components/ui/card";
 import { AmountField } from "./amount-field";
-import { PayerPicker } from "./payer-picker";
-import { SplitPicker } from "./split-picker";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { ExpenseReview } from "./expense-review";
-import { CategoryPicker } from "./category-picker";
-import { CurrencyPicker } from "./currency-picker";
-import { ExpenseConflict } from "./expense-conflict";
 import { FormField } from "@/components/ui/form-field";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
-import { ParticipantPicker } from "./participant-picker";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { Split, UsersRound, Wallet } from "lucide-react-native";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
-import { useRefunds } from "@/features/split/expenses/hooks/use-expenses";
 import { RepeatField } from "@/features/split/recurring/components/repeat-field";
 import { TripDateField } from "@/features/split/groups/components/trip-date-field";
 import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
-import {
-  useExpenseDraft,
-  type DraftOptions,
+import type {
+  DraftOptions,
+  ExpenseDraftState,
 } from "@/features/split/expenses/hooks/use-expense-draft";
 
 const entryTypes = [
@@ -35,73 +27,26 @@ const entryTypes = [
   { value: "iou", label: messages.iou },
 ] as const;
 
-export type ExpenseFormProps = DraftOptions & { ledgerName: string };
+export type ExpenseFormProps = Pick<
+  DraftOptions,
+  "members" | "original" | "purchase" | "direct"
+> & {
+  draft: ExpenseDraftState;
+  ledgerName: string;
+  hasRefunds: boolean;
+};
 
-export function ExpenseForm(props: ExpenseFormProps) {
-  const { members, userId, ledgerName, original } = props;
-  const refunds = useRefunds(original?.id);
-  const draft = useExpenseDraft(props);
-  const { control, currency, picker, participantIds, payers, category, isSubmitting } = draft;
+export function ExpenseForm({
+  draft,
+  members,
+  original,
+  purchase,
+  direct,
+  ledgerName,
+  hasRefunds,
+}: ExpenseFormProps) {
+  const { control, currency, participantIds, payers, category, isSubmitting } = draft;
   const participants = members.filter((member) => participantIds.includes(member.id));
-  if (picker === "split")
-    return (
-      <SplitPicker
-        members={participants}
-        total={draft.total}
-        currency={currency}
-        rule={draft.rule}
-        stale={draft.requiresReview}
-        onApply={draft.chooseRule}
-      />
-    );
-  if (picker === "currency")
-    return <CurrencyPicker currency={currency} onApply={draft.chooseCurrency} />;
-  if (picker === "category")
-    return <CategoryPicker category={category} onApply={draft.chooseCategory} />;
-  if (picker === "participants")
-    return (
-      <ParticipantPicker
-        members={members}
-        selected={participantIds}
-        onApply={draft.chooseParticipants}
-      />
-    );
-  if (picker === "payers")
-    return (
-      <PayerPicker
-        members={members}
-        userId={userId}
-        payers={payers}
-        total={draft.total}
-        currency={currency}
-        onApply={draft.choosePayers}
-      />
-    );
-  if (draft.review && draft.hasConflict && original)
-    return (
-      <ExpenseConflict
-        draft={draft.review}
-        expenseId={original.id}
-        userId={userId}
-        onContinue={draft.continueFrom}
-        onDiscard={draft.discard}
-      />
-    );
-  if (draft.review)
-    return (
-      <ExpenseReview
-        userId={userId}
-        saving={draft.saving}
-        savedId={draft.savedId}
-        error={draft.saveError}
-        uncertain={draft.uncertain}
-        onSave={draft.save}
-        draft={draft.review}
-        members={members}
-        ledgerName={ledgerName}
-        onEdit={draft.edit}
-      />
-    );
   const payerLabel =
     payers.mode === "multiple"
       ? messages.multiple
@@ -123,8 +68,8 @@ export function ExpenseForm(props: ExpenseFormProps) {
         title={original ? messages.editTitle : messages.new}
         accent={messages.expense}
       />
-      {!!refunds.data?.length && <Notice message={messages.refundedNote} />}
-      {props.direct && !original && (
+      {hasRefunds && <Notice message={messages.refundedNote} />}
+      {direct && !original && (
         <SegmentedControl
           segments={entryTypes}
           value={draft.type}
@@ -199,7 +144,7 @@ export function ExpenseForm(props: ExpenseFormProps) {
       <FormField control={control} name="date" label={messages.date}>
         {(input) => <TripDateField input={input} label={messages.date} disabled={isSubmitting} />}
       </FormField>
-      {!props.purchase && (
+      {!purchase && (
         <View className="gap-space-xs">
           <FieldLabel label={RECURRING_MESSAGES.repeat} />
           <RepeatField value={draft.repeat} disabled={isSubmitting} onChange={draft.chooseRepeat} />

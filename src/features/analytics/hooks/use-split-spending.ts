@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { useState } from "react";
-import { router, usePreventRemove } from "expo-router";
+import { router } from "expo-router";
 import { shiftMonth } from "@/features/analytics/utils/months";
 import { sharesOf } from "@/features/analytics/utils/aggregate";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
@@ -43,7 +43,6 @@ export function useSplitSpending(params: unknown) {
   const [month, selectMonth] = useState<MonthKey | null>(initial.month);
   const [requestedCurrency, selectCurrency] = useState<Currency | null>(null);
   const [isFiltering, setIsFiltering] = useState(false);
-  usePreventRemove(isFiltering, () => setIsFiltering(false));
   const spending = useSpending();
   const balances = useBalances();
 
@@ -97,6 +96,7 @@ export function useSplitSpending(params: unknown) {
     isFiltered: groupId !== null || month !== null,
     isFiltering,
     openFilters: () => setIsFiltering(true),
+    closeFilters: () => setIsFiltering(false),
     filters: { groupId, month, currency },
     groups: groupOptions,
     optionsFor: (chosenGroupId: string | null) => {

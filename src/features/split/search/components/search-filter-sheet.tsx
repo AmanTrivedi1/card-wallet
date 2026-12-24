@@ -2,9 +2,8 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { FieldLabel } from "@/components/ui/field-label";
-import { FormScreen } from "@/components/ui/form-screen";
+import { FilterSheet } from "@/components/ui/filter-sheet";
 import { SelectField } from "@/components/ui/select-field";
-import { ScreenHeader } from "@/components/ui/screen-header";
 import { parseDecimal } from "@/features/split/shared/money";
 import { CURRENCIES } from "@/features/split/shared/currencies";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
@@ -19,13 +18,14 @@ const CATEGORY_OPTIONS = CATEGORIES.map(({ key }) => ({
   label: EXPENSE_MESSAGES.categories[key],
 }));
 
-export type SearchFilterFormProps = {
+export type SearchFilterSheetProps = {
   filters: SearchFilters;
   options: SearchOptions;
   onApply: (filters: SearchFilters) => void;
+  onClose: () => void;
 };
 
-export function SearchFilterForm({ filters, options, onApply }: SearchFilterFormProps) {
+export function SearchFilterSheet({ filters, options, onApply, onClose }: SearchFilterSheetProps) {
   const [draft, setDraft] = useState(filters);
   const [minimum, setMinimum] = useState(filters.minimum ? String(filters.minimum) : "");
   const [error, setError] = useState<string>();
@@ -38,13 +38,13 @@ export function SearchFilterForm({ filters, options, onApply }: SearchFilterForm
   };
 
   return (
-    <FormScreen
-      sensitive
-      contentClassName="gap-space-lg"
+    <FilterSheet
+      title={messages.filterTitle}
+      accent={messages.titleAccent}
+      onClose={onClose}
       action={{ title: messages.show, onPress: apply }}
       secondaryAction={{ title: messages.clear, onPress: () => onApply(NO_FILTERS) }}
     >
-      <ScreenHeader back="/split" title={messages.filterTitle} accent={messages.titleAccent} />
       {options.hasFailed && <Notice message={messages.optionsFailed} />}
       <SelectField
         label={messages.month}
@@ -102,6 +102,6 @@ export function SearchFilterForm({ filters, options, onApply }: SearchFilterForm
         }}
       />
       {error && <Notice message={error} />}
-    </FormScreen>
+    </FilterSheet>
   );
 }

@@ -7,7 +7,7 @@ import { FilterButton } from "@/components/ui/filter-button";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TransactionsSkeleton } from "./transactions-skeleton";
 import { getCardLabel } from "@/features/cards/utils/card-format";
-import { TransactionsFilterForm } from "./transactions-filter-form";
+import { TransactionsFilterSheet } from "./transactions-filter-sheet";
 import { toLocalDate } from "@/features/statements/utils/statement-date";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
 import { StatementTransactionRow } from "@/features/statements/components/statement-transaction-row";
@@ -24,7 +24,6 @@ export type AnalyticsTransactionsViewProps = {
 
 export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsViewProps) {
   const cardOf = (cardId: string) => history.cards.find((card) => card.id === cardId);
-  if (history.isFiltering) return <TransactionsFilterForm history={history} />;
 
   const header = (
     <>
@@ -111,6 +110,7 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
         windowSize={TRANSACTION_LIST_WINDOW_SIZE}
         removeClippedSubviews
       />
+      {history.isFiltering && <TransactionsFilterSheet history={history} />}
     </SafeAreaView>
   );
 }

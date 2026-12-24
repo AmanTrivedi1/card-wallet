@@ -94,7 +94,7 @@ The scrolling list in `SelectSheet` still writes its own card shell. Leave one-o
 | Action                                 | `Button`: `primary`, `secondary`, `link`, `destructive`, `danger`. Every button has the same side padding: never set it on a screen. `size="small"` for floating buttons, buttons inside a card and the Split tab's empty lists |
 | Button with only an icon               | `IconButton`: always 48 with a 24 icon. `primary` and `outline` beside a tab title, `square` like Back, `plain` without a background. Put `gap-space-xs` between several                                                        |
 | Search over a list                     | `SearchHeader`: a search icon that opens the field in the title's place. Pass `FilterButton` or another `IconButton` as `action`                                                                                                |
-| Filters over a list or chart           | `FilterButton` beside the title, with the chosen values in the `summary` or `subtitle` line. One filter opens a `SelectSheet`, several open a filter form like `search-filter-form.tsx`                                         |
+| Filters over a list or chart           | `FilterButton` beside the title, with the chosen values in the `summary` or `subtitle` line. One filter opens a `SelectSheet`, several open a `FilterSheet` like `search-filter-sheet.tsx`                                      |
 | Text people read once                  | `InfoButton` as the header's `action`: it opens the text in a sheet. Keep privacy, cost and warning text visible on the screen                                                                                                  |
 | Back                                   | `ScreenHeader back`. Use `BackButton` alone only over artwork                                                                                                                                                                   |
 | Text field with label and error        | `FormField` with `Input`                                                                                                                                                                                                        |
@@ -231,7 +231,7 @@ Design every state that can occur, with these patterns:
 ## Must: motion and feedback
 
 - Every press shows feedback through the shared opacity. Every wait over a moment shows progress on the control that started it.
-- Use small, functional motion only. Today that is the pressed state, the sheet slide, the skeleton pulse and the `SearchHeader` swap. Define class animations in `global.css`, like `--animate-skeleton`, and Reanimated durations in `src/theme/motion.ts`. Respect the system's reduced-motion setting.
+- Use small, functional motion only. Today that is the pressed state, the sheet slide, the skeleton pulse, the `SearchHeader` swap and the `StepTransition` slide. When one step replaces another inside a route, wrap both in `StepTransition` and pass a higher `step` for the later one. Never swap whole screens with a bare early return, except loading and error states. Define class animations in `global.css`, like `--animate-skeleton`, and Reanimated durations in `src/theme/motion.ts`. Respect the system's reduced-motion setting.
 - Keep feedback near its cause. Use an alert only when the person must decide.
 
 ## Must: privacy and trust

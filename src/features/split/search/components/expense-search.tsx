@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
-import { usePreventRemove } from "expo-router";
 import { Button } from "@/components/ui/button";
-import { SearchFilterForm } from "./search-filter-form";
 import { EmptyState } from "@/components/ui/empty-state";
+import { SearchFilterSheet } from "./search-filter-sheet";
 import { SearchHeader } from "@/components/ui/search-header";
 import { FilterButton } from "@/components/ui/filter-button";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -30,19 +29,6 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
   const [isFiltering, setIsFiltering] = useState(false);
   const options = useSearchOptions(userId);
   const query = useExpenseSearch(useDebouncedValue(text.trim(), TYPING_DELAY_MS) ?? "", filters);
-  usePreventRemove(isFiltering, () => setIsFiltering(false));
-
-  if (isFiltering)
-    return (
-      <SearchFilterForm
-        filters={filters}
-        options={options}
-        onApply={(next) => {
-          setFilters(next);
-          setIsFiltering(false);
-        }}
-      />
-    );
 
   const expenses = query.data?.pages.flat() ?? [];
   const latest = expenses[0];
@@ -110,6 +96,17 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
           />
         )}
       />
+      {isFiltering && (
+        <SearchFilterSheet
+          filters={filters}
+          options={options}
+          onClose={() => setIsFiltering(false)}
+          onApply={(next) => {
+            setFilters(next);
+            setIsFiltering(false);
+          }}
+        />
+      )}
     </SafeAreaView>
   );
 }
