@@ -22,7 +22,7 @@ export function FriendBalances({ friend }: FriendBalancesProps) {
       {query.isPending && (
         <SkeletonGroup isSilent>
           <Card variant="list">
-            <ExpenseRowsSkeleton count={2} />
+            <ExpenseRowsSkeleton hasArrow count={2} />
           </Card>
         </SkeletonGroup>
       )}

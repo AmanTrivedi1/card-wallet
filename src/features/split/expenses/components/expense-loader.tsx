@@ -29,7 +29,11 @@ export function ExpenseLoader({
     return defaults ? (
       <StatusScreen loading message={messages.loading} />
     ) : (
-      <ExpenseFormSkeleton isEditing={!!original} />
+      <ExpenseFormSkeleton
+        isEditing={!!original}
+        isDirect={!groupName && !original}
+        hasRepeat={!purchase}
+      />
     );
   if (ledger.status === "failed")
     return (

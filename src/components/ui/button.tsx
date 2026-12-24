@@ -81,7 +81,8 @@ export function Button({
       disabled={isDisabled}
       className={cn(
         buttonVariants({ variant, size: variant === "link" ? null : size }),
-        isDisabled ? "opacity-60" : "active:opacity-70",
+        "active:opacity-70",
+        isDisabled && "opacity-60",
         className,
       )}
     >

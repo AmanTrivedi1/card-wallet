@@ -1,5 +1,8 @@
 import { View } from "react-native";
+import { ICON_SIZE } from "@/theme/icons";
 import { Card } from "@/components/ui/card";
+import { useTheme } from "@/theme/use-theme";
+import { ChevronRight } from "lucide-react-native";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FieldLabel } from "@/components/ui/field-label";
 import { TrendBarsSkeleton } from "./trend-bars-skeleton";
@@ -8,6 +11,7 @@ import { CategoryRowsSkeleton } from "./category-rows-skeleton";
 import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
 
 export function CardSpendingSkeleton() {
+  const { colors } = useTheme();
   return (
     <SkeletonGroup>
       <Card variant="summary" className="mt-space-xl">
@@ -26,10 +30,14 @@ export function CardSpendingSkeleton() {
               <Skeleton text="type-caption" className="mt-space-3xs w-1/3" />
             </View>
             <Skeleton text="type-item" className="w-20" />
+            <ChevronRight color={colors.mutedForeground} size={ICON_SIZE.md} />
           </Card>
         ))}
       </View>
-      <FieldLabel className="mt-space-3xl mb-space-sm" label={ANALYTICS_MESSAGES.topCategories} />
+      <View className="mt-space-3xl mb-space-sm flex-row items-center justify-between">
+        <FieldLabel label={ANALYTICS_MESSAGES.topCategories} />
+        <Skeleton text="type-medium" className="w-16" />
+      </View>
       <CategoryRowsSkeleton />
     </SkeletonGroup>
   );

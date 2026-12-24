@@ -25,7 +25,7 @@ export default function NewExpenseScreen() {
       />
     );
   const key = user.id + id.data;
-  const skeleton = defaults === "1" ? undefined : <ExpenseFormSkeleton />;
+  const skeleton = defaults === "1" ? undefined : <ExpenseFormSkeleton hasRepeat={!purchase} />;
   const renderExpense = (draft?: PurchaseDraft) =>
     groupId ? (
       <GroupLoader groupId={id.data} skeleton={skeleton}>
@@ -45,7 +45,10 @@ export default function NewExpenseScreen() {
     );
   if (!purchase) return renderExpense();
   return (
-    <PurchaseLoader source={purchase} skeleton={<ExpenseFormSkeleton />}>
+    <PurchaseLoader
+      source={purchase}
+      skeleton={<ExpenseFormSkeleton isDirect={!groupId} hasRepeat={false} />}
+    >
       {(item) => renderExpense(toPurchaseDraft(item))}
     </PurchaseLoader>
   );

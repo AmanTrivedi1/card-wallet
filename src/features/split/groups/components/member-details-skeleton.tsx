@@ -1,5 +1,6 @@
 import { View } from "react-native";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BackButton } from "@/components/ui/back-button";
 import { FormScreen } from "@/components/ui/form-screen";
@@ -30,6 +31,7 @@ export function MemberDetailsSkeleton() {
           <Skeleton text="type-description" className="w-1/2" />
         </Card>
       </SkeletonGroup>
+      <Button disabled variant="link" title={messages.backToGroup} />
     </FormScreen>
   );
 }

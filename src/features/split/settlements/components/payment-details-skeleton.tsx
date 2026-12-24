@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ScreenHeader } from "@/components/ui/screen-header";
@@ -18,6 +19,7 @@ export function PaymentDetailsSkeleton() {
           <Skeleton text="type-strong" className="w-1/3" />
         </Card>
       </SkeletonGroup>
+      <Button disabled className="mt-space-md" variant="destructive" title={messages.reverse} />
     </Screen>
   );
 }

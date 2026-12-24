@@ -62,7 +62,8 @@ export function IconButton({
         "items-center justify-center",
         SIZE_CLASSES[size],
         VARIANT_CLASSES[variant],
-        disabled ? "opacity-60" : "active:opacity-70",
+        "active:opacity-70",
+        disabled && "opacity-60",
         className,
       )}
     >

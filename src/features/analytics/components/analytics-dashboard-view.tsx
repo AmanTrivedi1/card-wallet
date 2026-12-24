@@ -58,11 +58,12 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
         )
       }
       action={
-        summary ? (
+        summary || dashboard.isLoading ? (
           <IconButton
             icon={Plus}
             label={ANALYTICS_MESSAGES.importStatement}
             variant="outline"
+            disabled={!summary}
             onPress={dashboard.openImport}
           />
         ) : null

@@ -5,10 +5,11 @@ import { IconButton } from "@/components/ui/icon-button";
 type WalletHeaderProps = {
   greeting: string;
   firstName: string;
+  hasAdd: boolean;
   onAddPress?: () => void;
 };
 
-export function WalletHeader({ greeting, firstName, onAddPress }: WalletHeaderProps) {
+export function WalletHeader({ greeting, firstName, hasAdd, onAddPress }: WalletHeaderProps) {
   return (
     <View className="flex-row items-center justify-between">
       <View className="min-w-0 flex-1">
@@ -21,8 +22,14 @@ export function WalletHeader({ greeting, firstName, onAddPress }: WalletHeaderPr
           {firstName}
         </Text>
       </View>
-      {onAddPress ? (
-        <IconButton icon={Plus} label="Add a card" variant="primary" onPress={onAddPress} />
+      {hasAdd ? (
+        <IconButton
+          icon={Plus}
+          label="Add a card"
+          variant="primary"
+          disabled={!onAddPress}
+          onPress={onAddPress}
+        />
       ) : null}
     </View>
   );

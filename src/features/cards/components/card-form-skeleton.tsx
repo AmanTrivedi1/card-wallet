@@ -46,6 +46,12 @@ export function CardFormSkeleton() {
               <Skeleton className="h-touch flex-1 rounded-lg" />
             </View>
           </View>
+          {["Bank", "Card name"].map((label) => (
+            <View key={label} className="gap-space-xs">
+              <FieldLabel label={label} />
+              <Skeleton className="h-input" />
+            </View>
+          ))}
         </View>
       </SkeletonGroup>
     </FormScreen>

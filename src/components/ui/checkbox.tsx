@@ -33,7 +33,8 @@ export function Checkbox({
       onPress={() => onCheckedChange(!checked)}
       className={cn(
         "flex-row gap-space-md py-space-2xs",
-        disabled ? "opacity-60" : "active:opacity-70",
+        "active:opacity-70",
+        disabled && "opacity-60",
         className,
       )}
     >

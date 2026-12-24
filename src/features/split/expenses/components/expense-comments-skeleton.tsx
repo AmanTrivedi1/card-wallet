@@ -1,4 +1,7 @@
+import { View } from "react-native";
 import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { CommentRowsSkeleton } from "./comment-rows-skeleton";
@@ -15,6 +18,10 @@ export function ExpenseCommentsSkeleton() {
           <ExpenseRowsSkeleton count={1} />
         </Card>
         <CommentRowsSkeleton />
+        <View className="gap-space-xs">
+          <FieldLabel label={messages.addComment} />
+          <Skeleton className="h-input" />
+        </View>
       </SkeletonGroup>
     </FormScreen>
   );

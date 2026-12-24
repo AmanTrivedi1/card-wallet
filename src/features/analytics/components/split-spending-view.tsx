@@ -61,7 +61,7 @@ export function SplitSpendingView({ spending }: SplitSpendingViewProps) {
           onChange={spending.setView}
         />
       )}
-      {isLoading && <SplitSpendingSkeleton view={view} hasMonth={month !== null} />}
+      {isLoading && <SplitSpendingSkeleton view={view} month={month} />}
       {hasData && <SplitSpendingContent spending={spending} />}
       {spending.isFiltering && <SplitSpendingFilterSheet spending={spending} />}
     </Screen>

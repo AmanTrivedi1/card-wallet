@@ -43,7 +43,7 @@ export function PaymentHistory({ scope }: PaymentHistoryProps) {
         }
         skeleton={
           <SkeletonGroup className="mx-space-md">
-            <ExpenseRowsSkeleton count={5} />
+            <ExpenseRowsSkeleton hasArrow count={5} />
           </SkeletonGroup>
         }
         errorMessage={messages.failed}

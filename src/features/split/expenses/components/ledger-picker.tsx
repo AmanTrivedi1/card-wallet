@@ -57,7 +57,7 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
         <SkeletonGroup className="gap-space-md">
           <FieldLabel label={messages.groups} />
           <Card variant="list">
-            <ExpenseRowsSkeleton hasDetail={false} />
+            <ExpenseRowsSkeleton hasArrow hasDetail={false} />
           </Card>
         </SkeletonGroup>
       )}

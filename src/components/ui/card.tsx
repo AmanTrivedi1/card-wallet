@@ -51,7 +51,7 @@ export function Card({
       accessibilityRole="button"
       disabled={disabled}
       onPress={onPress}
-      className={cn(cardClassName, disabled ? "opacity-60" : "active:opacity-70")}
+      className={cn(cardClassName, "active:opacity-70", disabled && "opacity-60")}
       {...props}
     >
       {content}

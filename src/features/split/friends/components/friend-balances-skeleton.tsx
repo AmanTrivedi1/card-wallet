@@ -19,7 +19,7 @@ export function FriendBalancesSkeleton() {
       <BalanceSkeleton isFriend />
       <SkeletonGroup isSilent>
         <Card variant="list">
-          <ExpenseRowsSkeleton count={2} />
+          <ExpenseRowsSkeleton hasArrow count={2} />
         </Card>
       </SkeletonGroup>
     </Screen>

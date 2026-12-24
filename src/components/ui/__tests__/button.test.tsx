@@ -18,3 +18,11 @@ it("keeps links as plain text at any size", () => {
   expect(heightOf({ variant: "link" })).toBeUndefined();
   expect(heightOf({ variant: "link", size: "lg" })).toBeUndefined();
 });
+
+it("keeps its pressed style while disabled, so enabling it does not rebuild it", () => {
+  const classOf = (props: Partial<ButtonProps>) =>
+    Button({ title: "Save", ...props }).props.className as string;
+  expect(classOf({ disabled: true })).toContain("active:opacity-70");
+  expect(classOf({ loading: true })).toContain("active:opacity-70");
+  expect(classOf({})).not.toContain(" opacity-60");
+});

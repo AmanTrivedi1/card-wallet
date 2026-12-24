@@ -1,6 +1,8 @@
 import { cn } from "@/utils/cn";
+import { Eye } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CardFaceSkeleton } from "./card-face-skeleton";
@@ -34,7 +36,15 @@ export function CardDetailsSkeleton() {
       <ScreenHeader back="/home" title={messages.titleStart} accent={messages.titleAccent} />
       <SkeletonGroup>
         <CardFaceSkeleton className="mt-space-lg" />
-        <Skeleton className="mt-space-md h-button rounded-lg" />
+      </SkeletonGroup>
+      <Button
+        disabled
+        className="mt-space-md"
+        variant="secondary"
+        icon={Eye}
+        title={messages.reveal}
+      />
+      <SkeletonGroup isSilent>
         {SECTIONS.map(({ className, rows }) => (
           <Card key={className} variant="flush" className={className}>
             {rows.map(({ label, canCopy }, index) => (

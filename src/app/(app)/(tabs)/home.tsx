@@ -42,6 +42,7 @@ export default function HomeScreen() {
       <WalletHeader
         greeting={greeting}
         firstName={firstName}
+        hasAdd={isLoading || hasCards}
         onAddPress={hasCards ? openAddCard : undefined}
       />
 

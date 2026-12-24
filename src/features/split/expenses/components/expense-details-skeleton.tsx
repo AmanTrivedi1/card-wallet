@@ -42,7 +42,8 @@ export function ExpenseDetailsSkeleton() {
           <ExpenseRowsSkeleton count={2} />
         </Card>
         <Card variant="list">
-          <ExpenseRowsSkeleton count={2} />
+          <ExpenseRowsSkeleton hasArrow count={2} />
+          <ExpenseRowsSkeleton hasArrow count={1} hasDetail={false} />
         </Card>
       </SkeletonGroup>
     </FormScreen>

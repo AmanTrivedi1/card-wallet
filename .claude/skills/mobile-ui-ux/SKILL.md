@@ -64,7 +64,7 @@ Use these for new UI. They are what most of the app already uses.
 | Section label              | `FieldLabel`                                                                                                                                                            |
 | Icon size                  | `ICON_SIZE` in `src/theme/icons.ts`: `sm` inline, `md` trailing, `lg` in rows and buttons, `xl` in a picture box, `badge` and `status` alone. `IconButton` sets its own |
 | Icon stroke                | `ICON_STROKE.line`, or `ICON_STROKE.tick` for ticks. Leave it out for chevrons and small icons                                                                          |
-| Pressed, disabled          | `active:opacity-70`, `opacity-60`                                                                                                                                       |
+| Pressed, disabled          | `active:opacity-70`, plus `opacity-60` when disabled. Never remove `active:*` after the first render: it rebuilds the control                                           |
 | Divider and border         | 1 px `border-border`, `border-border-strong` for emphasis                                                                                                               |
 
 ### Adding or changing a token

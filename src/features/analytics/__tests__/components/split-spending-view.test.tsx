@@ -25,7 +25,7 @@ it("keeps the tabs and shows the skeleton of the chosen one on the first load", 
   expect(types(loading)).not.toContain(SplitSpendingContent);
   expect(shown(loading).find(({ type }) => type === SplitSpendingSkeleton)?.props).toEqual({
     view: "totals",
-    hasMonth: false,
+    month: null,
   });
 });
 

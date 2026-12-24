@@ -1,6 +1,9 @@
 import { cn } from "@/utils/cn";
 import { View } from "react-native";
+import { ICON_SIZE } from "@/theme/icons";
 import { Card } from "@/components/ui/card";
+import { useTheme } from "@/theme/use-theme";
+import { ChevronRight } from "lucide-react-native";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FieldLabel } from "@/components/ui/field-label";
 import { SkeletonGroup } from "@/components/ui/skeleton-group";
@@ -8,6 +11,7 @@ import { SkeletonGroup } from "@/components/ui/skeleton-group";
 export type CompactListSkeletonProps = { label: string; className?: string };
 
 export function CompactListSkeleton({ label, className }: CompactListSkeletonProps) {
+  const { colors } = useTheme();
   return (
     <SkeletonGroup className={cn("gap-space-sm", className)}>
       <FieldLabel label={label} />
@@ -29,6 +33,7 @@ export function CompactListSkeleton({ label, className }: CompactListSkeletonPro
               <Skeleton text="type-small" className="w-12" />
               <Skeleton text="type-row-title" className="w-16" />
             </View>
+            <ChevronRight color={colors.mutedForeground} size={ICON_SIZE.md} />
           </View>
         ))}
       </Card>

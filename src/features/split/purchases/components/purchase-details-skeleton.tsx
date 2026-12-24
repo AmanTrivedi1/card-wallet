@@ -1,5 +1,8 @@
 import { Text, View } from "react-native";
 import { Card } from "@/components/ui/card";
+import { PrivacyLine } from "./privacy-line";
+import { Button } from "@/components/ui/button";
+import { ShieldCheck } from "lucide-react-native";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
@@ -9,9 +12,9 @@ import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purcha
 
 export function PurchaseDetailsSkeleton() {
   return (
-    <FormScreen sensitive action={{ title: messages.splitAction }}>
+    <FormScreen sensitive contentClassName="gap-space-md" action={{ title: messages.splitAction }}>
       <ScreenHeader back="/split" title={messages.card} accent={messages.purchase} />
-      <SkeletonGroup className="gap-space-md pt-space-md">
+      <SkeletonGroup className="gap-space-md">
         <Card>
           <Skeleton text="type-label" className="w-1/2" />
           <Skeleton text="type-amount" className="mt-space-2xs w-1/2" />
@@ -32,6 +35,9 @@ export function PurchaseDetailsSkeleton() {
           )}
         </Card>
       </SkeletonGroup>
+      <Text className="type-description text-muted-foreground">{messages.editHint}</Text>
+      <PrivacyLine icon={ShieldCheck} message={messages.privacy} />
+      <Button disabled variant="link" title={messages.keepPrivate} />
     </FormScreen>
   );
 }
