@@ -3,9 +3,11 @@ import { Text } from "react-native";
 import { router } from "expo-router";
 import { ExpenseRow } from "./expense-row";
 import { Card } from "@/components/ui/card";
+import { useTheme } from "@/theme/use-theme";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { CreditCard } from "lucide-react-native";
+import { IconButton } from "@/components/ui/icon-button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
@@ -24,6 +26,7 @@ export type LedgerPickerProps = {
 };
 
 export function LedgerPicker({ purchase }: LedgerPickerProps) {
+  const { colors } = useTheme();
   const [search, setSearch] = useState("");
   const { groups, friends, ...choices } = useLedgerChoices(search);
   const startExpense = (ledger: { groupId: string } | { friendLedgerId: string }) =>
@@ -33,17 +36,22 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
     });
   return (
     <FormScreen sensitive contentClassName="gap-space-md">
-      <ScreenHeader back="/split" title={messages.split} accent={messages.with} />
-      {!purchase && (
-        <Card variant="list">
-          <ExpenseRow
-            title={messages.fromCard}
-            detail={messages.fromCardHint}
-            icon={CreditCard}
-            onPress={() => router.navigate("/split/purchases/choose")}
-          />
-        </Card>
-      )}
+      <ScreenHeader
+        back="/split"
+        title={messages.split}
+        accent={messages.with}
+        action={
+          !purchase && (
+            <IconButton
+              icon={CreditCard}
+              label={messages.fromCard}
+              variant="square"
+              color={colors.accent}
+              onPress={() => router.navigate("/split/purchases/choose")}
+            />
+          )
+        }
+      />
       <FieldLabel label={messages.search} />
       <Input accessibilityLabel={messages.search} value={search} onChangeText={setSearch} />
       {choices.isLoading && (

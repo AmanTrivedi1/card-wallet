@@ -5,12 +5,10 @@ import { Card } from "@/components/ui/card";
 import { BreakdownRow } from "./breakdown-row";
 import { PeriodButton } from "./period-button";
 import { Screen } from "@/components/ui/screen";
-import { Skeleton } from "@/components/ui/skeleton";
 import { BreakdownSkeleton } from "./breakdown-skeleton";
 import { SelectSheet } from "@/components/ui/select-sheet";
 import { AnalyticsLoadState } from "./analytics-load-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
-import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { formatMonth } from "@/features/analytics/utils/months";
 import { formatPaise } from "@/features/statements/utils/money";
 import { getCardLabel } from "@/features/cards/utils/card-format";
@@ -52,18 +50,9 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
           title={BREAKDOWN_MESSAGES.titleStart}
           accent={BREAKDOWN_MESSAGES.titleAccent}
         />
-        {breakdown.isLoading ? (
-          <>
-            <SkeletonGroup isSilent>
-              <Skeleton text="type-description" className="mt-space-xs w-1/3" />
-              <Skeleton className="mt-space-lg h-11 rounded-xl" />
-            </SkeletonGroup>
-            {tabs}
-          </>
-        ) : null}
         <AnalyticsLoadState
           isLoading={breakdown.isLoading}
-          skeleton={<BreakdownSkeleton view={breakdown.view} />}
+          skeleton={<BreakdownSkeleton view={breakdown.view} tabs={tabs} />}
           onRetry={breakdown.retry}
         />
       </Screen>

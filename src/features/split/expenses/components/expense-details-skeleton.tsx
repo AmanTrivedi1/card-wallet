@@ -13,8 +13,8 @@ export function ExpenseDetailsSkeleton() {
   return (
     <FormScreen
       sensitive
-      action={{ title: SETTLEMENT_MESSAGES.settle, disabled: true, onPress: () => undefined }}
-      secondaryAction={{ title: messages.editAction, disabled: true, onPress: () => undefined }}
+      action={{ title: SETTLEMENT_MESSAGES.settle }}
+      secondaryAction={{ title: messages.editAction }}
     >
       <ScreenHeader back="/split" title={messages.expense + " "} accent={messages.details} />
       <SkeletonGroup className="gap-space-md pt-space-md">

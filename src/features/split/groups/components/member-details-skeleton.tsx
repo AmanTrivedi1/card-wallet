@@ -15,7 +15,6 @@ export function MemberDetailsSkeleton() {
         title: messages.remove,
         variant: "danger",
         loading: true,
-        onPress: () => undefined,
       }}
     >
       <View className="flex-row items-center gap-space-sm">

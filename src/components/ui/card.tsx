@@ -39,8 +39,7 @@ export function Card({
     className,
   );
   // Rows draw a line below themselves. Shift the last one under the card's edge.
-  const content =
-    variant === "list" ? <View style={{ marginBottom: -1 }}>{children}</View> : children;
+  const content = variant === "list" ? <View className="-mb-divider">{children}</View> : children;
   if (!onPress)
     return (
       <View className={cardClassName} {...props}>

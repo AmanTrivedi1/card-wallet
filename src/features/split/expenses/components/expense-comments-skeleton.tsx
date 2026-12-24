@@ -8,10 +8,7 @@ import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses
 
 export function ExpenseCommentsSkeleton() {
   return (
-    <FormScreen
-      sensitive
-      action={{ title: messages.postComment, disabled: true, onPress: () => undefined }}
-    >
+    <FormScreen sensitive action={{ title: messages.postComment }}>
       <ScreenHeader back="/split" title={messages.commentsTitle} />
       <SkeletonGroup className="gap-space-md pt-space-md">
         <Card variant="list">

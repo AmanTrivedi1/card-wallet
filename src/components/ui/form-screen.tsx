@@ -17,14 +17,14 @@ import {
 } from "react-native";
 
 type FormAction = Pick<ButtonProps, "title" | "loading" | "disabled" | "variant"> & {
-  onPress: () => void;
+  onPress?: () => void;
 };
 
 export type FormScreenProps = PropsWithChildren<{
   sensitive?: boolean;
   contentClassName?: string;
   action?: FormAction;
-  secondaryAction?: Pick<FormAction, "title" | "disabled" | "onPress">;
+  secondaryAction?: Pick<FormAction, "title" | "onPress">;
   actionHint?: ReactNode;
 }>;
 
@@ -101,8 +101,8 @@ export function FormScreen({
                   className="flex-1"
                   variant="secondary"
                   title={secondaryAction.title}
-                  disabled={secondaryAction.disabled}
-                  onPress={() => void secondaryAction.onPress()}
+                  disabled={!secondaryAction.onPress}
+                  onPress={() => void secondaryAction.onPress?.()}
                 />
               ) : null}
               <Button
@@ -110,8 +110,8 @@ export function FormScreen({
                 variant={action.variant}
                 title={action.title}
                 loading={action.loading}
-                disabled={action.disabled}
-                onPress={() => void action.onPress()}
+                disabled={action.disabled || !action.onPress}
+                onPress={() => void action.onPress?.()}
               />
             </View>
           </ScreenFooter>

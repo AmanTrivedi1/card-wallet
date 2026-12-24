@@ -8,10 +8,7 @@ import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses
 
 export function ExpenseHistorySkeleton() {
   return (
-    <FormScreen
-      sensitive
-      action={{ title: messages.viewCurrent, disabled: true, onPress: () => undefined }}
-    >
+    <FormScreen sensitive action={{ title: messages.viewCurrent }}>
       <ScreenHeader back="/split" title={messages.historyTitle} accent={messages.historyAccent} />
       <SkeletonGroup className="gap-space-md pt-space-md">
         <Card variant="list">

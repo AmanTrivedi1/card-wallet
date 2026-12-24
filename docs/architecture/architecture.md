@@ -1455,7 +1455,7 @@ single new EAS dev build covers this stage and reminders.
 custom floating `TabBar`; the Bills tab (design 11) shows upcoming credit-card bills soonest first (tap to
 open the card) and a note on when reminders go out. A simple Profile tab
 (design 12, trimmed) shows name, email, Lock vault now, auto-lock time and Log
-out with confirmation. The Profile tab opens it. `useUserIdentity` (auth)
+out with confirmation. `useUserIdentity` (auth)
 provides name, initials and email to Home and Profile.
 
 Polish after Stage 8: the intro screen (design 01, `(auth)/intro`, named

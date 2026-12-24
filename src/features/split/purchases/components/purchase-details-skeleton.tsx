@@ -9,10 +9,7 @@ import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purcha
 
 export function PurchaseDetailsSkeleton() {
   return (
-    <FormScreen
-      sensitive
-      action={{ title: messages.splitAction, disabled: true, onPress: () => undefined }}
-    >
+    <FormScreen sensitive action={{ title: messages.splitAction }}>
       <ScreenHeader back="/split" title={messages.card} accent={messages.purchase} />
       <SkeletonGroup className="gap-space-md pt-space-md">
         <Card>

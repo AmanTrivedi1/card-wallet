@@ -16,8 +16,6 @@ export function ExpenseFormSkeleton({ isEditing = false }: ExpenseFormSkeletonPr
       sensitive
       action={{
         title: isEditing ? messages.reviewChanges : messages.reviewAction,
-        disabled: true,
-        onPress: () => undefined,
       }}
     >
       <ScreenHeader

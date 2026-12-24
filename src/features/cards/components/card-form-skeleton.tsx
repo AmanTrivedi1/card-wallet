@@ -18,7 +18,7 @@ export function CardFormSkeleton() {
   return (
     <FormScreen
       sensitive
-      action={{ title: CARD_FORM_MESSAGES.saveChanges, disabled: true, onPress: () => undefined }}
+      action={{ title: CARD_FORM_MESSAGES.saveChanges }}
       actionHint={<EncryptedNote />}
     >
       <ScreenHeader

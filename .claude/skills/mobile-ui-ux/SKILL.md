@@ -192,7 +192,7 @@ Design every state that can occur, with these patterns:
 - Keep it beside that component as `<name>-skeleton.tsx`. It only draws: no data, rules or navigation.
 - Match what will appear: the same `Card` variant, spacing, row heights and order, with 2–4 rows for a list. Give each tab or filter with a different layout its own skeleton.
 - Stand in for text with `<Skeleton text="type-amount" className="w-1/2" />`, using the real text's style. It keeps the line height when the style changes. Size other shapes with the real element's classes.
-- Include the buttons fixed at the bottom or floating over the list, as real buttons that are disabled.
+- Include the buttons fixed at the bottom or floating over the list, as real buttons without `onPress`, which disables them.
 - Keep titles, Back, tabs, filters and known labels as real elements. Keep anything tappable outside `SkeletonGroup`, because it reads as a single "Loading".
 - Show it only while there is no data. A refresh keeps the content. Never add a delay, and never use realistic card numbers, names or amounts.
 - Keep the spinner for buttons, reading a PDF, short checks before an action, and screens whose content is not known yet, such as opening the vault.
@@ -284,7 +284,7 @@ grep -rnE "(text|h|w|p[xytblr]?|m[xytblr]?|gap|rounded)-\[" src --include=*.tsx
 grep -rnE "style=\{\{" src --include=*.tsx
 ```
 
-`src/theme/__tests__/colors.test.ts` checks the palettes and the variables they produce. ESLint keeps features out of `components/ui`. When the owner approves more enforcement, add a lint rule for colour codes, raw palette classes and arbitrary sizes in feature code, with the exceptions above, and a test that no token is defined twice. Do not block charts, SVGs or responsive calculations.
+`src/theme/__tests__/colors.test.ts` checks the palettes and the variables they produce. ESLint keeps features out of `components/ui`.
 
 ## Verify
 
