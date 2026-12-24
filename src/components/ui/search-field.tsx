@@ -14,7 +14,7 @@ export type SearchFieldProps = {
 export function SearchField({ placeholder, value, onChange, onClose }: SearchFieldProps) {
   const { colors } = useTheme();
   return (
-    <View className="relative">
+    <View className="justify-center">
       <Input
         autoFocus={!value}
         accessibilityLabel={placeholder}
@@ -30,8 +30,7 @@ export function SearchField({ placeholder, value, onChange, onClose }: SearchFie
         icon={X}
         label="Close search"
         color={colors.mutedForeground}
-        size="sm"
-        className="absolute top-space-3xs right-space-3xs"
+        className="absolute right-space-3xs"
         onPress={onClose}
       />
     </View>

@@ -122,7 +122,7 @@
   --spacing-button-lg: 56px;
   --spacing-button: var(--spacing-button-xs);
   --spacing-button-side: var(--spacing-space-xl);
-  --spacing-input: 52px;
+  --spacing-input: var(--spacing-button);
   --spacing-touch: 48px;
   --spacing-row: 64px;
   --spacing-row-compact: 56px;

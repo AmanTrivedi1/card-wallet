@@ -1,11 +1,10 @@
 import { cn } from "@/utils/cn";
 import { useState } from "react";
-import { ICON_SIZE } from "@/theme/icons";
+import { View } from "react-native";
 import { FieldLabel } from "./field-label";
-import { useTheme } from "@/theme/use-theme";
 import { SelectSheet } from "./select-sheet";
-import { ChevronDown } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
+import { FieldButton } from "./field-button";
+import type { LucideIcon } from "lucide-react-native";
 
 const ANY_ID = "";
 
@@ -15,6 +14,8 @@ export type SelectFieldProps<T extends string> = {
   options: readonly { id: T; label: string }[];
   value: T | null;
   onChange: (value: T | null) => void;
+  icon?: LucideIcon;
+  disabled?: boolean;
   className?: string;
 };
 
@@ -24,9 +25,10 @@ export function SelectField<T extends string>({
   options,
   value,
   onChange,
+  icon,
+  disabled,
   className,
 }: SelectFieldProps<T>) {
-  const { colors } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const find = (id: string | null) => options.find((option) => option.id === id);
   const selected = find(value)?.label ?? anyLabel;
@@ -34,18 +36,14 @@ export function SelectField<T extends string>({
   return (
     <View className={cn("gap-space-xs", className)}>
       <FieldLabel label={label} />
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={label}
-        accessibilityValue={{ text: selected }}
-        className="min-h-input flex-row items-center gap-space-xs rounded-md border border-border bg-card px-space-md active:opacity-70"
+      <FieldButton
+        hasArrow
+        icon={icon}
+        label={label}
+        value={selected}
+        disabled={disabled}
         onPress={() => setIsOpen(true)}
-      >
-        <Text numberOfLines={1} className="flex-1 type-value text-foreground">
-          {selected}
-        </Text>
-        <ChevronDown color={colors.mutedForeground} size={ICON_SIZE.md} />
-      </Pressable>
+      />
       <SelectSheet
         isOpen={isOpen}
         title={label}

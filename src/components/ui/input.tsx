@@ -61,15 +61,14 @@ export function Input({ type = "text", className, ...props }: InputProps) {
   const ToggleIcon = isPasswordVisible ? EyeOff : Eye;
 
   return (
-    <View className="relative">
+    <View className="justify-center">
       {field}
       <IconButton
         icon={ToggleIcon}
         label={isPasswordVisible ? "Hide password" : "Show password"}
         color={colors.mutedForeground}
         hitSlop={4}
-        size="sm"
-        className="absolute top-space-3xs right-space-3xs"
+        className="absolute right-space-3xs"
         onPress={() => setIsPasswordVisible((current) => !current)}
       />
     </View>

@@ -9,11 +9,12 @@ import { Notice } from "@/components/ui/notice";
 import { FormField } from "@/components/ui/form-field";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
+import { SelectField } from "@/components/ui/select-field";
 import { ScreenHeader } from "@/components/ui/screen-header";
-import { Split, UsersRound, Wallet } from "lucide-react-native";
 import { SegmentedControl } from "@/components/ui/segmented-control";
+import { Repeat, Split, UsersRound, Wallet } from "lucide-react-native";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
-import { RepeatField } from "@/features/split/recurring/components/repeat-field";
+import { FREQUENCIES } from "@/features/split/recurring/recurring.constants";
 import { TripDateField } from "@/features/split/groups/components/trip-date-field";
 import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
@@ -26,6 +27,10 @@ const entryTypes = [
   { value: "purchase", label: messages.purchase },
   { value: "iou", label: messages.iou },
 ] as const;
+const REPEAT_OPTIONS = FREQUENCIES.map((id) => ({
+  id,
+  label: RECURRING_MESSAGES.frequencies[id],
+}));
 
 export type ExpenseFormProps = Pick<
   DraftOptions,
@@ -146,8 +151,15 @@ export function ExpenseForm({
       </FormField>
       {!purchase && (
         <View className="gap-space-xs">
-          <FieldLabel label={RECURRING_MESSAGES.repeat} />
-          <RepeatField value={draft.repeat} disabled={isSubmitting} onChange={draft.chooseRepeat} />
+          <SelectField
+            icon={Repeat}
+            label={RECURRING_MESSAGES.repeat}
+            anyLabel={RECURRING_MESSAGES.never}
+            options={REPEAT_OPTIONS}
+            value={draft.repeat}
+            disabled={isSubmitting}
+            onChange={draft.chooseRepeat}
+          />
           {original?.split_recurring && (
             <Text className="type-description text-muted-foreground">
               {RECURRING_MESSAGES.futureOnly}

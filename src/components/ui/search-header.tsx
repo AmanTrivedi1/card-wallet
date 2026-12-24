@@ -71,14 +71,12 @@ export function SearchHeader({
               exiting={SEARCH_OUT}
               style={{ flex: 1 }}
             >
-              <View className="-my-space-2xs">
-                <SearchField
-                  placeholder={placeholder}
-                  value={search}
-                  onChange={onSearch}
-                  onClose={close}
-                />
-              </View>
+              <SearchField
+                placeholder={placeholder}
+                value={search}
+                onChange={onSearch}
+                onClose={close}
+              />
             </Animated.View>
           ) : (
             <Animated.View key="title" entering={TITLE_IN} exiting={TITLE_OUT} style={{ flex: 1 }}>

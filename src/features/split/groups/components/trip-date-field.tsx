@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Input } from "@/components/ui/input";
 import { formatDayMonth } from "@/utils/date";
 import { Button } from "@/components/ui/button";
 import { CalendarDays } from "lucide-react-native";
+import { Platform, Text, View } from "react-native";
+import { FieldButton } from "@/components/ui/field-button";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import DatePicker from "@react-native-community/datetimepicker";
 import type { FormFieldInputProps } from "@/components/ui/form-field";
-import { Keyboard, Platform, Pressable, Text, View } from "react-native";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import {
   initialTripDate,
@@ -46,10 +46,7 @@ export function TripDateField({ input, label, minimum, maximum, disabled }: Trip
   const maximumDate = parseTripDate(maximum);
   const display = date ? formatDayMonth(date) + " " + date.getFullYear() : messages.selectDate;
 
-  const open = () => {
-    Keyboard.dismiss();
-    setDraft(initialTripDate(date, minimumDate, maximumDate));
-  };
+  const open = () => setDraft(initialTripDate(date, minimumDate, maximumDate));
   const close = () => setDraft(null);
   const confirm = (selected: Date) => {
     input.onChangeText(toTripDate(selected));
@@ -59,17 +56,13 @@ export function TripDateField({ input, label, minimum, maximum, disabled }: Trip
 
   return (
     <>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={label}
-        accessibilityValue={{ text: display }}
+      <FieldButton
+        icon={CalendarDays}
+        label={label}
+        value={display}
         disabled={disabled}
         onPress={open}
-        className="min-h-input flex-row items-center gap-space-sm rounded-md border border-border bg-card px-space-md py-space-sm active:opacity-70"
-      >
-        <CalendarDays color={colors.accent} size={ICON_SIZE.lg} />
-        <Text className="flex-1 type-value text-foreground">{display}</Text>
-      </Pressable>
+      />
       {draft && Platform.OS === "android" && (
         <DatePicker
           mode="date"

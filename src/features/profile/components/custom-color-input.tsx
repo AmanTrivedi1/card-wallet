@@ -24,7 +24,7 @@ export function CustomColorInput({ value, onChange, invalid, disabled }: CustomC
   return (
     <View className="mt-space-xl">
       <FieldLabel label={messages.customColor} className="mb-space-sm" />
-      <View className="relative">
+      <View className="justify-center">
         <Input
           accessibilityLabel={messages.customColor}
           autoCapitalize="characters"
@@ -44,7 +44,7 @@ export function CustomColorInput({ value, onChange, invalid, disabled }: CustomC
         {original ? (
           <View
             pointerEvents="none"
-            className="absolute top-2.5 left-3 size-8 items-center justify-center rounded-full border border-border-strong"
+            className="absolute left-3 size-8 items-center justify-center rounded-full border border-border-strong"
             style={{ backgroundColor: original }}
           >
             <Check
@@ -60,8 +60,7 @@ export function CustomColorInput({ value, onChange, invalid, disabled }: CustomC
             label={messages.clearColor}
             color={colors.mutedForeground}
             disabled={disabled}
-            size="sm"
-            className="absolute top-space-3xs right-space-3xs"
+            className="absolute right-space-3xs"
             onPress={() => onChange("")}
           />
         ) : null}

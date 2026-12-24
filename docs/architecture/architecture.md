@@ -222,6 +222,7 @@ src/
 │       ├── chip.tsx                  # Generic selectable pill
 │       ├── field-label.tsx           # Uppercase label (with optional hint) for fields and option groups
 │       ├── form-field.tsx            # label + input + error, wired to react-hook-form
+│       ├── field-button.tsx          # Box like an input that opens a picker
 │       ├── form-screen.tsx           # Safe area + keyboard + scroll layout for forms
 │       ├── input.tsx                 # type: text, email, password (with show/hide)
 │       ├── notice.tsx
