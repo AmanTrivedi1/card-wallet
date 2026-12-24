@@ -15,7 +15,6 @@ const MAX_FILE_MEGABYTES = MAX_STATEMENT_FILE_BYTES / (1024 * 1024);
 export const STATEMENT_IMPORT_MESSAGES = {
   titleStart: "import ",
   titleAccent: "statement",
-  subtitle: "Add a credit card statement to see where your money goes.",
   introTitle: "start with a ",
   introAccent: "statement",
   introBody: "Choose the PDF your bank sent you. Password-protected files are fine.",

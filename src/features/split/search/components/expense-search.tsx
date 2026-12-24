@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { ICON_SIZE } from "@/theme/icons";
+import { Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
 import { Input } from "@/components/ui/input";
 import { usePreventRemove } from "expo-router";
 import { Button } from "@/components/ui/button";
-import { Pressable, Text, View } from "react-native";
 import { SearchFilterForm } from "./search-filter-form";
+import { SlidersHorizontal } from "lucide-react-native";
+import { IconButton } from "@/components/ui/icon-button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -13,7 +14,6 @@ import { useDebouncedValue } from "@/utils/use-debounced-value";
 import { searchIllustration } from "@/components/ui/illustrations";
 import { HistoryList } from "@/features/split/shared/history-list";
 import { formatMonth } from "@/features/split/shared/expense-month";
-import { ChevronRight, SlidersHorizontal } from "lucide-react-native";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import type { SearchFilters } from "@/features/split/search/search.schemas";
 import { useExpenseSearch } from "@/features/split/search/hooks/use-expense-search";
@@ -57,7 +57,21 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
   };
   const header = (
     <View className="gap-space-sm px-space-md pt-screen-top">
-      <ScreenHeader back="/split" title={messages.title} accent={messages.titleAccent} />
+      <ScreenHeader
+        back="/split"
+        title={messages.title}
+        accent={messages.titleAccent}
+        action={
+          <IconButton
+            icon={SlidersHorizontal}
+            label={messages.filters}
+            variant="square"
+            color={summary ? colors.accent : undefined}
+            accessibilityValue={{ text: summary ?? messages.allExpenses }}
+            onPress={() => setIsFiltering(true)}
+          />
+        }
+      />
       <Input
         accessibilityLabel={messages.placeholder}
         autoCorrect={false}
@@ -67,22 +81,18 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
         value={text}
         onChangeText={setText}
       />
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={messages.filters}
-        accessibilityValue={{ text: summary ?? messages.allExpenses }}
-        className="min-h-touch flex-row items-center gap-space-sm rounded-md border border-border bg-card px-space-md py-space-xs active:opacity-70"
-        onPress={() => setIsFiltering(true)}
-      >
-        <SlidersHorizontal
-          color={summary ? colors.accent : colors.mutedForeground}
-          size={ICON_SIZE.lg}
-        />
-        <Text className="flex-1 type-value text-foreground">{summary ?? messages.allExpenses}</Text>
-        <ChevronRight color={colors.mutedForeground} size={ICON_SIZE.md} />
-      </Pressable>
-      {summary && (latest || !query.isSuccess) && (
-        <Button title={messages.clear} variant="link" onPress={() => setFilters(NO_FILTERS)} />
+      {summary && (
+        <View className="flex-row items-center gap-space-sm">
+          <Text className="flex-1 type-description text-muted-foreground">{summary}</Text>
+          {(latest || !query.isSuccess) && (
+            <Button
+              title={messages.clear}
+              variant="link"
+              hitSlop={8}
+              onPress={() => setFilters(NO_FILTERS)}
+            />
+          )}
+        </View>
       )}
       <Text
         accessibilityRole="header"

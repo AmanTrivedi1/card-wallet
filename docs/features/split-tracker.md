@@ -10,7 +10,7 @@
 
 ## Phase 13 — Search and charts
 
-- [x] **13.1** Search expenses by description from Split or from a group. Filter by month, category, group, payer, currency and minimum amount. The server searches and sends 30 at a time, newest first. A new search cancels the last one. An empty result offers to clear the filters.
+- [x] **13.1** Search expenses by description from Split or from a group. Filter by month, category, group, payer, currency and minimum amount. The server searches and sends 30 at a time, newest first. A new search cancels the last one. An empty result offers to clear the filters. The owner chose a filter icon beside the title over the full row in design 072. Active filters show under the search box.
 - [x] **13.2** Shared spending in Analytics shows your share by month and by category, and the totals of all groups or one: total expenses, what you paid, your share and what is still owed today. Each currency has its own charts. Refunds lower the month they were recorded in. Payments between people are not spending. IOUs count as expenses, as in Splitwise, where a loan is an ordinary expense.
 - [x] Tapping a category, or View these expenses, opens the search with the same filters.
 - [x] **13.3** Lists are virtualized and load the next page near the end. The charts read totals added up in the database, not every expense.
@@ -47,7 +47,7 @@
 
 ## Phase 9 — Card purchases
 
-- [x] **9.1** Open a purchase from a saved statement, or choose From a card purchase when adding an expense. Pick a card, then a purchase. Entering an expense by hand stays available.
+- [x] **9.1** Open a purchase from a saved statement, or choose From a card purchase when adding an expense. Pick a card, then a purchase. Entering an expense by hand stays available. The owner chose a card icon beside the "split with" title, and an info icon for the wallet explanation, over the boxes in the designs.
 - [x] **9.2** A preview lists the description, amount, date and category that will be shared. The description is a short merchant name, because the bank’s full text can hold payment references. All four can be edited before saving.
 - [x] **9.3** The expense and a private link to the purchase are saved together. The link is a keyed hash made on the device from what the bank printed, so importing or replacing a statement keeps it. Only its owner can read it. A purchase that is already shared opens its expense. Deleting a statement keeps the expense.
 - [x] **9.4** Analytics has Card spend, which keeps the full amount, and Shared spend, which shows only your share after refunds. Only purchases are offered. Repayments, transfers, fees and refunds are left out.

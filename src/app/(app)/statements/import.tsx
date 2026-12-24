@@ -31,11 +31,7 @@ export default function ImportStatementScreen() {
       back="/home"
       title={heading.titleStart}
       accent={heading.titleAccent}
-      subtitle={
-        state.step === "parsed"
-          ? formatStatementCoverage(state.statement)
-          : STATEMENT_IMPORT_MESSAGES.subtitle
-      }
+      subtitle={state.step === "parsed" ? formatStatementCoverage(state.statement) : undefined}
     />
   );
 

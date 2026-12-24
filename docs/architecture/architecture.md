@@ -213,6 +213,7 @@ src/
 │       ├── illustrations.ts          # Themed SVG pictures for empty states
 │       ├── card.tsx                  # Bordered box: content, summary, list, flush; tappable with onPress
 │       ├── icon-button.tsx           # The one size for buttons with only an icon
+│       ├── info-button.tsx           # Info icon that opens a short text in a sheet
 │       ├── button.tsx                # variants: primary, secondary, link; optional icon
 │       ├── chip.tsx                  # Generic selectable pill
 │       ├── field-label.tsx           # Uppercase label (with optional hint) for fields and option groups

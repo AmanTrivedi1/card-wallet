@@ -1,7 +1,7 @@
-import { Text } from "react-native";
 import { Lock } from "lucide-react-native";
 import { Card } from "@/components/ui/card";
 import { PrivacyLine } from "./privacy-line";
+import { InfoButton } from "@/components/ui/info-button";
 import { FormScreen } from "@/components/ui/form-screen";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { SkeletonGroup } from "@/components/ui/skeleton-group";
@@ -11,13 +11,12 @@ import { ExpenseRowsSkeleton } from "@/features/split/expenses/components/expens
 export function PurchaseCardsSkeleton() {
   return (
     <FormScreen sensitive contentClassName="gap-space-md">
-      <ScreenHeader back="/split" title={messages.importTitle} accent={messages.purchase} />
-      <Card>
-        <Text className="type-title text-foreground">{messages.walletTitle}</Text>
-        <Text className="mt-space-2xs type-description text-muted-foreground">
-          {messages.walletHint}
-        </Text>
-      </Card>
+      <ScreenHeader
+        back="/split"
+        title={messages.importTitle}
+        accent={messages.purchase}
+        action={<InfoButton title={messages.walletTitle} message={messages.walletHint} />}
+      />
       <SkeletonGroup>
         <Card variant="list">
           <ExpenseRowsSkeleton />

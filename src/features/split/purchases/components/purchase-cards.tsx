@@ -1,8 +1,8 @@
-import { Text } from "react-native";
 import { router } from "expo-router";
 import { Card } from "@/components/ui/card";
 import { PrivacyLine } from "./privacy-line";
 import { Button } from "@/components/ui/button";
+import { InfoButton } from "@/components/ui/info-button";
 import { FormScreen } from "@/components/ui/form-screen";
 import { useCards } from "@/features/cards/hooks/use-cards";
 import { ScreenHeader } from "@/components/ui/screen-header";
@@ -20,13 +20,12 @@ export function PurchaseCards({ purchases }: PurchaseCardsProps) {
   for (const { cardId } of purchases) counts.set(cardId, (counts.get(cardId) ?? 0) + 1);
   return (
     <FormScreen sensitive contentClassName="gap-space-md">
-      <ScreenHeader back="/split" title={messages.importTitle} accent={messages.purchase} />
-      <Card>
-        <Text className="type-title text-foreground">{messages.walletTitle}</Text>
-        <Text className="mt-space-2xs type-description text-muted-foreground">
-          {messages.walletHint}
-        </Text>
-      </Card>
+      <ScreenHeader
+        back="/split"
+        title={messages.importTitle}
+        accent={messages.purchase}
+        action={<InfoButton title={messages.walletTitle} message={messages.walletHint} />}
+      />
       <Card variant="list">
         {cards.map((card) => {
           const count = counts.get(card.id);
