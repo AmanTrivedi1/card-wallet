@@ -1,0 +1,37 @@
+name: Send update
+
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: What changed?
+        required: true
+
+permissions:
+  contents: read
+
+concurrency: send-update
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/check.yml
+
+  update:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The message goes through the environment, so its text can never run as a command.
+      - run: npx --yes eas-cli@28 update --channel preview --environment preview --platform android --message "$MESSAGE" --non-interactive
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          MESSAGE: ${{ inputs.message }}

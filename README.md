@@ -174,8 +174,13 @@ Go for the full experience: `npx expo run:android` locally, or
 | `npm run format:check` | Check formatting without changing files   |
 | `npm run check`        | Run all of the checks above               |
 
-Before pushing, run `npm run check`. GitHub Actions runs the same command on
-every push and pull request.
+`npm run check` runs by itself before every push, through `.githooks/pre-push`, and
+stops the push when it fails. `npm install` sets this up. GitHub Actions runs the
+same command on every push and pull request.
+
+To send an over-the-air update, open **Actions → Send update → Run workflow** on
+GitHub. It runs the checks, then publishes `main` to the preview apps. It needs an
+`EXPO_TOKEN` repository secret, and cannot ship native changes.
 
 ## Project structure
 

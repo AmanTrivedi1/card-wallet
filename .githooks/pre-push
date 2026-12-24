@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "Checking before push. To skip in an emergency: git push --no-verify"
+exec npm run check

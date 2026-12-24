@@ -61,6 +61,7 @@ export const PROFILE_MESSAGES = {
   bundledUpdate: "Update · Bundled with app",
   unavailableUpdate: "Update · Unavailable",
   update: (shortId: string) => `Update · ${shortId}`,
+  madeWithLove: "Made with love ❤️",
   copyUpdateHint: "Long press to copy the full update ID",
   updateCopied: "Update ID copied",
   updateCopyFailed: "Couldn’t copy the update ID",

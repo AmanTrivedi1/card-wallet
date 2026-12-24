@@ -33,6 +33,7 @@ description: Card Wallet rules for dependencies, native configuration, EAS build
 - A change in native code, permissions, plugins or the SDK needs a new build. Pure JavaScript and assets can ship over the air.
 - The runtime version follows the app version. Raise the app version when native compatibility changes. Never raise it on a bundle that needs newer native modules.
 - Match the OTA channel, environment and runtime to the installed build.
+- Publish updates from `main` with the `Send update` workflow, so only pushed and checked code reaches people.
 - Keep the Android package name and signing key unchanged.
 - Test the signed preview APK on an ARM64 phone, including offline start, unlock, camera, NFC and PDF import, before publishing its `app_releases` row.
 - Apply required migrations and functions before releasing an app that needs them. Keep older installed versions working.

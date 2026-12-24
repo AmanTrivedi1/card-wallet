@@ -87,6 +87,9 @@ export default function ProfileScreen() {
           {updateLabel}
         </Text>
       </View>
+      <Text className="mt-auto -mb-space-4xl pt-space-xl text-center type-caption text-muted-foreground">
+        {PROFILE_MESSAGES.madeWithLove}
+      </Text>
 
       <AppearanceSheet appearance={appearance} />
       <ConfirmSheet

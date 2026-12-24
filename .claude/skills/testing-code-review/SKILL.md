@@ -22,7 +22,7 @@ description: Card Wallet testing, verification and code review rules. Use before
 ### Checks before finishing
 
 1. `npm run format`. The repository is already formatted, so only files you touched should change.
-2. `npm run check`: typecheck, lint with no warnings, formatting and all Jest tests. GitHub Actions runs it on pushes to `main` and on pull requests.
+2. `npm run check`: typecheck, lint with no warnings, formatting and all Jest tests. `.githooks/pre-push` runs it before every push, and GitHub Actions on pushes to `main` and on pull requests.
 3. `git diff --check`.
 4. Bundle or device checks when the change needs them. Jest does not run the app.
 

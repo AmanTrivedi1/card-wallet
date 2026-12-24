@@ -75,6 +75,7 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || exit 0",
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",
