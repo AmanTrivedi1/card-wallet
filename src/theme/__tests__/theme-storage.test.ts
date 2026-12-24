@@ -38,6 +38,16 @@ describe("theme storage", () => {
     expect(await loadTheme()).toEqual(preference);
   });
 
+  it("restores chosen sizes, and keeps the colors when the sizes are unreadable", async () => {
+    const colors = { mode: "light", accent: "rose" } as const;
+    const sizes = { text: "large", buttons: "small", corners: "normal" } as const;
+    const stored = jest.mocked(SecureStore.getItemAsync);
+    stored.mockResolvedValueOnce(JSON.stringify({ ...colors, sizes }));
+    expect(await loadTheme()).toEqual({ ...colors, sizes });
+    stored.mockResolvedValueOnce(JSON.stringify({ ...colors, sizes: { text: "huge" } }));
+    expect(await loadTheme()).toEqual(colors);
+  });
+
   it("allows startup even when storage is unavailable", async () => {
     jest.mocked(SecureStore.getItemAsync).mockRejectedValueOnce(new Error("Unavailable"));
     expect(await loadTheme()).toEqual(DEFAULT_THEME);

@@ -1,3 +1,4 @@
+import { ARTWORK_SIZE_VARIABLES } from "./sizes";
 import { VariableContextProvider } from "nativewind";
 import { ThemeContext, useTheme } from "./use-theme";
 import { useMemo, type PropsWithChildren } from "react";
@@ -10,7 +11,10 @@ export function CardSurface({ children }: PropsWithChildren) {
     () => getColors({ ...theme.preference, mode: "dark" }),
     [theme.preference],
   );
-  const variables = useMemo(() => getThemeVariables(colors), [colors]);
+  const variables = useMemo(
+    () => ({ ...getThemeVariables(colors), ...ARTWORK_SIZE_VARIABLES }),
+    [colors],
+  );
   return (
     <ThemeContext.Provider value={{ ...theme, colors }}>
       <VariableContextProvider value={variables}>{children}</VariableContextProvider>

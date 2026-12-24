@@ -3,6 +3,19 @@ import { AUTO_LOCK_AFTER_MS } from "@/features/vault/vault.constants";
 export const PROFILE_MESSAGES = {
   preferences: "Preferences",
   appearance: "Appearance",
+  appearanceTabs: [
+    { value: "colors", label: "Colors" },
+    { value: "sizes", label: "Size" },
+  ],
+  sizeControls: { text: "Text size", buttons: "Buttons and inputs", corners: "Corners" },
+  sizeSteps: {
+    extraSmall: "Extra small",
+    small: "Small",
+    normal: "Normal",
+    large: "Large",
+    extraLarge: "Extra large",
+  },
+  backToNormal: "Back to normal",
   displayMode: "Display mode",
   accentColor: "Accent color",
   modes: { light: "Light", dark: "Dark" },

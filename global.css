@@ -13,6 +13,9 @@
  * The theme provider supplies shared palette variables from src/theme/colors.ts.
  * Card artwork stays dark across display modes.
  *
+ * --text-scale, --radius-scale and --button-growth come from src/theme/sizes.ts, so the
+ * Appearance sliders resize the app. The numbers here are the Normal size.
+ *
  * Spacing uses the --spacing-* tokens below (p-card, gap-space-sm). ESLint rejects p-4.
  */
 
@@ -67,27 +70,27 @@
   --font-body-semibold: InterSemibold;
   --font-display: FrauncesRegular;
   --font-display-italic: FrauncesItalic;
-  --text-2xs: 11px;
+  --text-2xs: max(11px, calc(11px * var(--text-scale)));
   --text-2xs--line-height: calc(14 / 11);
-  --text-xs: 12px;
+  --text-xs: max(11px, calc(12px * var(--text-scale)));
   --text-xs--line-height: calc(16 / 12);
-  --text-caption: 13px;
+  --text-caption: calc(13px * var(--text-scale));
   --text-caption--line-height: calc(19 / 13);
-  --text-sm: 14px;
+  --text-sm: calc(14px * var(--text-scale));
   --text-sm--line-height: calc(21 / 14);
-  --text-md: 15px;
+  --text-md: calc(15px * var(--text-scale));
   --text-md--line-height: calc(23 / 15);
-  --text-base: 16px;
+  --text-base: calc(16px * var(--text-scale));
   --text-base--line-height: calc(24 / 16);
-  --text-lg: 17px;
+  --text-lg: calc(17px * var(--text-scale));
   --text-lg--line-height: calc(22 / 17);
-  --text-section: 20px;
+  --text-section: calc(20px * var(--text-scale));
   --text-section--line-height: calc(28 / 20);
-  --text-display-sm: 30px;
+  --text-display-sm: calc(30px * var(--text-scale));
   --text-display-sm--line-height: calc(38 / 30);
-  --text-display-md: 34px;
+  --text-display-md: calc(34px * var(--text-scale));
   --text-display-md--line-height: calc(42 / 34);
-  --text-display-lg: 38px;
+  --text-display-lg: calc(38px * var(--text-scale));
   --text-display-lg--line-height: calc(42 / 38);
   --tracking-hero: -1px;
   --tracking-display: -0.8px;
@@ -120,7 +123,7 @@
   --spacing-button-xs: 46px;
   --spacing-button-sm: 48px;
   --spacing-button-lg: 56px;
-  --spacing-button: var(--spacing-button-xs);
+  --spacing-button: calc(var(--spacing-button-xs) + var(--button-growth));
   --spacing-button-side: var(--spacing-space-xl);
   --spacing-input: var(--spacing-button);
   --spacing-touch: 48px;
@@ -128,11 +131,12 @@
   --spacing-row-compact: 56px;
   --spacing-divider: 1px;
   --spacing-card-face: 208px;
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 14px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-xs: calc(4px * var(--radius-scale));
+  --radius-sm: calc(6px * var(--radius-scale));
+  --radius-md: calc(14px * var(--radius-scale));
+  --radius-lg: calc(16px * var(--radius-scale));
+  --radius-xl: calc(20px * var(--radius-scale));
+  --radius-3xl: calc(24px * var(--radius-scale));
   --shadow-card: 0 24px 30px rgb(0 0 0 / 0.6);
   --animate-skeleton: skeleton 1.6s ease-in-out infinite;
 

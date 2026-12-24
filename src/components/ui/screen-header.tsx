@@ -8,7 +8,6 @@ import type { ReactElement, ReactNode } from "react";
 export type ScreenHeaderProps = {
   title: string;
   accent?: string;
-  isOneLine?: boolean;
   back?: Href;
   context?: string | ReactElement;
   subtitle?: string;
@@ -19,7 +18,6 @@ export type ScreenHeaderProps = {
 export function ScreenHeader({
   title,
   accent,
-  isOneLine,
   back,
   context,
   subtitle,
@@ -36,7 +34,7 @@ export function ScreenHeader({
           ) : (
             context
           )}
-          <ScreenTitle title={title} accent={accent} isLarge={!back} isOneLine={isOneLine} />
+          <ScreenTitle title={title} accent={accent} isLarge={!back} />
         </View>
         {action}
       </View>

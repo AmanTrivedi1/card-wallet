@@ -87,17 +87,21 @@ maps routes to designs.
 
 ### Appearance
 
-Profile opens the Appearance bottom sheet. Users choose Light or Dark and one
+Profile opens the Appearance bottom sheet with two tabs. In Colors, users choose Light or Dark and one
 of 15 presets arranged in three rows of five, or enter a custom HEX color. Mono uses an off-white accent in
 Dark mode and near-black in Light mode. The default is Dark with Lime. The device
 setting applies across accounts and does not follow the operating system.
 
 - `src/theme/colors.ts` defines the two base palettes and mode-specific accent
   shades. The same colors supply NativeWind variables, native props and navigation.
+- In Size, three sliders with five steps change the text, the buttons and inputs, and the
+  corners. `src/theme/sizes.ts` turns the steps into the variables that `global.css` multiplies
+  its sizes by. Text never goes below 11 px, and text on card artwork keeps its size.
+  Back to normal clears the saved sizes. Unreadable sizes fall back to Normal and keep the colors.
 - `AppThemeProvider` restores the preference before the navigator mounts.
   It also sets the status bar icon style. The native splash stays unchanged.
-- `useAppearance` previews changes immediately. Done saves the mode, preset
-  and optional original HEX color in SecureStore under `card-wallet.appearance`.
+- `useAppearance` previews changes immediately. Done saves the mode, preset,
+  optional original HEX color and optional sizes in SecureStore under `card-wallet.appearance`.
   Closing the sheet, pressing Back or leaving Profile on vault lock discards
   an unconfirmed preview.
 - Custom colors accept six hexadecimal digits with an optional leading hash.

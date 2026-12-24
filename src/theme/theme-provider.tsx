@@ -1,4 +1,5 @@
 import { ThemeContext } from "./use-theme";
+import { getSizeVariables } from "./sizes";
 import { ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { getNavigationTheme } from "./navigation";
@@ -33,7 +34,7 @@ export function AppThemeProvider({ children }: PropsWithChildren) {
     };
     return {
       context: { preference, colors, preview, save },
-      variables: getThemeVariables(colors),
+      variables: { ...getThemeVariables(colors), ...getSizeVariables(preference.sizes) },
       navigation: getNavigationTheme(preference.mode, colors),
     };
   }, [preference]);
