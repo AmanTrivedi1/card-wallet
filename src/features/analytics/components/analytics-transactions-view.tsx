@@ -7,6 +7,7 @@ import { AnalyticsLoadState } from "./analytics-load-state";
 import { SearchHeader } from "@/components/ui/search-header";
 import { FilterButton } from "@/components/ui/filter-button";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRowsAfterSlide } from "@/lib/use-rows-after-slide";
 import { TransactionsSkeleton } from "./transactions-skeleton";
 import { getCardLabel } from "@/features/cards/utils/card-format";
 import { searchIllustration } from "@/components/ui/illustrations";
@@ -26,6 +27,7 @@ export type AnalyticsTransactionsViewProps = {
 };
 
 export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsViewProps) {
+  const rows = useRowsAfterSlide(history.items);
   const cardOf = (cardId: string) => history.cards.find((card) => card.id === cardId);
 
   const header = (
@@ -97,7 +99,7 @@ export function AnalyticsTransactionsView({ history }: AnalyticsTransactionsView
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={header}
-        data={history.items}
+        data={rows}
         keyExtractor={(item) => item.key}
         renderItem={({ item }) => {
           if (item.type === "date") {

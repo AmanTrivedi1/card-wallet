@@ -62,6 +62,7 @@ Expo changes with every SDK. Before using an Expo, EAS or React Native API:
 
 - Profile before adding memoization or changing list architecture. Use stable IDs. Avoid repeated requests and expensive work during render.
 - Use a `FlatList` with paging for data that grows without a limit, such as history. A mapped list is fine for a handful of rows, and simple comparisons there need no caching.
+- Set `initialNumToRender`, `maxToRenderPerBatch` and `windowSize` on every `FlatList`. When its rows are ready as the screen opens, pass them through `useRowsAfterSlide`, or building them makes the slide stutter.
 
 ## Prefer
 

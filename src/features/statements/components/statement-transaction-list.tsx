@@ -1,5 +1,6 @@
 import { useState, type ReactElement } from "react";
 import { FieldLabel } from "@/components/ui/field-label";
+import { useRowsAfterSlide } from "@/lib/use-rows-after-slide";
 import { FlatList, Pressable, Text, View } from "react-native";
 import { StatementTransactionRow } from "./statement-transaction-row";
 import { STATEMENT_REVIEW_MESSAGES } from "@/features/statements/statements.messages";
@@ -29,6 +30,7 @@ export function StatementTransactionList({
   const [isExpanded, setIsExpanded] = useState(false);
   const hasMore = previewCount !== undefined && transactions.length > previewCount;
   const visible = hasMore && !isExpanded ? transactions.slice(0, previewCount) : transactions;
+  const rows = useRowsAfterSlide(visible);
 
   const listHeader = (
     <>
@@ -62,7 +64,7 @@ export function StatementTransactionList({
       ListHeaderComponent={listHeader}
       ListFooterComponent={footer}
       ListFooterComponentStyle={{ flexGrow: 1 }}
-      data={visible}
+      data={rows}
       keyExtractor={(transaction) => transaction.id}
       renderItem={({ item }) => {
         const category = categoryOf(item);
