@@ -10,7 +10,6 @@ export type RetryNoticeProps = {
   className?: string;
 };
 
-/** A failed load inside a screen. When the whole screen failed, use StatusScreen with onRetry. */
 export function RetryNotice({ message, onRetry, isRetrying, className }: RetryNoticeProps) {
   return (
     <View className={cn("gap-space-2xs", className)}>

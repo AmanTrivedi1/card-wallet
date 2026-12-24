@@ -4,7 +4,6 @@ const expoConfig = require("eslint-config-expo/flat");
 const perfectionist = require("eslint-plugin-perfectionist");
 const prettierConfig = require("eslint-config-prettier/flat");
 
-/** Rejects matching text in class names and other strings. */
 const inStrings = (pattern, message) =>
   ["Literal[value=", "TemplateElement[value.raw="].map((node) => ({
     selector: `${node}/${pattern}/]`,

@@ -8,7 +8,6 @@ export type SkeletonGroupProps = PropsWithChildren<{
   className?: string;
 }>;
 
-/** Runs the one animation for its skeletons, and tells screen readers "Loading" once. */
 export function SkeletonGroup({ isSilent = false, className, children }: SkeletonGroupProps) {
   return (
     <View

@@ -16,8 +16,9 @@ import { FormScreen } from "@/components/ui/form-screen";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { Alert, Keyboard, Text, View } from "react-native";
 import { formatMoney } from "@/features/split/shared/money";
-import { LoadingState } from "@/components/ui/loading-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
+import { CommentRowsSkeleton } from "./comment-rows-skeleton";
+import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import { groupByDay } from "@/features/split/expenses/utils/expense-history";
@@ -89,7 +90,11 @@ export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
           detail={entry.occurred_on + " · " + formatMoney(entry.total_minor, entry.currency)}
         />
       </Card>
-      {query.isPending && <LoadingState />}
+      {query.isPending && (
+        <SkeletonGroup>
+          <CommentRowsSkeleton />
+        </SkeletonGroup>
+      )}
       {query.isError && (
         <RetryNotice
           message={messages.commentsError}

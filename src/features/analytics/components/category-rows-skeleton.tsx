@@ -2,7 +2,6 @@ import { View } from "react-native";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
-/** Matches a card of CategorySpendRow. */
 export function CategoryRowsSkeleton() {
   return (
     <Card className="gap-space-lg">

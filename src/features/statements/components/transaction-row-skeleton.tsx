@@ -5,7 +5,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export type TransactionRowSkeletonProps = { className?: string };
 
-/** Matches StatementTransactionRow. */
 export function TransactionRowSkeleton({ className }: TransactionRowSkeletonProps) {
   return (
     <Card className={cn("flex-row items-center gap-space-md", className)}>

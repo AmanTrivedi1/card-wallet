@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { StatusScreen } from "@/components/ui/status-screen";
 import type { Member } from "@/features/split/expenses/expenses.types";
 import type { Expense } from "@/features/split/expenses/expenses.schemas";
@@ -18,13 +18,14 @@ export type SavedExpenseView = {
 export type SavedExpenseProps = {
   id: string;
   userId: string;
+  skeleton?: ReactElement;
   children: (view: SavedExpenseView) => ReactNode;
 };
 
-export function SavedExpense({ id, userId, children }: SavedExpenseProps) {
+export function SavedExpense({ id, userId, skeleton, children }: SavedExpenseProps) {
   const expense = useSavedExpense(id, userId);
   if (expense.status === "loading")
-    return <StatusScreen loading message={messages.loadingExpense} />;
+    return skeleton ?? <StatusScreen loading message={messages.loadingExpense} />;
   if (expense.status === "unavailable")
     return (
       <StatusScreen

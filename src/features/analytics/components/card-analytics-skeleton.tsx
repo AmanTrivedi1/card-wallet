@@ -6,7 +6,6 @@ import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { CategoryRowsSkeleton } from "./category-rows-skeleton";
 import { CARD_ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
 
-/** Matches CardAnalyticsView below its header, down to the categories. */
 export function CardAnalyticsSkeleton() {
   return (
     <SkeletonGroup>

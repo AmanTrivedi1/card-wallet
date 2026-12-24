@@ -4,7 +4,6 @@ import { SkeletonGroup } from "@/components/ui/skeleton-group";
 
 export type DatedExpenseRowsSkeletonProps = { hasContext?: boolean };
 
-/** Matches DatedExpenseRow. Search and friend rows have a third line with the group. */
 export function DatedExpenseRowsSkeleton({ hasContext = false }: DatedExpenseRowsSkeletonProps) {
   return (
     <SkeletonGroup>

@@ -9,6 +9,7 @@ import { FormScreen } from "@/components/ui/form-screen";
 import { RemoveMemberSheet } from "./remove-member-sheet";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
+import { MemberDetailsSkeleton } from "./member-details-skeleton";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { balanceLabel } from "@/features/split/balances/utils/format-balance";
 import { BALANCE_MESSAGES } from "@/features/split/balances/balances.messages";
@@ -27,7 +28,7 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
   const { status, retry } = useSettledStatus(group.id, memberId);
   const [isRemoving, setIsRemoving] = useState(false);
   const member = query.data?.find((person) => person.user_id === memberId);
-  if (query.isPending) return <StatusScreen loading message={messages.loading} />;
+  if (query.isPending) return <MemberDetailsSkeleton />;
 
   if (!member || (member.status === "left" && !isRemoving))
     return (

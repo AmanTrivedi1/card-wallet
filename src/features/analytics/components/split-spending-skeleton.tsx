@@ -12,7 +12,6 @@ import { SPLIT_SPENDING_MESSAGES as messages } from "@/features/analytics/analyt
 
 export type SplitSpendingSkeletonProps = { view: SplitSpendingTab; hasMonth: boolean };
 
-/** Matches the filters and SplitTrend, SplitCategories or SplitTotals. */
 export function SplitSpendingSkeleton({ view, hasMonth }: SplitSpendingSkeletonProps) {
   return (
     <SkeletonGroup>

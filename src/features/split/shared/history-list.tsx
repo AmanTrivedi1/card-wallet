@@ -27,7 +27,6 @@ export type HistoryListProps<T extends HistoryItem> = {
   query: PagedQuery;
   items: T[];
   empty: string | ReactElement;
-  /** Matches the rows that are about to appear. */
   skeleton: ReactElement;
   errorMessage: string;
   moreLabel?: string;

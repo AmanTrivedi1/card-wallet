@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { router } from "expo-router";
-import { ICON_SIZE } from "@/theme/icons";
+import { Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
 import { ActivityRow } from "./activity-row";
 import { LedgerHeader } from "./ledger-header";
 import { LedgerSettings } from "./ledger-settings";
-import { Pressable, Text, View } from "react-native";
 import { LedgerExpenseRow } from "./ledger-expense-row";
+import { IconButton } from "@/components/ui/icon-button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ActivityRowsSkeleton } from "./activity-rows-skeleton";
@@ -67,41 +67,33 @@ export function GroupLedger({ group }: GroupLedgerProps) {
         <Text accessibilityRole="header" className="flex-1 type-section text-foreground">
           {activity ? messages.activity : title}
         </Text>
-        <Pressable
-          accessibilityLabel={SEARCH_MESSAGES.open}
-          accessibilityRole="button"
-          className="size-touch items-center justify-center active:opacity-70"
+        <IconButton
+          icon={Search}
+          label={SEARCH_MESSAGES.open}
+          color={colors.mutedForeground}
           onPress={() =>
             router.navigate({ pathname: "/split/search", params: { group: group.id } })
           }
-        >
-          <Search color={colors.mutedForeground} size={ICON_SIZE.lg} />
-        </Pressable>
-        <Pressable
-          accessibilityLabel={messages.totals}
-          accessibilityRole="button"
-          className="size-touch items-center justify-center active:opacity-70"
+        />
+        <IconButton
+          icon={ChartPie}
+          label={messages.totals}
+          color={colors.mutedForeground}
           onPress={() =>
             router.navigate({
               pathname: "/analytics/split",
               params: { group: group.id, view: "totals" },
             })
           }
-        >
-          <ChartPie color={colors.mutedForeground} size={ICON_SIZE.lg} />
-        </Pressable>
-        <Pressable
-          accessibilityLabel={messages.filter}
-          accessibilityRole="button"
+        />
+        <IconButton
+          icon={SlidersHorizontal}
+          label={messages.filter}
+          color={filters || activity ? colors.accent : colors.mutedForeground}
           accessibilityState={{ expanded: filters }}
-          className="-mr-space-xs size-touch items-center justify-center active:opacity-70"
+          className="-mr-space-xs"
           onPress={() => setFilters(!filters)}
-        >
-          <SlidersHorizontal
-            size={ICON_SIZE.lg}
-            color={filters || activity ? colors.accent : colors.mutedForeground}
-          />
-        </Pressable>
+        />
       </View>
       {filters && (
         <SegmentedControl<LedgerView>

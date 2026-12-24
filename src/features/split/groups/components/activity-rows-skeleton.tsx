@@ -5,7 +5,6 @@ import { SkeletonGroup } from "@/components/ui/skeleton-group";
 
 export type ActivityRowsSkeletonProps = { showGroup?: boolean; className?: string };
 
-/** Matches ActivityRow, with its group name on the Activity tab and without it inside a group. */
 export function ActivityRowsSkeleton({ showGroup = false, className }: ActivityRowsSkeletonProps) {
   return (
     <SkeletonGroup className="gap-space-sm">

@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { router } from "expo-router";
-import { Pressable } from "react-native";
-import { useTheme } from "@/theme/use-theme";
 import { CardSpending } from "./card-spending";
 import { PeriodButton } from "./period-button";
 import { Button } from "@/components/ui/button";
@@ -9,7 +7,7 @@ import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { Plus, Upload } from "lucide-react-native";
 import { SharedSpending } from "./shared-spending";
-import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
+import { IconButton } from "@/components/ui/icon-button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SelectSheet } from "@/components/ui/select-sheet";
 import { AnalyticsLoadState } from "./analytics-load-state";
@@ -39,7 +37,6 @@ export type AnalyticsDashboardViewProps = {
 };
 
 export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProps) {
-  const { colors } = useTheme();
   const [view, setView] = useState<SpendView>("card");
   const [isMonthSheetOpen, setIsMonthSheetOpen] = useState(false);
   const { summary } = dashboard;
@@ -62,14 +59,12 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
       }
       action={
         summary ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={ANALYTICS_MESSAGES.importStatement}
+          <IconButton
+            icon={Plus}
+            label={ANALYTICS_MESSAGES.importStatement}
+            variant="outline"
             onPress={dashboard.openImport}
-            className="size-touch items-center justify-center rounded-full border border-border bg-card active:opacity-70"
-          >
-            <Plus color={colors.foreground} size={ICON_SIZE.xl} strokeWidth={ICON_STROKE.line} />
-          </Pressable>
+          />
         ) : null
       }
     />

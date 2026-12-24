@@ -6,9 +6,9 @@ import { Pressable, Text, View } from "react-native";
 import { FieldLabel } from "@/components/ui/field-label";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { formatMoney } from "@/features/split/shared/money";
-import { LoadingState } from "@/components/ui/loading-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import { SettlementRowsSkeleton } from "./settlement-rows-skeleton";
 import type { Scope } from "@/features/split/settlements/settlements.schemas";
 import { useSettlementList } from "@/features/split/settlements/hooks/use-settlements";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
@@ -23,7 +23,7 @@ export function SettlementList({ scope }: SettlementListProps) {
     <Screen contentClassName="gap-space-lg">
       <ScreenHeader back="/split" title={messages.title} accent={messages.up} />
       {isPending ? (
-        <LoadingState />
+        <SettlementRowsSkeleton />
       ) : hasFailed ? (
         <RetryNotice message={balances.unavailable} isRetrying={isRetrying} onRetry={retry} />
       ) : isEmpty ? (

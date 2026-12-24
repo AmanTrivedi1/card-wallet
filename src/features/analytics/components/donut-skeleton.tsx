@@ -2,7 +2,6 @@ import { View } from "react-native";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DONUT_RADIUS, DONUT_SIZE, DONUT_THICKNESS } from "./donut-chart";
 
-/** Matches DonutChart. */
 export function DonutSkeleton() {
   return (
     <View

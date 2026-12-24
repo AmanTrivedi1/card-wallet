@@ -6,6 +6,7 @@ import { GroupLoader } from "@/features/split/groups/components/group-loader";
 import { ExpenseLoader } from "@/features/split/expenses/components/expense-loader";
 import { PurchaseLoader } from "@/features/split/purchases/components/purchase-loader";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
+import { ExpenseFormSkeleton } from "@/features/split/expenses/components/expense-form-skeleton";
 import {
   toPurchaseDraft,
   type PurchaseDraft,
@@ -24,9 +25,10 @@ export default function NewExpenseScreen() {
       />
     );
   const key = user.id + id.data;
+  const skeleton = defaults === "1" ? undefined : <ExpenseFormSkeleton />;
   const renderExpense = (draft?: PurchaseDraft) =>
     groupId ? (
-      <GroupLoader groupId={id.data}>
+      <GroupLoader groupId={id.data} skeleton={skeleton}>
         {(group) => (
           <ExpenseLoader
             key={key}
@@ -43,7 +45,7 @@ export default function NewExpenseScreen() {
     );
   if (!purchase) return renderExpense();
   return (
-    <PurchaseLoader source={purchase}>
+    <PurchaseLoader source={purchase} skeleton={<ExpenseFormSkeleton />}>
       {(item) => renderExpense(toPurchaseDraft(item))}
     </PurchaseLoader>
   );

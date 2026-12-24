@@ -7,7 +7,6 @@ import { SkeletonGroup } from "@/components/ui/skeleton-group";
 
 export type CompactListSkeletonProps = { label: string; className?: string };
 
-/** Matches a labelled card of CompactRow, as in the Groups and Friends lists. */
 export function CompactListSkeleton({ label, className }: CompactListSkeletonProps) {
   return (
     <SkeletonGroup className={cn("gap-space-sm", className)}>

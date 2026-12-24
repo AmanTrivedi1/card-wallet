@@ -23,7 +23,7 @@ description: Card Wallet structure and code quality rules. Use for every change 
 - Make the execution path easy to trace. Give a function one clear job. Make side effects such as saving obvious at the call site.
 - Extract a typed helper when its name clarifies a decision or several callers share the rule. Avoid chains of pass-through functions and wrappers for hypothetical features.
 - Remove obsolete branches, unused exports and unused imports in touched code.
-- Write a comment only when the code cannot show why, such as a security or ordering constraint. Never describe what a name already says.
+- **Default to no comments.** Add one only when a reader would otherwise break something: a security rule, an order that matters, a server or library limit. Never comment what a component, prop, type or constant is or does; choose a clearer name. Put usage guidance in a skill, not in the code. Before finishing, reread every comment you added and delete those that fail this test.
 
 ### Ownership
 

@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { ICON_SIZE } from "@/theme/icons";
 import { Ban } from "lucide-react-native";
+import { Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
 import type { FriendView } from "./friend-loader";
-import { Pressable, Text, View } from "react-native";
 import { BlockFriendSheet } from "./block-friend-sheet";
 import { FriendExpenseRow } from "./friend-expense-row";
+import { IconButton } from "@/components/ui/icon-button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FriendBalanceLink } from "./friend-balance-link";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -43,14 +43,12 @@ export function FriendLedger({ friend }: FriendLedgerProps) {
         titleClassName="max-w-1/2"
         action={
           !friend.isBlocked && (
-            <Pressable
-              accessibilityLabel={INVITE_MESSAGES.block}
-              accessibilityRole="button"
-              className="size-touch items-center justify-center active:opacity-70"
+            <IconButton
+              icon={Ban}
+              label={INVITE_MESSAGES.block}
+              color={colors.onArtwork}
               onPress={() => setIsBlocking(true)}
-            >
-              <Ban color={colors.onArtwork} size={ICON_SIZE.xxl} />
-            </Pressable>
+            />
           )
         }
       >

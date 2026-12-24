@@ -4,7 +4,6 @@ import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
 
 export type AnalyticsLoadStateProps = {
   isLoading: boolean;
-  /** Matches the content that is about to appear. */
   skeleton: ReactElement;
   onRetry: () => void;
 };

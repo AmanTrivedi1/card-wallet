@@ -40,12 +40,10 @@ const bases = {
   },
 };
 
-/** The same in both modes. */
 const FIXED_COLORS = {
   // Group covers, sheet backdrops and other artwork stay dark in light mode too.
   onArtwork: "#ffffff",
   scrim: "#000000",
-  // Circles behind expense category icons. Use them at 15% opacity.
   tintOrange: "#ff8904",
   tintPurple: "#c27aff",
   tintPink: "#fb64b6",

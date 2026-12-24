@@ -50,22 +50,22 @@ Semantic and component tokens refer to primitives instead of repeating their val
 
 Use these for new UI. They are what most of the app already uses.
 
-| Thing                      | Value                                                                                                                                                 |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Screen horizontal padding  | `px-screen`, already set by `Screen` and `FormScreen`. Edge-to-edge Split lists use `px-space-md`                                                     |
-| Gap between sections       | `gap-space-lg` or `gap-space-xl`. Inside a group `gap-space-sm` or `gap-space-md`. Label to field `gap-space-xs`                                      |
-| Card                       | `Card`: `content` for text, `summary` for a main figure, `list` for rows, `flush` for rows with their own padding. Pass `onPress` to make it a button |
-| Bottom sheet               | `BottomSheet`, `rounded-t-3xl`                                                                                                                        |
-| Button, input, icon button | `h-button` 56, `h-input` 52, `size-touch` 48                                                                                                          |
-| List row                   | `min-h-row` 64, or `min-h-row-compact` 56                                                                                                             |
-| Screen title               | `ScreenHeader` picks the style: 34 without Back, 30 with it. `type-section` inside a screen                                                           |
-| Money in large type        | `type-amount` or `type-amount-sm`, never a title style                                                                                                |
-| Item, row, body, detail    | `type-item`, `type-row-title`, `type-body`, `type-description`, `type-caption`, `type-small`                                                          |
-| Section label              | `FieldLabel`                                                                                                                                          |
-| Icon size                  | `ICON_SIZE` in `src/theme/icons.ts`: `sm` inline, `md` trailing, `lg` in rows and buttons, `xl` and `xxl` in headers, `badge` and `status` alone      |
-| Icon stroke                | `ICON_STROKE.line`, or `ICON_STROKE.tick` for ticks. Leave it out for chevrons and small icons                                                        |
-| Pressed, disabled          | `active:opacity-70`, `opacity-60`                                                                                                                     |
-| Divider and border         | 1 px `border-border`, `border-border-strong` for emphasis                                                                                             |
+| Thing                      | Value                                                                                                                                                                   |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Screen horizontal padding  | `px-screen`, already set by `Screen` and `FormScreen`. Edge-to-edge Split lists use `px-space-md`                                                                       |
+| Gap between sections       | `gap-space-lg` or `gap-space-xl`. Inside a group `gap-space-sm` or `gap-space-md`. Label to field `gap-space-xs`                                                        |
+| Card                       | `Card`: `content` for text, `summary` for a main figure, `list` for rows, `flush` for rows with their own padding. Pass `onPress` to make it a button                   |
+| Bottom sheet               | `BottomSheet`, `rounded-t-3xl`                                                                                                                                          |
+| Button, input, icon button | `h-button` 56, `h-input` 52, `size-touch` 48                                                                                                                            |
+| List row                   | `min-h-row` 64, or `min-h-row-compact` 56                                                                                                                               |
+| Screen title               | `ScreenHeader` picks the style: 34 without Back, 30 with it. `type-section` inside a screen                                                                             |
+| Money in large type        | `type-amount` or `type-amount-sm`, never a title style                                                                                                                  |
+| Item, row, body, detail    | `type-item`, `type-row-title`, `type-body`, `type-description`, `type-caption`, `type-small`                                                                            |
+| Section label              | `FieldLabel`                                                                                                                                                            |
+| Icon size                  | `ICON_SIZE` in `src/theme/icons.ts`: `sm` inline, `md` trailing, `lg` in rows and buttons, `xl` in a picture box, `badge` and `status` alone. `IconButton` sets its own |
+| Icon stroke                | `ICON_STROKE.line`, or `ICON_STROKE.tick` for ticks. Leave it out for chevrons and small icons                                                                          |
+| Pressed, disabled          | `active:opacity-70`, `opacity-60`                                                                                                                                       |
+| Divider and border         | 1 px `border-border`, `border-border-strong` for emphasis                                                                                                               |
 
 ### Adding or changing a token
 
@@ -92,6 +92,7 @@ The scrolling list in `SelectSheet` still writes its own card shell. Leave one-o
 | Coloured word in a heading             | `AccentText`, because nested `text-accent` can keep an old accent                                                                                                                                                               |
 | Screen or main list with nothing in it | `EmptyState` with a picture from `components/ui/illustrations.ts`. Actions go in as children. Inside a card or a small section, use one line of text instead                                                                    |
 | Action                                 | `Button`: `primary`, `secondary`, `link`, `destructive`, `danger`. Every button has the same side padding: never set it on a screen. `size="small"` for floating buttons, buttons inside a card and the Split tab's empty lists |
+| Button with only an icon               | `IconButton`: always 48 with a 24 icon. `primary` and `outline` beside a tab title, `square` like Back, `plain` without a background. Put `gap-space-xs` between several                                                        |
 | Back                                   | `ScreenHeader back`. Use `BackButton` alone only over artwork                                                                                                                                                                   |
 | Text field with label and error        | `FormField` with `Input`                                                                                                                                                                                                        |
 | Choose one                             | `SegmentedControl` for 2–4, `Chip` for a few, `SelectSheet` for many                                                                                                                                                            |
@@ -187,10 +188,11 @@ Design every state that can occur, with these patterns:
 
 ### Skeletons
 
-- **When a data-dependent screen or component changes its layout, review and update its skeleton in the same change.** Its comment names the component it matches.
+- **When a data-dependent screen or component changes its layout, review and update its skeleton in the same change.**
 - Keep it beside that component as `<name>-skeleton.tsx`. It only draws: no data, rules or navigation.
 - Match what will appear: the same `Card` variant, spacing, row heights and order, with 2–4 rows for a list. Give each tab or filter with a different layout its own skeleton.
 - Stand in for text with `<Skeleton text="type-amount" className="w-1/2" />`, using the real text's style. It keeps the line height when the style changes. Size other shapes with the real element's classes.
+- Include the buttons fixed at the bottom or floating over the list, as real buttons that are disabled.
 - Keep titles, Back, tabs, filters and known labels as real elements. Keep anything tappable outside `SkeletonGroup`, because it reads as a single "Loading".
 - Show it only while there is no data. A refresh keeps the content. Never add a delay, and never use realistic card numbers, names or amounts.
 - Keep the spinner for buttons, reading a PDF, short checks before an action, and screens whose content is not known yet, such as opening the vault.

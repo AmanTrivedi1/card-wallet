@@ -9,7 +9,6 @@ import { CARD_COPY_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.m
 
 const COPY_LABELS = [CARD_COPY_MESSAGES.number, CARD_COPY_MESSAGES.cvv, CARD_COPY_MESSAGES.expiry];
 
-/** Matches WalletStats, UpcomingBillBanner and the card list on the Cards tab. */
 export function CardsSkeleton() {
   return (
     <SkeletonGroup>

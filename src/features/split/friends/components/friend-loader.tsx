@@ -8,15 +8,14 @@ import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances
 export type FriendView = { id: string; name: string; ledgerId: string; isBlocked: boolean };
 export type FriendLoaderProps = {
   friendId: string;
-  /** Matches the screen that is about to appear. Leave it out for a short check before an action. */
-  skeleton?: ReactElement;
+  skeleton: ReactElement;
   children: (friend: FriendView) => ReactNode;
 };
 export function FriendLoader({ friendId, skeleton, children }: FriendLoaderProps) {
   useSensitiveScreen();
   const { data, isPending, isError, isFetching, refetch } = useConnections();
   const friend = data?.friends.find((person) => person.id === friendId);
-  if (isPending) return skeleton ?? <StatusScreen loading message={messages.loading} />;
+  if (isPending) return skeleton;
   if (!friend)
     return (
       <StatusScreen

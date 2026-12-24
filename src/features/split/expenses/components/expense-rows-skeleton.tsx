@@ -1,10 +1,9 @@
 import { View } from "react-native";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export type ExpenseRowsSkeletonProps = { count?: number };
+export type ExpenseRowsSkeletonProps = { count?: number; hasDetail?: boolean };
 
-/** Matches ExpenseRow. Put it inside a SkeletonGroup. */
-export function ExpenseRowsSkeleton({ count = 3 }: ExpenseRowsSkeletonProps) {
+export function ExpenseRowsSkeleton({ count = 3, hasDetail = true }: ExpenseRowsSkeletonProps) {
   return Array.from({ length: count }, (_, index) => (
     <View
       key={index}
@@ -13,7 +12,7 @@ export function ExpenseRowsSkeleton({ count = 3 }: ExpenseRowsSkeletonProps) {
       <Skeleton className="size-10 rounded-lg" />
       <View className="flex-1">
         <Skeleton text="type-row-title" className="w-1/2" />
-        <Skeleton text="type-description" className="w-3/4" />
+        {hasDetail ? <Skeleton text="type-description" className="w-3/4" /> : null}
       </View>
     </View>
   ));

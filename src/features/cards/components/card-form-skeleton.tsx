@@ -14,7 +14,6 @@ const FIELD_ROWS = [
   [CARD_DETAILS_MESSAGES.expiry, CARD_DETAILS_MESSAGES.cvv],
 ];
 
-/** Matches EditCardForm down to the card type. The rest starts below the screen. */
 export function CardFormSkeleton() {
   return (
     <FormScreen

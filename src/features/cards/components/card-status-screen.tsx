@@ -8,7 +8,6 @@ export type CardStatusScreenProps = {
   isLoading: boolean;
   isError: boolean;
   onRetry: () => void;
-  /** Shown while loading, when the screen has one that matches its content. */
   skeleton?: ReactElement;
 };
 

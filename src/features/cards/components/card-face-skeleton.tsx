@@ -7,7 +7,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export type CardFaceSkeletonProps = PropsWithChildren<{ className?: string }>;
 
-/** Matches CardFace. */
 export function CardFaceSkeleton({ className, children }: CardFaceSkeletonProps) {
   return (
     <CardSurface>

@@ -1,9 +1,7 @@
-import { cn } from "@/utils/cn";
-import { ICON_SIZE } from "@/theme/icons";
-import { useTheme } from "@/theme/use-theme";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import { Notice } from "@/components/ui/notice";
 import { Camera, Nfc } from "lucide-react-native";
+import { IconButton } from "@/components/ui/icon-button";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { useCardNfc } from "@/features/cards/nfc/use-card-nfc";
 import { CardForm } from "@/features/cards/components/card-form";
@@ -16,11 +14,7 @@ import { CardCameraScreen } from "@/features/cards/camera/card-camera-screen";
 import { CardFormScreen } from "@/features/cards/components/card-form-screen";
 import { CARD_FORM_MESSAGES, NFC_MESSAGES } from "@/features/cards/cards.messages";
 
-const SCAN_BUTTON_CLASS =
-  "size-touch items-center justify-center rounded-md border border-border bg-card active:opacity-70";
-
 export default function AddCardScreen() {
-  const { colors } = useTheme();
   const form = useCardForm();
   const nfc = useCardNfc(form.applyScan);
   const camera = useCardCamera(form.applyScan);
@@ -40,28 +34,22 @@ export default function AddCardScreen() {
         action={
           <View className="flex-row gap-space-xs">
             {camera.supported && (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={CAMERA_MESSAGES.scanLabel}
-                accessibilityState={{ disabled: cameraDisabled }}
-                onPress={camera.scan}
+              <IconButton
+                icon={Camera}
+                label={CAMERA_MESSAGES.scanLabel}
+                variant="square"
                 disabled={cameraDisabled}
-                className={cn(SCAN_BUTTON_CLASS, cameraDisabled && "opacity-60")}
-              >
-                <Camera color={colors.foreground} size={ICON_SIZE.xl} />
-              </Pressable>
+                onPress={camera.scan}
+              />
             )}
             {nfc.supported && (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={NFC_MESSAGES.scanLabel}
-                accessibilityState={{ disabled: nfcDisabled }}
-                onPress={nfc.scan}
+              <IconButton
+                icon={Nfc}
+                label={NFC_MESSAGES.scanLabel}
+                variant="square"
                 disabled={nfcDisabled}
-                className={cn(SCAN_BUTTON_CLASS, nfcDisabled && "opacity-60")}
-              >
-                <Nfc color={colors.foreground} size={ICON_SIZE.xl} />
-              </Pressable>
+                onPress={nfc.scan}
+              />
             )}
           </View>
         }

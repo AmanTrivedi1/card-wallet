@@ -3,11 +3,13 @@ import { Card } from "@/components/ui/card";
 import { Screen } from "@/components/ui/screen";
 import type { FriendView } from "./friend-loader";
 import { ScreenHeader } from "@/components/ui/screen-header";
+import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { useBalances } from "@/features/split/balances/hooks/use-balances";
 import { balanceLabel } from "@/features/split/balances/utils/format-balance";
 import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
 import { BalanceSummary } from "@/features/split/balances/components/balance-summary";
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
+import { ExpenseRowsSkeleton } from "@/features/split/expenses/components/expense-rows-skeleton";
 
 export type FriendBalancesProps = { friend: FriendView };
 export function FriendBalances({ friend }: FriendBalancesProps) {
@@ -17,6 +19,13 @@ export function FriendBalances({ friend }: FriendBalancesProps) {
     <Screen contentClassName="gap-space-sm">
       <ScreenHeader back="/split" title={friend.name + " "} accent={messages.balances} />
       <BalanceSummary friendId={friend.id} />
+      {query.isPending && (
+        <SkeletonGroup isSilent>
+          <Card variant="list">
+            <ExpenseRowsSkeleton count={2} />
+          </Card>
+        </SkeletonGroup>
+      )}
       {!!rows?.length && (
         <Card variant="list">
           {rows.map((row) => (

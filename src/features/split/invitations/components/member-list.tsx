@@ -5,7 +5,7 @@ import { useTheme } from "@/theme/use-theme";
 import { ChevronRight } from "lucide-react-native";
 import { FieldLabel } from "@/components/ui/field-label";
 import { RetryNotice } from "@/components/ui/retry-notice";
-import { LoadingState } from "@/components/ui/loading-state";
+import { MemberRowsSkeleton } from "./member-rows-skeleton";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
@@ -18,7 +18,7 @@ export function MemberList({ groupId, onSelect }: MemberListProps) {
   return (
     <View className="gap-space-sm">
       <FieldLabel label={messages.members} />
-      {query.isPending && <LoadingState />}
+      {query.isPending && <MemberRowsSkeleton />}
       {query.isError && (
         <RetryNotice
           message={messages.failed}

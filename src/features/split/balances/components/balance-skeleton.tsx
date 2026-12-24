@@ -7,7 +7,6 @@ import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances
 
 export type BalanceSkeletonProps = { isFriend: boolean };
 
-/** Matches CurrencyBalance for one currency. A friend has no "get back" and "owe" amounts. */
 export function BalanceSkeleton({ isFriend }: BalanceSkeletonProps) {
   return (
     <SkeletonGroup className="mt-space-md">

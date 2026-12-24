@@ -3,7 +3,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { TransactionRowSkeleton } from "@/features/statements/components/transaction-row-skeleton";
 
-/** Matches AnalyticsTransactionsView below its header. */
 export function TransactionsSkeleton() {
   return (
     <SkeletonGroup>

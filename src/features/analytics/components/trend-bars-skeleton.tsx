@@ -4,7 +4,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const BAR_HEIGHTS = ["40%", "65%", "50%", "80%", "55%", "70%"] as const;
 
-/** Matches SpendTrendBars. */
 export function TrendBarsSkeleton() {
   return (
     <View className="mt-space-lg flex-row items-end gap-space-xs">

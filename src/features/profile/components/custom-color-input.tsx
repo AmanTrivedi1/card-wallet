@@ -1,9 +1,10 @@
 import { cn } from "@/utils/cn";
+import { Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
 import { Input } from "@/components/ui/input";
 import { Check, X } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
 import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
+import { IconButton } from "@/components/ui/icon-button";
 import { FieldLabel } from "@/components/ui/field-label";
 import { readableText } from "@/theme/utils/custom-color";
 import { PROFILE_MESSAGES as messages } from "@/features/profile/profile.messages";
@@ -54,15 +55,14 @@ export function CustomColorInput({ value, onChange, invalid, disabled }: CustomC
           </View>
         ) : null}
         {value ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={messages.clearColor}
+          <IconButton
+            icon={X}
+            label={messages.clearColor}
+            color={colors.mutedForeground}
             disabled={disabled}
+            className="absolute top-0.5 right-0.5"
             onPress={() => onChange("")}
-            className="absolute top-0.5 right-0.5 size-touch items-center justify-center active:opacity-70"
-          >
-            <X size={ICON_SIZE.lg} color={colors.mutedForeground} />
-          </Pressable>
+          />
         ) : null}
       </View>
       {invalid ? (

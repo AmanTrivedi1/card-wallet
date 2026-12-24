@@ -7,7 +7,6 @@ import type { BreakdownView } from "@/features/analytics/hooks/use-spending-brea
 
 export type BreakdownSkeletonProps = { view: BreakdownView };
 
-/** Matches SpendingBreakdownView below its tabs. */
 export function BreakdownSkeleton({ view }: BreakdownSkeletonProps) {
   return (
     <SkeletonGroup>

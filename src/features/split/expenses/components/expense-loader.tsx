@@ -1,6 +1,7 @@
 import { ExpenseForm } from "./expense-form";
 import { DefaultSplit } from "./default-split";
 import { StatusScreen } from "@/components/ui/status-screen";
+import { ExpenseFormSkeleton } from "./expense-form-skeleton";
 import type { Expense } from "@/features/split/expenses/expenses.schemas";
 import { useExpenseLedger } from "@/features/split/expenses/hooks/use-expenses";
 import type { PurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
@@ -24,7 +25,12 @@ export function ExpenseLoader({
   purchase,
 }: ExpenseLoaderProps) {
   const ledger = useExpenseLedger({ ledgerId, userId, groupName, defaults });
-  if (ledger.status === "loading") return <StatusScreen loading message={messages.loading} />;
+  if (ledger.status === "loading")
+    return defaults ? (
+      <StatusScreen loading message={messages.loading} />
+    ) : (
+      <ExpenseFormSkeleton isEditing={!!original} />
+    );
   if (ledger.status === "failed")
     return (
       <StatusScreen

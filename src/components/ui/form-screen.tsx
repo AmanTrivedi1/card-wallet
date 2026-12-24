@@ -24,7 +24,7 @@ export type FormScreenProps = PropsWithChildren<{
   sensitive?: boolean;
   contentClassName?: string;
   action?: FormAction;
-  secondaryAction?: Pick<FormAction, "title" | "onPress">;
+  secondaryAction?: Pick<FormAction, "title" | "disabled" | "onPress">;
   actionHint?: ReactNode;
 }>;
 
@@ -101,6 +101,7 @@ export function FormScreen({
                   className="flex-1"
                   variant="secondary"
                   title={secondaryAction.title}
+                  disabled={secondaryAction.disabled}
                   onPress={() => void secondaryAction.onPress()}
                 />
               ) : null}

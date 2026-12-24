@@ -6,7 +6,6 @@ export type SkeletonProps = {
   className?: string;
 };
 
-/** A grey shape for content that is still loading. Wrap them all in one SkeletonGroup. */
 export function Skeleton({ text, className }: SkeletonProps) {
   if (!text) return <View className={cn("rounded-md bg-track", className)} />;
   return (

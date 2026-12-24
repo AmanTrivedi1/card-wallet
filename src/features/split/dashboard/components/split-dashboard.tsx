@@ -1,10 +1,9 @@
 import { useState } from "react";
+import { View } from "react-native";
 import { router } from "expo-router";
-import { ICON_SIZE } from "@/theme/icons";
-import { useTheme } from "@/theme/use-theme";
-import { Pressable, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
+import { IconButton } from "@/components/ui/icon-button";
 import { TAB_BAR_HEIGHT } from "@/components/ui/tab-bar";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Link2, Plus, Search } from "lucide-react-native";
@@ -51,7 +50,6 @@ export function SplitDashboard() {
   const [inviteOpen, setInviteOpen] = useState(false);
   const balances = useBalances();
   const insets = useSafeAreaInsets();
-  const { colors } = useTheme();
   const empty = messages[segment];
   const isEmpty = useIsSegmentEmpty(segment);
   const hasFloatingAction = segment !== "activity" && !isEmpty;
@@ -79,30 +77,24 @@ export function SplitDashboard() {
           accent={messages.titleAccent}
           action={
             <View className="flex-row gap-space-xs">
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={SEARCH_MESSAGES.open}
-                className="size-touch items-center justify-center rounded-full border border-border-strong bg-card active:opacity-70"
+              <IconButton
+                icon={Search}
+                label={SEARCH_MESSAGES.open}
+                variant="outline"
                 onPress={() => router.navigate("/split/search")}
-              >
-                <Search color={colors.accent} size={ICON_SIZE.xl} />
-              </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={INVITE_MESSAGES.paste}
-                className="size-touch items-center justify-center rounded-full border border-border-strong bg-card active:opacity-70"
+              />
+              <IconButton
+                icon={Link2}
+                label={INVITE_MESSAGES.paste}
+                variant="outline"
                 onPress={() => setInviteOpen(true)}
-              >
-                <Link2 color={colors.accent} size={ICON_SIZE.xxl} />
-              </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={EXPENSE_MESSAGES.add}
-                className="size-touch items-center justify-center rounded-full bg-primary active:opacity-70"
+              />
+              <IconButton
+                icon={Plus}
+                label={EXPENSE_MESSAGES.add}
+                variant="primary"
                 onPress={() => router.navigate("/split/expenses/choose")}
-              >
-                <Plus color={colors.primaryForeground} size={ICON_SIZE.xxl} />
-              </Pressable>
+              />
             </View>
           }
         />

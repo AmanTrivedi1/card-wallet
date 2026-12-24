@@ -1,7 +1,6 @@
-import { ICON_SIZE } from "@/theme/icons";
 import { Plus } from "lucide-react-native";
-import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text, View } from "react-native";
+import { IconButton } from "@/components/ui/icon-button";
 
 type WalletHeaderProps = {
   greeting: string;
@@ -18,7 +17,6 @@ export function WalletHeader({
   onAddPress,
   onAvatarPress,
 }: WalletHeaderProps) {
-  const { colors } = useTheme();
   return (
     <View className="flex-row items-center justify-between">
       <View className="min-w-0 flex-1">
@@ -31,22 +29,15 @@ export function WalletHeader({
           {firstName}
         </Text>
       </View>
-      <View className="flex-row items-center gap-space-sm">
+      <View className="flex-row items-center gap-space-xs">
         {onAddPress ? (
-          <Pressable
-            accessibilityLabel="Add a card"
-            accessibilityRole="button"
-            onPress={onAddPress}
-            className="size-14 items-center justify-center rounded-full bg-primary active:opacity-70"
-          >
-            <Plus color={colors.primaryForeground} size={ICON_SIZE.xxl} />
-          </Pressable>
+          <IconButton icon={Plus} label="Add a card" variant="primary" onPress={onAddPress} />
         ) : null}
         <Pressable
           accessibilityLabel="Account"
           accessibilityRole="button"
           onPress={onAvatarPress}
-          className="size-14 items-center justify-center rounded-full border border-accent/40 bg-card active:opacity-70"
+          className="size-touch items-center justify-center rounded-full border border-accent/40 bg-card active:opacity-70"
         >
           <Text className="type-item text-accent">{initials}</Text>
         </Pressable>

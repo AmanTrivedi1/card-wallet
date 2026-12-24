@@ -1,10 +1,10 @@
-import { ICON_SIZE } from "@/theme/icons";
 import { Card } from "@/components/ui/card";
 import { Trash2 } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
 import { getInitials } from "@/utils/format";
 import { Notice } from "@/components/ui/notice";
-import { Alert, Pressable, Text, View } from "react-native";
+import { Alert, Text, View } from "react-native";
+import { IconButton } from "@/components/ui/icon-button";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import type { Comment } from "@/features/split/expenses/expenses.schemas";
 import { useDeleteComment } from "@/features/split/expenses/hooks/use-comments";
@@ -44,16 +44,15 @@ export function CommentRow({ comment, isMine, refetch }: CommentRowProps) {
           </Text>
         </View>
         {isMine && (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={messages.deleteComment}
-            accessibilityState={{ disabled: busy, busy }}
-            className="-mr-space-xs size-touch items-center justify-center active:opacity-70"
+          <IconButton
+            icon={Trash2}
+            label={messages.deleteComment}
+            color={colors.mutedForeground}
+            accessibilityState={{ busy }}
             disabled={busy}
+            className="-mr-space-xs"
             onPress={confirmDelete}
-          >
-            <Trash2 color={colors.mutedForeground} size={ICON_SIZE.md} />
-          </Pressable>
+          />
         )}
       </View>
       <Text className="type-body text-foreground">{comment.body}</Text>

@@ -8,7 +8,6 @@ import type { ReactElement, ReactNode } from "react";
 export type ScreenHeaderProps = {
   title: string;
   accent?: string;
-  /** Adds Back and the smaller title. Opens this route when there is no screen to go back to. */
   back?: Href;
   context?: string | ReactElement;
   subtitle?: string;

@@ -5,7 +5,6 @@ import { FieldLabel } from "@/components/ui/field-label";
 import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
 
-/** Matches BillRow and BillReminderNote on the Bills tab. */
 export function BillsSkeleton() {
   return (
     <SkeletonGroup>

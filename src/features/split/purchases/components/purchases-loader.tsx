@@ -1,14 +1,17 @@
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { StatusScreen } from "@/components/ui/status-screen";
 import type { CardPurchase } from "@/features/split/purchases/purchases.types";
 import { useCardPurchases } from "@/features/split/purchases/hooks/use-card-purchases";
 import { PURCHASE_MESSAGES as messages } from "@/features/split/purchases/purchases.messages";
 
-export type PurchasesLoaderProps = { children: (purchases: CardPurchase[]) => ReactNode };
+export type PurchasesLoaderProps = {
+  skeleton: ReactElement;
+  children: (purchases: CardPurchase[]) => ReactNode;
+};
 
-export function PurchasesLoader({ children }: PurchasesLoaderProps) {
+export function PurchasesLoader({ skeleton, children }: PurchasesLoaderProps) {
   const { purchases, isLoading, hasFailed, retry } = useCardPurchases();
-  if (isLoading) return <StatusScreen loading message={messages.loading} />;
+  if (isLoading) return skeleton;
   if (hasFailed)
     return (
       <StatusScreen

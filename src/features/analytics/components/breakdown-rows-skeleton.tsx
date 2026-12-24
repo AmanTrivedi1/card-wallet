@@ -5,7 +5,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export type BreakdownRowsSkeletonProps = { hasDetail?: boolean };
 
-/** Matches a card of BreakdownRow: a coloured dot for categories, a second line for merchants. */
 export function BreakdownRowsSkeleton({ hasDetail = false }: BreakdownRowsSkeletonProps) {
   return (
     <Card variant="flush" className="mt-space-xl">

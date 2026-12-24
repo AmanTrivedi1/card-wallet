@@ -58,7 +58,6 @@ export const GROUP_MESSAGES = {
     repeat_stopped: "stopped a repeating expense",
     bill_added: "Repeating expense added",
   },
-  /** Used instead of `events` when the name of the expense is known. */
   namedEvents: {
     expense_added: (name: string) => `added ${name}`,
     expense_edited: (name: string) => `edited ${name}`,

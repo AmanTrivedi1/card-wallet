@@ -8,7 +8,6 @@ import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messa
 export type GroupLoaderProps = {
   groupId: string;
   allowDeleted?: boolean;
-  /** Matches the screen that is about to appear. Leave it out for a short check before an action. */
   skeleton?: ReactElement;
   children: (group: Group) => ReactNode;
 };

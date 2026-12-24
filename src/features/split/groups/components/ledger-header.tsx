@@ -1,6 +1,7 @@
 import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Pressable, Text, View } from "react-native";
+import { IconButton } from "@/components/ui/icon-button";
 import { LedgerCover } from "@/features/split/shared/ledger-cover";
 import { ChevronRight, Settings, Users } from "lucide-react-native";
 import type { Group } from "@/features/split/groups/groups.schemas";
@@ -28,14 +29,12 @@ export function LedgerHeader({ group, count, onMembers, onSettings }: LedgerHead
       art={GROUP_ART[group.type]}
       titleClassName="max-w-3/5"
       action={
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={messages.settings}
-          className="size-touch items-center justify-center active:opacity-70"
+        <IconButton
+          icon={Settings}
+          label={messages.settings}
+          color={colors.onArtwork}
           onPress={onSettings}
-        >
-          <Settings color={colors.onArtwork} size={ICON_SIZE.xxl} />
-        </Pressable>
+        />
       }
     >
       <View className="max-w-3/5 flex-row flex-wrap items-center gap-x-space-xs">

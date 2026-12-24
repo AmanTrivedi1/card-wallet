@@ -16,7 +16,6 @@ export const SETTLEMENT_MESSAGES = {
   none: "No payments recorded.",
   unavailable: "This payment is unavailable.",
   failed: "Couldn’t load payments. Check your connection and try again.",
-  loading: "Loading payments…",
   rejections: {
     changed: "This balance changed. Go back and review it before recording a payment.",
     invalid: "This payment wasn’t accepted. Check the amount and try again.",

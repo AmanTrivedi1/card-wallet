@@ -1,8 +1,8 @@
 import { cn } from "@/utils/cn";
-import { ICON_SIZE } from "@/theme/icons";
+import { Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
 import { Check, Copy } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
+import { IconButton } from "@/components/ui/icon-button";
 
 export type CardDetailRowProps = {
   label: string;
@@ -44,14 +44,13 @@ export function CardDetailRow({
         </Text>
       </View>
       {onCopy ? (
-        <Pressable
-          accessibilityLabel={copyLabel ?? label}
-          accessibilityRole="button"
+        <IconButton
+          icon={Icon}
+          label={copyLabel ?? label}
+          variant="square"
+          color={isCopied ? colors.success : colors.mutedForeground}
           onPress={onCopy}
-          className="size-11 items-center justify-center rounded-md border border-border active:opacity-70"
-        >
-          <Icon color={isCopied ? colors.success : colors.mutedForeground} size={ICON_SIZE.md} />
-        </Pressable>
+        />
       ) : null}
     </View>
   );

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 
 export type AddExpenseButtonProps = {
-  params: { groupId: string } | { friendLedgerId: string };
+  params?: { groupId: string } | { friendLedgerId: string };
 };
 
 export function AddExpenseButton({ params }: AddExpenseButtonProps) {
@@ -14,6 +14,7 @@ export function AddExpenseButton({ params }: AddExpenseButtonProps) {
       className="absolute right-4 bottom-4 shadow-md"
       icon={Plus}
       title={EXPENSE_MESSAGES.add}
+      disabled={!params}
       onPress={() => router.navigate({ pathname: "/split/expenses/new", params })}
     />
   );

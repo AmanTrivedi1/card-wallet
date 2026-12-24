@@ -4,11 +4,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { BackButton } from "@/components/ui/back-button";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { SkeletonGroup } from "@/components/ui/skeleton-group";
+import { AddExpenseButton } from "@/features/split/expenses/components/add-expense-button";
 import { DatedExpenseRowsSkeleton } from "@/features/split/expenses/components/dated-expense-rows-skeleton";
 
 export type LedgerSkeletonProps = { kind: "group" | "friend" };
 
-/** Matches GroupLedger and FriendLedger: LedgerCover, BalanceStrip, the month and its expenses. */
 export function LedgerSkeleton({ kind }: LedgerSkeletonProps) {
   return (
     <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
@@ -37,7 +37,10 @@ export function LedgerSkeleton({ kind }: LedgerSkeletonProps) {
           <Skeleton text="type-section" className="w-2/5" />
         </View>
       </SkeletonGroup>
-      <DatedExpenseRowsSkeleton hasContext={kind === "friend"} />
+      <View className="flex-1">
+        <DatedExpenseRowsSkeleton hasContext={kind === "friend"} />
+        <AddExpenseButton />
+      </View>
     </SafeAreaView>
   );
 }

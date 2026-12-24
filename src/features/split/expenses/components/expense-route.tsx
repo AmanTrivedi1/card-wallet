@@ -1,14 +1,14 @@
 import { z } from "zod";
-import { Fragment, type ReactNode } from "react";
+import { Fragment } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
-import { SavedExpense, type SavedExpenseView } from "./saved-expense";
+import { SavedExpense, type SavedExpenseProps } from "./saved-expense";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
-export type ExpenseRouteProps = { children: (view: SavedExpenseView) => ReactNode };
+export type ExpenseRouteProps = Pick<SavedExpenseProps, "skeleton" | "children">;
 
-export function ExpenseRoute({ children }: ExpenseRouteProps) {
+export function ExpenseRoute({ skeleton, children }: ExpenseRouteProps) {
   const user = useSplitUser();
   const params = useLocalSearchParams();
   const id = z.uuid().safeParse(params.expenseId);
@@ -22,7 +22,7 @@ export function ExpenseRoute({ children }: ExpenseRouteProps) {
     );
   return (
     <Fragment key={user.id + id.data}>
-      <SavedExpense id={id.data} userId={user.id}>
+      <SavedExpense id={id.data} userId={user.id} skeleton={skeleton}>
         {children}
       </SavedExpense>
     </Fragment>

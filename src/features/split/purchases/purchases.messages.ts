@@ -33,7 +33,6 @@ export const PURCHASE_MESSAGES = {
   view: "View expense",
   back: "Back to purchases",
   unnamed: "Card purchase",
-  loading: "Loading your purchases…",
   failed: "Couldn’t load your card purchases. Check your connection and try again.",
   missing: "This purchase is no longer in your statements. You can enter it manually.",
 } as const;

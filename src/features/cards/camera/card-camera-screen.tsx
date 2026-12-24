@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
-import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
 import { Flashlight, X } from "lucide-react-native";
 import { CAMERA_MESSAGES } from "./camera.messages";
 import type { CardCamera } from "./use-card-camera";
+import { IconButton } from "@/components/ui/icon-button";
 import { AccentText } from "@/components/ui/accent-text";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
@@ -37,24 +37,22 @@ export function CardCameraScreen({ camera }: CardCameraScreenProps) {
   return (
     <SafeAreaView className="flex-1 bg-background px-space-lg pb-space-md">
       <View className="mt-space-sm flex-row justify-between">
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={CAMERA_MESSAGES.close}
+        <IconButton
+          icon={X}
+          label={CAMERA_MESSAGES.close}
+          variant="square"
           onPress={camera.close}
-          className="size-touch items-center justify-center rounded-md border border-border bg-card"
-        >
-          <X size={ICON_SIZE.xl} color={colors.foreground} />
-        </Pressable>
+        />
         {hasFlash && (
-          <Pressable
+          <IconButton
+            icon={Flashlight}
+            label={CAMERA_MESSAGES.torch}
+            variant="square"
+            color={torch ? colors.primary : colors.foreground}
             accessibilityRole="switch"
             accessibilityState={{ checked: torch }}
-            accessibilityLabel={CAMERA_MESSAGES.torch}
             onPress={() => setTorch(!torch)}
-            className="size-touch items-center justify-center rounded-md border border-border bg-card"
-          >
-            <Flashlight size={ICON_SIZE.xl} color={torch ? colors.primary : colors.foreground} />
-          </Pressable>
+          />
         )}
       </View>
       <View className="my-space-sm flex-1 items-center gap-space-sm">

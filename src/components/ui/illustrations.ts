@@ -4,7 +4,6 @@ export type Illustration = (colors: ThemeColors) => string;
 
 type Rect = [x: number, y: number, width: number, height: number];
 
-/** All pictures share this canvas, line weight and shape language. See the mobile-ui-ux skill. */
 const draw = (shapes: string) =>
   `<svg viewBox="0 0 240 160" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${shapes}</svg>`;
 

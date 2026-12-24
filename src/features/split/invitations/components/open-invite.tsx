@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { ICON_SIZE } from "@/theme/icons";
 import * as Clipboard from "expo-clipboard";
 import { useTheme } from "@/theme/use-theme";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
+import { IconButton } from "@/components/ui/icon-button";
 import { AccentText } from "@/components/ui/accent-text";
 import { FieldLabel } from "@/components/ui/field-label";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import { Keyboard, ScrollView, Text, View } from "react-native";
 import { Clipboard as ClipboardIcon, X } from "lucide-react-native";
-import { Keyboard, Pressable, ScrollView, Text, View } from "react-native";
 import { parseInviteLink, showInvite } from "@/features/split/invitations/utils/invite-link";
 import { INVITE_MESSAGES as messages } from "@/features/split/invitations/invitations.messages";
 
@@ -59,14 +59,12 @@ export function OpenInvite({ onClose }: OpenInviteProps) {
             {messages.open}
             <AccentText>{messages.linkAccent}</AccentText>
           </Text>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={messages.cancel}
-            className="size-touch items-center justify-center active:opacity-70"
+          <IconButton
+            icon={X}
+            label={messages.cancel}
+            color={colors.mutedForeground}
             onPress={onClose}
-          >
-            <X color={colors.mutedForeground} size={ICON_SIZE.xl} />
-          </Pressable>
+          />
         </View>
         <Text className="type-body text-muted-foreground">{messages.pasteHint}</Text>
         <View className="gap-space-xs">

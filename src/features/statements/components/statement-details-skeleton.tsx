@@ -11,7 +11,6 @@ import {
   STATEMENT_REVIEW_MESSAGES,
 } from "@/features/statements/statements.messages";
 
-/** Matches StatementDetailsView: StatementCardRow, StatementSpendCard and the transactions. */
 export function StatementDetailsSkeleton() {
   return (
     <Screen>

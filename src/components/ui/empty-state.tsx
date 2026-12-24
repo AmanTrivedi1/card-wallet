@@ -14,7 +14,6 @@ export type EmptyStateProps = PropsWithChildren<{
   className?: string;
 }>;
 
-/** The main empty state of a screen. Pass its actions as children. */
 export function EmptyState({
   illustration,
   title,

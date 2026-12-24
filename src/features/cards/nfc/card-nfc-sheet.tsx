@@ -1,9 +1,9 @@
-import { ICON_SIZE } from "@/theme/icons";
+import { Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
 import type { CardNfc } from "./use-card-nfc";
 import { Button } from "@/components/ui/button";
-import { Pressable, Text, View } from "react-native";
 import { SmartphoneNfc, X } from "lucide-react-native";
+import { IconButton } from "@/components/ui/icon-button";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { NFC_MESSAGES } from "@/features/cards/cards.messages";
 
@@ -20,14 +20,7 @@ export function CardNfcSheet({ nfc }: { nfc: CardNfc }) {
   return (
     <BottomSheet isOpen onClose={close}>
       <View className="items-center">
-        <Pressable
-          accessibilityLabel="Close"
-          accessibilityRole="button"
-          onPress={close}
-          className="absolute top-0 right-0 size-touch items-center justify-center"
-        >
-          <X size={ICON_SIZE.xxl} color={colors.foreground} />
-        </Pressable>
+        <IconButton icon={X} label="Close" className="absolute top-0 right-0" onPress={close} />
         <View className="size-40 items-center justify-center">
           {state === "scanning" && (
             <View className="absolute size-40 animate-pulse rounded-full border border-accent/20" />

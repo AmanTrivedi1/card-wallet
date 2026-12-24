@@ -11,7 +11,6 @@ export type StatusBadgeProps = {
   message: string;
 };
 
-/** Shows the outcome of an action, such as saved or removed. */
 export function StatusBadge({ icon: Icon, title, accent, message }: StatusBadgeProps) {
   const { colors } = useTheme();
   return (

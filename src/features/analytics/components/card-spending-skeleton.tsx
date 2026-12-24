@@ -7,7 +7,6 @@ import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { CategoryRowsSkeleton } from "./category-rows-skeleton";
 import { ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages";
 
-/** Matches CardSpending. */
 export function CardSpendingSkeleton() {
   return (
     <SkeletonGroup>

@@ -28,7 +28,6 @@ const SECTIONS = [
   },
 ];
 
-/** Matches CardDetailsView. */
 export function CardDetailsSkeleton() {
   return (
     <Screen>
@@ -50,7 +49,7 @@ export function CardDetailsSkeleton() {
                   <Text className="type-caption text-muted-foreground">{label}</Text>
                   <Skeleton text="type-value-lg" className="w-1/2" />
                 </View>
-                {canCopy ? <Skeleton className="size-11" /> : null}
+                {canCopy ? <Skeleton className="size-touch" /> : null}
               </View>
             ))}
           </Card>

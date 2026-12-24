@@ -9,6 +9,7 @@ import { formatMoney } from "@/features/split/shared/money";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import { PaymentDetailsSkeleton } from "./payment-details-skeleton";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { receiptTitle } from "@/features/split/settlements/utils/settlements";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
@@ -21,7 +22,7 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
   const query = usePayment(paymentId);
   const { reverse, canReverse, busy, error } = useReversePayment(paymentId, userId);
   const payment = query.data;
-  if (isOutdated(query)) return <StatusScreen loading message={messages.loading} />;
+  if (isOutdated(query)) return <PaymentDetailsSkeleton />;
   if (!payment)
     return (
       <StatusScreen

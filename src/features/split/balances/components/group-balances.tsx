@@ -11,6 +11,7 @@ import { formatMoney } from "@/features/split/shared/money";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
+import { GroupBalancesSkeleton } from "./group-balances-skeleton";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { GroupCover } from "@/features/split/groups/components/group-cover";
@@ -24,7 +25,7 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
   const balances = useGroupBalances(group.id);
   const { rows, sections, isError, isRetrying, retry } = balances;
 
-  if (balances.isPending) return <StatusScreen loading message={messages.loading} />;
+  if (balances.isPending) return <GroupBalancesSkeleton group={group} />;
   if (!rows.length)
     return (
       <StatusScreen
