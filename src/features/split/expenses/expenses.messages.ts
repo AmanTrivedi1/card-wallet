@@ -210,7 +210,6 @@ export const EXPENSE_MESSAGES = {
   stale: "Membership changed. Check the participants and payers again.",
   unavailable: "This group or friendship is unavailable.",
   failed: "Couldn’t verify members. Check your connection and try again.",
-  loading: "Loading members…",
   retry: "Try again",
   back: "Back to Split",
   fromCard: "From a card purchase",

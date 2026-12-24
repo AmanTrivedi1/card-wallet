@@ -7,6 +7,7 @@ import { ExpenseLoader } from "@/features/split/expenses/components/expense-load
 import { PurchaseLoader } from "@/features/split/purchases/components/purchase-loader";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import { ExpenseFormSkeleton } from "@/features/split/expenses/components/expense-form-skeleton";
+import { DefaultSplitSkeleton } from "@/features/split/expenses/components/default-split-skeleton";
 import {
   toPurchaseDraft,
   type PurchaseDraft,
@@ -25,7 +26,8 @@ export default function NewExpenseScreen() {
       />
     );
   const key = user.id + id.data;
-  const skeleton = defaults === "1" ? undefined : <ExpenseFormSkeleton hasRepeat={!purchase} />;
+  const skeleton =
+    defaults === "1" ? <DefaultSplitSkeleton /> : <ExpenseFormSkeleton hasRepeat={!purchase} />;
   const renderExpense = (draft?: PurchaseDraft) =>
     groupId ? (
       <GroupLoader groupId={id.data} skeleton={skeleton}>

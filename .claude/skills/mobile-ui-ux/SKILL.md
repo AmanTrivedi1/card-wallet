@@ -199,7 +199,10 @@ Design every state that can occur, with these patterns:
 - **When a data-dependent screen or component changes its layout, review and update its skeleton in the same change.**
 - Keep it beside that component as `<name>-skeleton.tsx`. It only draws: no data, rules or navigation.
 - Match what will appear: the same `Card` variant, spacing, row heights and order, with 2–4 rows for a list. Give each tab or filter with a different layout its own skeleton.
+- Draw every grey shape with `Skeleton`, which adds the shimmer. Only a ring, which the light cannot sweep across, uses `animate-skeleton`.
 - Stand in for text with `<Skeleton text="type-amount" className="w-1/2" />`, using the real text's style. It keeps the line height when the style changes. Size other shapes with the real element's classes.
+- For a form field use `FieldSkeleton`, and for rows the feature's shared rows skeleton.
+- When you add a screen that loads data, or check skeletons, also search for `<StatusScreen loading`, `LoadingState` and blank waits. Each one needs a skeleton unless the last point here allows a spinner.
 - Include the buttons fixed at the bottom or floating over the list, as real buttons without `onPress`, which disables them.
 - Keep titles, Back, tabs, filters and known labels as real elements. Keep anything tappable outside `SkeletonGroup`, because it reads as a single "Loading".
 - Show it only while there is no data. A refresh keeps the content. Never add a delay, and never use realistic card numbers, names or amounts.
@@ -237,7 +240,7 @@ Design every state that can occur, with these patterns:
 ## Must: motion and feedback
 
 - Every press shows feedback through the shared opacity. Every wait over a moment shows progress on the control that started it.
-- Use small, functional motion only. Today that is the pressed state, the sheet slide, the skeleton pulse, the `SearchHeader` swap and the `StepTransition` slide. When one step replaces another inside a route, wrap both in `StepTransition` and pass a higher `step` for the later one. Never swap whole screens with a bare early return, except loading and error states. Define class animations in `global.css`, like `--animate-skeleton`, and Reanimated durations in `src/theme/motion.ts`. Respect the system's reduced-motion setting.
+- Use small, functional motion only. Today that is the pressed state, the sheet slide, the skeleton shimmer, the `SearchHeader` swap and the `StepTransition` slide. When one step replaces another inside a route, wrap both in `StepTransition` and pass a higher `step` for the later one. Never swap whole screens with a bare early return, except loading and error states. Define class animations in `global.css`, like `--animate-shimmer`, and Reanimated durations in `src/theme/motion.ts`. Respect the system's reduced-motion setting.
 - Keep feedback near its cause. Use an alert only when the person must decide.
 
 ## Must: privacy and trust

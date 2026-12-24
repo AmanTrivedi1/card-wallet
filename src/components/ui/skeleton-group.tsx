@@ -1,4 +1,3 @@
-import { cn } from "@/utils/cn";
 import { View } from "react-native";
 import type { PropsWithChildren } from "react";
 
@@ -17,7 +16,7 @@ export function SkeletonGroup({ isSilent = false, className, children }: Skeleto
       accessibilityLabel="Loading"
       accessibilityLiveRegion={isSilent ? "none" : "polite"}
       accessibilityState={{ busy: true }}
-      className={cn("animate-skeleton motion-reduce:animate-none", className)}
+      className={className}
     >
       {children}
     </View>

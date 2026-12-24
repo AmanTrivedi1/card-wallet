@@ -7,11 +7,21 @@ export type SkeletonProps = {
 };
 
 export function Skeleton({ text, className }: SkeletonProps) {
-  if (!text) return <View className={cn("rounded-md bg-track", className)} />;
+  const shape = (
+    <View
+      className={cn(
+        "overflow-hidden bg-track",
+        text ? "absolute inset-x-0 inset-y-[18%] rounded-sm" : ["rounded-md", className],
+      )}
+    >
+      <View className="absolute inset-0 animate-shimmer bg-shimmer motion-reduce:hidden" />
+    </View>
+  );
+  if (!text) return shape;
   return (
     <View className={className}>
       <Text className={text}> </Text>
-      <View className="absolute inset-x-0 inset-y-[18%] rounded-sm bg-track" />
+      {shape}
     </View>
   );
 }

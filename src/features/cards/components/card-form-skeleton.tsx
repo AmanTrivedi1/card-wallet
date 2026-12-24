@@ -5,6 +5,7 @@ import { CardFaceSkeleton } from "./card-face-skeleton";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { ScreenHeader } from "@/components/ui/screen-header";
+import { FieldSkeleton } from "@/components/ui/field-skeleton";
 import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { CARD_DETAILS_MESSAGES, CARD_FORM_MESSAGES } from "@/features/cards/cards.messages";
 
@@ -32,10 +33,7 @@ export function CardFormSkeleton() {
           {FIELD_ROWS.map((labels) => (
             <View key={labels[0]} className="flex-row gap-space-sm">
               {labels.map((label) => (
-                <View key={label} className="flex-1 gap-space-xs">
-                  <FieldLabel label={label} />
-                  <Skeleton className="h-input" />
-                </View>
+                <FieldSkeleton key={label} label={label} className="flex-1" />
               ))}
             </View>
           ))}
@@ -47,10 +45,7 @@ export function CardFormSkeleton() {
             </View>
           </View>
           {["Bank", "Card name"].map((label) => (
-            <View key={label} className="gap-space-xs">
-              <FieldLabel label={label} />
-              <Skeleton className="h-input" />
-            </View>
+            <FieldSkeleton key={label} label={label} />
           ))}
         </View>
       </SkeletonGroup>

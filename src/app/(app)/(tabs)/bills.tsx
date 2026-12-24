@@ -35,7 +35,7 @@ export default function BillsScreen() {
     openWallet,
     openAddCard,
   } = useBills();
-  const { data: sharedBills } = useRecurringBills();
+  const { data: sharedBills, isPending: isSharedPending } = useRecurringBills();
 
   return (
     <Screen contentClassName="pb-tab-bar">
@@ -46,7 +46,7 @@ export default function BillsScreen() {
       />
 
       {isRefetchError ? <CardRefreshNotice isRetrying={isRetrying} onRetry={retry} /> : null}
-      {isLoading ? (
+      {isLoading || (bills.length === 0 && isSharedPending) ? (
         <BillsSkeleton />
       ) : isLoadingError ? (
         <RetryNotice

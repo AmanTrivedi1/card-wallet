@@ -232,8 +232,9 @@ src/
 │       ├── notice.tsx
 │       ├── retry-notice.tsx          # Failed load inside a screen, with Try again
 │       ├── loading-state.tsx         # Spinner for waits with no known layout
-│       ├── skeleton.tsx              # Grey shape for loading content; can take a text style
-│       ├── skeleton-group.tsx        # The pulse and the "Loading" label for its skeletons
+│       ├── skeleton.tsx              # Grey shape with a shimmer for loading content; can take a text style
+│       ├── skeleton-group.tsx        # The "Loading" label for its skeletons
+│       ├── field-skeleton.tsx        # A label with a grey field below it
 │       ├── status-badge.tsx          # Outcome of an action: saved, removed
 │       ├── screen-actions.tsx        # Bottom-aligned actions inside scrollable forms
 │       ├── screen-header.tsx         # Screen title, with optional Back, small line above, subtitle and action

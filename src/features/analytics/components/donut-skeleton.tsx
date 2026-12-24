@@ -9,7 +9,7 @@ export function DonutSkeleton() {
       style={{ width: DONUT_SIZE, height: DONUT_SIZE }}
     >
       <View
-        className="absolute rounded-full border-track"
+        className="absolute animate-skeleton rounded-full border-track motion-reduce:animate-none"
         style={{ width: DONUT_RADIUS * 2, height: DONUT_RADIUS * 2, borderWidth: DONUT_THICKNESS }}
       />
       <Skeleton text="type-amount-sm" className="w-24" />

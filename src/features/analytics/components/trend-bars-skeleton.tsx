@@ -10,7 +10,9 @@ export function TrendBarsSkeleton() {
       {BAR_HEIGHTS.map((height) => (
         <View key={height} className="flex-1 items-center gap-space-xs">
           <View className="w-full justify-end" style={{ height: CHART_HEIGHT }}>
-            <View className="w-full rounded-t-md bg-track" style={{ height }} />
+            <View style={{ height }}>
+              <Skeleton className="h-full rounded-b-none" />
+            </View>
           </View>
           <Skeleton text="type-small" className="w-2/3" />
         </View>

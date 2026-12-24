@@ -18,6 +18,7 @@ const bases = {
     raised: "#242424",
     track: "#292929",
     trackStrong: "#3a3a3a",
+    shimmer: "rgba(255,255,255,0.12)",
     primaryForeground: "#101010",
   },
   light: {
@@ -36,6 +37,7 @@ const bases = {
     raised: "#eceef3",
     track: "#dedfe4",
     trackStrong: "#c9cbd2",
+    shimmer: "rgba(255,255,255,0.45)",
     primaryForeground: "#ffffff",
   },
 };

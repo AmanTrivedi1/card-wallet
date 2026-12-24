@@ -9,7 +9,6 @@ export const BALANCE_MESSAGES = {
   empty: "No expenses yet.",
   unavailable: "Balance unavailable",
   refresh: "Couldn’t refresh. These details may be out of date.",
-  loading: "Loading balances…",
   retry: "Try again",
   group: "group ",
   balances: "balances",

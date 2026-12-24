@@ -90,10 +90,12 @@ export function BalanceCard({
         </View>
       </View>
       <View className="flex-2 bg-track" pointerEvents="none">
-        {art && (
+        {art ? (
           <View className="absolute inset-0">
             <CoverPicture art={art} anchor="right" />
           </View>
+        ) : (
+          <Skeleton className="flex-1 rounded-none" />
         )}
       </View>
     </Card>

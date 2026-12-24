@@ -5,6 +5,7 @@ import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { ExpenseRowsSkeleton } from "./expense-rows-skeleton";
+import { FieldSkeleton } from "@/components/ui/field-skeleton";
 import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
@@ -40,25 +41,14 @@ export function ExpenseFormSkeleton({
             <Skeleton text="type-amount" className="w-1/3" />
           </View>
         </View>
-        <View className="gap-space-xs">
-          <FieldLabel label={messages.description} />
-          <Skeleton className="h-input" />
-        </View>
+        <FieldSkeleton label={messages.description} />
         <FieldLabel label={messages.participants} />
         <Card variant="list">
           <ExpenseRowsSkeleton hasArrow count={2} />
           <ExpenseRowsSkeleton hasArrow count={2} hasDetail={false} />
         </Card>
-        <View className="gap-space-xs">
-          <FieldLabel label={messages.date} />
-          <Skeleton className="h-input" />
-        </View>
-        {hasRepeat ? (
-          <View className="gap-space-xs">
-            <FieldLabel label={RECURRING_MESSAGES.repeat} />
-            <Skeleton className="h-input" />
-          </View>
-        ) : null}
+        <FieldSkeleton label={messages.date} />
+        {hasRepeat ? <FieldSkeleton label={RECURRING_MESSAGES.repeat} /> : null}
         <View className="gap-space-xs">
           <FieldLabel label={messages.note} />
           <Skeleton className="h-20" />

@@ -4,6 +4,7 @@ import { PaymentEditor } from "./payment-editor";
 import { PaymentReceipt } from "./payment-receipt";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { StepTransition } from "@/components/ui/step-transition";
+import { PaymentEditorSkeleton } from "./payment-editor-skeleton";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import type { Target } from "@/features/split/settlements/settlements.schemas";
 import { BALANCE_MESSAGES as balances } from "@/features/split/balances/balances.messages";
@@ -13,7 +14,7 @@ export type RecordPaymentProps = { target: Target };
 export function RecordPayment({ target }: RecordPaymentProps) {
   const { payment, isPending, isUnavailable, retry } = useOutstandingPayment(target);
   const [receipt, setReceipt] = useState<string | null>(null);
-  if (!receipt && isPending) return <StatusScreen loading message={balances.loading} />;
+  if (!receipt && isPending) return <PaymentEditorSkeleton />;
   if (!receipt && isUnavailable)
     return (
       <StatusScreen

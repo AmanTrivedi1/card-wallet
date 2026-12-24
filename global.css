@@ -138,13 +138,28 @@
   --radius-xl: calc(20px * var(--radius-scale));
   --radius-3xl: calc(24px * var(--radius-scale));
   --shadow-card: 0 24px 30px rgb(0 0 0 / 0.6);
+  --animate-shimmer: shimmer 1.8s ease-in-out 600ms infinite backwards;
   --animate-skeleton: skeleton 1.6s ease-in-out infinite;
+
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(200%);
+    }
+  }
 
   @keyframes skeleton {
     50% {
       opacity: 0.55;
     }
   }
+}
+
+/* The light that sweeps across a skeleton. */
+@utility bg-shimmer {
+  background-image: linear-gradient(110deg, transparent 30%, var(--shimmer) 50%, transparent 70%);
 }
 
 /* Text styles. Use one per text, plus a colour: type-title text-foreground. */
