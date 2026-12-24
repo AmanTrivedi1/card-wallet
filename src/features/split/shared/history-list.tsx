@@ -44,6 +44,7 @@ export function HistoryList<T extends HistoryItem>({
   renderItem,
 }: HistoryListProps<T>) {
   const isLoading = isOutdated(query);
+  const isRefreshError = items.length > 0 && !query.isFetchNextPageError;
   return (
     <FlatList
       data={isLoading ? [] : items}
@@ -73,7 +74,8 @@ export function HistoryList<T extends HistoryItem>({
         <View className="mt-space-sm">
           {query.isError ? (
             <RetryNotice
-              message={errorMessage}
+              isFirstLoad={!items.length}
+              message={isRefreshError ? messages.refreshError : errorMessage}
               isRetrying={query.isFetching}
               onRetry={() => retryPage(query)}
             />

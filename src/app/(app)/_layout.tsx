@@ -26,7 +26,7 @@ export default function AppLayout() {
     return (
       <StatusScreen
         title="Vault unavailable"
-        message="Couldn’t reach your vault. Check your connection and try again."
+        message="Couldn’t open your vault. Try again in a moment."
         onRetry={retry}
       />
     );

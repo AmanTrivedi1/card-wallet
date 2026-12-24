@@ -27,7 +27,7 @@ export const CARD_VALIDATION_MESSAGES = {
 
 export const CARD_ERROR_MESSAGES = {
   refreshFailed: "Couldn’t refresh. These details may be out of date.",
-  loadFailed: "Couldn’t load your cards. Check your connection and try again.",
+  loadFailed: "Couldn’t load your cards. Try again in a moment.",
   saveFailed: "Couldn’t save this card. Check your connection and try again.",
   deleteFailed: "Couldn’t remove this card. Check your connection and try again.",
   copyFailed: "Couldn’t copy this detail. Try again.",

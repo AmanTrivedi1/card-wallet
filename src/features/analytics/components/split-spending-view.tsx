@@ -42,6 +42,7 @@ export function SplitSpendingView({ spending }: SplitSpendingViewProps) {
       />
       {hasFailed && (
         <RetryNotice
+          isFirstLoad={!hasData}
           className="mt-space-md"
           message={hasData ? messages.refreshFailed : messages.failed}
           isRetrying={spending.isRetrying}

@@ -12,6 +12,6 @@ export const RECURRING_MESSAGES = {
   deleteHint: "The repeat stops too. Restoring the expense doesn’t turn it back on.",
   title: "Shared bills",
   hint: "Added and split automatically on each date. Upcoming bills aren’t in your balance yet.",
-  loadFailed: "Couldn’t load shared bills. Check your connection and try again.",
+  loadFailed: "Couldn’t load shared bills. Try again in a moment.",
   reminder: (when: string, dayMonth: string) => `Shared bill due ${when} · ${dayMonth}`,
 } as const;

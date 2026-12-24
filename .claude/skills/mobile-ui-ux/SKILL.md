@@ -110,7 +110,7 @@ The scrolling list in `SelectSheet` still writes its own card shell. Leave one-o
 | Whole-screen loading or problem                          | `StatusScreen`. Pass `loading`, or `onRetry` when trying again can help                                                                                                                                                                                                                                                                                                                              |
 | Content loading for the first time                       | A skeleton built from `Skeleton` inside one `SkeletonGroup`. See [Skeletons](#skeletons)                                                                                                                                                                                                                                                                                                             |
 | Loading with no known layout                             | `LoadingState`, or `StatusScreen loading` for a whole screen                                                                                                                                                                                                                                                                                                                                         |
-| Failed load inside a screen                              | `RetryNotice`. Pass `isRetrying` when old data stays visible                                                                                                                                                                                                                                                                                                                                         |
+| Failed load inside a screen                              | `RetryNotice`. Pass `isRetrying` when old data stays visible, and `isFirstLoad` when the screen has nothing else to show                                                                                                                                                                                                                                                                             |
 | Outcome of an action                                     | `StatusBadge` with an icon and a message                                                                                                                                                                                                                                                                                                                                                             |
 | Inline problem or success                                | `Notice`, and `CardRefreshNotice` for a failed refresh                                                                                                                                                                                                                                                                                                                                               |
 
@@ -181,18 +181,18 @@ Start from the matching pattern. Do not invent a new header, padding or action p
 
 Design every state that can occur, with these patterns:
 
-| State              | Pattern                                                                                                    |
-| ------------------ | ---------------------------------------------------------------------------------------------------------- |
-| First load         | The screen's skeleton. Use a spinner only where [Skeletons](#skeletons) allows it. No empty message yet.   |
-| Empty              | What belongs here and one action to add it. Tell "nothing yet" from "no match" and offer to clear filters. |
-| Success            | Show the result itself. Use a confirmation screen only for a major step, such as card saved.               |
-| First-load failure | `StatusScreen onRetry`, or `RetryNotice` in place.                                                         |
-| Refresh failure    | Keep the data and show `RetryNotice` saying it may be old.                                                 |
-| Refused save       | Why, and what to change. Keep what was typed.                                                              |
-| Unknown outcome    | "Couldn't confirm". Lock the fields, retry the same request, confirm before leaving.                       |
-| Offline            | Treated as a failed load or save. Never claim something was saved. There is no offline entry.              |
-| Permission         | Explain before asking. When blocked, say what stops working and offer "Open settings" or manual entry.     |
-| Unavailable        | Deleted, left or no access. Say so and give a way back. Never show it as zero or settled.                  |
+| State              | Pattern                                                                                                                                                                                     |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| First load         | The screen's skeleton. Use a spinner only where [Skeletons](#skeletons) allows it. No empty message yet.                                                                                    |
+| Empty              | What belongs here and one action to add it. Tell "nothing yet" from "no match" and offer to clear filters.                                                                                  |
+| Success            | Show the result itself. Use a confirmation screen only for a major step, such as card saved.                                                                                                |
+| First-load failure | `StatusScreen onRetry`, or `RetryNotice isFirstLoad` in place. Without internet both show `OfflineState`.                                                                                   |
+| Refresh failure    | Keep the data and show `RetryNotice` saying it may be old.                                                                                                                                  |
+| Refused save       | Why, and what to change. Keep what was typed.                                                                                                                                               |
+| Unknown outcome    | "Couldn't confirm". Lock the fields, retry the same request, confirm before leaving.                                                                                                        |
+| Offline            | Nothing loaded: `OfflineState`. Data on screen: keep it with a `RetryNotice`. Saving: stay on the form and keep what was typed. Never claim something was saved. There is no offline entry. |
+| Permission         | Explain before asking. When blocked, say what stops working and offer "Open settings" or manual entry.                                                                                      |
+| Unavailable        | Deleted, left or no access. Say so and give a way back. Never show it as zero or settled.                                                                                                   |
 
 ### Skeletons
 
@@ -219,7 +219,7 @@ Design every state that can occur, with these patterns:
 
 - Short, plain sentences in sentence case. Name the action on the button: "Delete group", not "OK".
 - Say who owes whom in words. Never blame the person or show raw errors, codes or stack traces.
-- When something fails, start with "Couldn’t", then say what to do: "Couldn’t load your groups. Check your connection and try again." Do not write "We couldn’t", "Could not", "Unable to", "Please" or "Retry".
+- When something fails, start with "Couldn’t", then say what to do: "Couldn’t load your groups. Try again in a moment." Never blame the connection in a loading message: the shared parts add "No internet." when that is the reason. Saving, login and unlock messages may mention it. Do not write "We couldn’t", "Could not", "Unable to", "Please" or "Retry".
 - When a refresh fails, write "Couldn’t refresh. These details may be out of date."
 - Write "Log in" and "Log out", never "Sign in" or "Sign out". Use the curved apostrophe (’).
 - Keep copy in `<feature>.messages.ts`. Reuse the existing wording for the same situation.

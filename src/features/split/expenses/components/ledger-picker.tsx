@@ -63,6 +63,7 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
       )}
       {choices.hasFailed && (
         <RetryNotice
+          isFirstLoad={!choices.hasData}
           message={messages.failed}
           isRetrying={choices.isRetrying}
           onRetry={choices.retry}

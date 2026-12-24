@@ -34,7 +34,7 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
   if (!member || (member.status === "left" && !isRemoving))
     return (
       <StatusScreen
-        message={query.isError ? INVITE_MESSAGES.failed : messages.memberUnavailable}
+        message={query.isError ? INVITE_MESSAGES.loadFailed : messages.memberUnavailable}
         action={{ label: messages.back, href: "/split" }}
         onRetry={query.isError ? () => void query.refetch() : undefined}
       />

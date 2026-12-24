@@ -35,7 +35,12 @@ export function SettlementList({ scope }: SettlementListProps) {
       {isPending ? (
         <SettlementRowsSkeleton />
       ) : hasFailed ? (
-        <RetryNotice message={balances.unavailable} isRetrying={isRetrying} onRetry={retry} />
+        <RetryNotice
+          isFirstLoad={isEmpty}
+          message={balances.unavailable}
+          isRetrying={isRetrying}
+          onRetry={retry}
+        />
       ) : isSettled ? (
         <EmptyState
           className="flex-1"

@@ -51,7 +51,8 @@ export default function HomeScreen() {
         <CardsSkeleton />
       ) : isLoadingError ? (
         <RetryNotice
-          className="mt-space-3xl"
+          isFirstLoad
+          className="mt-space-3xl flex-1"
           message={CARD_ERROR_MESSAGES.loadFailed}
           onRetry={retry}
         />

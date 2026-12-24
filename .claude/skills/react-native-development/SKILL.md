@@ -33,6 +33,7 @@ Expo changes with every SDK. Before using an Expo, EAS or React Native API:
 - Cancel or discard stale results on account change, lock and unmount.
 - Invalidate the affected user's queries after a successful mutation.
 - Split data refreshes on every mount and focus. Use `isOutdated(query)` so an outdated screen shows loading instead of old values.
+- Only `lib/connection.ts` decides whether the app is offline. Read it with `useIsOffline`, never by checking an error's text.
 - Keep cached data after a failed refresh and show a retry. Use TanStack's `isLoadingError` and `isRefetchError` to tell a failed first load from a failed refresh, and `retryPage(query)` for paged lists.
 - Mutation variables stay in TanStack's cache. Encrypt first, or use `useSplitAction` when they hold a secret.
 

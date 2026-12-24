@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { View } from "react-native";
 import { router } from "expo-router";
+import { useIsOffline } from "@/lib/connection";
 import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
 import { IconButton } from "@/components/ui/icon-button";
 import { TAB_BAR_HEIGHT } from "@/components/ui/tab-bar";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Link2, Plus, Search } from "lucide-react-native";
+import { OfflineState } from "@/components/ui/offline-state";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { SegmentedControl } from "@/components/ui/segmented-control";
@@ -49,10 +51,11 @@ export function SplitDashboard() {
   const [segment, setSegment] = useState<Segment>("groups");
   const [inviteOpen, setInviteOpen] = useState(false);
   const balances = useBalances();
+  const isUnreachable = useIsOffline() && balances.isLoadingError;
   const insets = useSafeAreaInsets();
   const empty = messages[segment];
   const isEmpty = useIsSegmentEmpty(segment);
-  const hasFloatingAction = segment !== "activity" && !isEmpty;
+  const hasFloatingAction = segment !== "activity" && !isEmpty && !isUnreachable;
   const createGroup = () => router.navigate("/split/groups/new");
 
   const emptyState = (
@@ -98,24 +101,34 @@ export function SplitDashboard() {
             </View>
           }
         />
-        <BalanceSummary className="mt-space-xl" />
-        <SegmentedControl<Segment>
-          className="mt-space-lg"
-          segments={segments}
-          value={segment}
-          onChange={setSegment}
-        />
-
-        {segment === "activity" ? (
-          <GroupActivity empty={emptyState} />
+        {isUnreachable ? (
+          <OfflineState
+            className="flex-1"
+            isRetrying={balances.isFetching}
+            onRetry={() => void balances.refetch()}
+          />
         ) : (
-          <InvitationList groups={segment === "groups"}>
-            {segment === "groups" ? (
-              <GroupList empty={emptyState} balances={balances.data?.groups} />
+          <>
+            <BalanceSummary className="mt-space-xl" />
+            <SegmentedControl<Segment>
+              className="mt-space-lg"
+              segments={segments}
+              value={segment}
+              onChange={setSegment}
+            />
+
+            {segment === "activity" ? (
+              <GroupActivity empty={emptyState} />
             ) : (
-              <FriendsList empty={emptyState} balances={balances.data?.friends} />
+              <InvitationList groups={segment === "groups"}>
+                {segment === "groups" ? (
+                  <GroupList empty={emptyState} balances={balances.data?.groups} />
+                ) : (
+                  <FriendsList empty={emptyState} balances={balances.data?.friends} />
+                )}
+              </InvitationList>
             )}
-          </InvitationList>
+          </>
         )}
       </Screen>
       {inviteOpen && <OpenInvite onClose={() => setInviteOpen(false)} />}

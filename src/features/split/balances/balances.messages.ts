@@ -32,8 +32,8 @@ export const BALANCE_MESSAGES = {
   direct: "Outside groups",
   noDebt: "Nothing owed",
   groups: "groups",
-  historyError: "Couldn’t load shared expenses. Check your connection and try again.",
-  friendError: "Couldn’t load this friend. Check your connection and try again.",
+  historyError: "Couldn’t load shared expenses. Try again in a moment.",
+  friendError: "Couldn’t load this friend. Try again in a moment.",
   friendUnavailable: "This friend is unavailable.",
   offset: "Amounts offset each other. See the open balances below.",
 } as const;

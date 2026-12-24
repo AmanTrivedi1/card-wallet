@@ -21,7 +21,7 @@ export function MemberList({ groupId, onSelect }: MemberListProps) {
       {query.isPending && <MemberRowsSkeleton />}
       {query.isError && (
         <RetryNotice
-          message={messages.failed}
+          message={messages.loadFailed}
           isRetrying={query.isFetching}
           onRetry={() => void query.refetch()}
         />

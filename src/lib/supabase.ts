@@ -2,6 +2,7 @@
 import "./pkce-crypto";
 import "react-native-url-polyfill/auto";
 import { env } from "./env";
+import { trackedFetch } from "./connection";
 import { authStorage } from "./auth-storage";
 import { createClient } from "@supabase/supabase-js";
 
@@ -18,6 +19,8 @@ export const supabase = createClient(
       detectSessionInUrl: false,
       flowType: "pkce",
     },
-    db: { timeout: DATABASE_TIMEOUT_MS },
+    // TanStack Query retries. Retrying here too keeps people waiting when there is no internet.
+    db: { timeout: DATABASE_TIMEOUT_MS, retry: false },
+    global: { fetch: trackedFetch },
   },
 );

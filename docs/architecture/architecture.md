@@ -214,6 +214,7 @@ src/
 │   └── ui/                           # Generic UI, no feature logic
 │       ├── back-button.tsx
 │       ├── empty-state.tsx           # Picture, heading, description and actions
+│       ├── offline-state.tsx         # No internet and nothing loaded yet
 │       ├── illustrations.ts          # Themed SVG pictures for empty states
 │       ├── card.tsx                  # Bordered box: content, summary, list, flush; tappable with onPress
 │       ├── icon-button.tsx           # The one size for buttons with only an icon

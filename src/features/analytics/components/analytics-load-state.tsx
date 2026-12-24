@@ -12,7 +12,8 @@ export function AnalyticsLoadState({ isLoading, skeleton, onRetry }: AnalyticsLo
   if (isLoading) return skeleton;
   return (
     <RetryNotice
-      className="mt-space-3xl"
+      isFirstLoad
+      className="mt-space-3xl flex-1"
       message={ANALYTICS_MESSAGES.loadFailed}
       onRetry={onRetry}
     />

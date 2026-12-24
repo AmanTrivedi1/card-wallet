@@ -1,4 +1,5 @@
 import { AppState, Platform } from "react-native";
+import { isOffline, subscribeToConnection } from "./connection";
 import { focusManager, QueryClient, type QueryObserverResult } from "@tanstack/react-query";
 
 export const queryClient = new QueryClient({
@@ -14,6 +15,14 @@ queryClient.setQueryDefaults(["split"], {
   staleTime: Infinity,
   refetchOnMount: "always",
   refetchOnWindowFocus: "always",
+});
+
+subscribeToConnection(() => {
+  if (isOffline()) return;
+  void queryClient.refetchQueries({
+    type: "active",
+    predicate: ({ state }) => state.status === "error",
+  });
 });
 
 export function isOutdated(query: Pick<QueryObserverResult, "isStale" | "isFetchedAfterMount">) {

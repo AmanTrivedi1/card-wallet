@@ -1,4 +1,5 @@
 import { View } from "react-native";
+import { useIsOffline } from "@/lib/connection";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
@@ -35,6 +36,7 @@ export default function BillsScreen() {
     openWallet,
     openAddCard,
   } = useBills();
+  const isUnreachable = useIsOffline() && isLoadingError;
   const { data: sharedBills, isPending: isSharedPending } = useRecurringBills();
 
   return (
@@ -50,7 +52,8 @@ export default function BillsScreen() {
         <BillsSkeleton />
       ) : isLoadingError ? (
         <RetryNotice
-          className="mt-space-3xl"
+          isFirstLoad
+          className="mt-space-3xl flex-1"
           message={CARD_ERROR_MESSAGES.loadFailed}
           onRetry={retry}
         />
@@ -101,7 +104,7 @@ export default function BillsScreen() {
           )}
         </>
       )}
-      <RecurringBills className="mt-space-2xl" />
+      {isUnreachable ? null : <RecurringBills className="mt-space-2xl" />}
     </Screen>
   );
 }

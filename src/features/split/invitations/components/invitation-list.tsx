@@ -27,7 +27,7 @@ export function InvitationList({ groups, children }: InvitationListProps) {
       {query.isError && (
         <RetryNotice
           className="mt-space-sm"
-          message={messages.failed}
+          message={messages.loadFailed}
           isRetrying={query.isFetching}
           onRetry={() => void query.refetch()}
         />

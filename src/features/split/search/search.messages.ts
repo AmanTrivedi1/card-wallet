@@ -11,7 +11,7 @@ export const SEARCH_MESSAGES = {
   emptyTitle: "no ",
   emptyAccent: "matches",
   empty: "Try another word or clear the filters.",
-  failed: "Couldn’t search expenses. Check your connection and try again.",
+  failed: "Couldn’t search expenses. Try again in a moment.",
   optionsFailed: "Couldn’t load every filter. Go back and try again.",
   month: "Month",
   anyMonth: "Any month",

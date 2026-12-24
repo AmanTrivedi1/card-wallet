@@ -304,6 +304,7 @@ export function useLedgerChoices(search: string) {
     groups: matchingGroups,
     friends: matchingFriends,
     isLoading,
+    hasData: !!groups.data || !!connections.data,
     hasFailed,
     isEmpty: !isLoading && !hasFailed && !matchingGroups.length && !matchingFriends.length,
     isFiltered: filter !== "",

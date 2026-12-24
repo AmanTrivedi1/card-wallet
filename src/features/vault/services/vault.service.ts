@@ -46,6 +46,7 @@ export async function fetchVault(userId: string): Promise<VaultRecord | null> {
       "user_id, kdf, kdf_params, wrapped_vault_key, wrapped_vault_key_nonce, recovery_wrapped_vault_key, recovery_wrapped_vault_key_nonce, key_version",
     )
     .eq("user_id", userId)
+    .retry(true)
     .maybeSingle();
 
   if (error) {

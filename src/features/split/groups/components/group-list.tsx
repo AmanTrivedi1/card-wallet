@@ -33,6 +33,7 @@ export function GroupList({ empty, balances, isPast = false }: GroupListProps) {
     <View className="mt-space-md gap-space-sm">
       {query.isError && (
         <RetryNotice
+          isFirstLoad={!groups}
           message={groups ? messages.refreshError : messages.loadError}
           isRetrying={query.isFetching}
           onRetry={() => retryPage(query)}

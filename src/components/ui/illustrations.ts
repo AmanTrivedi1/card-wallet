@@ -128,3 +128,11 @@ export const commentIllustration: Illustration = (c) =>
       badge(c, 172, 108, 18) +
       `<path d="M172 100v16M164 108h16" stroke="${c.accentForeground}" stroke-width="2.2"/>`,
   );
+
+export const offlineIllustration: Illustration = (c) =>
+  draw(
+    `<g stroke="${c.placeholder}"><path d="M14 98c26 0 24-26 52-26h14M226 62c-26 0-24 26-48 26h-10"/><path d="M52 124h136" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="4 4"/></g>` +
+      solid(c, [80, 54, 34, 36], 9) +
+      `<path d="M168 54h-14a12 12 0 0 0-12 12v12a12 12 0 0 0 12 12h14z" fill="${c.card}" stroke="${c.trackStrong}"/><path d="M150 64h6M150 80h6" stroke="${c.placeholder}" stroke-width="3"/>` +
+      `<g stroke="${c.accent}"><path d="M114 64h12M114 80h12" stroke-width="3"/><path d="M134 36V22M122 40l-8-11M146 40l8-11"/></g>`,
+  );

@@ -9,7 +9,7 @@ const mockWrite = jest.fn();
 
 jest.mock("@/lib/supabase", () => {
   const builder: Record<string, unknown> = {};
-  for (const method of ["select", "eq"]) builder[method] = () => builder;
+  for (const method of ["select", "eq", "retry"]) builder[method] = () => builder;
   for (const method of ["insert", "update"])
     builder[method] = (row: unknown) => {
       mockWrite(row);

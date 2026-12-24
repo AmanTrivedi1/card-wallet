@@ -20,16 +20,20 @@ const loaded: Query = {
 };
 
 function render(query: Partial<Query>, items: Item[] = []) {
-  const { data, ListEmptyComponent } = HistoryList({
+  const { data, ListEmptyComponent, ListFooterComponent } = HistoryList({
     header: <></>,
     query: { ...loaded, ...query },
     items,
     empty,
     skeleton,
-    errorMessage: "",
+    errorMessage: "Couldn’t load.",
     renderItem: () => <></>,
   }).props;
-  return { data, placeholder: ListEmptyComponent };
+  return {
+    data,
+    placeholder: ListEmptyComponent,
+    footer: ListFooterComponent.props.children?.props,
+  };
 }
 
 const item = { id: "a" };
@@ -37,7 +41,7 @@ const firstLoad = { isStale: true, isFetchedAfterMount: false, isFetching: true 
 
 it("shows the skeleton on the first load, and hides a copy that changed since", () => {
   expect(render(firstLoad).placeholder).toBe(skeleton);
-  expect(render(firstLoad, [item])).toEqual({ data: [], placeholder: skeleton });
+  expect(render(firstLoad, [item])).toMatchObject({ data: [], placeholder: skeleton });
 });
 
 it("shows the empty state only after a successful load", () => {
@@ -47,4 +51,18 @@ it("shows the empty state only after a successful load", () => {
 
 it("keeps the rows during a refresh", () => {
   expect(render({ isFetching: true }, [item]).data).toEqual([item]);
+});
+
+it("says what failed when there are no rows, or no more rows, to show", () => {
+  const message = "Couldn’t load.";
+  expect(render({ isError: true }).footer).toMatchObject({ isFirstLoad: true, message });
+  const morePages = { isError: true, isFetchNextPageError: true };
+  expect(render(morePages, [item]).footer).toMatchObject({ isFirstLoad: false, message });
+});
+
+it("says the rows may be old when a refresh fails", () => {
+  expect(render({ isError: true }, [item]).footer).toMatchObject({
+    isFirstLoad: false,
+    message: "Couldn’t refresh. These details may be out of date.",
+  });
 });

@@ -20,7 +20,7 @@ export const SETTLEMENT_MESSAGES = {
   emptyAccent: "yet",
   emptyHint: "Recorded payments appear here.",
   unavailable: "This payment is unavailable.",
-  failed: "Couldn’t load payments. Check your connection and try again.",
+  failed: "Couldn’t load payments. Try again in a moment.",
   rejections: {
     changed: "This balance changed. Go back and review it before recording a payment.",
     invalid: "This payment wasn’t accepted. Check the amount and try again.",

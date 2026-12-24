@@ -18,7 +18,7 @@ export function InvitationReview({ target }: InvitationReviewProps) {
       <ScrollView contentContainerClassName="gap-space-md">
         {!result && !loadFailed && <LoadingState message={messages.loading} />}
         {failed && <Notice message={messages.failed} />}
-        {loadFailed && <RetryNotice message={messages.failed} onRetry={retry} />}
+        {loadFailed && <RetryNotice message={messages.loadFailed} onRetry={retry} />}
         {result && result.status !== "pending" && (
           <Notice message={messages.statuses[result.status]} />
         )}

@@ -159,7 +159,7 @@ export const STATEMENT_PASSWORD_SETTING_MESSAGES = {
 export const STATEMENT_HISTORY_MESSAGES = {
   title: "Statements",
   empty: "No statements yet. Import one to see your spending.",
-  loadFailed: "Couldn’t load your statements. Check your connection and try again.",
+  loadFailed: "Couldn’t load your statements. Try again in a moment.",
   transactionCount: (count: number) => `${count} ${count === 1 ? "transaction" : "transactions"}`,
   netSpend: (amount: string) => `${amount} net spend`,
   unreadable: "This statement couldn’t be opened.",
@@ -169,7 +169,7 @@ export const STATEMENT_DETAILS_MESSAGES = {
   titleStart: "statement ",
   titleAccent: "details",
   unavailableTitle: "Statement unavailable",
-  loadFailed: "Couldn’t load this statement. Check your connection and try again.",
+  loadFailed: "Couldn’t load this statement. Try again in a moment.",
   notFoundTitle: "Statement not found",
   notFound: "This statement was deleted or isn’t in your vault.",
   unreadable: "This statement couldn’t be opened. Lock and unlock your vault, then try again.",
