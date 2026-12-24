@@ -9,8 +9,8 @@ import { CARD_ANALYTICS_MESSAGES } from "@/features/analytics/analytics.messages
 export function CardAnalyticsSkeleton() {
   return (
     <SkeletonGroup>
-      <Skeleton className="mt-space-lg h-11 rounded-xl" />
-      <Card variant="summary" className="mt-space-sm">
+      <Skeleton text="type-description" className="mt-space-xs w-1/3" />
+      <Card variant="summary" className="mt-space-lg">
         <View className="flex-row items-center gap-space-md">
           <Skeleton className="h-12 w-16 rounded-lg" />
           <View className="flex-1">

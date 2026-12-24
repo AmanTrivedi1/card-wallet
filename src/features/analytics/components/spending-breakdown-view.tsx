@@ -3,17 +3,17 @@ import { Text, View } from "react-native";
 import { DonutChart } from "./donut-chart";
 import { Card } from "@/components/ui/card";
 import { BreakdownRow } from "./breakdown-row";
-import { PeriodButton } from "./period-button";
 import { Screen } from "@/components/ui/screen";
 import { BreakdownSkeleton } from "./breakdown-skeleton";
 import { SelectSheet } from "@/components/ui/select-sheet";
 import { AnalyticsLoadState } from "./analytics-load-state";
+import { FilterButton } from "@/components/ui/filter-button";
 import { ScreenHeader } from "@/components/ui/screen-header";
-import { formatMonth } from "@/features/analytics/utils/months";
 import { formatPaise } from "@/features/statements/utils/money";
 import { getCardLabel } from "@/features/cards/utils/card-format";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { APP_CATEGORY_LABELS } from "@/features/statements/statements.messages";
+import { describeCardFilters } from "@/features/analytics/utils/describe-filters";
 import { useCategoryColors } from "@/features/analytics/hooks/use-category-colors";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
 import type { SpendingBreakdownState } from "@/features/analytics/hooks/use-spending-breakdown";
@@ -32,7 +32,7 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
 
   const tabs = (
     <SegmentedControl
-      className="mt-space-sm"
+      className="mt-space-lg"
       segments={[
         { value: "categories", label: BREAKDOWN_MESSAGES.categories },
         { value: "merchants", label: BREAKDOWN_MESSAGES.merchants },
@@ -49,6 +49,7 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
           back="/analytics"
           title={BREAKDOWN_MESSAGES.titleStart}
           accent={BREAKDOWN_MESSAGES.titleAccent}
+          action={<FilterButton />}
         />
         <AnalyticsLoadState
           isLoading={breakdown.isLoading}
@@ -59,7 +60,10 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
     );
   }
 
-  const selectedCard = breakdown.cards.find((card) => card.id === breakdown.cardId);
+  const summary = describeCardFilters({
+    period: { kind: "month", month },
+    card: breakdown.cards.find((card) => card.id === breakdown.cardId),
+  });
   const cardOptions = [
     { id: ALL_CARDS_ID, label: ANALYTICS_MESSAGES.allCards },
     ...breakdown.cards.map((card) => ({ id: card.id, label: getCardLabel(card) })),
@@ -77,19 +81,18 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
         back="/analytics"
         title={BREAKDOWN_MESSAGES.titleStart}
         accent={BREAKDOWN_MESSAGES.titleAccent}
-        subtitle={formatMonth(month)}
+        subtitle={summary}
+        action={
+          <FilterButton
+            value={summary}
+            isActive={breakdown.cardId !== null}
+            onPress={() => setIsCardSheetOpen(true)}
+          />
+        }
       />
       {breakdown.isRefetchError ? (
         <CardRefreshNotice isRetrying={breakdown.isRetrying} onRetry={breakdown.retry} />
       ) : null}
-
-      <PeriodButton
-        isOutlined
-        className="mt-space-lg justify-between"
-        label={selectedCard ? getCardLabel(selectedCard) : ANALYTICS_MESSAGES.allCards}
-        accessibilityHint={BREAKDOWN_MESSAGES.chooseCard}
-        onPress={() => setIsCardSheetOpen(true)}
-      />
       {tabs}
 
       {isEmpty ? (

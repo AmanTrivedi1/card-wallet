@@ -1,5 +1,6 @@
 import { Children, isValidElement } from "react";
 import { RetryNotice } from "@/components/ui/retry-notice";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import type { SplitSpendingState } from "@/features/analytics/hooks/use-split-spending";
 import { SplitSpendingView } from "@/features/analytics/components/split-spending-view";
@@ -24,6 +25,21 @@ it("keeps the tabs and shows the skeleton of the chosen one on the first load", 
   expect(shown(loading).find(({ type }) => type === SplitSpendingSkeleton)?.props).toEqual({
     view: "totals",
     hasMonth: false,
+  });
+});
+
+it("offers the filters only once there is something to filter", () => {
+  const filterOf = (state: Partial<SplitSpendingState>) =>
+    shown(state).find(({ type }) => type === ScreenHeader)?.props;
+  const openFilters = jest.fn();
+  const ready = { hasData: true, summary: "All", isFiltered: false, openFilters };
+  expect(filterOf({ isLoading: true, openFilters })).toMatchObject({
+    subtitle: undefined,
+    action: { props: { onPress: undefined } },
+  });
+  expect(filterOf(ready)).toMatchObject({
+    subtitle: "All",
+    action: { props: { onPress: openFilters } },
   });
 });
 

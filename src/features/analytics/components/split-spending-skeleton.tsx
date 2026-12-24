@@ -15,14 +15,6 @@ export type SplitSpendingSkeletonProps = { view: SplitSpendingTab; hasMonth: boo
 export function SplitSpendingSkeleton({ view, hasMonth }: SplitSpendingSkeletonProps) {
   return (
     <SkeletonGroup>
-      <View className="mt-space-md flex-row gap-space-sm">
-        {[messages.group, messages.month].map((label) => (
-          <View key={label} className="flex-1 gap-space-xs">
-            <FieldLabel label={label} />
-            <Skeleton className="h-input" />
-          </View>
-        ))}
-      </View>
       {view === "trends" && (
         <Card variant="summary" className="mt-space-md">
           <FieldLabel label={messages.yourShare} />

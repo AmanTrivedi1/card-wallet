@@ -1,14 +1,11 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
-import { useTheme } from "@/theme/use-theme";
-import { Input } from "@/components/ui/input";
 import { usePreventRemove } from "expo-router";
 import { Button } from "@/components/ui/button";
 import { SearchFilterForm } from "./search-filter-form";
-import { SlidersHorizontal } from "lucide-react-native";
-import { IconButton } from "@/components/ui/icon-button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { ScreenHeader } from "@/components/ui/screen-header";
+import { SearchHeader } from "@/components/ui/search-header";
+import { FilterButton } from "@/components/ui/filter-button";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useDebouncedValue } from "@/utils/use-debounced-value";
 import { searchIllustration } from "@/components/ui/illustrations";
@@ -28,7 +25,6 @@ const TYPING_DELAY_MS = 400;
 export type ExpenseSearchProps = { userId: string; initialFilters: SearchFilters };
 
 export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
-  const { colors } = useTheme();
   const [text, setText] = useState("");
   const [filters, setFilters] = useState(initialFilters);
   const [isFiltering, setIsFiltering] = useState(false);
@@ -57,43 +53,23 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
   };
   const header = (
     <View className="gap-space-sm px-space-md pt-screen-top">
-      <ScreenHeader
+      <SearchHeader
         back="/split"
         title={messages.title}
         accent={messages.titleAccent}
+        placeholder={messages.placeholder}
+        search={text}
+        onSearch={setText}
+        summary={summary}
+        onClearFilters={latest || !query.isSuccess ? () => setFilters(NO_FILTERS) : undefined}
         action={
-          <IconButton
-            icon={SlidersHorizontal}
-            label={messages.filters}
-            variant="square"
-            color={summary ? colors.accent : undefined}
-            accessibilityValue={{ text: summary ?? messages.allExpenses }}
+          <FilterButton
+            value={summary ?? messages.allExpenses}
+            isActive={summary !== null}
             onPress={() => setIsFiltering(true)}
           />
         }
       />
-      <Input
-        accessibilityLabel={messages.placeholder}
-        autoCorrect={false}
-        maxLength={120}
-        placeholder={messages.placeholder}
-        returnKeyType="search"
-        value={text}
-        onChangeText={setText}
-      />
-      {summary && (
-        <View className="flex-row items-center gap-space-sm">
-          <Text className="flex-1 type-description text-muted-foreground">{summary}</Text>
-          {(latest || !query.isSuccess) && (
-            <Button
-              title={messages.clear}
-              variant="link"
-              hitSlop={8}
-              onPress={() => setFilters(NO_FILTERS)}
-            />
-          )}
-        </View>
-      )}
       <Text
         accessibilityRole="header"
         className="border-b border-border py-space-xs type-section text-foreground"

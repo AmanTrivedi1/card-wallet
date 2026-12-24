@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usePreventRemove } from "expo-router";
 import { useAnalyticsData } from "./use-analytics-data";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { groupByDate } from "@/features/analytics/utils/group-by-date";
@@ -6,7 +7,14 @@ import { filterTransactions } from "@/features/analytics/utils/aggregate";
 import type { AppCategory } from "@/features/statements/statements.types";
 import type { AnalyticsPeriod } from "@/features/analytics/analytics.types";
 import { APP_CATEGORIES } from "@/features/statements/statements.constants";
-import { initialMonth, periodOptions } from "@/features/analytics/utils/periods";
+import { describeCardFilters } from "@/features/analytics/utils/describe-filters";
+import { initialMonth, periodId, periodOptions } from "@/features/analytics/utils/periods";
+
+export type TransactionFilters = {
+  periodId: string | null;
+  cardId: string | null;
+  category: AppCategory | null;
+};
 
 type RouteParams = {
   month?: string;
@@ -33,8 +41,12 @@ export function useAnalyticsTransactions(params: RouteParams) {
     isCategory(params.category) ? params.category : null,
   );
   const [search, setSearch] = useState("");
+  const [isFiltering, setIsFiltering] = useState(false);
+  usePreventRemove(isFiltering, () => setIsFiltering(false));
   const period: AnalyticsPeriod | null =
     chosenPeriod ?? statementPeriod ?? (month ? { kind: "month", month } : null);
+
+  const selectedPeriodId = period && periodId(period);
 
   const transactions = period
     ? filterTransactions(data.transactions, { period, cardId, category, search })
@@ -47,13 +59,30 @@ export function useAnalyticsTransactions(params: RouteParams) {
     isRetrying: data.isRetrying,
     retry: data.retry,
     cards: data.cards,
-    period,
-    monthOptions: periodOptions(data.spans, false),
-    selectPeriod: setChosenPeriod,
-    cardId,
-    selectCard: setCardId,
-    category,
-    selectCategory: setCategory,
+    summary:
+      period &&
+      describeCardFilters({
+        period,
+        card: data.cards.find((card) => card.id === cardId),
+        category,
+      }),
+    isFiltered: cardId !== null || category !== null,
+    clearFilters: () => {
+      setCardId(null);
+      setCategory(null);
+    },
+    isFiltering,
+    openFilters: () => setIsFiltering(true),
+    filters: { periodId: selectedPeriodId, cardId, category },
+    periodOptions: options.filter(
+      ({ id, period: { kind } }) => kind === "month" || id === selectedPeriodId,
+    ),
+    applyFilters: (next: TransactionFilters) => {
+      setChosenPeriod(options.find(({ id }) => id === next.periodId)?.period ?? null);
+      setCardId(next.cardId);
+      setCategory(next.category);
+      setIsFiltering(false);
+    },
     search,
     setSearch,
     items: groupByDate(transactions),

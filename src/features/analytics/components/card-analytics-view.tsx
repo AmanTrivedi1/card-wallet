@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { useTheme } from "@/theme/use-theme";
-import { PeriodButton } from "./period-button";
 import { Screen } from "@/components/ui/screen";
 import { Pressable, Text, View } from "react-native";
 import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
@@ -9,6 +8,7 @@ import { CategorySpendRow } from "./category-spend-row";
 import { FieldLabel } from "@/components/ui/field-label";
 import { SelectSheet } from "@/components/ui/select-sheet";
 import { AnalyticsLoadState } from "./analytics-load-state";
+import { FilterButton } from "@/components/ui/filter-button";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { ChevronRight, CreditCard } from "lucide-react-native";
@@ -43,6 +43,7 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
           back="/analytics"
           title={CARD_ANALYTICS_MESSAGES.titleStart}
           accent={CARD_ANALYTICS_MESSAGES.titleAccent}
+          action={<FilterButton />}
         />
         <AnalyticsLoadState
           isLoading={analytics.isLoading}
@@ -71,19 +72,15 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
         back="/analytics"
         title={CARD_ANALYTICS_MESSAGES.titleStart}
         accent={CARD_ANALYTICS_MESSAGES.titleAccent}
+        subtitle={periodLabel(period)}
+        action={
+          <FilterButton value={periodLabel(period)} onPress={() => setIsPeriodSheetOpen(true)} />
+        }
       />
       {analytics.isRefetchError ? (
         <CardRefreshNotice isRetrying={analytics.isRetrying} onRetry={analytics.retry} />
       ) : null}
-      <PeriodButton
-        isOutlined
-        className="mt-space-lg justify-between"
-        label={periodLabel(period)}
-        accessibilityHint={CARD_ANALYTICS_MESSAGES.choosePeriod}
-        onPress={() => setIsPeriodSheetOpen(true)}
-      />
-
-      <Card variant="summary" className="mt-space-sm">
+      <Card variant="summary" className="mt-space-lg">
         <View className="flex-row items-center gap-space-md">
           <View className="h-12 w-16 items-center justify-center rounded-lg border border-border bg-background">
             {card.network !== "other" ? (

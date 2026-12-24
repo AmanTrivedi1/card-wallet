@@ -3,7 +3,6 @@ export const SEARCH_MESSAGES = {
   title: "find ",
   titleAccent: "expenses",
   placeholder: "Search by description",
-  filters: "Filters",
   filterTitle: "filter ",
   allExpenses: "All expenses",
   clear: "Clear filters",

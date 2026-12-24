@@ -1,8 +1,8 @@
 import { cn } from "@/utils/cn";
 import type { Href } from "expo-router";
 import { Text, View } from "react-native";
-import { AccentText } from "./accent-text";
 import { BackButton } from "./back-button";
+import { ScreenTitle } from "./screen-title";
 import type { ReactElement, ReactNode } from "react";
 
 export type ScreenHeaderProps = {
@@ -34,13 +34,7 @@ export function ScreenHeader({
           ) : (
             context
           )}
-          <Text
-            accessibilityRole="header"
-            className={cn("text-foreground", back ? "type-title" : "type-title-lg")}
-          >
-            {title}
-            {accent ? <AccentText>{accent}</AccentText> : null}
-          </Text>
+          <ScreenTitle title={title} accent={accent} isLarge={!back} />
         </View>
         {action}
       </View>

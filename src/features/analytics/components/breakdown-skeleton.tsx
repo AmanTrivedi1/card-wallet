@@ -12,8 +12,7 @@ export function BreakdownSkeleton({ view, tabs }: BreakdownSkeletonProps) {
   return (
     <>
       <SkeletonGroup isSilent>
-        <Skeleton text="type-description" className="mt-space-xs w-1/3" />
-        <Skeleton className="mt-space-lg h-11 rounded-xl" />
+        <Skeleton text="type-description" className="mt-space-xs w-1/2" />
       </SkeletonGroup>
       {tabs}
       <SkeletonGroup>

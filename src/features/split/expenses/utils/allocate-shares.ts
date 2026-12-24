@@ -5,7 +5,7 @@ import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses
 
 export const EQUAL_SPLIT: SplitRule = { method: "equal", values: {} };
 export const PERCENT_DIGITS = 2;
-const PERCENT_TOTAL = 10_000; // Hundredths of a percent.
+const PERCENT_TOTAL = 10_000; 
 const MAX_WEIGHT = 10_000;
 
 type Allocation =
@@ -53,7 +53,6 @@ export function allocateShares(
   const pool = adjusted ? total - sum : total;
   const denominator = adjusted ? ids.length : sum;
   let leftover = pool;
-  // The amount and weight limits keep every product within safe integer range.
   const ranked = shares.map((share) => {
     const product = pool * (adjusted ? 1 : share.input);
     const remainder = product % denominator;

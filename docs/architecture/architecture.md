@@ -214,6 +214,8 @@ src/
 │       ├── card.tsx                  # Bordered box: content, summary, list, flush; tappable with onPress
 │       ├── icon-button.tsx           # The one size for buttons with only an icon
 │       ├── info-button.tsx           # Info icon that opens a short text in a sheet
+│       ├── search-header.tsx         # Screen title whose search icon opens a field in its place
+│       ├── filter-button.tsx         # Filter icon for the header; coloured when a filter is on
 │       ├── button.tsx                # variants: primary, secondary, link; optional icon
 │       ├── chip.tsx                  # Generic selectable pill
 │       ├── field-label.tsx           # Uppercase label (with optional hint) for fields and option groups

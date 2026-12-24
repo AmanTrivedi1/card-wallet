@@ -2,10 +2,8 @@ import { useState } from "react";
 import { Text } from "react-native";
 import { ExpenseRow } from "./expense-row";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
-import { ScreenHeader } from "@/components/ui/screen-header";
+import { SearchHeader } from "@/components/ui/search-header";
 import { CURRENCIES, type Currency } from "@/features/split/shared/currencies";
 import { searchCurrencies } from "@/features/split/expenses/utils/search-currencies";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
@@ -21,13 +19,13 @@ export function CurrencyPicker({ currency, onApply }: CurrencyPickerProps) {
       contentClassName="gap-space-md"
       action={{ title: messages.useCurrency, onPress: () => onApply(selected) }}
     >
-      <ScreenHeader back="/split" title={messages.select} accent={messages.currency} />
-      <FieldLabel label={messages.searchCurrencies} />
-      <Input
-        accessibilityLabel={messages.searchCurrencies}
-        autoCorrect={false}
-        value={search}
-        onChangeText={setSearch}
+      <SearchHeader
+        back="/split"
+        title={messages.select}
+        accent={messages.currency}
+        placeholder={messages.searchCurrencies}
+        search={search}
+        onSearch={setSearch}
       />
       {codes.length ? (
         <Card variant="list">

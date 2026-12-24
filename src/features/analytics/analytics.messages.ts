@@ -44,8 +44,8 @@ export const CARD_ANALYTICS_MESSAGES = {
 } as const;
 
 export const BREAKDOWN_MESSAGES = {
-  titleStart: "spending ",
-  titleAccent: "breakdown",
+  titleStart: "break",
+  titleAccent: "down",
   chooseCard: "Choose card",
   categories: "Categories",
   merchants: "Merchants",
@@ -59,8 +59,12 @@ export const ANALYTICS_TRANSACTIONS_MESSAGES = {
   titleStart: "all ",
   titleAccent: "transactions",
   search: "Search merchants",
+  filterTitle: "filter ",
+  month: "Month",
+  card: "Card",
+  category: "Category",
   allCategories: "All categories",
-  chooseCategory: "Choose category",
+  show: "Show results",
   empty: "No transactions match these filters.",
 } as const;
 
@@ -71,6 +75,8 @@ export const SPLIT_SPENDING_MESSAGES = {
   trends: "Trends",
   categories: "Categories",
   totals: "Totals",
+  filterTitle: "filter ",
+  show: "Show results",
   group: "Group",
   allGroups: "All groups and friends",
   month: "Month",
