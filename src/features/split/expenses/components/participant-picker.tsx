@@ -24,7 +24,7 @@ export function ParticipantPicker({ members, selected, onApply }: ParticipantPic
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-space-lg"
+      contentClassName="gap-space-md"
       action={{ title: messages.usePeople, disabled: !ids.length, onPress: () => onApply(ids) }}
     >
       <ScreenHeader back="/split" title={messages.split} accent={messages.with} />

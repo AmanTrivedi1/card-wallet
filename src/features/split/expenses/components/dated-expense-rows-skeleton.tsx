@@ -10,7 +10,7 @@ export function DatedExpenseRowsSkeleton({ hasContext = false }: DatedExpenseRow
       {[0, 1, 2, 3, 4].map((index) => (
         <View
           key={index}
-          className="mx-space-md min-h-row flex-row items-center gap-space-xs border-b border-border py-space-xs"
+          className="min-h-row flex-row items-center gap-space-xs border-b border-border py-space-xs"
         >
           <View className="w-8 items-center">
             <Skeleton text="type-row-title" className="w-5" />

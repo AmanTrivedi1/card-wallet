@@ -34,7 +34,7 @@ export function StatementDetailsView({ content, details }: StatementDetailsViewP
   const header = (
     <>
       <ScreenHeader
-        className="mb-space-xl"
+        className="mb-space-md"
         back="/home"
         title={STATEMENT_DETAILS_MESSAGES.titleStart}
         accent={STATEMENT_DETAILS_MESSAGES.titleAccent}

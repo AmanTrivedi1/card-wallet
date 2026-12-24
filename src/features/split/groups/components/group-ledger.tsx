@@ -1,29 +1,31 @@
 import { useState } from "react";
+import { View } from "react-native";
 import { router } from "expo-router";
-import { Text, View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
 import { ActivityRow } from "./activity-row";
-import { LedgerHeader } from "./ledger-header";
 import { LedgerSettings } from "./ledger-settings";
+import { GroupBalanceCard } from "./group-balance-card";
 import { LedgerExpenseRow } from "./ledger-expense-row";
 import { IconButton } from "@/components/ui/icon-button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ActivityRowsSkeleton } from "./activity-rows-skeleton";
+import { splitTitle } from "@/features/split/shared/split-title";
+import { ListHeading } from "@/features/split/shared/list-heading";
 import { HistoryList } from "@/features/split/shared/history-list";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { formatMonth } from "@/features/split/shared/expense-month";
 import { timelineIllustration } from "@/components/ui/illustrations";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
-import { ChartPie, Search, SlidersHorizontal } from "lucide-react-native";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import { SEARCH_MESSAGES } from "@/features/split/search/search.messages";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
 import { InviteSheet } from "@/features/split/invitations/components/invite-sheet";
 import { useAllMembers } from "@/features/split/invitations/hooks/use-invitations";
+import { ChartPie, Search, Settings, SlidersHorizontal } from "lucide-react-native";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
-import { GroupBalanceLink } from "@/features/split/balances/components/group-balance-link";
 import { AddExpenseButton } from "@/features/split/expenses/components/add-expense-button";
 import { useGroupActivity, useGroupExpenses } from "@/features/split/groups/hooks/use-groups";
 import { DatedExpenseRowsSkeleton } from "@/features/split/expenses/components/dated-expense-rows-skeleton";
@@ -55,18 +57,25 @@ export function GroupLedger({ group }: GroupLedgerProps) {
   if (!user) return null;
 
   const header = (
-    <>
-      <LedgerHeader
+    <View className="gap-space-md">
+      <ScreenHeader
+        back="/split"
+        {...splitTitle(group.name)}
+        action={
+          <IconButton
+            icon={Settings}
+            label={messages.settings}
+            variant="square"
+            onPress={() => setSheet("settings")}
+          />
+        }
+      />
+      <GroupBalanceCard
         group={group}
         count={members.data?.filter((member) => member.status === "active").length}
         onMembers={() => setSheet("members")}
-        onSettings={() => setSheet("settings")}
       />
-      <GroupBalanceLink groupId={group.id} />
-      <View className="mx-space-md min-h-row-compact flex-row items-center justify-between border-b border-border">
-        <Text accessibilityRole="header" className="flex-1 type-section text-foreground">
-          {activity ? messages.activity : title}
-        </Text>
+      <ListHeading title={activity ? messages.activity : title}>
         <IconButton
           icon={Search}
           label={SEARCH_MESSAGES.open}
@@ -91,19 +100,12 @@ export function GroupLedger({ group }: GroupLedgerProps) {
           label={messages.filter}
           color={filters || activity ? colors.accent : colors.mutedForeground}
           accessibilityState={{ expanded: filters }}
-          className="-mr-space-xs"
+          className="-mr-space-sm"
           onPress={() => setFilters(!filters)}
         />
-      </View>
-      {filters && (
-        <SegmentedControl<LedgerView>
-          className="mx-space-md my-space-xs"
-          segments={views}
-          value={view}
-          onChange={setView}
-        />
-      )}
-    </>
+      </ListHeading>
+      {filters && <SegmentedControl<LedgerView> segments={views} value={view} onChange={setView} />}
+    </View>
   );
 
   return (
@@ -118,7 +120,6 @@ export function GroupLedger({ group }: GroupLedgerProps) {
               items={events}
               empty={
                 <EmptyState
-                  className="px-screen"
                   illustration={timelineIllustration}
                   title={messages.activityEmptyTitle}
                   accent={messages.emptyAccent}
@@ -127,13 +128,13 @@ export function GroupLedger({ group }: GroupLedgerProps) {
               }
               skeleton={
                 <View className="pt-space-sm">
-                  <ActivityRowsSkeleton className="mx-space-md" />
+                  <ActivityRowsSkeleton />
                 </View>
               }
               errorMessage={messages.activityError}
               moreLabel={messages.moreActivity}
               renderItem={(event) => (
-                <ActivityRow className="mx-space-md mt-space-sm" event={event} userId={user.id} />
+                <ActivityRow className="mt-space-sm" event={event} userId={user.id} />
               )}
             />
           </>
@@ -144,7 +145,6 @@ export function GroupLedger({ group }: GroupLedgerProps) {
             items={expenses}
             empty={
               <EmptyState
-                className="px-screen"
                 illustration={timelineIllustration}
                 title={messages.emptyTitle}
                 accent={messages.emptyAccent}

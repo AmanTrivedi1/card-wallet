@@ -16,8 +16,8 @@ export function FriendBalances({ friend }: FriendBalancesProps) {
   const query = useBalances();
   const rows = query.data?.friends.get(friend.id);
   return (
-    <Screen contentClassName="gap-space-sm">
-      <ScreenHeader back="/split" title={friend.name + " "} accent={messages.balances} />
+    <Screen contentClassName="gap-space-md">
+      <ScreenHeader isOneLine back="/split" title={friend.name + " "} accent={messages.balances} />
       <BalanceSummary friendId={friend.id} />
       {query.isPending && (
         <SkeletonGroup isSilent>

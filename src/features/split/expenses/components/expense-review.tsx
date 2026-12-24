@@ -66,7 +66,7 @@ export function ExpenseReview({
     return (
       <FormScreen
         sensitive
-        contentClassName="gap-space-lg"
+        contentClassName="gap-space-md"
         action={{ title: messages.view, onPress: viewSaved }}
       >
         <ScreenHeader back="/split" title={messages.expense + " "} accent={messages.saved} />

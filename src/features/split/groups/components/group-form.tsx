@@ -24,7 +24,7 @@ export function GroupForm({ group }: GroupFormProps) {
   const saveTitle = group ? messages.save : messages.create;
   return (
     <FormScreen
-      contentClassName="gap-space-xl"
+      contentClassName="gap-space-md"
       action={{
         title: uncertain ? messages.retry : saveTitle,
         onPress: submit,

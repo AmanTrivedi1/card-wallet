@@ -36,7 +36,7 @@ export function ReleaseDetails() {
         title={RELEASE_MESSAGES.titleStart}
         accent={RELEASE_MESSAGES.titleAccent}
       />
-      <View className="mt-space-lg gap-space-sm overflow-hidden rounded-xl bg-primary p-space-xl">
+      <View className="mt-space-md gap-space-sm overflow-hidden rounded-xl bg-primary p-space-xl">
         {RINGS.map((size) => (
           <View
             key={size}

@@ -27,7 +27,7 @@ export function CardFormSkeleton() {
         accent={CARD_FORM_MESSAGES.titleAccent}
       />
       <SkeletonGroup>
-        <CardFaceSkeleton className="mt-space-lg" />
+        <CardFaceSkeleton className="mt-space-md" />
         <View className="mt-space-xl gap-space-md">
           {FIELD_ROWS.map((labels) => (
             <View key={labels[0]} className="flex-row gap-space-sm">

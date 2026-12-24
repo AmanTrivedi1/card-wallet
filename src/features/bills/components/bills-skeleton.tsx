@@ -8,7 +8,7 @@ import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
 export function BillsSkeleton() {
   return (
     <SkeletonGroup>
-      <FieldLabel className="mt-space-2xl mb-space-sm" label={CARD_BILLS_MESSAGES.comingUp} />
+      <FieldLabel className="mt-space-xl mb-space-sm" label={CARD_BILLS_MESSAGES.comingUp} />
       <View className="gap-space-sm">
         {[0, 1, 2].map((index) => (
           <Card key={index} className="flex-row items-center gap-space-md">

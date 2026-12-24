@@ -15,7 +15,7 @@ export type GroupBalancesSkeletonProps = { group?: Group };
 
 export function GroupBalancesSkeleton({ group }: GroupBalancesSkeletonProps) {
   return (
-    <Screen contentClassName="gap-space-lg">
+    <Screen contentClassName="gap-space-md">
       <ScreenHeader back="/split" title={messages.group} accent={messages.balances} />
       {group ? (
         <GroupCover type={group.type} name={group.name} />

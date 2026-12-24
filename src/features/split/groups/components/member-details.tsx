@@ -9,6 +9,7 @@ import { FormScreen } from "@/components/ui/form-screen";
 import { RemoveMemberSheet } from "./remove-member-sheet";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
+import { splitTitle } from "@/features/split/shared/split-title";
 import { MemberDetailsSkeleton } from "./member-details-skeleton";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { balanceLabel } from "@/features/split/balances/utils/format-balance";
@@ -68,7 +69,7 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
           status === "unavailable" ? <Notice message={BALANCE_MESSAGES.unavailable} /> : null
         }
       >
-        <ScreenHeader back="/split" title={name} />
+        <ScreenHeader back="/split" {...splitTitle(name)} />
         <Card className="gap-space-2xs">
           {balances.map((row) => (
             <Text key={row.ledger.currency} className="type-amount-sm text-foreground">

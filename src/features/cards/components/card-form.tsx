@@ -45,7 +45,7 @@ export function CardForm({ form }: CardFormProps) {
 
   return (
     <>
-      <CardPreview className="mt-space-lg" {...preview} />
+      <CardPreview className="mt-space-md" {...preview} />
 
       <View className="mt-space-xl gap-space-md">
         <FormField control={control} name="number" label="Card number">

@@ -1,3 +1,4 @@
+import { cn } from "@/utils/cn";
 import { View } from "react-native";
 import { router } from "expo-router";
 import { Button } from "@/components/ui/button";
@@ -10,10 +11,10 @@ import { useBalanceSummary } from "@/features/split/balances/hooks/use-balances"
 import { SETTLEMENT_MESSAGES } from "@/features/split/settlements/settlements.messages";
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 
-export type BalanceSummaryProps = { friendId?: string };
-export function BalanceSummary({ friendId }: BalanceSummaryProps) {
+export type BalanceSummaryProps = { friendId?: string; className?: string };
+export function BalanceSummary({ friendId, className }: BalanceSummaryProps) {
   const { main, others, canSettle, isError, ...summary } = useBalanceSummary(friendId);
-  if (summary.isPending) return <BalanceSkeleton isFriend={!!friendId} />;
+  if (summary.isPending) return <BalanceSkeleton className={className} isFriend={!!friendId} />;
   if (!isError && !friendId && !main) return null;
   const settle = canSettle && (
     <Button
@@ -28,7 +29,7 @@ export function BalanceSummary({ friendId }: BalanceSummaryProps) {
     />
   );
   return (
-    <View className="mt-space-md gap-space-sm">
+    <View className={cn("gap-space-sm", className)}>
       <ScreenCaptureGuard />
       {isError && (
         <RetryNotice

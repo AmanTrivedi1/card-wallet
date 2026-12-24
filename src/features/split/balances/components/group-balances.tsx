@@ -38,7 +38,7 @@ export function GroupBalances({ group, review }: GroupBalancesProps) {
   if (review && balances.isAvailable)
     return <SimplifyDebts rows={rows} close={() => router.back()} />;
   return (
-    <Screen contentClassName="gap-space-lg">
+    <Screen contentClassName="gap-space-md">
       <ScreenHeader back="/split" title={messages.group} accent={messages.balances} />
       <GroupCover type={group.type} name={group.name} />
       {balances.hasExpenses && (

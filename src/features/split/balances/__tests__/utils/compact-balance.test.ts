@@ -2,6 +2,7 @@ import type { Currency } from "@/features/split/shared/currencies";
 import type { Ledger } from "@/features/split/balances/balances.schemas";
 import { buildBalances } from "@/features/split/balances/utils/balances";
 import {
+  canSettle,
   compactFriendBalance,
   compactGroupBalance,
 } from "@/features/split/balances/utils/compact-balance";
@@ -59,4 +60,28 @@ it("skips settled currencies until everything is settled", () => {
     state: "settled",
     status: "Settled",
   });
+});
+
+it("offers to settle up only while a payment is open", () => {
+  expect(canSettle(compact(trip("INR", 50000)))).toBe(true);
+  expect(canSettle(compact(trip("INR", -50000)))).toBe(true);
+  expect(canSettle(compact(trip("INR", 0)))).toBe(false);
+  expect(canSettle(compact({ ...trip("INR", 0), expense_count: 0 }))).toBe(false);
+  expect(canSettle(compact({ ...trip("INR", 50000), available: false }))).toBe(false);
+  expect(canSettle(undefined)).toBe(false);
+});
+
+it("still offers it when debts cancel out", () => {
+  const debts = [
+    { from: "b", to: "a", amount: 100 },
+    { from: "a", to: "c", amount: 100 },
+  ];
+  const members = [
+    { id: "a", name: "A", net: 0 },
+    { id: "b", name: "B", net: -100 },
+    { id: "c", name: "C", net: 100 },
+  ];
+  const { groups } = buildBalances([{ ...trip("INR", 0), members, debts }], "a");
+  expect(compactGroupBalance(groups.get("trip") ?? [])?.state).toBe("even");
+  expect(canSettle(compactGroupBalance(groups.get("trip") ?? []))).toBe(true);
 });

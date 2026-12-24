@@ -16,7 +16,7 @@ export function PurchaseShared({ shared }: PurchaseSharedProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-space-lg"
+      contentClassName="gap-space-md"
       action={
         shared.can_open
           ? {

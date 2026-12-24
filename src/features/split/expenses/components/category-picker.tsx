@@ -13,7 +13,7 @@ export function CategoryPicker({ category, onApply }: CategoryPickerProps) {
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-space-lg"
+      contentClassName="gap-space-md"
       action={{ title: messages.useCategory, onPress: () => onApply(selected) }}
     >
       <ScreenHeader back="/split" title={messages.choose} accent={messages.category} />

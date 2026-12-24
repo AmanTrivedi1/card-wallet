@@ -82,7 +82,7 @@ export function CardAnalyticsView({ analytics }: CardAnalyticsViewProps) {
       {analytics.isRefetchError ? (
         <CardRefreshNotice isRetrying={analytics.isRetrying} onRetry={analytics.retry} />
       ) : null}
-      <Card variant="summary" className="mt-space-lg">
+      <Card variant="summary" className="mt-space-md">
         <View className="flex-row items-center gap-space-md">
           <View className="h-12 w-16 items-center justify-center rounded-lg border border-border bg-background">
             {card.network !== "other" ? (

@@ -29,7 +29,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
     return (
       <FormScreen sensitive>
         <ScreenHeader back="/split" title={messages.record} accent={messages.payment} />
-        <Notice className="mt-space-lg" message={messages.rejections.changed} />
+        <Notice className="mt-space-md" message={messages.rejections.changed} />
       </FormScreen>
     );
   return (

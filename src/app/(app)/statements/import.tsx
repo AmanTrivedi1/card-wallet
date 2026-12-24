@@ -28,7 +28,7 @@ export default function ImportStatementScreen() {
 
   const header = (
     <ScreenHeader
-      className="mb-space-xl"
+      className="mb-space-md"
       back="/home"
       title={heading.titleStart}
       accent={heading.titleAccent}

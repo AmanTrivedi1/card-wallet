@@ -55,7 +55,7 @@ export function SplitSpendingView({ spending }: SplitSpendingViewProps) {
       )}
       {(hasData || isLoading) && (
         <SegmentedControl
-          className="mt-space-lg"
+          className="mt-space-md"
           segments={TABS}
           value={view}
           onChange={spending.setView}

@@ -34,7 +34,7 @@ export function SpendingBreakdownView({ breakdown }: SpendingBreakdownViewProps)
 
   const tabs = (
     <SegmentedControl
-      className="mt-space-lg"
+      className="mt-space-md"
       segments={[
         { value: "categories", label: BREAKDOWN_MESSAGES.categories },
         { value: "merchants", label: BREAKDOWN_MESSAGES.merchants },

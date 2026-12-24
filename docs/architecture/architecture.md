@@ -232,6 +232,7 @@ src/
 │       ├── status-badge.tsx          # Outcome of an action: saved, removed
 │       ├── screen-actions.tsx        # Bottom-aligned actions inside scrollable forms
 │       ├── screen-header.tsx         # Screen title, with optional Back, small line above, subtitle and action
+│       ├── screen-header-skeleton.tsx # The same header while a name is loading
 │       ├── screen-footer.tsx         # Main action fixed below scrolling content
 │       ├── bottom-sheet.tsx          # Slide-up panel over a dimmed screen
 │       ├── confirm-sheet.tsx         # Confirm a final action (log out, remove card)

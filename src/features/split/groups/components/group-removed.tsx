@@ -29,7 +29,7 @@ export function GroupRemoved({ group }: GroupRemovedProps) {
   const { save, busy, error } = useSetGroupDeleted(group, false);
   usePreventRemove(busy);
   const header = (
-    <View className="gap-space-md px-space-md pt-screen-top">
+    <View className="gap-space-md">
       <ScreenHeader back="/split" title={messages.pastTitle} accent={messages.group} />
       <StatusBadge
         icon={Trash2}
@@ -50,7 +50,6 @@ export function GroupRemoved({ group }: GroupRemovedProps) {
           items={events}
           empty={
             <EmptyState
-              className="px-screen"
               illustration={timelineIllustration}
               title={messages.activityEmptyTitle}
               accent={messages.emptyAccent}
@@ -59,13 +58,13 @@ export function GroupRemoved({ group }: GroupRemovedProps) {
           }
           skeleton={
             <View className="pt-space-sm">
-              <ActivityRowsSkeleton className="mx-space-md" />
+              <ActivityRowsSkeleton />
             </View>
           }
           errorMessage={messages.activityError}
           moreLabel={messages.moreActivity}
           renderItem={(event) => (
-            <ActivityRow className="mx-space-md mt-space-sm" event={event} userId={user?.id} />
+            <ActivityRow className="mt-space-sm" event={event} userId={user?.id} />
           )}
         />
       </View>

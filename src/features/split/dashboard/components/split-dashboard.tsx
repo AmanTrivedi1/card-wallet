@@ -98,7 +98,7 @@ export function SplitDashboard() {
             </View>
           }
         />
-        <BalanceSummary />
+        <BalanceSummary className="mt-space-xl" />
         <SegmentedControl<Segment>
           className="mt-space-lg"
           segments={segments}

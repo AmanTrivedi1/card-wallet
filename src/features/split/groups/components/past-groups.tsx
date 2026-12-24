@@ -7,7 +7,7 @@ import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messa
 
 export function PastGroups() {
   return (
-    <Screen contentClassName="gap-space-xs">
+    <Screen>
       <ScreenHeader back="/split" title={messages.pastTitle} accent={messages.pastAccent} />
       <GroupList
         isPast

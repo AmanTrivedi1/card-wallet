@@ -22,7 +22,7 @@ export function EditCardForm({ card }: EditCardFormProps) {
       />
 
       {form.loadError ? (
-        <Notice className="mt-space-lg" message={form.loadError} />
+        <Notice className="mt-space-md" message={form.loadError} />
       ) : (
         <CardForm form={form} />
       )}

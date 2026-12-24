@@ -20,7 +20,7 @@ export function StatementDetailsSkeleton() {
         accent={STATEMENT_DETAILS_MESSAGES.titleAccent}
       />
       <SkeletonGroup>
-        <Skeleton text="type-description" className="mt-space-xs mb-space-xl w-1/2" />
+        <Skeleton text="type-description" className="mt-space-xs mb-space-md w-1/2" />
         <Card className="flex-row items-center gap-space-md">
           <Skeleton className="h-12 w-16 rounded-lg" />
           <View className="flex-1">

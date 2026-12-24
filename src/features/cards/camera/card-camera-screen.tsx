@@ -35,8 +35,8 @@ export function CardCameraScreen({ camera }: CardCameraScreenProps) {
   if (!CardCameraView) return null;
 
   return (
-    <SafeAreaView className="flex-1 bg-background px-space-lg pb-space-md">
-      <View className="mt-space-sm flex-row justify-between">
+    <SafeAreaView className="flex-1 bg-background px-screen pt-screen-top pb-space-md">
+      <View className="flex-row justify-between">
         <IconButton
           icon={X}
           label={CAMERA_MESSAGES.close}

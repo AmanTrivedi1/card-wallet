@@ -47,7 +47,7 @@ export function PayerPicker({
   return (
     <FormScreen
       sensitive
-      contentClassName="gap-space-lg"
+      contentClassName="gap-space-md"
       action={{ title: messages.usePayers, disabled: !!error, onPress: () => onApply(selection) }}
       actionHint={error ? <Notice message={error} /> : null}
     >

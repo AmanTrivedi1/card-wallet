@@ -63,7 +63,7 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
       />
 
       <CardFace
-        className="mt-space-lg"
+        className="mt-space-md"
         issuerName={card.issuerName}
         subtitle={getCardSubtitle(card.cardName, card.cardType)}
         numberText={numberText}

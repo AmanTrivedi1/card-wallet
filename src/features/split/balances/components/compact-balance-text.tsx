@@ -4,13 +4,12 @@ import type { CompactBalance } from "@/features/split/balances/utils/compact-bal
 
 export type CompactBalanceTextProps = {
   balance: CompactBalance;
-  isInline?: boolean;
 };
 
-export function CompactBalanceText({ balance, isInline }: CompactBalanceTextProps) {
+export function CompactBalanceText({ balance }: CompactBalanceTextProps) {
   const { state, isDebt, status, amount, more } = balance;
   return (
-    <View className={isInline ? "shrink items-start" : "items-end"}>
+    <View className="items-end">
       <Text
         className={cn(
           "type-small text-muted-foreground",
@@ -19,7 +18,7 @@ export function CompactBalanceText({ balance, isInline }: CompactBalanceTextProp
       >
         {status}
       </Text>
-      <View className={isInline ? "flex-row flex-wrap items-center gap-x-space-xs" : "items-end"}>
+      <View className="items-end">
         {amount && (
           <Text
             adjustsFontSizeToFit

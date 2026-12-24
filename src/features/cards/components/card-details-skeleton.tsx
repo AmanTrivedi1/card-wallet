@@ -35,7 +35,7 @@ export function CardDetailsSkeleton() {
     <Screen>
       <ScreenHeader back="/home" title={messages.titleStart} accent={messages.titleAccent} />
       <SkeletonGroup>
-        <CardFaceSkeleton className="mt-space-lg" />
+        <CardFaceSkeleton className="mt-space-md" />
       </SkeletonGroup>
       <Button
         disabled

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SearchFilterSheet } from "./search-filter-sheet";
@@ -9,6 +9,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useDebouncedValue } from "@/utils/use-debounced-value";
 import { searchIllustration } from "@/components/ui/illustrations";
 import { HistoryList } from "@/features/split/shared/history-list";
+import { ListHeading } from "@/features/split/shared/list-heading";
 import { formatMonth } from "@/features/split/shared/expense-month";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import type { SearchFilters } from "@/features/split/search/search.schemas";
@@ -38,7 +39,7 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
     setFilters(NO_FILTERS);
   };
   const header = (
-    <View className="gap-space-sm px-space-md pt-screen-top">
+    <View className="gap-space-md">
       <SearchHeader
         back="/split"
         title={messages.title}
@@ -56,12 +57,7 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
           />
         }
       />
-      <Text
-        accessibilityRole="header"
-        className="border-b border-border py-space-xs type-section text-foreground"
-      >
-        {latest ? formatMonth(latest.occurred_on) : messages.results}
-      </Text>
+      <ListHeading title={latest ? formatMonth(latest.occurred_on) : messages.results} />
     </View>
   );
 
@@ -74,7 +70,6 @@ export function ExpenseSearch({ userId, initialFilters }: ExpenseSearchProps) {
         items={expenses}
         empty={
           <EmptyState
-            className="px-screen"
             illustration={searchIllustration}
             title={messages.emptyTitle}
             accent={messages.emptyAccent}

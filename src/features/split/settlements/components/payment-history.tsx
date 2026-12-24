@@ -26,7 +26,7 @@ export function PaymentHistory({ scope }: PaymentHistoryProps) {
     <SafeAreaView className="flex-1 bg-background" edges={["top", "bottom"]}>
       <HistoryList
         header={
-          <View className="px-space-md pt-screen-top pb-space-md">
+          <View className="pb-space-md">
             <ScreenHeader back="/split" title={messages.prefix} accent={messages.historyAccent} />
           </View>
         }
@@ -34,7 +34,6 @@ export function PaymentHistory({ scope }: PaymentHistoryProps) {
         items={query.data?.pages.flat() ?? []}
         empty={
           <EmptyState
-            className="px-screen"
             illustration={timelineIllustration}
             title={messages.emptyTitle}
             accent={messages.emptyAccent}
@@ -42,32 +41,30 @@ export function PaymentHistory({ scope }: PaymentHistoryProps) {
           />
         }
         skeleton={
-          <SkeletonGroup className="mx-space-md">
+          <SkeletonGroup>
             <ExpenseRowsSkeleton hasArrow count={5} />
           </SkeletonGroup>
         }
         errorMessage={messages.failed}
         moreLabel={messages.more}
         renderItem={(payment) => (
-          <View className="mx-space-md">
-            <ExpenseRow
-              title={receiptTitle(payment, user?.id)}
-              detail={[
-                payment.group_name ?? balances.direct,
-                formatMoney(payment.amount_minor, payment.currency),
-                new Date(payment.created_at).toLocaleDateString(),
-                payment.status === "reversed" ? messages.reversed : null,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-              onPress={() =>
-                router.navigate({
-                  pathname: "/split/settlements/[paymentId]",
-                  params: { paymentId: payment.id },
-                })
-              }
-            />
-          </View>
+          <ExpenseRow
+            title={receiptTitle(payment, user?.id)}
+            detail={[
+              payment.group_name ?? balances.direct,
+              formatMoney(payment.amount_minor, payment.currency),
+              new Date(payment.created_at).toLocaleDateString(),
+              payment.status === "reversed" ? messages.reversed : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+            onPress={() =>
+              router.navigate({
+                pathname: "/split/settlements/[paymentId]",
+                params: { paymentId: payment.id },
+              })
+            }
+          />
         )}
       />
     </SafeAreaView>

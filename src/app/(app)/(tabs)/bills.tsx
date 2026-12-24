@@ -76,7 +76,7 @@ export default function BillsScreen() {
         )
       ) : (
         <>
-          <FieldLabel className="mt-space-2xl mb-space-sm" label={CARD_BILLS_MESSAGES.comingUp} />
+          <FieldLabel className="mt-space-xl mb-space-sm" label={CARD_BILLS_MESSAGES.comingUp} />
           <View className="gap-space-sm">
             {bills.map((bill) => (
               <BillRow

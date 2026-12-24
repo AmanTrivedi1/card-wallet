@@ -60,3 +60,8 @@ export function compactGroupBalance(rows: Breakdown[]) {
     }),
   );
 }
+
+/** "Even overall" still has payments to make, because separate debts cancel out. */
+export function canSettle(balance: CompactBalance | undefined) {
+  return balance?.state === "open" || balance?.state === "even";
+}

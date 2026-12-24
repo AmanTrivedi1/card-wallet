@@ -10,7 +10,7 @@ export function CardAnalyticsSkeleton() {
   return (
     <SkeletonGroup>
       <Skeleton text="type-description" className="mt-space-xs w-1/3" />
-      <Card variant="summary" className="mt-space-lg">
+      <Card variant="summary" className="mt-space-md">
         <View className="flex-row items-center gap-space-md">
           <Skeleton className="h-12 w-16 rounded-lg" />
           <View className="flex-1">

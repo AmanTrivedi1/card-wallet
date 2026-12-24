@@ -5,11 +5,11 @@ import { FieldLabel } from "@/components/ui/field-label";
 import { SkeletonGroup } from "@/components/ui/skeleton-group";
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 
-export type BalanceSkeletonProps = { isFriend: boolean };
+export type BalanceSkeletonProps = { isFriend: boolean; className?: string };
 
-export function BalanceSkeleton({ isFriend }: BalanceSkeletonProps) {
+export function BalanceSkeleton({ isFriend, className }: BalanceSkeletonProps) {
   return (
-    <SkeletonGroup className="mt-space-md">
+    <SkeletonGroup className={className}>
       <Card className="gap-space-xs">
         <View className="flex-row items-center justify-between py-space-xs">
           <FieldLabel label={messages.net} />

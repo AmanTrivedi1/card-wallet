@@ -30,7 +30,7 @@ export function SettlementList({ scope }: SettlementListProps) {
     />
   );
   return (
-    <Screen contentClassName="gap-space-lg">
+    <Screen contentClassName="gap-space-md">
       <ScreenHeader back="/split" title={messages.title} accent={messages.up} />
       {isPending ? (
         <SettlementRowsSkeleton />

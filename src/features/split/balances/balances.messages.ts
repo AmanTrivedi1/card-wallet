@@ -14,6 +14,7 @@ export const BALANCE_MESSAGES = {
   group: "group ",
   balances: "balances",
   view: "View balances",
+  open: "Balances",
   suggested: "Suggested payments",
   simplified: "Simplified payments",
   review: "Review simpler payments",

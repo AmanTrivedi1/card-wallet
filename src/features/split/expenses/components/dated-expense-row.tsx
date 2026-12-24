@@ -51,7 +51,7 @@ export function DatedExpenseRow({
   return (
     <Pressable
       accessibilityRole="button"
-      className="mx-space-md min-h-row flex-row items-center gap-space-xs border-b border-border py-space-xs active:opacity-70"
+      className="min-h-row flex-row items-center gap-space-xs border-b border-border py-space-xs active:opacity-70"
       onPress={() =>
         router.navigate({
           pathname: "/split/expenses/[expenseId]",

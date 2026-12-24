@@ -57,7 +57,7 @@ export function SearchHeader({
 
   return (
     <View className={cn("gap-space-xs", className)}>
-      <View className="min-h-touch flex-row items-center gap-space-sm">
+      <View className="min-h-button flex-row items-center gap-space-sm">
         {isOpen ? (
           <IconButton icon={ChevronLeft} label="Close search" variant="square" onPress={close} />
         ) : (
@@ -71,7 +71,7 @@ export function SearchHeader({
               exiting={SEARCH_OUT}
               style={{ flex: 1 }}
             >
-              <View className="-my-space-3xs">
+              <View className="-my-space-2xs">
                 <SearchField
                   placeholder={placeholder}
                   value={search}

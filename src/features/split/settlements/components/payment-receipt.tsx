@@ -12,7 +12,7 @@ export function PaymentReceipt({ paymentId, onDone }: PaymentReceiptProps) {
   return (
     <FormScreen sensitive action={{ title: messages.return, onPress: onDone }}>
       <ScreenHeader back="/split" title={messages.prefix} accent={messages.recorded} />
-      <View className="mt-space-4xl gap-space-md">
+      <View className="mt-space-md gap-space-md">
         <StatusBadge icon={Check} title={messages.saved} message={messages.receipt} />
         <Button
           variant="link"

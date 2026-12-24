@@ -1,34 +1,31 @@
 import { useState } from "react";
+import { View } from "react-native";
 import { Ban } from "lucide-react-native";
-import { Text, View } from "react-native";
-import { useTheme } from "@/theme/use-theme";
 import type { FriendView } from "./friend-loader";
 import { BlockFriendSheet } from "./block-friend-sheet";
 import { FriendExpenseRow } from "./friend-expense-row";
 import { IconButton } from "@/components/ui/icon-button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { FriendBalanceLink } from "./friend-balance-link";
+import { FriendBalanceCard } from "./friend-balance-card";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { splitTitle } from "@/features/split/shared/split-title";
+import { ListHeading } from "@/features/split/shared/list-heading";
 import { HistoryList } from "@/features/split/shared/history-list";
-import { LedgerCover } from "@/features/split/shared/ledger-cover";
 import { formatMonth } from "@/features/split/shared/expense-month";
 import { timelineIllustration } from "@/components/ui/illustrations";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
-import { friendArt } from "@/features/split/friends/assets/friend-art";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { sharedGroupsLabel } from "@/features/split/balances/utils/format-balance";
+import { useFriendHistory } from "@/features/split/balances/hooks/use-balances";
 import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
 import { AddExpenseButton } from "@/features/split/expenses/components/add-expense-button";
-import { useBalances, useFriendHistory } from "@/features/split/balances/hooks/use-balances";
 import { DatedExpenseRowsSkeleton } from "@/features/split/expenses/components/dated-expense-rows-skeleton";
 
 export type FriendLedgerProps = { friend: FriendView };
 export function FriendLedger({ friend }: FriendLedgerProps) {
-  const { colors } = useTheme();
   const user = useSplitUser();
-  const rows = useBalances().data?.friends.get(friend.id);
   const query = useFriendHistory(friend.id);
   const [isBlocking, setIsBlocking] = useState(false);
   const expenses = query.data?.pages.flat() ?? [];
@@ -36,37 +33,24 @@ export function FriendLedger({ friend }: FriendLedgerProps) {
   if (!user) return null;
 
   const header = (
-    <>
-      <LedgerCover
-        title={friend.name}
-        art={friendArt}
-        titleClassName="max-w-1/2"
+    <View className="gap-space-md">
+      <ScreenHeader
+        back="/split"
+        {...splitTitle(friend.name)}
         action={
           !friend.isBlocked && (
             <IconButton
               icon={Ban}
               label={INVITE_MESSAGES.block}
-              color={colors.onArtwork}
+              variant="square"
               onPress={() => setIsBlocking(true)}
             />
           )
         }
-      >
-        <Text
-          numberOfLines={1}
-          className="min-h-10 max-w-1/2 py-space-xs type-strong text-on-artwork"
-        >
-          {rows ? sharedGroupsLabel(rows) : INVITE_MESSAGES.friends}
-        </Text>
-      </LedgerCover>
-      <FriendBalanceLink friendId={friend.id} />
-      <Text
-        accessibilityRole="header"
-        className="mx-space-md border-b border-border py-space-sm type-section text-foreground"
-      >
-        {latest ? formatMonth(latest.occurred_on) : EXPENSE_MESSAGES.history}
-      </Text>
-    </>
+      />
+      <FriendBalanceCard friendId={friend.id} />
+      <ListHeading title={latest ? formatMonth(latest.occurred_on) : EXPENSE_MESSAGES.history} />
+    </View>
   );
 
   return (
@@ -78,7 +62,6 @@ export function FriendLedger({ friend }: FriendLedgerProps) {
           items={expenses}
           empty={
             <EmptyState
-              className="px-screen"
               illustration={timelineIllustration}
               title={GROUP_MESSAGES.emptyTitle}
               accent={GROUP_MESSAGES.emptyAccent}

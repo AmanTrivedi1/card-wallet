@@ -10,7 +10,7 @@ export type AddExpenseButtonProps = {
 export function AddExpenseButton({ params }: AddExpenseButtonProps) {
   return (
     <Button
-      className="absolute right-space-md bottom-space-md shadow-md"
+      className="absolute right-screen bottom-space-md shadow-md"
       icon={Plus}
       title={EXPENSE_MESSAGES.add}
       disabled={!params}

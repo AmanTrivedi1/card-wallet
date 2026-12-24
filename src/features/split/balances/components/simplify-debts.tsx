@@ -15,7 +15,7 @@ export function SimplifyDebts({ rows, close }: SimplifyDebtsProps) {
     if (await toggle()) close();
   }
   return (
-    <Screen contentClassName="gap-space-lg">
+    <Screen contentClassName="gap-space-md">
       <ScreenHeader back="/split" title={messages.simplify} accent={messages.debts} />
       <Text className="type-description text-muted-foreground">{messages.explain}</Text>
       {previews.map(({ currency, names, original, simpler }) => (
