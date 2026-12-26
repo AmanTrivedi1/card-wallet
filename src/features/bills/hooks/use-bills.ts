@@ -2,9 +2,11 @@ import { router } from "expo-router";
 import { Linking } from "react-native";
 import { useBillDate } from "./use-bill-date";
 import { formatMonthYear } from "@/utils/date";
+import { useBillAmount } from "./use-bill-amount";
+import { useBillPayment } from "./use-bill-payment";
 import { useRemindersBlocked } from "./use-reminder-sync";
 import { useCards } from "@/features/cards/hooks/use-cards";
-import { getSharedReminderDays, getUpcomingBills } from "@/features/bills/bill-schedule";
+import { getSharedReminderDays, getUpcomingBills, type Bill } from "@/features/bills/bill-schedule";
 
 export function useBills() {
   const today = new Date(useBillDate());
@@ -17,12 +19,27 @@ export function useBills() {
     refetch,
   } = useCards();
 
+  const getAmount = useBillAmount(today);
+  const { togglePaid, undoingId, undoError, openBillId, sheet } = useBillPayment();
+  // A bill stays in place until its sheet closes, so people see it move to Paid.
+  const bills = getUpcomingBills(cards, today).map((bill): Bill => ({
+    ...bill,
+    isPaid: bill.isPaid && bill.card.id !== openBillId,
+    amount: getAmount(bill),
+  }));
+
   const reminderDays = getSharedReminderDays(cards);
   const areRemindersBlocked = useRemindersBlocked() && reminderDays !== null;
 
   return {
     monthLabel: formatMonthYear(today),
-    bills: getUpcomingBills(cards, today),
+    hasBills: bills.length > 0,
+    unpaid: bills.filter((bill) => !bill.isPaid),
+    paid: bills.filter((bill) => bill.isPaid),
+    togglePaid,
+    undoingId,
+    undoError,
+    paySheet: sheet,
     reminderDays,
     areRemindersBlocked,
     openNotificationSettings: () => void Linking.openSettings().catch(() => undefined),
@@ -34,7 +51,7 @@ export function useBills() {
     hasCards: cards.length > 0,
     openWallet: () => router.navigate("/home"),
     openAddCard: () => router.navigate("/cards/add"),
-    openCard: (cardId: string) =>
-      router.navigate({ pathname: "/cards/[cardId]", params: { cardId } }),
+    openBill: ({ card }: Bill) =>
+      router.navigate({ pathname: "/cards/[cardId]", params: { cardId: card.id } }),
   };
 }

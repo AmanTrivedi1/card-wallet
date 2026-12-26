@@ -8,6 +8,7 @@ import { Pressable, type PressableProps } from "react-native";
 const VARIANT_CLASSES = {
   primary: "rounded-full bg-primary",
   outline: "rounded-full border border-border-strong bg-card",
+  success: "rounded-full bg-success",
   square: "rounded-md border border-border bg-card",
   plain: "",
 } as const;
@@ -47,6 +48,7 @@ export function IconButton({
   const variantColors = {
     primary: colors.primaryForeground,
     outline: colors.accent,
+    success: colors.background,
     square: colors.foreground,
     plain: colors.foreground,
   } as const;

@@ -8,6 +8,7 @@ describe("statementQueryKeys", () => {
     const prefix = statementQueryKeys.statements("user-1");
 
     expect(statementQueryKeys.cardStatements("user-1", "card-1").slice(0, 2)).toEqual(prefix);
+    expect(statementQueryKeys.dueStatements("user-1", "2026-12-20").slice(0, 2)).toEqual(prefix);
     expect(statementQueryKeys.statement("user-1", "statement-1").slice(0, 2)).toEqual(prefix);
     expect(statementQueryKeys.statements("user-2")).not.toEqual(prefix);
   });

@@ -1,6 +1,8 @@
 export const statementQueryKeys = {
   statements: (userId: string | null) => ["statements", userId] as const,
   allStatements: (userId: string | null) => ["statements", userId, "all"] as const,
+  dueStatements: (userId: string | null, from: string) =>
+    ["statements", userId, "due", from] as const,
   cardStatements: (userId: string | null, cardId: string) =>
     ["statements", userId, "card", cardId] as const,
   statement: (userId: string | null, statementId: string) =>

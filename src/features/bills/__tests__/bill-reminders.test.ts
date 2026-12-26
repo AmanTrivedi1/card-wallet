@@ -13,6 +13,7 @@ function makeCard(overrides: Partial<PaymentCard> = {}): PaymentCard {
     dueDay: 7,
     reminderEnabled: true,
     reminderDaysBefore: 2,
+    paidDueDate: null,
     encryptedSecrets: {} as PaymentCard["encryptedSecrets"],
     keyVersion: 1,
     schemaVersion: 1,
@@ -84,6 +85,18 @@ describe("planBillReminders", () => {
     );
     expect(planBillReminders([makeCard({ reminderDaysBefore: 1 })], now)[0]?.body).toBe(
       "Bill due tomorrow · 7 Jan",
+    );
+  });
+
+  it("skips only the paid bill and keeps three reminders", () => {
+    const paid = makeCard({ dueDay: 20, paidDueDate: "2026-12-20" });
+    expect(fireDates([paid], now)).toEqual(
+      [new Date(2027, 0, 18), new Date(2027, 1, 18), new Date(2027, 2, 18)].map((date) =>
+        date.toDateString(),
+      ),
+    );
+    expect(fireDates([{ ...paid, paidDueDate: "2026-11-20" }], now)[0]).toBe(
+      new Date(2026, 11, 18).toDateString(),
     );
   });
 

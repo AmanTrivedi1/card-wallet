@@ -18,6 +18,7 @@ jest.mock("@/lib/supabase", () => ({
             single: async () => ({
               data: {
                 ...(row as object),
+                paid_due_date: null,
                 created_at: "2026-12-13T00:00:00Z",
                 updated_at: "2026-12-13T00:00:00Z",
               },

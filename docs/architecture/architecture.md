@@ -263,12 +263,12 @@ src/
 │   │   └── utils/                    # Auth errors, password strength and link parsing
 │   ├── bills/
 │   │   ├── __tests__/                # Bill schedule and reminders
-│   │   ├── components/               # Bill rows, reminder note and upcoming bill banner
-│   │   ├── hooks/                    # useBills, useBillReminderSync and the shared useReminderSync
+│   │   ├── components/               # Bill list and rows, paid sheet and tick, reminder note, Home banner
+│   │   ├── hooks/                    # useBills, useBillPayment, useBillAmount and reminder syncing
 │   │   ├── bills.constants.ts        # Reminder scheduling limits
 │   │   ├── bills.messages.ts         # Bills screen and reminder copy
 │   │   ├── bill-reminders.ts         # Local notification planning
-│   │   └── bill-schedule.ts          # Upcoming bills (date maths is in utils/date.ts)
+│   │   └── bill-schedule.ts          # Upcoming and paid bills (date maths is in utils/date.ts)
 │   ├── cards/
 │   │   ├── __tests__/                # Feature tests, including nfc/, services/ and utils/
 │   │   ├── components/               # Card faces, forms, details and wallet UI
@@ -387,8 +387,8 @@ Use the `@/` alias to import the implementation from a test. For example,
 
 Routes compose feature components and hooks. Shared UI and utilities stay
 independent of features. The vault uses the authenticated session. Cards use
-the vault for encryption. Bills read saved cards and provide due dates to
-the wallet. Keep scheduling in bills and card persistence in cards.
+the vault for encryption. Bills read saved cards and statements and provide
+due dates to the wallet. Keep scheduling in bills and card persistence in cards.
 Statements import credit card statement PDFs on the device and may read
 cards, never the other way around. Home combines cards and bills.
 
@@ -711,10 +711,10 @@ appear in the list even when reminders are off.
 flowchart TD
     List["Card list loads or changes"] --> Dates["Calculate next due date for each eligible credit card"]
     Dates --> Sorted["Sort by days until due"]
-    Sorted --> Home["Show nearest bill on Home"]
+    Sorted --> Home["Show nearest unpaid bill on Home"]
     Sorted --> Bills["List upcoming bills in Bills"]
     Bills -->|Tap a row| Details["Open card details"]
-    List --> Plan["Plan up to three future alerts per eligible card with reminders on"]
+    List --> Plan["Plan up to three future alerts for unpaid bills of eligible cards with reminders on"]
     Plan --> Any{"Any alerts planned?"}
     Any -->|Yes| Permission{"Notification permission granted?"}
     Permission -->|No| Stop["Skip scheduling"]
@@ -731,6 +731,13 @@ Due days beyond the end of a short month fall on its last day. Alerts
 use 10:00 local time on the due date minus the selected lead time.
 `useBillReminderSync` runs in the signed-in layout, so the Bills tab does
 not need to be open.
+
+A tick beside a bill marks it as paid after a confirmation, and tapping it again
+undoes that. The app stores only the paid bill's due date in `paid_due_date`.
+The bill moves to Paid, its reminder is skipped and Home shows the next unpaid
+bill. The next month's date differs, so that bill is unpaid without any reset.
+The amount comes from an imported statement due within a week of the bill date.
+It is decrypted on the phone and never saved in a readable column.
 
 Shared bills are repeating Split expenses. They have their own list in the Bills
 tab and their own reminders, one day before. Each scheduled notification carries
@@ -968,6 +975,7 @@ The passphrase, recovery key and plaintext vault key are **never** sent to Supab
 | due_day                 | smallint    | No         | Payment due day of month (1–31), credit cards only |
 | reminder_enabled        | boolean     | No         | Due-date reminder on/off                           |
 | reminder_days_before    | smallint    | No         | Days before the due date                           |
+| paid_due_date           | date        | No         | Due date of the last bill marked as paid           |
 | encrypted_payload       | text        | **Yes**    | Card number, CVV, expiry month/year, name on card  |
 | payload_nonce           | text        | —          | Unique nonce for this payload                      |
 | key_version             | integer     | —          | Vault key version used                             |

@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import type { ReactNode } from "react";
 import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import type { LucideIcon } from "lucide-react-native";
@@ -49,6 +50,7 @@ export type ButtonProps = Omit<PressableProps, "children" | "style"> &
     title: string;
     icon?: LucideIcon;
     loading?: boolean;
+    fill?: ReactNode;
     className?: string;
   };
 
@@ -58,6 +60,7 @@ export function Button({
   size,
   icon: Icon,
   loading = false,
+  fill,
   disabled = false,
   className,
   ...props
@@ -83,9 +86,11 @@ export function Button({
         buttonVariants({ variant, size: variant === "link" ? null : size }),
         "active:opacity-70",
         isDisabled && "opacity-60",
+        fill && "overflow-hidden",
         className,
       )}
     >
+      {fill}
       {loading ? (
         <ActivityIndicator color={iconColors[variant ?? "primary"]} />
       ) : (

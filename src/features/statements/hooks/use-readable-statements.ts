@@ -1,7 +1,12 @@
-import { useAllStatements } from "./use-statements";
+import { toIsoDate } from "@/utils/date";
 import { useCards } from "@/features/cards/hooks/use-cards";
 import { useVault } from "@/features/vault/hooks/use-vault";
-import { readStatementPayload } from "@/features/statements/utils/statement-history";
+import { useAllStatements, useStatementsDueFrom } from "./use-statements";
+import {
+  DUE_DATE_DRIFT_DAYS,
+  findStatementForBill,
+  readStatementPayload,
+} from "@/features/statements/utils/statement-history";
 import {
   decryptStatementPayload,
   type SavedStatement,
@@ -19,6 +24,19 @@ function openStatement(vaultKey: Uint8Array, saved: SavedStatement) {
     readStatementPayload(saved, (item) => decryptStatementPayload(vaultKey, item));
   if (payload) opened.set(saved, payload);
   return payload;
+}
+
+/** Finds what a card bill asks for. Loads and opens only the statements that are due. */
+export function useTotalDue(today: Date) {
+  const { getVaultKey } = useVault();
+  const from = new Date(today);
+  from.setDate(from.getDate() - DUE_DATE_DRIFT_DAYS);
+  const { data = [] } = useStatementsDueFrom(toIsoDate(from));
+
+  return (cardId: string, dueDate: Date): number | null => {
+    const saved = findStatementForBill(data, cardId, dueDate);
+    return (saved && openStatement(getVaultKey(), saved)?.totalDuePaise) ?? null;
+  };
 }
 
 export function useReadableStatements() {

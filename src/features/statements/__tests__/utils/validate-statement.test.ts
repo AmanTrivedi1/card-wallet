@@ -18,6 +18,7 @@ const card = (overrides: Partial<PaymentCard>): PaymentCard => ({
   dueDay: 27,
   reminderEnabled: false,
   reminderDaysBefore: 2,
+  paidDueDate: null,
   encryptedSecrets: { ciphertext: "cipher", nonce: "nonce" },
   keyVersion: 1,
   schemaVersion: 1,

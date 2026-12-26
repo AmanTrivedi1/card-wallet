@@ -38,6 +38,7 @@ export type PaymentCard = {
   dueDay: number | null;
   reminderEnabled: boolean;
   reminderDaysBefore: number;
+  paidDueDate: string | null;
   encryptedSecrets: EncryptedData;
   keyVersion: number;
   schemaVersion: number;

@@ -15,6 +15,22 @@ export function getNextDueDate(dueDay: number, today = new Date()): Date {
     : dueDateIn(start.getFullYear(), start.getMonth() + 1, dueDay);
 }
 
+export function toIsoDate(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+export function getNextUnpaidDueDate(
+  dueDay: number,
+  paidDueDate: string | null,
+  today = new Date(),
+): Date {
+  const dueDate = getNextDueDate(dueDay, today);
+  return toIsoDate(dueDate) === paidDueDate
+    ? dueDateIn(dueDate.getFullYear(), dueDate.getMonth() + 1, dueDay)
+    : dueDate;
+}
+
 export function daysUntil(date: Date, today = new Date()): number {
   const msPerDay = 24 * 60 * 60 * 1000;
   return Math.round((startOfDay(date).getTime() - startOfDay(today).getTime()) / msPerDay);

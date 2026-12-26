@@ -1,8 +1,8 @@
 import { CardFace } from "./card-face";
 import { Text, View } from "react-native";
 import { CopyButton } from "./copy-button";
-import { formatDayMonth, getNextDueDate } from "@/utils/date";
 import type { PaymentCard } from "@/features/cards/cards.types";
+import { formatDayMonth, getNextUnpaidDueDate } from "@/utils/date";
 import { maskCardNumberLong } from "@/features/cards/utils/card-number";
 import { useCardFaceDetails } from "@/features/cards/hooks/use-card-face-details";
 import { CARD_COPY_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
@@ -20,7 +20,10 @@ export type CardListItemProps = {
 
 export function CardListItem({ card, copiedField, onCopy, onPress, className }: CardListItemProps) {
   const { nameOnCard, expiry } = useCardFaceDetails(card);
-  const billDate = card.dueDay !== null ? formatDayMonth(getNextDueDate(card.dueDay)) : undefined;
+  const billDate =
+    card.dueDay !== null
+      ? formatDayMonth(getNextUnpaidDueDate(card.dueDay, card.paidDueDate))
+      : undefined;
 
   return (
     <CardFace

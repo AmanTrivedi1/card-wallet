@@ -1,3 +1,5 @@
+import { daysUntil } from "@/utils/date";
+import { toLocalDate } from "./statement-date";
 import { summarizeSpend } from "./statement-spend";
 import type {
   SavedStatement,
@@ -34,6 +36,20 @@ export function toStatementHistoryItem(
   } catch {
     return { id: saved.id, isReadable: false, periodEnd: saved.periodEnd };
   }
+}
+
+export const DUE_DATE_DRIFT_DAYS = 7;
+
+export function findStatementForBill(
+  statements: SavedStatement[],
+  cardId: string,
+  dueDate: Date,
+): SavedStatement | undefined {
+  return statements.find(
+    (saved) =>
+      saved.cardId === cardId &&
+      Math.abs(daysUntil(toLocalDate(saved.dueDate), dueDate)) <= DUE_DATE_DRIFT_DAYS,
+  );
 }
 
 export function readStatementPayload(

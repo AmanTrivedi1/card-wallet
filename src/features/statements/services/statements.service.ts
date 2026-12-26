@@ -196,6 +196,24 @@ export async function fetchAllStatements(userId: string): Promise<SavedStatement
   return data.map(toSavedStatement);
 }
 
+export async function fetchStatementsDueFrom(
+  userId: string,
+  from: string,
+): Promise<SavedStatement[]> {
+  const { data, error } = await supabase
+    .from("statements")
+    .select(STATEMENT_COLUMNS)
+    .eq("user_id", userId)
+    .gte("due_date", from)
+    .order("due_date", { ascending: true })
+    .order("id");
+
+  if (error) {
+    throw error;
+  }
+  return data.map(toSavedStatement);
+}
+
 export async function fetchStatement(
   userId: string,
   statementId: string,

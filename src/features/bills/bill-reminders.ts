@@ -1,7 +1,7 @@
 import { CARD_REMINDER_MESSAGES } from "./bills.messages";
 import type { PaymentCard } from "@/features/cards/cards.types";
 import { REMINDER_HOUR, REMINDERS_PER_CARD } from "./bills.constants";
-import { daysUntil, dueDateIn, formatDayMonth, formatDaysUntil } from "@/utils/date";
+import { daysUntil, dueDateIn, formatDayMonth, formatDaysUntil, toIsoDate } from "@/utils/date";
 
 export type BillReminder = {
   fireAt: Date;
@@ -32,7 +32,7 @@ export function planBillReminders(cards: PaymentCard[], now = new Date()): BillR
         dueDate.getDate() - card.reminderDaysBefore,
         REMINDER_HOUR,
       );
-      if (fireAt <= now) {
+      if (fireAt <= now || toIsoDate(dueDate) === card.paidDueDate) {
         continue;
       }
 

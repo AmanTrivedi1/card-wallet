@@ -12,7 +12,7 @@ description: Card Wallet security and privacy rules. Use when touching card data
 
 ### Card and vault data
 
-- Card number, CVV, expiry and name on card exist outside memory only inside the encrypted payload. Last four digits, network, bank, card name and due day are the only readable fields.
+- Card number, CVV, expiry and name on card exist outside memory only inside the encrypted payload. Last four digits, network, bank, card name, due day and the last paid due date are the only readable fields.
 - Never collect or store PINs, OTPs, track data or net-banking passwords.
 - Storing the CVV is a known, accepted risk for private use. Do not extend it, and flag it before any wider distribution.
 - Keep secrets inside the vault boundary. Reuse `vault/security/vault-crypto.ts`: AES-256-GCM with a fresh nonce, Argon2id and HKDF. Never write cryptography yourself.

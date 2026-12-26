@@ -3,9 +3,10 @@ import { Alert } from "react-native";
 import { getGreeting } from "@/utils/format";
 import { useCards } from "@/features/cards/hooks/use-cards";
 import { formatDayMonth, formatDaysUntil } from "@/utils/date";
-import { getUpcomingBill } from "@/features/bills/bill-schedule";
+import { getNextUnpaidBill } from "@/features/bills/bill-schedule";
 import { useBillDate } from "@/features/bills/hooks/use-bill-date";
 import { CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
+import { useBillAmount } from "@/features/bills/hooks/use-bill-amount";
 import { CARD_REMINDER_MESSAGES } from "@/features/bills/bills.messages";
 import { useUserIdentity } from "@/features/auth/hooks/use-user-identity";
 import { useCopyCardDetail } from "@/features/cards/hooks/use-copy-card-detail";
@@ -24,7 +25,8 @@ export function useWalletHome() {
   } = useCards();
   const { copyDetail, copied, copyError } = useCopyCardDetail();
 
-  const upcomingBill = getUpcomingBill(cards, today);
+  const upcomingBill = getNextUnpaidBill(cards, today);
+  const getAmount = useBillAmount(today);
 
   const sendTestNotification = async () => {
     if (!(await ensureNotificationPermission())) {
@@ -61,6 +63,7 @@ export function useWalletHome() {
     getCopiedField: (cardId: string) => (copied?.cardId === cardId ? copied.field : null),
     copyError,
     upcomingBill,
+    upcomingBillAmount: upcomingBill ? getAmount(upcomingBill) : null,
     nextBillLabel: upcomingBill ? formatDaysUntil(upcomingBill.daysUntil) : null,
     openAddCard: () => router.navigate("/cards/add"),
     openCard: (cardId: string) =>

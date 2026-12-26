@@ -8,6 +8,7 @@ import type { PaymentCardInput } from "@/features/cards/cards.types";
 import {
   createCard,
   deleteCard,
+  setPaidDueDate,
   toCardRow,
   updateCard,
   type EncryptedCardRow,
@@ -29,7 +30,6 @@ function useCardOwner() {
 
 export function useSaveCard(cardId?: string) {
   const { requireOwner, invalidate } = useCardOwner();
-  // One ID per form, so a retry after a lost answer cannot save the card twice.
   const [newCardId] = useState(() => randomUUID());
   const { mutateAsync } = useMutation({
     mutationFn: (row: EncryptedCardRow) =>
@@ -37,11 +37,21 @@ export function useSaveCard(cardId?: string) {
     onSuccess: (_, row) => invalidate(row.user_id),
   });
 
-  // Mutation variables are cached, so encrypt before handing them to TanStack Query.
   return (input: PaymentCardInput) => {
     const { userId, vaultKey } = requireOwner();
     return mutateAsync(toCardRow(input, vaultKey, userId, cardId ?? newCardId));
   };
+}
+
+export function useSetPaidDueDate() {
+  const { requireOwner, invalidate } = useCardOwner();
+  const { mutateAsync } = useMutation({
+    mutationFn: (paid: { cardId: string; userId: string; paidDueDate: string | null }) =>
+      setPaidDueDate(paid.cardId, paid.userId, paid.paidDueDate),
+    onSuccess: (_, { userId }) => invalidate(userId),
+  });
+  return async (cardId: string, paidDueDate: string | null) =>
+    mutateAsync({ cardId, userId: requireOwner().userId, paidDueDate });
 }
 
 export function useDeleteCard() {

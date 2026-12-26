@@ -32,6 +32,7 @@ const cardRowSchema = z.object({
   due_day: z.number().int().nullable(),
   reminder_enabled: z.boolean(),
   reminder_days_before: z.number().int(),
+  paid_due_date: z.string().nullable(),
   encrypted_payload: z.string(),
   payload_nonce: z.string(),
   key_version: z.number().int(),
@@ -41,13 +42,12 @@ const cardRowSchema = z.object({
 });
 
 const CARD_COLUMNS =
-  "id, card_type, issuer_name, card_name, network, last_four, color, due_day, reminder_enabled, reminder_days_before, encrypted_payload, payload_nonce, key_version, schema_version, created_at, updated_at";
+  "id, card_type, issuer_name, card_name, network, last_four, color, due_day, reminder_enabled, reminder_days_before, paid_due_date, encrypted_payload, payload_nonce, key_version, schema_version, created_at, updated_at";
 
 const CURRENT_KEY_VERSION = 1;
 
 const secretsPayloadSchema = z.object({
   v: z.literal(CARD_PAYLOAD_VERSION),
-  // Missing on cards saved before the payload named its card.
   cardId: z.string().optional(),
   number: z.string(),
   cvv: z.string(),
@@ -69,6 +69,7 @@ function toCard(data: unknown): PaymentCard {
     dueDay: row.due_day,
     reminderEnabled: row.reminder_enabled,
     reminderDaysBefore: row.reminder_days_before,
+    paidDueDate: row.paid_due_date,
     encryptedSecrets: { ciphertext: row.encrypted_payload, nonce: row.payload_nonce },
     keyVersion: row.key_version,
     schemaVersion: row.schema_version,
@@ -171,6 +172,24 @@ export async function updateCard(cardId: string, row: EncryptedCardRow): Promise
   }
 
   return toCard(data);
+}
+
+export async function setPaidDueDate(
+  cardId: string,
+  userId: string,
+  paidDueDate: string | null,
+): Promise<void> {
+  const { error } = await supabase
+    .from("payment_cards")
+    .update({ paid_due_date: paidDueDate })
+    .eq("user_id", userId)
+    .eq("id", cardId)
+    .select("id")
+    .single();
+
+  if (error) {
+    throw error;
+  }
 }
 
 export async function deleteCard(cardId: string, userId: string): Promise<void> {

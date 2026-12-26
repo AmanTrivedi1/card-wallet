@@ -2,8 +2,17 @@ import type { PaymentCardInput } from "@/features/cards/cards.types";
 import { QueryClient, skipToken, useQuery } from "@tanstack/react-query";
 import { generateVaultKey } from "@/features/vault/security/vault-crypto";
 import { cardsQueryKey, useCards } from "@/features/cards/hooks/use-cards";
-import { useDeleteCard, useSaveCard } from "@/features/cards/hooks/use-card-mutations";
-import { createCard, deleteCard, updateCard } from "@/features/cards/services/cards.service";
+import {
+  useDeleteCard,
+  useSaveCard,
+  useSetPaidDueDate,
+} from "@/features/cards/hooks/use-card-mutations";
+import {
+  createCard,
+  deleteCard,
+  setPaidDueDate,
+  updateCard,
+} from "@/features/cards/services/cards.service";
 
 const mockClient = new QueryClient({
   defaultOptions: { mutations: { retry: false, gcTime: Infinity } },
@@ -30,6 +39,7 @@ jest.mock("@/features/cards/services/cards.service", () => ({
   createCard: jest.fn(),
   updateCard: jest.fn(),
   deleteCard: jest.fn(),
+  setPaidDueDate: jest.fn(),
 }));
 
 jest.mock("expo-crypto", () => ({ randomUUID: jest.fn(() => "new-card") }));
@@ -116,6 +126,17 @@ it("retries a lost save with the same card ID", async () => {
 it("scopes deletion to the active account", async () => {
   await useDeleteCard().remove("card-1");
   expect(deleteCard).toHaveBeenCalledWith("card-1", "a");
+});
+
+it("marks a bill as paid for the active account and refreshes its cards", async () => {
+  mockClient.setQueryData(cardsQueryKey("a"), []);
+  await useSetPaidDueDate()("card-1", "2026-12-29");
+  expect(setPaidDueDate).toHaveBeenCalledWith("card-1", "a", "2026-12-29");
+  expect(mockClient.getQueryState(cardsQueryKey("a"))?.isInvalidated).toBe(true);
+
+  mockStatus = "locked";
+  await expect(useSetPaidDueDate()("card-1", null)).rejects.toThrow();
+  expect(setPaidDueDate).toHaveBeenCalledTimes(1);
 });
 
 it("does not submit a mutation after the vault locks", () => {

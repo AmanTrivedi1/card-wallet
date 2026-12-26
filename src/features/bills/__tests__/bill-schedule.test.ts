@@ -2,7 +2,7 @@ import type { PaymentCard } from "@/features/cards/cards.types";
 import { maskCardNumberLong } from "@/features/cards/utils/card-number";
 import {
   getSharedReminderDays,
-  getUpcomingBill,
+  getNextUnpaidBill,
   getUpcomingBills,
 } from "@/features/bills/bill-schedule";
 import {
@@ -48,6 +48,7 @@ describe("home helpers", () => {
     dueDay: null,
     reminderEnabled: false,
     reminderDaysBefore: 2,
+    paidDueDate: null,
     encryptedSecrets: { ciphertext: "", nonce: "" },
     keyVersion: 1,
     schemaVersion: 1,
@@ -76,16 +77,27 @@ describe("home helpers", () => {
       card({ id: "b", dueDay: 17 }),
       card({ id: "c", dueDay: 5 }), // rolls over to 5 Jan
     ];
-    const upcoming = getUpcomingBill(cards, today);
+    const upcoming = getNextUnpaidBill(cards, today);
 
     expect(upcoming?.card.id).toBe("b");
     expect(upcoming?.daysUntil).toBe(4);
     expect(upcoming?.dueDate).toEqual(new Date(2026, 11, 17));
   });
 
+  it("passes over a paid bill, then waits for that card's next one", () => {
+    const paid = card({ id: "paid", dueDay: 17, paidDueDate: "2026-12-17" });
+    const unpaid = card({ id: "unpaid", dueDay: 22 });
+
+    expect(getNextUnpaidBill([paid, unpaid], today)?.card.id).toBe("unpaid");
+    expect(getNextUnpaidBill([paid], today)).toMatchObject({
+      dueDate: new Date(2027, 0, 17),
+      daysUntil: 35,
+    });
+  });
+
   it("ignores debit cards and cards without a bill day", () => {
     expect(
-      getUpcomingBill([card({ dueDay: null }), card({ cardType: "debit" })], today),
+      getNextUnpaidBill([card({ dueDay: null }), card({ cardType: "debit" })], today),
     ).toBeNull();
   });
 });
@@ -103,6 +115,7 @@ describe("bills helpers", () => {
     dueDay: 17,
     reminderEnabled: true,
     reminderDaysBefore: 2,
+    paidDueDate: null,
     encryptedSecrets: {} as PaymentCard["encryptedSecrets"],
     keyVersion: 1,
     schemaVersion: 1,
@@ -127,6 +140,21 @@ describe("bills helpers", () => {
       ["late", 15],
       ["next-month", 23],
     ]);
+  });
+
+  it("counts a bill as paid only until its due date has passed", () => {
+    const paid = [card({ dueDay: 31, paidDueDate: "2026-12-31" })];
+
+    expect(getUpcomingBills(paid, today)[0]).toMatchObject({
+      isPaid: true,
+      dueDate: new Date(2026, 11, 31),
+      nextUnpaidDate: new Date(2027, 0, 31),
+    });
+    expect(getUpcomingBills(paid, new Date(2026, 11, 31, 23, 59))[0]?.isPaid).toBe(true);
+    expect(getUpcomingBills(paid, new Date(2027, 0, 1))[0]).toMatchObject({
+      isPaid: false,
+      dueDate: new Date(2027, 0, 31),
+    });
   });
 
   it("formats the month and year", () => {

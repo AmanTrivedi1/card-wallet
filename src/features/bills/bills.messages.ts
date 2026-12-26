@@ -9,8 +9,25 @@ export const CARD_BILLS_MESSAGES = {
   titleAccent: "dates",
   comingUp: "Coming up",
   daysLeft: (days: number) => (days === 0 ? "Today" : days === 1 ? "Tomorrow" : `${days} days`),
-  billLine: (lastFour: string, dayMonth: string) => `•• ${lastFour} · ${dayMonth}`,
-  openBill: (cardTitle: string, dayMonth: string) => `${cardTitle}, bill on ${dayMonth}`,
+  billLine: (lastFour: string, dayMonth: string | null) =>
+    ["•• " + lastFour, dayMonth].filter(Boolean).join(" · "),
+  openBill: (cardTitle: string, dayMonth: string, amount: string | null, isPaid: boolean) =>
+    [cardTitle, `bill on ${dayMonth}`, amount, isPaid ? "paid" : null].filter(Boolean).join(", "),
+  paid: "Paid",
+  nextBill: (dayMonth: string) => `next ${dayMonth}`,
+  togglePaid: (cardTitle: string, isPaid: boolean) =>
+    `Mark ${cardTitle} bill as ${isPaid ? "not paid" : "paid"}`,
+  payTitleStart: "paid this ",
+  payTitleAccent: "bill",
+  payTitleEnd: "?",
+  payBody: (cardLabel: string, amount: string | null, hasReminder: boolean) =>
+    [cardLabel, amount, hasReminder ? "We’ll stop this bill’s reminder." : null]
+      .filter(Boolean)
+      .join("\n"),
+  markPaid: "Mark as paid",
+  notYet: "Not yet",
+  payFailed: "Couldn’t mark this bill as paid. Check your internet and try again.",
+  undoFailed: "Couldn’t undo that. Check your internet and try again.",
   reminderStart: "Reminders go out ",
   reminderDays: (days: number) =>
     days === 0 ? "on the day of" : `${days} ${days === 1 ? "day" : "days"} before`,

@@ -5,13 +5,13 @@ import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { CreditCard, Plus } from "lucide-react-native";
 import { EmptyState } from "@/components/ui/empty-state";
-import { FieldLabel } from "@/components/ui/field-label";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { useBills } from "@/features/bills/hooks/use-bills";
 import { ScreenHeader } from "@/components/ui/screen-header";
-import { BillRow } from "@/features/bills/components/bill-row";
+import { BillList } from "@/features/bills/components/bill-list";
 import { calendarIllustration } from "@/components/ui/illustrations";
 import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
+import { PayBillSheet } from "@/features/bills/components/pay-bill-sheet";
 import { BillsSkeleton } from "@/features/bills/components/bills-skeleton";
 import { BillReminderNote } from "@/features/bills/components/bill-reminder-note";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
@@ -22,7 +22,13 @@ import { CARD_ERROR_MESSAGES, CARD_HOME_MESSAGES } from "@/features/cards/cards.
 export default function BillsScreen() {
   const {
     monthLabel,
-    bills,
+    hasBills,
+    unpaid,
+    paid,
+    togglePaid,
+    undoingId,
+    undoError,
+    paySheet,
     reminderDays,
     areRemindersBlocked,
     openNotificationSettings,
@@ -31,7 +37,7 @@ export default function BillsScreen() {
     isRefetchError,
     isRetrying,
     retry,
-    openCard,
+    openBill,
     hasCards,
     openWallet,
     openAddCard,
@@ -48,7 +54,7 @@ export default function BillsScreen() {
       />
 
       {isRefetchError ? <CardRefreshNotice isRetrying={isRetrying} onRetry={retry} /> : null}
-      {isLoading || (bills.length === 0 && isSharedPending) ? (
+      {isLoading || (!hasBills && isSharedPending) ? (
         <BillsSkeleton />
       ) : isLoadingError ? (
         <RetryNotice
@@ -57,7 +63,7 @@ export default function BillsScreen() {
           message={CARD_ERROR_MESSAGES.loadFailed}
           onRetry={retry}
         />
-      ) : bills.length === 0 ? (
+      ) : !hasBills ? (
         sharedBills?.length === 0 && (
           <EmptyState
             className="flex-1"
@@ -79,16 +85,15 @@ export default function BillsScreen() {
         )
       ) : (
         <>
-          <FieldLabel className="mt-space-xl mb-space-sm" label={CARD_BILLS_MESSAGES.comingUp} />
-          <View className="gap-space-sm">
-            {bills.map((bill) => (
-              <BillRow
-                key={bill.card.id}
-                bill={bill}
-                isNext={bill.daysUntil === bills[0]?.daysUntil}
-                onPress={() => openCard(bill.card.id)}
-              />
-            ))}
+          <View className="mt-space-xl gap-space-md">
+            {undoError ? <Notice message={undoError} /> : null}
+            <BillList
+              unpaid={unpaid}
+              paid={paid}
+              undoingId={undoingId}
+              onOpen={openBill}
+              onTogglePaid={togglePaid}
+            />
           </View>
           {areRemindersBlocked ? (
             <View className="mt-space-md gap-space-2xs">
@@ -105,6 +110,7 @@ export default function BillsScreen() {
         </>
       )}
       {isUnreachable ? null : <RecurringBills className="mt-space-2xl" />}
+      <PayBillSheet {...paySheet} />
     </Screen>
   );
 }

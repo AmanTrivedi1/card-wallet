@@ -11,15 +11,13 @@ export function BillsSkeleton() {
       <FieldLabel className="mt-space-xl mb-space-sm" label={CARD_BILLS_MESSAGES.comingUp} />
       <View className="gap-space-sm">
         {[0, 1, 2].map((index) => (
-          <Card key={index} className="flex-row items-center gap-space-md">
+          <Card key={index} className="flex-row items-center gap-space-sm">
             <Skeleton className="h-9 w-13 rounded-sm" />
             <View className="flex-1">
               <Skeleton text="type-row-title" className="w-3/4" />
               <Skeleton text="type-caption" className="w-1/2" />
             </View>
-            <View className="rounded-full bg-raised px-space-sm py-space-xs">
-              <Skeleton text="type-caption-strong" className="w-12" />
-            </View>
+            <Skeleton className="size-button rounded-full" />
           </Card>
         ))}
       </View>

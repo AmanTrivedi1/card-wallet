@@ -118,6 +118,7 @@ describe("toCardFormValues", () => {
     dueDay: 7,
     reminderEnabled: false,
     reminderDaysBefore: 3,
+    paidDueDate: null,
     encryptedSecrets: {
       ciphertext: "",
       iv: "",

@@ -7,6 +7,7 @@ import {
   fetchAllStatements,
   fetchStatement,
   fetchStatements,
+  fetchStatementsDueFrom,
 } from "@/features/statements/services/statements.service";
 
 function useStatementOwner() {
@@ -20,6 +21,14 @@ export function useAllStatements() {
   return useQuery({
     queryKey: statementQueryKeys.allStatements(userId),
     queryFn: userId ? () => fetchAllStatements(userId) : skipToken,
+  });
+}
+
+export function useStatementsDueFrom(from: string) {
+  const userId = useStatementOwner();
+  return useQuery({
+    queryKey: statementQueryKeys.dueStatements(userId, from),
+    queryFn: userId ? () => fetchStatementsDueFrom(userId, from) : skipToken,
   });
 }
 

@@ -30,6 +30,7 @@ export default function HomeScreen() {
     getCopiedField,
     copyError,
     upcomingBill,
+    upcomingBillAmount,
     nextBillLabel,
     openAddCard,
     openCard,
@@ -74,7 +75,13 @@ export default function HomeScreen() {
             nextBillLabel={nextBillLabel}
           />
 
-          {upcomingBill ? <UpcomingBillBanner className="mt-space-md" bill={upcomingBill} /> : null}
+          {upcomingBill ? (
+            <UpcomingBillBanner
+              className="mt-space-md"
+              bill={upcomingBill}
+              amount={upcomingBillAmount}
+            />
+          ) : null}
 
           <View className="mt-space-2xl mb-space-sm flex-row items-center justify-between">
             <FieldLabel label={CARD_HOME_MESSAGES.yourCards} />
