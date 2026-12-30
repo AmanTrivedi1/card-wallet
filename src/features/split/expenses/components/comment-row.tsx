@@ -1,10 +1,12 @@
+import { useState } from "react";
+import { Text, View } from "react-native";
 import { Card } from "@/components/ui/card";
 import { Trash2 } from "lucide-react-native";
 import { useTheme } from "@/theme/use-theme";
 import { getInitials } from "@/utils/format";
 import { Notice } from "@/components/ui/notice";
-import { Alert, Text, View } from "react-native";
 import { IconButton } from "@/components/ui/icon-button";
+import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import type { Comment } from "@/features/split/expenses/expenses.schemas";
 import { useDeleteComment } from "@/features/split/expenses/hooks/use-comments";
@@ -21,15 +23,10 @@ export function CommentRow({ comment, isMine, refetch }: CommentRowProps) {
   const { colors } = useTheme();
   const { remove, busy, failed } = useDeleteComment(comment.id, refetch);
   const author = comment.author_alias ?? GROUP_MESSAGES.formerMember;
+  const [isConfirming, setIsConfirming] = useState(false);
   function confirmDelete() {
-    Alert.alert(messages.deleteCommentTitle, messages.deleteCommentHint, [
-      { text: messages.cancel, style: "cancel" },
-      {
-        text: messages.deleteComment,
-        style: "destructive",
-        onPress: () => void remove(),
-      },
-    ]);
+    setIsConfirming(false);
+    void remove();
   }
   return (
     <Card className="gap-space-sm">
@@ -51,12 +48,23 @@ export function CommentRow({ comment, isMine, refetch }: CommentRowProps) {
             accessibilityState={{ busy }}
             disabled={busy}
             className="-mr-space-xs"
-            onPress={confirmDelete}
+            onPress={() => setIsConfirming(true)}
           />
         )}
       </View>
       <Text className="type-body text-foreground">{comment.body}</Text>
       {failed && <Notice message={messages.deleteCommentFailed} />}
+      <ConfirmSheet
+        isOpen={isConfirming}
+        onClose={() => setIsConfirming(false)}
+        onConfirm={confirmDelete}
+        icon={Trash2}
+        title={messages.deleteCommentTitle}
+        accent={messages.commentAccent}
+        message={messages.deleteCommentHint}
+        confirmLabel={messages.deleteComment}
+        cancelLabel={messages.cancel}
+      />
     </Card>
   );
 }

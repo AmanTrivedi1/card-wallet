@@ -1,5 +1,6 @@
 export const SHARED_MESSAGES = {
-  leaveTitle: "Leave without confirming?",
+  leaveTitle: "leave without ",
+  leaveAccent: "confirming",
   leave: "Leave",
   stay: "Stay",
   earlier: "Show earlier expenses",

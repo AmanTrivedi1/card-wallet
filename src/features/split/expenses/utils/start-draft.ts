@@ -1,5 +1,5 @@
+import { toIsoDate } from "@/utils/date";
 import type { Currency } from "@/features/split/shared/currencies";
-import { toTripDate } from "@/features/split/groups/utils/trip-date";
 import { toAmountInput, toDecimalText } from "@/features/split/shared/money";
 import { EQUAL_SPLIT, needsReview, PERCENT_DIGITS } from "./allocate-shares";
 import type { PurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
@@ -50,7 +50,7 @@ export function startNewDraft(
       amount: "",
       currency,
       note: "",
-      date: toTripDate(new Date()),
+      date: toIsoDate(new Date()),
     },
     type: "purchase",
     category: purchase?.category ?? "other",

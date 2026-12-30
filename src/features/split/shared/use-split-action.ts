@@ -1,17 +1,7 @@
-import { Alert } from "react-native";
 import { useSplitUser } from "./use-split-user";
 import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { SHARED_MESSAGES as messages } from "./shared.messages";
 
-export function confirmLeave(hint: string, leave: () => void) {
-  Alert.alert(messages.leaveTitle, hint, [
-    { text: messages.stay, style: "cancel" },
-    { text: messages.leave, style: "destructive", onPress: leave },
-  ]);
-}
-
-// Keep invitation secrets out of the mutation cache and cancel on lock or account change.
 export function useSplitAction(refetch?: () => Promise<unknown>) {
   const userId = useSplitUser()?.id;
   const client = useQueryClient();

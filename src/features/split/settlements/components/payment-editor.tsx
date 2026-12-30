@@ -9,6 +9,7 @@ import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { formatMoney } from "@/features/split/shared/money";
 import { ScreenHeader } from "@/components/ui/screen-header";
+import { LeaveSheet } from "@/features/split/shared/leave-sheet";
 import { StepTransition } from "@/components/ui/step-transition";
 import { Banknote, Landmark, Smartphone } from "lucide-react-native";
 import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
@@ -117,6 +118,7 @@ export function PaymentEditor({ current, onSaved }: PaymentEditorProps) {
               onPress={() => editor.setIsReminding(true)}
             />
           )}
+          <LeaveSheet sheet={editor.leaveSheet} message={messages.leaveHint} />
         </FormScreen>
       )}
     </StepTransition>

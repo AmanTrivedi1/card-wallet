@@ -1,6 +1,6 @@
 import { useState } from "react";
+import { Keyboard } from "react-native";
 import { usePreventRemove } from "expo-router";
-import { Alert, Keyboard } from "react-native";
 import { useSaveExpense } from "./use-expenses";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,6 +8,7 @@ import { parseAmount } from "@/features/split/shared/money";
 import type { Currency } from "@/features/split/shared/currencies";
 import { allocateShares } from "@/features/split/expenses/utils/allocate-shares";
 import type { PurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
+import { useLeaveConfirmation } from "@/features/split/shared/use-leave-confirmation";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import { checkParticipants, checkPayments } from "@/features/split/expenses/utils/payments";
 import { startEditDraft, startNewDraft } from "@/features/split/expenses/utils/start-draft";
@@ -83,31 +84,17 @@ export function useExpenseDraft({
   const [review, setReview] = useState<ExpenseDraft | null>(null);
   const [error, setIssue] = useState("");
   const [changed, setChanged] = useState(false);
-  const [leaving, setLeaving] = useState(false);
+  const { isLeaving, askToLeave, leaveSheet } = useLeaveConfirmation();
   const allowLeaving = usePreventRemove(
-    !leaving && !savedId && (isDirty || changed || !!picker || !!review),
-    ({ repeat }) => {
+    !isLeaving && !savedId && (isDirty || changed || !!picker || !!review),
+    (attempt) => {
       if (write.saving) return;
       if (picker || (review && !write.uncertain)) {
         setPicker(null);
         closeReview();
         return;
       }
-      Alert.alert(
-        original ? messages.discardChanges : messages.discardTitle,
-        write.uncertain ? messages.saveError : messages.discardHint,
-        [
-          { text: messages.keep, style: "cancel" },
-          {
-            text: messages.discard,
-            style: "destructive",
-            onPress: () => {
-              setLeaving(true);
-              repeat();
-            },
-          },
-        ],
-      );
+      askToLeave(attempt);
     },
   );
   function closeReview() {
@@ -212,6 +199,7 @@ export function useExpenseDraft({
     saving: write.saving,
     saveError: write.error,
     uncertain: write.uncertain,
+    leaveSheet,
     hasConflict,
     continueFrom: (revision: number) => {
       setBaseRevision(revision);
@@ -249,10 +237,7 @@ export function useExpenseDraft({
     submit,
     open,
     edit: closeReview,
-    discard: () => {
-      setLeaving(true);
-      allowLeaving();
-    },
+    discard: allowLeaving,
     chooseRepeat: (value: Frequency | null) => {
       setRepeat(value);
       setChanged(true);

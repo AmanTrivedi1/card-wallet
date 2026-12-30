@@ -1,4 +1,6 @@
-import { Alert, Text } from "react-native";
+import { useState } from "react";
+import { Text } from "react-native";
+import { Undo2 } from "lucide-react-native";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -6,6 +8,7 @@ import { Screen } from "@/components/ui/screen";
 import { isOutdated } from "@/lib/query-client";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { formatMoney } from "@/features/split/shared/money";
+import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
@@ -21,6 +24,7 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
   useSensitiveScreen();
   const query = usePayment(paymentId);
   const { reverse, canReverse, busy, error } = useReversePayment(paymentId, userId);
+  const [isConfirming, setIsConfirming] = useState(false);
   const payment = query.data;
   if (isOutdated(query)) return <PaymentDetailsSkeleton />;
   if (!payment)
@@ -33,14 +37,8 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
       />
     );
   function confirmReverse() {
-    Alert.alert(messages.confirmReverse, messages.reverseHint, [
-      { text: messages.cancel, style: "cancel" },
-      {
-        text: messages.reverse,
-        style: "destructive",
-        onPress: () => void reverse(),
-      },
-    ]);
+    setIsConfirming(false);
+    void reverse();
   }
   return (
     <Screen contentClassName="gap-space-md">
@@ -73,9 +71,20 @@ export function PaymentDetails({ paymentId, userId }: PaymentDetailsProps) {
           title={messages.reverse}
           variant="destructive"
           loading={busy || query.isFetching}
-          onPress={confirmReverse}
+          onPress={() => setIsConfirming(true)}
         />
       )}
+      <ConfirmSheet
+        isOpen={isConfirming}
+        onClose={() => setIsConfirming(false)}
+        onConfirm={confirmReverse}
+        icon={Undo2}
+        title={messages.reverseTitle}
+        accent={messages.reverseAccent}
+        message={messages.reverseHint}
+        confirmLabel={messages.reverse}
+        cancelLabel={messages.cancel}
+      />
     </Screen>
   );
 }

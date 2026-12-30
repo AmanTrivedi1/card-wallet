@@ -1,6 +1,8 @@
+import { useEffect } from "react";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import type { LedgerCursor } from "@/features/split/groups/groups.schemas";
 import { skipToken, useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { useLocalSearchParams, useNavigation, type NativeStackNavigationProp } from "expo-router";
 import {
   fetchActivity,
   fetchGroupExpenses,
@@ -60,4 +62,15 @@ export function useGroup(groupId?: string) {
     queryFn: userId && groupId ? ({ signal }) => fetchGroup(userId, groupId, signal) : skipToken,
     retry: 1,
   });
+}
+
+export function useDefaultSaved() {
+  const { defaultSaved } = useLocalSearchParams();
+  const navigation =
+    useNavigation<NativeStackNavigationProp<{ group: { defaultSaved?: string } }, "group">>();
+  useEffect(
+    () => navigation.addListener("blur", () => navigation.setParams({ defaultSaved: undefined })),
+    [navigation],
+  );
+  return defaultSaved === "1";
 }

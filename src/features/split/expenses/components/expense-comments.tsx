@@ -1,14 +1,14 @@
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { CommentRow } from "./comment-row";
 import { ExpenseRow } from "./expense-row";
 import { Card } from "@/components/ui/card";
+import { Trash2 } from "lucide-react-native";
 import { Input } from "@/components/ui/input";
+import { Keyboard, View } from "react-native";
 import { usePreventRemove } from "expo-router";
 import { retryPage } from "@/lib/query-client";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { Alert, Keyboard, View } from "react-native";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormField } from "@/components/ui/form-field";
 import type { SavedExpenseView } from "./saved-expense";
@@ -17,6 +17,7 @@ import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { formatMoney } from "@/features/split/shared/money";
+import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { CommentRowsSkeleton } from "./comment-rows-skeleton";
 import { SkeletonGroup } from "@/components/ui/skeleton-group";
@@ -24,6 +25,7 @@ import { commentIllustration } from "@/components/ui/illustrations";
 import { entryTitle } from "@/features/split/expenses/utils/payments";
 import { CATEGORIES } from "@/features/split/expenses/expenses.constants";
 import { groupByDay } from "@/features/split/expenses/utils/expense-history";
+import { useLeaveConfirmation } from "@/features/split/shared/use-leave-confirmation";
 import { useAddComment, useComments } from "@/features/split/expenses/hooks/use-comments";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import {
@@ -35,7 +37,7 @@ export type ExpenseCommentsProps = Pick<SavedExpenseView, "entry" | "userId">;
 export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
   const query = useComments(entry.id);
   const { save, saving, uncertain, error } = useAddComment(entry.id);
-  const [leaving, setLeaving] = useState(false);
+  const { isLeaving, askToLeave, leaveSheet } = useLeaveConfirmation();
   const {
     control,
     handleSubmit,
@@ -49,19 +51,9 @@ export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
   const days = groupByDay([...comments].reverse());
   const canPost = !entry.deleted_at && !entry.split_ledgers.archived_at;
 
-  usePreventRemove(!leaving && (saving || isDirty), ({ repeat }) => {
+  usePreventRemove(!isLeaving && (saving || isDirty), (attempt) => {
     if (saving) return;
-    Alert.alert(messages.discardComment, uncertain ? messages.saveError : undefined, [
-      { text: messages.keep, style: "cancel" },
-      {
-        text: messages.discard,
-        style: "destructive",
-        onPress: () => {
-          setLeaving(true);
-          repeat();
-        },
-      },
-    ]);
+    askToLeave(attempt);
   });
 
   const submit = handleSubmit(async ({ body }) => {
@@ -146,6 +138,15 @@ export function ExpenseComments({ entry, userId }: ExpenseCommentsProps) {
           )}
         </FormField>
       )}
+      <ConfirmSheet
+        {...leaveSheet}
+        icon={Trash2}
+        title={messages.discardTitle}
+        accent={messages.commentAccent}
+        message={uncertain ? messages.saveError : messages.discardCommentHint}
+        confirmLabel={messages.discard}
+        cancelLabel={messages.keep}
+      />
     </FormScreen>
   );
 }

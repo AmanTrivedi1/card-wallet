@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Keyboard } from "react-native";
+import { toIsoDate } from "@/utils/date";
 import { isOutdated } from "@/lib/query-client";
 import { useSaveEntry } from "./use-save-entry";
 import { useForm, useWatch } from "react-hook-form";
@@ -7,13 +8,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { router, usePreventRemove } from "expo-router";
 import { parseAmount } from "@/features/split/shared/money";
 import { useGroups } from "@/features/split/groups/hooks/use-groups";
-import { toTripDate } from "@/features/split/groups/utils/trip-date";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
-import { confirmLeave } from "@/features/split/shared/use-split-action";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { EXAMPLE_SPLIT } from "@/features/split/expenses/expenses.constants";
 import { skipToken, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import type { GroupMember } from "@/features/split/invitations/invitations.schemas";
+import { useLeaveConfirmation } from "@/features/split/shared/use-leave-confirmation";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import { EQUAL_SPLIT, needsReview } from "@/features/split/expenses/utils/allocate-shares";
 import { allocateRefund, refundableShares } from "@/features/split/expenses/utils/refunds";
@@ -239,7 +239,7 @@ export function useRefundForm(original: Expense, remaining: Payment[]) {
   const { save, saving, uncertain, error } = useSaveEntry(recordRefund, refetch);
   const [receiverId, setReceiverId] = useState(original.split_expense_payers[0]?.member_id);
   const [sent, setSent] = useState<RefundDraft | null>(null);
-  const [leaving, setLeaving] = useState(false);
+  const { isLeaving, askToLeave, leaveSheet } = useLeaveConfirmation();
   const limit = remaining.reduce((sum, share) => sum + share.paise, 0);
   const { control, handleSubmit } = useForm<RefundFormValues>({
     resolver: zodResolver(refundFormSchema(limit, currency)),
@@ -248,12 +248,9 @@ export function useRefundForm(original: Expense, remaining: Payment[]) {
   const typed = parseAmount(useWatch({ control, name: "amount" }), currency, limit) ?? 0;
   const isLocked = saving || uncertain;
 
-  const allowLeaving = usePreventRemove(!leaving && isLocked, ({ repeat }) => {
+  const allowLeaving = usePreventRemove(!isLeaving && isLocked, (attempt) => {
     if (saving) return;
-    confirmLeave(messages.refundLeaveHint, () => {
-      setLeaving(true);
-      repeat();
-    });
+    askToLeave(attempt);
   });
 
   async function send(draft: RefundDraft) {
@@ -268,7 +265,7 @@ export function useRefundForm(original: Expense, remaining: Payment[]) {
     await send({
       expenseId,
       receiverId,
-      date: toTripDate(new Date()),
+      date: toIsoDate(new Date()),
       shares: allocateRefund(parseAmount(amount, currency, limit) ?? 0, remaining),
     });
   });
@@ -286,6 +283,7 @@ export function useRefundForm(original: Expense, remaining: Payment[]) {
     saving,
     uncertain,
     error,
+    leaveSheet,
   };
 }
 

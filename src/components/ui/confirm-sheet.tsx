@@ -2,6 +2,7 @@ import { Button } from "./button";
 import { Notice } from "./notice";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
+import { AccentText } from "./accent-text";
 import { useTheme } from "@/theme/use-theme";
 import { BottomSheet } from "./bottom-sheet";
 import type { LucideIcon } from "lucide-react-native";
@@ -13,6 +14,7 @@ export type ConfirmSheetProps = {
   onConfirm: () => void;
   icon: LucideIcon;
   title: ReactNode;
+  accent?: string;
   message: string;
   confirmLabel: string;
   cancelLabel: string;
@@ -26,6 +28,7 @@ export function ConfirmSheet({
   onConfirm,
   icon: Icon,
   title,
+  accent,
   message,
   confirmLabel,
   cancelLabel,
@@ -44,6 +47,11 @@ export function ConfirmSheet({
           className="mt-space-lg text-center type-title text-foreground"
         >
           {title}
+          {accent ? (
+            <>
+              <AccentText>{accent}</AccentText>?
+            </>
+          ) : null}
         </Text>
         <Text className="mt-space-sm text-center type-body text-muted-foreground">{message}</Text>
       </View>

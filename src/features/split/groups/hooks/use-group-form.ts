@@ -5,9 +5,10 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { router, usePreventRemove } from "expo-router";
 import type { Rejection } from "@/features/split/shared/rejection";
+import { useSplitAction } from "@/features/split/shared/use-split-action";
 import { saveGroup } from "@/features/split/groups/services/groups.service";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
-import { confirmLeave, useSplitAction } from "@/features/split/shared/use-split-action";
+import { useLeaveConfirmation } from "@/features/split/shared/use-leave-confirmation";
 import {
   groupFormSchema,
   type Group,
@@ -33,16 +34,13 @@ export function useGroupForm(group?: Group) {
   });
   const [name, type, start, end] = useWatch({ control, name: ["name", "type", "start", "end"] });
   const [error, setError] = useState<string>();
-  const [leaving, setLeaving] = useState(false);
+  const { isLeaving, askToLeave, leaveSheet } = useLeaveConfirmation();
   const attempt = useRef<{ requestId: string; input: GroupFormValues } | null>(null);
   const isLocked = saving || uncertain;
 
-  const allowLeaving = usePreventRemove(!leaving && isLocked, ({ repeat }) => {
+  const allowLeaving = usePreventRemove(!isLeaving && isLocked, (attempt) => {
     if (saving) return;
-    confirmLeave(messages.uncertainHint, () => {
-      setLeaving(true);
-      repeat();
-    });
+    askToLeave(attempt);
   });
 
   const changeType = (value: GroupType) => setValue("type", value, { shouldValidate: true });
@@ -54,7 +52,6 @@ export function useGroupForm(group?: Group) {
   const save = async (values: GroupFormValues) => {
     setError(undefined);
     const input = values.type === "trip" ? values : { ...values, start: "", end: "" };
-    // Without an answer the group may exist, so send the same request again.
     const pending = (attempt.current ??= { requestId: randomUUID(), input });
     const result = await run((userId, signal) =>
       saveGroup(userId, pending.requestId, pending.input, original, signal),
@@ -80,5 +77,6 @@ export function useGroupForm(group?: Group) {
     saving,
     uncertain,
     isLocked,
+    leaveSheet,
   };
 }

@@ -3,6 +3,7 @@ import { View } from "react-native";
 import { router } from "expo-router";
 import { useTheme } from "@/theme/use-theme";
 import { ActivityRow } from "./activity-row";
+import { Notice } from "@/components/ui/notice";
 import { LedgerSettings } from "./ledger-settings";
 import { GroupBalanceCard } from "./group-balance-card";
 import { LedgerExpenseRow } from "./ledger-expense-row";
@@ -27,8 +28,12 @@ import { useAllMembers } from "@/features/split/invitations/hooks/use-invitation
 import { ChartPie, Search, Settings, SlidersHorizontal } from "lucide-react-native";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import { AddExpenseButton } from "@/features/split/expenses/components/add-expense-button";
-import { useGroupActivity, useGroupExpenses } from "@/features/split/groups/hooks/use-groups";
 import { DatedExpenseRowsSkeleton } from "@/features/split/expenses/components/dated-expense-rows-skeleton";
+import {
+  useDefaultSaved,
+  useGroupActivity,
+  useGroupExpenses,
+} from "@/features/split/groups/hooks/use-groups";
 
 const views = [
   { value: "expenses", label: EXPENSE_MESSAGES.history },
@@ -41,6 +46,7 @@ export type GroupLedgerProps = { group: Group };
 export function GroupLedger({ group }: GroupLedgerProps) {
   const { colors } = useTheme();
   const user = useSplitUser();
+  const isDefaultSaved = useDefaultSaved();
   const members = useAllMembers(group.id);
   const query = useGroupExpenses(group.id);
   const [sheet, setSheet] = useState<Sheet | null>(null);
@@ -70,6 +76,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
           />
         }
       />
+      {isDefaultSaved && <Notice variant="success" message={EXPENSE_MESSAGES.defaultSaved} />}
       <GroupBalanceCard
         group={group}
         count={members.data?.filter((member) => member.status === "active").length}

@@ -7,9 +7,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toAmountInput } from "@/features/split/shared/money";
 import type { Rejection } from "@/features/split/shared/rejection";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
+import { useSplitAction } from "@/features/split/shared/use-split-action";
 import { useBalances } from "@/features/split/balances/hooks/use-balances";
 import { skipToken, useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { confirmLeave, useSplitAction } from "@/features/split/shared/use-split-action";
+import { useLeaveConfirmation } from "@/features/split/shared/use-leave-confirmation";
 import { SETTLEMENT_MESSAGES as messages } from "@/features/split/settlements/settlements.messages";
 import {
   outstandingPayments,
@@ -112,7 +113,7 @@ export function usePaymentEditor(current: Outstanding | undefined, onSaved: (id:
   const [payment] = useState(current);
   const [preview, setPreview] = useState<PaymentEntry | null>(null);
   const [isReminding, setIsReminding] = useState(false);
-  const [leaving, setLeaving] = useState(false);
+  const { isLeaving, askToLeave, leaveSheet } = useLeaveConfirmation();
   const { submit, busy, uncertain, rejection, error, clearRejection } = usePaymentAction();
   const max = Math.abs(payment?.amount ?? 0);
   const currency = payment?.currency ?? "INR";
@@ -132,7 +133,7 @@ export function usePaymentEditor(current: Outstanding | undefined, onSaved: (id:
     setPreview(null);
   }
 
-  usePreventRemove(!leaving && !mustReview && (isReminding || !!preview), ({ repeat }) => {
+  usePreventRemove(!isLeaving && !mustReview && (isReminding || !!preview), (attempt) => {
     if (busy) return;
     if (isReminding) {
       setIsReminding(false);
@@ -142,10 +143,7 @@ export function usePaymentEditor(current: Outstanding | undefined, onSaved: (id:
       edit();
       return;
     }
-    confirmLeave(messages.leaveHint, () => {
-      setLeaving(true);
-      repeat();
-    });
+    askToLeave(attempt);
   });
 
   const review = handleSubmit((values) => {
@@ -172,6 +170,7 @@ export function usePaymentEditor(current: Outstanding | undefined, onSaved: (id:
     busy,
     uncertain,
     error,
+    leaveSheet,
   };
 }
 

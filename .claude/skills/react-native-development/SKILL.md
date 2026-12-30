@@ -50,7 +50,7 @@ Expo changes with every SDK. Before using an Expo, EAS or React Native API:
 - Use Expo Router only. Every file in `src/app/` is a route and `_layout.tsx` defines a navigator, so keep everything else outside. Import `Link`, `router`, `useLocalSearchParams` and `usePreventRemove` from `expo-router`.
 - Protect routes with `Stack.Protected` in the layouts. Never rely on it for data security.
 - Parse route parameters with a schema and give each one a safe fallback. Never put secrets in them.
-- In multi-step screens make Back close one step at a time with `usePreventRemove`. Block it while saving. Confirm before losing edits or leaving a save whose outcome is unknown, using `confirmLeave`.
+- In multi-step screens make Back close one step at a time with `usePreventRemove`. Block it while saving. Confirm before losing edits or leaving a save whose outcome is unknown, using `useLeaveConfirmation` with a `ConfirmSheet`, or `LeaveSheet` when the outcome is unknown.
 
 ### Native features
 

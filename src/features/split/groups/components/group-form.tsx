@@ -9,6 +9,7 @@ import { FormField } from "@/components/ui/form-field";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { ScreenHeader } from "@/components/ui/screen-header";
+import { LeaveSheet } from "@/features/split/shared/leave-sheet";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { GROUP_TYPES } from "@/features/split/groups/groups.constants";
@@ -20,7 +21,7 @@ export type GroupFormProps = { group?: Group };
 export function GroupForm({ group }: GroupFormProps) {
   const { control, type, name, start, end, clearDates, changeType, submit, ...state } =
     useGroupForm(group);
-  const { saving, uncertain, isLocked, error } = state;
+  const { saving, uncertain, isLocked, error, leaveSheet } = state;
   const saveTitle = group ? messages.save : messages.create;
   return (
     <FormScreen
@@ -86,6 +87,7 @@ export function GroupForm({ group }: GroupFormProps) {
           ) : null}
         </Card>
       )}
+      <LeaveSheet sheet={leaveSheet} message={messages.uncertainHint} />
     </FormScreen>
   );
 }

@@ -8,6 +8,7 @@ import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
 import { formatMoney } from "@/features/split/shared/money";
 import { ScreenHeader } from "@/components/ui/screen-header";
+import { LeaveSheet } from "@/features/split/shared/leave-sheet";
 import type { Expense } from "@/features/split/expenses/expenses.schemas";
 import { useRefundForm } from "@/features/split/expenses/hooks/use-expenses";
 import type { Member, Payment } from "@/features/split/expenses/expenses.types";
@@ -81,6 +82,7 @@ export function RefundForm({ original, members, remaining }: RefundFormProps) {
       <Text className="rounded-lg bg-accent/10 p-space-md type-description text-foreground">
         {messages.refundNote}
       </Text>
+      <LeaveSheet sheet={form.leaveSheet} message={messages.refundLeaveHint} />
     </FormScreen>
   );
 }

@@ -1,13 +1,16 @@
 import { ExpenseForm } from "./expense-form";
 import { PayerPicker } from "./payer-picker";
 import { SplitPicker } from "./split-picker";
+import { Trash2 } from "lucide-react-native";
 import { ExpenseReview } from "./expense-review";
 import { CategoryPicker } from "./category-picker";
 import { CurrencyPicker } from "./currency-picker";
 import { ExpenseConflict } from "./expense-conflict";
 import { ParticipantPicker } from "./participant-picker";
+import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { StepTransition } from "@/components/ui/step-transition";
 import { useRefunds } from "@/features/split/expenses/hooks/use-expenses";
+import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 import {
   useExpenseDraft,
   type DraftOptions,
@@ -95,5 +98,18 @@ export function ExpenseSteps(props: ExpenseStepsProps) {
     );
   };
 
-  return <StepTransition step={draft.step}>{renderStep()}</StepTransition>;
+  return (
+    <>
+      <StepTransition step={draft.step}>{renderStep()}</StepTransition>
+      <ConfirmSheet
+        {...draft.leaveSheet}
+        icon={Trash2}
+        title={original ? messages.discardChangesTitle : messages.discardTitle}
+        accent={original ? messages.changes : messages.expenseAccent}
+        message={draft.uncertain ? messages.saveError : messages.discardHint}
+        confirmLabel={messages.discard}
+        cancelLabel={messages.keep}
+      />
+    </>
+  );
 }
