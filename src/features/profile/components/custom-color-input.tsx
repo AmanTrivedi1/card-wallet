@@ -19,11 +19,23 @@ type CustomColorInputProps = {
 export function CustomColorInput({ value, onChange, invalid, disabled }: CustomColorInputProps) {
   const { colors, preference } = useTheme();
   const original = invalid ? undefined : preference.customColor;
-  const adjusted = original && original !== colors.accent;
+  const colorHint = original === colors.accent ? messages.exactColor : messages.adjustedColor;
+  const hint = invalid ? messages.invalidColor : original ? colorHint : null;
 
   return (
-    <View className="mt-space-xl">
-      <FieldLabel label={messages.customColor} className="mb-space-sm" />
+    <View className="gap-space-xs">
+      <View className="flex-row items-center justify-between gap-space-sm">
+        <FieldLabel label={messages.customColor} />
+        <Text
+          accessibilityLiveRegion="polite"
+          className={cn(
+            "shrink text-right type-caption",
+            invalid ? "text-destructive" : "text-muted-foreground",
+          )}
+        >
+          {hint}
+        </Text>
+      </View>
       <View className="justify-center">
         <Input
           accessibilityLabel={messages.customColor}
@@ -65,21 +77,6 @@ export function CustomColorInput({ value, onChange, invalid, disabled }: CustomC
           />
         ) : null}
       </View>
-      {invalid ? (
-        <Text
-          accessibilityLiveRegion="polite"
-          className="mt-space-xs type-caption text-destructive"
-        >
-          {messages.invalidColor}
-        </Text>
-      ) : original ? (
-        <View className="mt-space-xs flex-row items-center gap-space-xs">
-          {adjusted ? <View className="size-3 rounded-full bg-accent" /> : null}
-          <Text accessibilityLiveRegion="polite" className="type-caption text-muted-foreground">
-            {adjusted ? messages.adjustedColor : messages.exactColor}
-          </Text>
-        </View>
-      ) : null}
     </View>
   );
 }

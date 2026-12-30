@@ -240,7 +240,7 @@ Design every state that can occur, with these patterns:
 ## Must: motion and feedback
 
 - Every press shows feedback through the shared opacity. Every wait over a moment shows progress on the control that started it.
-- Use small, functional motion only. Today that is the pressed state, the sheet slide, the skeleton shimmer, the `SearchHeader` swap, the `StepTransition` slide, and a paid bill's tick and move. When one step replaces another inside a route, wrap both in `StepTransition` and pass a higher `step` for the later one. Never swap whole screens with a bare early return, except loading and error states. Define class animations in `global.css`, like `--animate-shimmer`, and Reanimated durations in `src/theme/motion.ts`. Respect the system's reduced-motion setting.
+- Use small, functional motion only. Today that is the pressed state, the sheet slide, the skeleton shimmer, the `SearchHeader` swap, the `StepTransition` slide, the light and dark toggle, and a paid bill's tick and move. When one step replaces another inside a route, wrap both in `StepTransition` and pass a higher `step` for the later one. Never swap whole screens with a bare early return, except loading and error states. Define class animations in `global.css`, like `--animate-shimmer`, and Reanimated durations in `src/theme/motion.ts`. Respect the system's reduced-motion setting.
 - Keep feedback near its cause. Use an alert only when the person must decide.
 
 ## Must: privacy and trust

@@ -13,7 +13,7 @@ const STORAGE_KEY = "card-wallet.appearance";
 const sizeSchema = z.enum(SIZE_STEPS);
 const preferenceSchema = z.object({
   mode: z.enum(THEME_MODES),
-  accent: z.enum(THEME_ACCENTS),
+  accent: z.enum(THEME_ACCENTS).catch(DEFAULT_THEME.accent),
   customColor: z.string().transform(normalizeHex).pipe(z.string()).optional(),
   sizes: z
     .object({ text: sizeSchema, buttons: sizeSchema, corners: sizeSchema })

@@ -47,7 +47,6 @@ export default function AppLayout() {
         </Stack.Protected>
         <Stack.Protected guard={status === "unlocked"} redirectTo={target}>
           <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="release" />
           <Stack.Screen name="split/expenses/choose" />
           <Stack.Screen name="split/expenses/new" />
           <Stack.Screen name="split/expenses/[expenseId]" />

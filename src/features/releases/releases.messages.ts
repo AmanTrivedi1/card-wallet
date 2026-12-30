@@ -7,10 +7,6 @@ export const RELEASE_MESSAGES = {
   installed: (version: string) => `Installed version ${version}`,
   download: "Download APK",
   later: "Maybe later",
-  checking: "Checking for updates…",
-  current: "You’re up to date.",
-  unavailable: "Couldn’t check for updates. Try again later.",
   failed: "Couldn’t open the download link. Try again.",
   installHint: "Open the downloaded APK and confirm installation in Android.",
-  back: "Back to Profile",
 } as const;

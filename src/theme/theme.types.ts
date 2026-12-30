@@ -1,21 +1,5 @@
 export const THEME_MODES = ["light", "dark"] as const;
-export const THEME_ACCENTS = [
-  "lime",
-  "blue",
-  "violet",
-  "gold",
-  "rose",
-  "orange",
-  "cyan",
-  "emerald",
-  "coral",
-  "indigo",
-  "mint",
-  "peach",
-  "lavender",
-  "slate",
-  "mono",
-] as const;
+export const THEME_ACCENTS = ["lime", "rose", "peach", "lavender", "mono"] as const;
 
 export const SIZE_STEPS = ["extraSmall", "small", "normal", "large", "extraLarge"] as const;
 export const SIZE_CONTROLS = ["text", "buttons", "corners"] as const;

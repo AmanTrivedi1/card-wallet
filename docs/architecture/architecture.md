@@ -22,7 +22,7 @@ The application provides:
 - Card details with masked and protected reveal states.
 - One-tap copy of the card number, expiry and CVV while the vault is unlocked.
 - Due-date reminders for credit cards.
-- Manual Light and Dark modes with 15 accent colors.
+- Manual Light and Dark modes with five accent colors or a custom one.
 - Secure synchronization of encrypted records using Supabase.
 - Account, application, and security settings.
 
@@ -87,8 +87,8 @@ maps routes to designs.
 
 ### Appearance
 
-Profile opens the Appearance bottom sheet with two tabs. In Colors, users choose Light or Dark and one
-of 15 presets arranged in three rows of five, or enter a custom HEX color. Mono uses an off-white accent in
+Profile opens the Appearance bottom sheet. A toggle beside the title switches between Light and Dark.
+Below it are two tabs of equal height. In Colors, users choose one of five presets or enter a custom HEX color. Mono uses an off-white accent in
 Dark mode and near-black in Light mode. The default is Dark with Lime. The device
 setting applies across accounts and does not follow the operating system.
 
@@ -901,7 +901,7 @@ require a new APK. Test the signed preview on an ARM64 phone before publishing
 its link, including offline startup, vault unlock, camera, NFC and PDF import.
 
 `src/features/releases/` owns the release query, installation tracking and update UI.
-The protected `/release` route is available after vault unlock.
+The box on Profile appears after vault unlock and opens the notes in a sheet.
 
 ```mermaid
 flowchart TD

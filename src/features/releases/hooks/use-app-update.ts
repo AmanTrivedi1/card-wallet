@@ -13,40 +13,37 @@ export function useAppUpdate() {
   const { user } = useAuth();
   const { status } = useVault();
   const userId = status === "unlocked" && Platform.OS === "android" ? user?.id : null;
-  const { data, isLoading, isError } = useQuery({
+  const { data } = useQuery({
     queryKey: ["app-release", userId],
     queryFn:
       userId && nativeApplicationVersion ? ({ signal }) => fetchLatestRelease(signal) : skipToken,
     staleTime: RELEASE_CHECK_MS,
   });
 
-  const release =
-    data && isNewerVersion(data, nativeApplicationVersion, nativeBuildVersion) ? data : null;
-  const sameVersion = release?.version === nativeApplicationVersion;
-
+  if (
+    !data ||
+    !nativeApplicationVersion ||
+    !isNewerVersion(data, nativeApplicationVersion, nativeBuildVersion)
+  )
+    return null;
+  const isRebuild = data.version === nativeApplicationVersion;
   return {
-    installed: sameVersion
+    ...data,
+    versionLabel: isRebuild ? `${data.version} (${data.buildNumber})` : data.version,
+    installedLabel: isRebuild
       ? `${nativeApplicationVersion} (${nativeBuildVersion})`
       : nativeApplicationVersion,
-    release: release
-      ? {
-          ...release,
-          versionLabel: sameVersion
-            ? `${release.version} (${release.buildNumber})`
-            : release.version,
-        }
-      : null,
-    isLoading,
-    isError: isError || !nativeApplicationVersion,
   };
 }
 
-export function useReleaseDownload(url: string | undefined) {
+export type AppUpdate = NonNullable<ReturnType<typeof useAppUpdate>>;
+
+export function useReleaseDownload(url: string) {
   const [isOpening, setIsOpening] = useState(false);
   const [hasFailed, setHasFailed] = useState(false);
 
   const download = async () => {
-    if (!url || isOpening) return;
+    if (isOpening) return;
     setIsOpening(true);
     setHasFailed(false);
     try {

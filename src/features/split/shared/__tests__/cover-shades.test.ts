@@ -22,7 +22,7 @@ it.each(themes)("keeps white text readable on $name hills", ({ accent, customCol
 });
 
 it("changes with the theme color and looks the same in light and dark mode", () => {
-  const gold = getCoverShades({ mode: "dark", accent: "gold" });
-  expect(getCoverShades({ mode: "light", accent: "gold" })).toEqual(gold);
-  expect(getCoverShades({ mode: "dark", accent: "blue" })).not.toEqual(gold);
+  const rose = getCoverShades({ mode: "dark", accent: "rose" });
+  expect(getCoverShades({ mode: "light", accent: "rose" })).toEqual(rose);
+  expect(getCoverShades({ mode: "dark", accent: "lime" })).not.toEqual(rose);
 });

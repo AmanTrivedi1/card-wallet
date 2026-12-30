@@ -14,7 +14,7 @@ type AppearanceSizesProps = {
 
 export function AppearanceSizes({ sizes, onSelect, disabled }: AppearanceSizesProps) {
   return (
-    <View className="mt-space-lg gap-space-xs">
+    <View className="flex-1 justify-between gap-space-xs">
       {SIZE_CONTROLS.map((control) => (
         <StepSlider
           key={control}

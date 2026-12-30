@@ -11,8 +11,6 @@ describe("theme storage", () => {
     "invalid",
     "null",
     '{"mode":"system","accent":"lime"}',
-    '{"mode":"light","accent":"red"}',
-    '{"mode":"light"}',
   ])("falls back to Dark + Lime for %p", async (raw) => {
     jest.mocked(SecureStore.getItemAsync).mockResolvedValueOnce(raw);
     expect(await loadTheme()).toEqual({ mode: "dark", accent: "lime" });
@@ -27,8 +25,15 @@ describe("theme storage", () => {
     expect(SecureStore.getItemAsync).toHaveBeenLastCalledWith(key);
   });
 
+  it("resets only the color when a saved accent was removed", async () => {
+    const sizes = { text: "large", buttons: "normal", corners: "small" };
+    const saved = JSON.stringify({ mode: "light", accent: "gold", sizes });
+    jest.mocked(SecureStore.getItemAsync).mockResolvedValueOnce(saved);
+    expect(await loadTheme()).toEqual({ mode: "light", accent: "lime", sizes });
+  });
+
   it("stores the original custom color along with its fallback preset", async () => {
-    const preference = { mode: "light", accent: "cyan", customColor: "#FFFFFF" } as const;
+    const preference = { mode: "light", accent: "peach", customColor: "#FFFFFF" } as const;
     await saveTheme(preference);
     expect(SecureStore.setItemAsync).toHaveBeenLastCalledWith(
       "card-wallet.appearance",

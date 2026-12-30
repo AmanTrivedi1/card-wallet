@@ -27,7 +27,7 @@ it("uses relative luminance to choose readable text", () => {
 });
 
 it("leaves readable input intact and preserves it across mode switches", () => {
-  const choice = { accent: "blue", customColor: "#FF8855" } as const;
+  const choice = { accent: "peach", customColor: "#FF8855" } as const;
   expect(getColors({ ...choice, mode: "dark" }).accent).toBe(choice.customColor);
   expect(getColors({ ...choice, mode: "light" }).accent).not.toBe(choice.customColor);
   expect(choice.customColor).toBe("#FF8855");

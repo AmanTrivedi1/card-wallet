@@ -7,8 +7,10 @@ it("starts with the original dark surface and lime accent", () => {
 });
 
 describe.each(THEME_MODES)("%s appearance", (mode) => {
-  it("provides 15 distinct accent shades", () => {
-    expect(new Set(THEME_ACCENTS.map((accent) => ACCENT_COLORS[mode][accent])).size).toBe(15);
+  it("provides distinct accent shades", () => {
+    expect(new Set(THEME_ACCENTS.map((accent) => ACCENT_COLORS[mode][accent])).size).toBe(
+      THEME_ACCENTS.length,
+    );
   });
 
   it.each(THEME_ACCENTS)("keeps %s native and CSS colors aligned and readable", (accent) => {

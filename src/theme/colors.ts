@@ -43,7 +43,6 @@ const bases = {
 };
 
 const FIXED_COLORS = {
-  // Group covers, sheet backdrops and other artwork stay dark in light mode too.
   onArtwork: "#ffffff",
   scrim: "#000000",
   tintOrange: "#ff8904",
@@ -56,36 +55,16 @@ const FIXED_COLORS = {
 export const ACCENT_COLORS = {
   dark: {
     lime: "#c6f36a",
-    blue: "#78b7ff",
-    violet: "#bd9aff",
-    gold: "#ffcf54",
     rose: "#ff86b7",
-    orange: "#ff985c",
-    cyan: "#55ddef",
-    emerald: "#50dca0",
-    coral: "#ff817b",
-    indigo: "#929eff",
-    mint: "#a2f5d9",
     peach: "#ffc8a4",
     lavender: "#dfc6ff",
-    slate: "#a4b6cd",
     mono: "#f5f5f5",
   },
   light: {
     lime: "#487400",
-    blue: "#1656ce",
-    violet: "#7139bd",
-    gold: "#895600",
     rose: "#bb225e",
-    orange: "#b44008",
-    cyan: "#006e82",
-    emerald: "#04734c",
-    coral: "#c82e38",
-    indigo: "#3f42b8",
-    mint: "#007166",
     peach: "#9d5135",
     lavender: "#8050aa",
-    slate: "#52647b",
     mono: "#171717",
   },
 } satisfies Record<ThemePreference["mode"], Record<ThemePreference["accent"], string>>;
