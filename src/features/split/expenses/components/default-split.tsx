@@ -18,7 +18,7 @@ export function DefaultSplit({ ledgerId, members, settings }: DefaultSplitProps)
     allowLeaving();
     router.dismissTo({
       pathname: "/split/groups/[groupId]",
-      params: { groupId: ledgerId, defaultSaved: "1" },
+      params: { groupId: ledgerId, saved: "default" },
     });
   }
   return (

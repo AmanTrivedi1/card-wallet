@@ -65,15 +65,16 @@ export const EXPENSE_MESSAGES = {
   apply: "Apply split",
   defaultTitle: "default ",
   defaultAction: "Save group default",
-  defaultSaved: "Group default saved.",
+  savedNotice: {
+    default: "Group default saved.",
+    purchase: "Expense added.",
+    iou: "IOU added.",
+  },
   defaultHint: "Apply to new group expenses only. Example using ₹2,000.",
   staleRule: "Group members changed. Review the split before continuing.",
   defaultWarning:
     "The saved rule no longer matches the group. Choose a split for the current members.",
   save: "Save expense",
-  saved: "saved",
-  all: "all ",
-  set: "set",
   view: "View expense",
   details: "details",
   yourShare: "Your share",
@@ -87,7 +88,7 @@ export const EXPENSE_MESSAGES = {
   borrower: "Borrower",
   saveIou: "Save IOU",
   rejections: {
-    changed: "This ledger changed. Reopen the review with the latest members before saving.",
+    changed: "The members changed. Check them on the form, then save again.",
     outdated: "This expense changed. Check the latest version and try again.",
     duplicate: "You already shared this purchase. Open it from your card purchases.",
     locked: "This expense has a refund. Delete the refund first.",
@@ -108,7 +109,6 @@ export const EXPENSE_MESSAGES = {
   editNote: "Changes affect everyone’s balance and appear in activity.",
   refundedNote:
     "This expense has a refund. Delete the refund before changing the amount, currency or people.",
-  reviewChanges: "Review changes",
   changes: "changes",
   saveChanges: "Save changes",
   discardChangesTitle: "discard your ",

@@ -127,7 +127,7 @@
 
 - [x] **5.1** Allocate whole paise by largest remainder. Stable member IDs break ties even if the picker order changes.
 - [x] **5.2** Check access, revision, active members, payer totals and allocation on the server. Save the expense, contributions, shares and one activity event together. Only active ledger members can read them. As agreed for Split, these shared records are server-readable and separate from the private vault.
-- [x] **5.3** Review → Save → confirmation → expense details. Reopen saved entries through Activity, group history or the friend’s screen. A retry after a lost response uses the original request ID and payload while the review is open. If the app closes, check history before starting a new draft.
+- [x] **5.3** Form → Save → group or friend, or the details after an edit. A statement purchase is reviewed first. No separate saved screen. Reopen saved entries through Activity, group history or the friend’s screen. A retry after a lost response uses the original request ID and payload while the form is open. If the app closes, check history before starting a new draft.
 - [x] **5.4** Equal, exact INR, percentages to two decimals, whole shares and extra costs with the remainder divided equally. The picker shows each allocation and flags shortages or excesses.
 - [x] **5.5** Any member can save equal, percentage or weighted defaults for the group. Changed membership requires review. Existing expenses retain their original allocations. Friends can record direct IOUs with a named lender and borrower.
 
@@ -136,7 +136,7 @@
 - [x] All 572 Jest tests passed across 76 suites, including double taps and a lost save response. Expo lint, TypeScript, formatting, diff checks and the Android JavaScript export passed.
 - Reviewed designs 03, 22, 31–38 and 66. Balances across expenses and settlements are later phases.
 - [x] Database tests passed on disposable PostgreSQL 18 with simulated Supabase authentication. Verified all five methods, IOUs, roles, rejected allocations, stale revisions, duplicate requests and deletion. Two concurrent saves using the same request produced one expense and one event.
-- [ ] Device and live Supabase checks. Save ₹100 equally for three people and check ₹33.34 + ₹33.33 + ₹33.33. Compare review and details on both accounts. Repeat with multiple payers and other methods. Verify invalid totals block submission, double taps create one entry and a retry after lost connectivity reopens the same expense.
+- [ ] Device and live Supabase checks. Save ₹100 equally for three people and check ₹33.34 + ₹33.33 + ₹33.33. Compare the details on both accounts. Repeat with multiple payers and other methods. Verify invalid totals block submission, double taps create one entry and a retry after lost connectivity reopens the same expense.
 - [ ] Set an owner default, add a member, and check the warning on a new draft. Confirm existing allocations stay unchanged. Record an IOU in each direction, then check the friend’s screen and Activity. Check both themes, small screens, Back, vault lock and account switching.
 
 ## Phase 4 — Expense draft
@@ -152,7 +152,7 @@
 - [x] All 553 Jest tests passed across 74 suites. Expo lint, TypeScript and the Android JavaScript export passed. Coverage includes exact paise, mismatched totals, invalid dates, stale participants and loss of membership access.
 - Design references 02, 03, 25–30 and 36. Reuse the native calendar for the local date. Statement imports, allocation, balances and saving stay in later phases.
 - [ ] Device checks in light and dark mode. Enter ₹3,600, select participants, change the category and date, and add a note. Check ₹2,400 + ₹1,199.99 leaves ₹0.01. Increase the second payment to ₹1,200 and review. Edit, change the total, and verify the old payments cannot pass review.
-- [ ] Check single-payer review with a friend, keyboard scrolling, Android Back from pickers, discard confirmation, retry after a connection failure, lock and account switching.
+- [ ] Check a single-payer expense with a friend, keyboard scrolling, Android Back from pickers, discard confirmation, retry after a connection failure, lock and account switching.
 
 ## Phase 3 — Invitations, friends and access
 

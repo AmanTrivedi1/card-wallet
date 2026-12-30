@@ -22,7 +22,10 @@ export function GroupRow({ group, balances, hasDivider }: GroupRowProps) {
       detail={messages.types[group.type]}
       hasDivider={hasDivider}
       onPress={() =>
-        router.navigate({ pathname: "/split/groups/[groupId]", params: { groupId: group.id } })
+        router.navigate({
+          pathname: "/split/groups/[groupId]",
+          params: { groupId: group.id, deletedName: group.isDeleted ? group.name : undefined },
+        })
       }
     >
       {balance && <CompactBalanceText balance={balance} />}

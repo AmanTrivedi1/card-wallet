@@ -21,11 +21,12 @@ export function ExpenseFormSkeleton({
   isDirect = false,
   hasRepeat = true,
 }: ExpenseFormSkeletonProps) {
+  const newTitle = hasRepeat ? messages.save : messages.reviewAction;
   return (
     <FormScreen
       sensitive
       action={{
-        title: isEditing ? messages.reviewChanges : messages.reviewAction,
+        title: isEditing ? messages.saveChanges : newTitle,
       }}
     >
       <ScreenHeader

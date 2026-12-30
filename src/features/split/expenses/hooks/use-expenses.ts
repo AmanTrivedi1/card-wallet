@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { z } from "zod";
 import { Keyboard } from "react-native";
 import { toIsoDate } from "@/utils/date";
+import { useEffect, useState } from "react";
 import { isOutdated } from "@/lib/query-client";
 import { useSaveEntry } from "./use-save-entry";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { router, usePreventRemove } from "expo-router";
 import { parseAmount } from "@/features/split/shared/money";
 import { useGroups } from "@/features/split/groups/hooks/use-groups";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
@@ -29,6 +29,13 @@ import type {
   Share,
   SplitRule,
 } from "@/features/split/expenses/expenses.types";
+import {
+  router,
+  usePreventRemove,
+  useLocalSearchParams,
+  useNavigation,
+  type NativeStackNavigationProp,
+} from "expo-router";
 import {
   refundFormSchema,
   type Expense,
@@ -315,4 +322,17 @@ export function useLedgerChoices(search: string) {
     isLoadingMore: groups.isFetchingNextPage,
     loadMoreGroups: () => void groups.fetchNextPage(),
   };
+}
+
+const savedParam = z.enum(["default", "purchase", "iou"]).optional().catch(undefined);
+
+export function useSavedMessage() {
+  const saved = savedParam.parse(useLocalSearchParams().saved);
+  const navigation =
+    useNavigation<NativeStackNavigationProp<{ ledger: { saved?: string } }, "ledger">>();
+  useEffect(
+    () => navigation.addListener("blur", () => navigation.setParams({ saved: undefined })),
+    [navigation],
+  );
+  return saved && messages.savedNotice[saved];
 }

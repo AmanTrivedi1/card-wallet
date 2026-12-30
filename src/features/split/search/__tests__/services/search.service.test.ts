@@ -25,6 +25,8 @@ it("leaves out deleted expenses and groups, and adds no other filter by default"
     expect(query[method]).not.toHaveBeenCalled();
 });
 
+const created_at = "2026-02-10T09:30:00.123456+00:00";
+
 it("applies every filter and continues after the last expense", async () => {
   const query = respond([]);
   await searchExpenses(
@@ -37,7 +39,7 @@ it("applies every filter and continues after the last expense", async () => {
       payer: id,
       minimum: 5,
     },
-    { id, occurred_on: "2026-02-10" },
+    { id, occurred_on: "2026-02-10", created_at },
     30,
     signal,
   );
@@ -50,9 +52,14 @@ it("applies every filter and continues after the last expense", async () => {
     ["currency", "USD"],
     ["payer.member_id", id],
   ]);
+  expect(query.order.mock.calls.map(([column]) => column)).toEqual([
+    "occurred_on",
+    "created_at",
+    "id",
+  ]);
   expect(query.or).toHaveBeenCalledTimes(2);
   expect(query.or).toHaveBeenLastCalledWith(
-    `occurred_on.lt.2026-02-10,and(occurred_on.eq.2026-02-10,id.lt.${id})`,
+    `occurred_on.lt.2026-02-10,and(occurred_on.eq.2026-02-10,created_at.lt."${created_at}"),and(occurred_on.eq.2026-02-10,created_at.eq."${created_at}",id.lt.${id})`,
   );
 });
 

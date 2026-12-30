@@ -76,9 +76,12 @@ export const ledgerExpenseSchema = expense
     currency: true,
     split_expense_payers: true,
   })
-  .extend({ split_expense_shares: contribution.array() });
+  .extend({
+    created_at: z.iso.datetime({ offset: true }),
+    split_expense_shares: contribution.array(),
+  });
 export type LedgerExpense = z.infer<typeof ledgerExpenseSchema>;
-export type LedgerCursor = Pick<LedgerExpense, "id" | "occurred_on">;
+export type LedgerCursor = Pick<LedgerExpense, "id" | "occurred_on" | "created_at">;
 
 export const eventSchema = z.object({
   id: z.uuid(),

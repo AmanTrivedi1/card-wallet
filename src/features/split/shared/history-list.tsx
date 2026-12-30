@@ -1,9 +1,9 @@
-import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
 import { FlatList, Text, View } from "react-native";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { isOutdated, retryPage } from "@/lib/query-client";
 import { formatMonth, startsMonth } from "./expense-month";
+import { useEffect, useRef, type ReactElement } from "react";
 import { SHARED_MESSAGES as messages } from "./shared.messages";
 
 // Keep only rows near the screen mounted, so a long history scrolls smoothly.
@@ -30,6 +30,7 @@ export type HistoryListProps<T extends HistoryItem> = {
   skeleton: ReactElement;
   errorMessage: string;
   moreLabel?: string;
+  startAtTop?: boolean;
   renderItem: (item: T) => ReactElement;
 };
 
@@ -41,12 +42,18 @@ export function HistoryList<T extends HistoryItem>({
   skeleton,
   errorMessage,
   moreLabel = messages.earlier,
+  startAtTop = false,
   renderItem,
 }: HistoryListProps<T>) {
+  const list = useRef<FlatList<T>>(null);
   const isLoading = isOutdated(query);
   const isRefreshError = items.length > 0 && !query.isFetchNextPageError;
+  useEffect(() => {
+    if (startAtTop) list.current?.scrollToOffset({ offset: 0, animated: false });
+  }, [startAtTop]);
   return (
     <FlatList
+      ref={list}
       data={isLoading ? [] : items}
       windowSize={WINDOW_SIZE}
       ListHeaderComponent={header}

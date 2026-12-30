@@ -60,6 +60,7 @@ export async function fetchGroupExpenses(
     .eq("ledger_id", groupId)
     .is("deleted_at", null)
     .order("occurred_on", { ascending: false })
+    .order("created_at", { ascending: false })
     .order("id", { ascending: false })
     .limit(limit);
   if (before) query.or(olderThan(before));

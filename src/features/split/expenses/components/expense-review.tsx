@@ -1,17 +1,13 @@
 import { Text } from "react-native";
-import { router } from "expo-router";
 import { ExpenseRow } from "./expense-row";
 import { Card } from "@/components/ui/card";
-import { Check } from "lucide-react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { ExpenseSummary } from "./expense-summary";
 import { FieldLabel } from "@/components/ui/field-label";
 import { FormScreen } from "@/components/ui/form-screen";
-import { StatusBadge } from "@/components/ui/status-badge";
 import { formatMoney } from "@/features/split/shared/money";
 import { ScreenHeader } from "@/components/ui/screen-header";
-import { RECURRING_MESSAGES } from "@/features/split/recurring/recurring.messages";
 import type { ExpenseDraft, Member } from "@/features/split/expenses/expenses.types";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
@@ -24,7 +20,6 @@ export type ExpenseReviewProps = {
   onSave: () => void;
   saving: boolean;
   error: string;
-  savedId: string;
   uncertain: boolean;
 };
 export function ExpenseReview({
@@ -36,51 +31,16 @@ export function ExpenseReview({
   onSave,
   saving,
   error,
-  savedId,
   uncertain,
 }: ExpenseReviewProps) {
   const names = new Map(members.map((member) => [member.id, member.name]));
   const iou = draft.type === "iou";
-  const editing = !!draft.expenseId;
-  const saveLabel = iou ? messages.saveIou : messages.save;
-  const subject = iou ? messages.iou : messages.splitTitle;
-  function viewSaved() {
-    const details = {
-      pathname: "/split/expenses/[expenseId]",
-      params: { expenseId: savedId },
-    } as const;
-    if (editing) router.dismissTo(details);
-    else router.replace(details);
-  }
-  const summary = (
-    <ExpenseSummary
-      title={draft.title}
-      total={draft.totalPaise}
-      currency={draft.currency}
-      date={draft.date}
-      paid={draft.payments.find((p) => p.id === userId)?.paise ?? 0}
-      owed={draft.shares.find((s) => s.id === userId)?.paise ?? 0}
-    />
-  );
-  if (savedId)
-    return (
-      <FormScreen
-        sensitive
-        contentClassName="gap-space-md"
-        action={{ title: messages.view, onPress: viewSaved }}
-      >
-        <ScreenHeader back="/split" title={messages.expense + " "} accent={messages.saved} />
-        <StatusBadge icon={Check} title={messages.all} accent={messages.set} message={ledgerName} />
-        {summary}
-        <Button variant="link" title={messages.back} onPress={() => router.dismissTo("/split")} />
-      </FormScreen>
-    );
   return (
     <FormScreen
       sensitive
       contentClassName="gap-space-md"
       action={{
-        title: editing ? messages.saveChanges : saveLabel,
+        title: iou ? messages.saveIou : messages.save,
         onPress: onSave,
         loading: saving,
       }}
@@ -89,13 +49,19 @@ export function ExpenseReview({
       <ScreenHeader
         back="/split"
         title={messages.review}
-        accent={editing ? messages.changes : subject}
+        accent={iou ? messages.iou : messages.splitTitle}
       />
-      {summary}
+      <ExpenseSummary
+        title={draft.title}
+        total={draft.totalPaise}
+        currency={draft.currency}
+        date={draft.date}
+        paid={draft.payments.find((p) => p.id === userId)?.paise ?? 0}
+        owed={draft.shares.find((s) => s.id === userId)?.paise ?? 0}
+      />
       <Text className="type-description text-muted-foreground">
         {ledgerName} · {messages.categories[draft.category]} ·{" "}
         {iou ? messages.iou : messages.labels[draft.method]}
-        {draft.repeat ? " · " + RECURRING_MESSAGES.frequencies[draft.repeat] : null}
       </Text>
       {draft.note ? <Text className="type-body text-foreground">{draft.note}</Text> : null}
       <FieldLabel label={iou ? messages.lender : messages.payers} />

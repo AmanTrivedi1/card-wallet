@@ -50,23 +50,30 @@ export function ExpenseForm({
   ledgerName,
   hasRefunds,
 }: ExpenseFormProps) {
-  const { control, currency, participantIds, payers, category, isSubmitting } = draft;
+  const { control, currency, participantIds, payers, category, isLocked } = draft;
+  const error = draft.error || draft.saveError;
   const participants = members.filter((member) => participantIds.includes(member.id));
   const payerLabel =
     payers.mode === "multiple"
       ? messages.multiple
       : members.find((member) => member.id === payers.id)?.name;
   const categoryIcon = CATEGORIES.find((item) => item.key === category)?.icon;
+  function submitTitle() {
+    if (draft.uncertain) return messages.retry;
+    if (purchase) return messages.reviewAction;
+    if (original) return messages.saveChanges;
+    return draft.type === "iou" ? messages.saveIou : messages.save;
+  }
   return (
     <FormScreen
       sensitive
       contentClassName="gap-space-md"
       action={{
-        title: original ? messages.reviewChanges : messages.reviewAction,
-        onPress: () => void draft.submit(),
-        loading: isSubmitting,
+        title: submitTitle(),
+        onPress: draft.submit,
+        loading: draft.saving,
       }}
-      actionHint={draft.error ? <Notice message={draft.error} /> : null}
+      actionHint={error ? <Notice message={error} /> : null}
     >
       <ScreenHeader
         back="/split"
@@ -79,14 +86,14 @@ export function ExpenseForm({
           segments={entryTypes}
           value={draft.type}
           onChange={(value) => {
-            if (!isSubmitting) draft.changeType(value);
+            if (!isLocked) draft.changeType(value);
           }}
         />
       )}
       <AmountField
         control={control}
         currency={currency}
-        disabled={isSubmitting}
+        disabled={isLocked}
         onChooseCurrency={() => draft.open("currency")}
       />
       <FormField control={control} name="title" label={messages.description}>
@@ -94,7 +101,7 @@ export function ExpenseForm({
           <Input
             {...input}
             accessibilityLabel={messages.description}
-            editable={!isSubmitting}
+            editable={!isLocked}
             placeholder={messages.descriptionHint}
             maxLength={120}
           />
@@ -111,7 +118,7 @@ export function ExpenseForm({
               detail={member.id === draft.lender ? messages.lender : messages.borrower}
               selected={member.id === draft.lender}
               onPress={() => {
-                if (!isSubmitting) draft.chooseLender(member.id);
+                if (!isLocked) draft.chooseLender(member.id);
               }}
             />
           ))
@@ -147,7 +154,7 @@ export function ExpenseForm({
         />
       </Card>
       <FormField control={control} name="date" label={messages.date}>
-        {(input) => <TripDateField input={input} label={messages.date} disabled={isSubmitting} />}
+        {(input) => <TripDateField input={input} label={messages.date} disabled={isLocked} />}
       </FormField>
       {!purchase && (
         <View className="gap-space-xs">
@@ -157,7 +164,7 @@ export function ExpenseForm({
             anyLabel={RECURRING_MESSAGES.never}
             options={REPEAT_OPTIONS}
             value={draft.repeat}
-            disabled={isSubmitting}
+            disabled={isLocked}
             onChange={draft.chooseRepeat}
           />
           {original?.split_recurring && (
@@ -172,7 +179,7 @@ export function ExpenseForm({
           <Input
             {...input}
             accessibilityLabel={messages.note}
-            editable={!isSubmitting}
+            editable={!isLocked}
             multiline
             maxLength={500}
             placeholder={messages.noteHint}
@@ -189,7 +196,7 @@ export function ExpenseForm({
           <Button
             variant="link"
             title={messages.deleteAction}
-            disabled={isSubmitting}
+            disabled={isLocked}
             onPress={() =>
               router.replace({
                 pathname: "/split/expenses/delete/[expenseId]",

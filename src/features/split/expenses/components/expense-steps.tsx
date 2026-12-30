@@ -59,29 +59,28 @@ export function ExpenseSteps(props: ExpenseStepsProps) {
           onApply={draft.choosePayers}
         />
       );
-    if (draft.review && draft.hasConflict && original)
+    if (draft.entry && draft.hasConflict && original)
       return (
         <ExpenseConflict
-          draft={draft.review}
+          draft={draft.entry}
           expenseId={original.id}
           userId={userId}
           onContinue={draft.continueFrom}
           onDiscard={draft.discard}
         />
       );
-    if (draft.review)
+    if (draft.entry && draft.isReviewing)
       return (
         <ExpenseReview
           userId={userId}
           saving={draft.saving}
-          savedId={draft.savedId}
           error={draft.saveError}
           uncertain={draft.uncertain}
-          onSave={draft.save}
-          draft={draft.review}
+          onSave={draft.submit}
+          draft={draft.entry}
           members={members}
           ledgerName={ledgerName}
-          onEdit={draft.edit}
+          onEdit={draft.backToForm}
         />
       );
 

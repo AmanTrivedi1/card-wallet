@@ -460,18 +460,20 @@ flowchart TD
     Split -->|Friend row| DraftExpense
     DraftExpense --> CheckExpense{"Active participants and payments match the total?"}
     CheckExpense -->|Correct selections or retry| DraftExpense
-    CheckExpense -->|Yes| ReviewExpense["Review payments, allocations and visibility"]
+    CheckExpense -->|Yes| WriteExpense["save_split_expense checks access, request ID, revision and amounts"]
+    CheckExpense -->|Yes, from a private statement| ReviewExpense["Review payments, allocations and visibility"]
     ReviewExpense -->|Edit| DraftExpense
     Ledger -->|Any member| Defaults["Equal, percentage or weighted group default"]
     Defaults -->|New drafts only| DraftExpense
-    ReviewExpense -->|Save| WriteExpense["save_split_expense checks access, request ID, revision and amounts"]
+    ReviewExpense -->|Save| WriteExpense
     Defaults -->|Save rule| WriteExpense
     WriteExpense -->|Conflict| DraftExpense
     WriteExpense -->|Unconfirmed| RetryExpense["Retry the same request and payload"]
     RetryExpense --> WriteExpense
     WriteExpense -->|Default and event| Ledger
-    WriteExpense -->|Expense, payments, shares and event| SavedExpense["Save confirmation"]
-    SavedExpense --> ExpenseDetail["Read member-visible expense details"]
+    WriteExpense -->|New expense, payments, shares and event| SavedExpense["Return to the group or friend, newest first"]
+    WriteExpense -->|Edited expense| ExpenseDetail["Read member-visible expense details"]
+    SavedExpense -->|Tap| ExpenseDetail
     Ledger -->|History| ExpenseDetail
     Split -->|Activity or friend history| ExpenseDetail
     Split --> SearchExpenses["Search expenses through Row Level Security"]

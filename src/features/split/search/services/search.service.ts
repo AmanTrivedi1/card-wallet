@@ -24,6 +24,7 @@ export async function searchExpenses(
     .is("deleted_at", null)
     .is("split_ledgers.archived_at", null)
     .order("occurred_on", { ascending: false })
+    .order("created_at", { ascending: false })
     .order("id", { ascending: false })
     .limit(limit);
   if (text) query.ilike("title", containsText(text));

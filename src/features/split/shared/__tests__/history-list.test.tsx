@@ -1,6 +1,13 @@
 import { HistoryList, type HistoryListProps } from "@/features/split/shared/history-list";
 
+const mockScroll = jest.fn();
 jest.mock("lucide-react-native", () => ({}));
+// Run the list as a plain function, without mounting a native screen.
+jest.mock("react", () => ({
+  ...jest.requireActual("react"),
+  useRef: () => ({ current: { scrollToOffset: mockScroll } }),
+  useEffect: (effect: () => void) => effect(),
+}));
 
 type Item = { id: string };
 type Query = HistoryListProps<Item>["query"];
@@ -19,11 +26,12 @@ const loaded: Query = {
   fetchNextPage: jest.fn(),
 };
 
-function render(query: Partial<Query>, items: Item[] = []) {
+function render(query: Partial<Query>, items: Item[] = [], startAtTop = false) {
   const { data, ListEmptyComponent, ListFooterComponent } = HistoryList({
     header: <></>,
     query: { ...loaded, ...query },
     items,
+    startAtTop,
     empty,
     skeleton,
     errorMessage: "Couldn’t load.",
@@ -65,4 +73,11 @@ it("says the rows may be old when a refresh fails", () => {
     isFirstLoad: false,
     message: "Couldn’t refresh. These details may be out of date.",
   });
+});
+
+it("goes back to the top only when asked, such as after a save", () => {
+  render({}, [item]);
+  expect(mockScroll).not.toHaveBeenCalled();
+  render({}, [item], true);
+  expect(mockScroll).toHaveBeenCalledWith({ offset: 0, animated: false });
 });
