@@ -2,11 +2,11 @@ export const PURCHASE_MESSAGES = {
   importTitle: "import ",
   purchase: "purchase",
   walletTitle: "From your wallet",
-  walletHint: "Reuse a purchase you already imported. Your full statement stays private.",
+  walletHint:
+    "Reuse a purchase you already imported. Your full statement stays private, and only expenses you confirm are shared.",
   count: (count: number) => `${count} ${count === 1 ? "purchase" : "purchases"}`,
   importPdf: "Import statement PDF",
   importPdfHint: "Add a card statement first",
-  onlyConfirmed: "Only expenses you confirm are shared.",
   manual: "Enter manually",
   card: "card ",
   purchases: "purchases",

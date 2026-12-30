@@ -28,11 +28,13 @@ export const CARD_BILLS_MESSAGES = {
   notYet: "Not yet",
   payFailed: "Couldn’t mark this bill as paid. Check your internet and try again.",
   undoFailed: "Couldn’t undo that. Check your internet and try again.",
-  reminderStart: "Reminders go out ",
-  reminderDays: (days: number) =>
-    days === 0 ? "on the day of" : `${days} ${days === 1 ? "day" : "days"} before`,
-  reminderEnd: " each bill date",
-  reminderMixed: "Reminders go out before each bill date, as set on each card.",
+  reminderTitle: "Bill reminders",
+  reminderInfo: (days: number | "mixed") =>
+    days === "mixed"
+      ? "Reminders go out before each bill date, as set on each card."
+      : days === 0
+        ? "Reminders go out on the day of each bill date."
+        : `Reminders go out ${days} ${days === 1 ? "day" : "days"} before each bill date.`,
   reminderBlocked: "Notifications are off, so reminders can’t reach you.",
   openSettings: "Open settings",
   reminderNone: "No reminders are on. Turn them on from a card’s Edit screen.",

@@ -6,6 +6,7 @@ import { useBillAmount } from "./use-bill-amount";
 import { useBillPayment } from "./use-bill-payment";
 import { useRemindersBlocked } from "./use-reminder-sync";
 import { useCards } from "@/features/cards/hooks/use-cards";
+import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
 import { getSharedReminderDays, getUpcomingBills, type Bill } from "@/features/bills/bill-schedule";
 
 export function useBills() {
@@ -40,7 +41,10 @@ export function useBills() {
     undoingId,
     undoError,
     paySheet: sheet,
-    reminderDays,
+    reminderInfo:
+      reminderDays === null || areRemindersBlocked
+        ? null
+        : CARD_BILLS_MESSAGES.reminderInfo(reminderDays),
     areRemindersBlocked,
     openNotificationSettings: () => void Linking.openSettings().catch(() => undefined),
     isLoading,

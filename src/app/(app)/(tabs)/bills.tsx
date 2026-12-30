@@ -1,9 +1,10 @@
-import { View } from "react-native";
+import { Text, View } from "react-native";
 import { useIsOffline } from "@/lib/connection";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { CreditCard, Plus } from "lucide-react-native";
+import { InfoButton } from "@/components/ui/info-button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { useBills } from "@/features/bills/hooks/use-bills";
@@ -13,7 +14,6 @@ import { calendarIllustration } from "@/components/ui/illustrations";
 import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
 import { PayBillSheet } from "@/features/bills/components/pay-bill-sheet";
 import { BillsSkeleton } from "@/features/bills/components/bills-skeleton";
-import { BillReminderNote } from "@/features/bills/components/bill-reminder-note";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
 import { RecurringBills } from "@/features/split/recurring/components/recurring-bills";
 import { useRecurringBills } from "@/features/split/recurring/hooks/use-recurring-bills";
@@ -29,7 +29,7 @@ export default function BillsScreen() {
     undoingId,
     undoError,
     paySheet,
-    reminderDays,
+    reminderInfo,
     areRemindersBlocked,
     openNotificationSettings,
     isLoading,
@@ -51,6 +51,11 @@ export default function BillsScreen() {
         context={monthLabel}
         title={CARD_BILLS_MESSAGES.titleStart}
         accent={CARD_BILLS_MESSAGES.titleAccent}
+        action={
+          reminderInfo ? (
+            <InfoButton title={CARD_BILLS_MESSAGES.reminderTitle} message={reminderInfo} />
+          ) : undefined
+        }
       />
 
       {isRefetchError ? <CardRefreshNotice isRetrying={isRetrying} onRetry={retry} /> : null}
@@ -104,8 +109,10 @@ export default function BillsScreen() {
                 onPress={openNotificationSettings}
               />
             </View>
-          ) : (
-            <BillReminderNote className="mt-space-md" reminderDays={reminderDays} />
+          ) : reminderInfo ? null : (
+            <Text className="mt-space-md type-description text-muted-foreground">
+              {CARD_BILLS_MESSAGES.reminderNone}
+            </Text>
           )}
         </>
       )}

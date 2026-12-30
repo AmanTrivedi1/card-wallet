@@ -21,13 +21,6 @@ export function BillsSkeleton() {
           </Card>
         ))}
       </View>
-      <View className="mt-space-md flex-row items-center gap-space-sm rounded-xl border border-dashed border-border-strong px-space-md py-space-md">
-        <Skeleton className="size-5 rounded-full" />
-        <View className="flex-1">
-          <Skeleton text="type-description" />
-          <Skeleton text="type-description" className="w-1/2" />
-        </View>
-      </View>
     </SkeletonGroup>
   );
 }

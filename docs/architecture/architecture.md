@@ -183,7 +183,7 @@ src/
 │   │   ├── (tabs)/                   # Bottom tabs (custom TabBar)
 │   │   │   ├── _layout.tsx           # Cards · Bills · Split · Analytics · Profile
 │   │   │   ├── home.tsx              # Cards: greeting, stats, card list or empty state
-│   │   │   ├── bills.tsx             # Bill dates: upcoming bills, reminder note
+│   │   │   ├── bills.tsx             # Bill dates: upcoming and paid bills
 │   │   │   ├── split.tsx             # Groups, friends, invitations and recent activity
 │   │   │   ├── analytics.tsx         # Analytics: month total, trend, cards, top categories
 │   │   │   └── profile.tsx           # Name, email, lock vault, auto-lock, log out
@@ -263,7 +263,7 @@ src/
 │   │   └── utils/                    # Auth errors, password strength and link parsing
 │   ├── bills/
 │   │   ├── __tests__/                # Bill schedule and reminders
-│   │   ├── components/               # Bill list and rows, paid sheet and tick, reminder note, Home banner
+│   │   ├── components/               # Bill list and rows, paid sheet and tick, Home banner
 │   │   ├── hooks/                    # useBills, useBillPayment, useBillAmount and reminder syncing
 │   │   ├── bills.constants.ts        # Reminder scheduling limits
 │   │   ├── bills.messages.ts         # Bills screen and reminder copy

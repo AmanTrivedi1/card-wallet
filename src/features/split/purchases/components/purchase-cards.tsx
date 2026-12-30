@@ -1,12 +1,11 @@
 import { router } from "expo-router";
 import { Card } from "@/components/ui/card";
-import { PrivacyLine } from "./privacy-line";
 import { Button } from "@/components/ui/button";
 import { InfoButton } from "@/components/ui/info-button";
 import { FormScreen } from "@/components/ui/form-screen";
+import { CreditCard, FileText } from "lucide-react-native";
 import { useCards } from "@/features/cards/hooks/use-cards";
 import { ScreenHeader } from "@/components/ui/screen-header";
-import { CreditCard, FileText, Lock } from "lucide-react-native";
 import { getCardTitle } from "@/features/cards/utils/card-format";
 import { ExpenseRow } from "@/features/split/expenses/components/expense-row";
 import type { CardPurchase } from "@/features/split/purchases/purchases.types";
@@ -52,7 +51,6 @@ export function PurchaseCards({ purchases }: PurchaseCardsProps) {
           onPress={() => router.navigate("/statements/import")}
         />
       </Card>
-      <PrivacyLine icon={Lock} message={messages.onlyConfirmed} />
       <Button variant="link" title={messages.manual} onPress={() => router.back()} />
     </FormScreen>
   );

@@ -1,6 +1,4 @@
-import { Lock } from "lucide-react-native";
 import { Card } from "@/components/ui/card";
-import { PrivacyLine } from "./privacy-line";
 import { Button } from "@/components/ui/button";
 import { InfoButton } from "@/components/ui/info-button";
 import { FormScreen } from "@/components/ui/form-screen";
@@ -23,7 +21,6 @@ export function PurchaseCardsSkeleton() {
           <ExpenseRowsSkeleton hasArrow count={2} />
         </Card>
       </SkeletonGroup>
-      <PrivacyLine icon={Lock} message={messages.onlyConfirmed} />
       <Button disabled variant="link" title={messages.manual} />
     </FormScreen>
   );
