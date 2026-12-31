@@ -35,6 +35,7 @@ const input: PaymentCardInput = {
   cardType: "credit",
   issuerName: "Aurum Bank",
   cardName: "Platinum",
+  design: null,
   dueDay: 17,
   reminderEnabled: true,
   reminderDaysBefore: 2,

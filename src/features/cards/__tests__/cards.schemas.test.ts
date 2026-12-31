@@ -15,6 +15,7 @@ const validCredit: CardFormValues = {
   cvv: "123",
   issuerName: " Aurum Bank ",
   cardName: "Platinum",
+  design: null,
   dueDay: "17",
   reminderEnabled: true,
   reminderDaysBefore: 2,
@@ -105,12 +106,22 @@ describe("toPaymentCardInput", () => {
   });
 });
 
+it("keeps a picture only while the card is from that bank", () => {
+  const design = "axis/rewards";
+  const saved = (issuerName: string) =>
+    toPaymentCardInput(cardFormSchema.parse({ ...validCredit, issuerName, design })).design;
+
+  expect(saved("Axis Bank")).toBe(design);
+  expect(saved("SBI Card")).toBeNull();
+});
+
 describe("toCardFormValues", () => {
   const card: PaymentCard = {
     id: "card-1",
     cardType: "credit",
     issuerName: "Axis Bank",
     cardName: null,
+    design: null,
     network: "visa",
     lastFour: "1111",
     dueDay: 7,
@@ -144,6 +155,7 @@ describe("toCardFormValues", () => {
       cvv: "123",
       issuerName: "Axis Bank",
       cardName: "",
+      design: null,
       dueDay: "7",
       reminderEnabled: false,
       reminderDaysBefore: 3,
@@ -155,6 +167,7 @@ describe("toCardFormValues", () => {
     expect(toPaymentCardInput(parsed)).toMatchObject({
       issuerName: "Axis Bank",
       cardName: null,
+      design: null,
       dueDay: 7,
       reminderEnabled: false,
       reminderDaysBefore: 3,

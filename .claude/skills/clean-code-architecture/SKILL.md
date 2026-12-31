@@ -44,6 +44,9 @@ Code that works is not enough. It must also be the way the official docs describ
 - Write plain code that a beginner can follow. Use everyday words and the library's own terms in names. No clever tricks, no function that hides what it does, and no unexplained value such as `=== "1"`.
 - Choose the simplest design that meets today's requirements, including security, error handling and expected data volume. Fix a small bug with the smallest change.
 - Reuse before creating. Add a file, table, helper or dependency only when no existing one fits, and say why.
+- Never copy a component or function to change a small part of it. Use the existing one, or give it a prop. Before writing one, search for what already shows or decides the same thing.
+- Keep each rule or decision in one place. When two places need the same answer, they call the same function.
+- Similar layout alone is not a duplicate. Share it only when both must always change together, or the shared version becomes harder to read than the two.
 - Make the execution path easy to trace. Give a function one clear job. Make side effects such as saving obvious at the call site.
 - Extract a typed helper when its name clarifies a decision or several callers share the rule. Avoid chains of pass-through functions and wrappers for hypothetical features.
 - Remove obsolete branches, unused exports and unused imports in touched code.
@@ -115,5 +118,6 @@ type WriteResult = { ok: true; id: string } | { ok: false; error: "stale" };
 - [ ] Another developer can trace the normal and failure paths and find where to change the rule.
 - [ ] Every new file, helper or dependency was needed after checking what exists.
 - [ ] No logic in routes or components, no feature import in shared code.
+- [ ] New files were compared with each other as well as with existing code, and none repeats another.
 - [ ] No unused code, needless comments or new suppressions.
 - [ ] The architecture guide is updated when a flow, boundary or contract changed.

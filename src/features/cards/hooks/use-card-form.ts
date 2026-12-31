@@ -1,5 +1,6 @@
 import { toast } from "@/lib/toast";
 import { useBinLookup } from "./use-bin-lookup";
+import { useCardDesign } from "./use-card-design";
 import { useSaveCard } from "./use-card-mutations";
 import { useForm, useWatch } from "react-hook-form";
 import { useCardSecrets } from "./use-card-secrets";
@@ -7,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { router, usePreventRemove } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getBinPrefill } from "@/features/cards/utils/bin-prefill";
-import type { PaymentCard, ScannedCard } from "@/features/cards/cards.types";
+import type { CardDesign, PaymentCard, ScannedCard } from "@/features/cards/cards.types";
 import { CARD_ERROR_MESSAGES, CARD_TOAST_MESSAGES } from "@/features/cards/cards.messages";
 import { BILL_DAY_PRESETS, DEFAULT_REMINDER_DAYS_BEFORE } from "@/features/cards/cards.constants";
 import {
@@ -31,6 +32,7 @@ const EMPTY_VALUES: CardFormValues = {
   cvv: "",
   issuerName: "",
   cardName: "",
+  design: null,
   dueDay: "",
   reminderEnabled: true,
   reminderDaysBefore: DEFAULT_REMINDER_DAYS_BEFORE,
@@ -74,9 +76,11 @@ export function useCardForm(card?: PaymentCard) {
   const dueDay = useWatch({ control, name: "dueDay" });
   const issuerName = useWatch({ control, name: "issuerName" });
   const cardName = useWatch({ control, name: "cardName" });
+  const designId = useWatch({ control, name: "design" });
   const reminderEnabled = useWatch({ control, name: "reminderEnabled" });
   const reminderDaysBefore = useWatch({ control, name: "reminderDaysBefore" });
   const { binInfo, isLookingUp } = useBinLookup(number);
+  const cardDesign = useCardDesign(issuerName, designId, binInfo);
   const saveCard = useSaveCard(card?.id);
   const { isSubmitting } = form.formState;
   const protectedFields = useRef({
@@ -134,6 +138,11 @@ export function useCardForm(card?: PaymentCard) {
     [getValues, setValue],
   );
 
+  const pickDesign = (design: CardDesign | null) => {
+    setValue("design", design?.id ?? null, { shouldDirty: true });
+    if (design) setValue("cardName", design.name, { shouldDirty: true, shouldValidate: true });
+  };
+
   const setDueDay = (value: string) => {
     setValue("dueDay", value, { shouldDirty: true, shouldValidate: true });
   };
@@ -190,7 +199,10 @@ export function useCardForm(card?: PaymentCard) {
       issuerName,
       cardName,
       cardType,
+      design: cardDesign.selected?.id ?? null,
     },
+    cardDesign,
+    pickDesign,
     numberInputMaxLength: getFormattedCardNumberMaxLength(number),
     cvvLength: getCvvLength(number),
     isCredit: cardType === "credit",

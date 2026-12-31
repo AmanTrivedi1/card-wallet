@@ -43,6 +43,19 @@ export const CARD_SCREEN_MESSAGES = {
     ` We’ll remind you ${daysBefore} ${daysBefore === 1 ? "day" : "days"} before the ${dueDayOrdinal} every month.`,
 } as const;
 
+export const CARD_DESIGN_MESSAGES = {
+  title: "Which card is it?",
+  seeAll: "See all",
+  notHere: "My card isn’t here",
+  hint: (count: number) => `${count} cards. Pick the one in your hand.`,
+  search: "Search cards",
+  noMatchTitle: "no ",
+  noMatchAccent: "match",
+  noMatch: "We don’t have this card yet. You can use the plain card instead.",
+  pickOne: "Pick a card",
+  use: (name: string) => `Use ${name}`,
+} as const;
+
 export const CARD_HOME_MESSAGES = {
   cardsSaved: "Cards saved",
   nextBill: "Next bill",

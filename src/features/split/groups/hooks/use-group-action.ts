@@ -4,6 +4,8 @@ import { useGroup, useGroups } from "./use-groups";
 import { router, usePreventRemove } from "expo-router";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { useSplitAction } from "@/features/split/shared/use-split-action";
+import { BALANCE_MESSAGES } from "@/features/split/balances/balances.messages";
+import { useSettledStatus } from "@/features/split/balances/hooks/use-balances";
 import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
 import {
@@ -51,6 +53,38 @@ export function useLeaveGroup(groupId: string) {
     toast.add({ title: messages.savedToast.left });
   }
   return { leave, busy, error };
+}
+
+type MemberAction = { title: string; loading?: boolean; onPress: () => void };
+
+export function useSettledMemberAction(
+  groupId: string,
+  memberId: string | undefined,
+  whenSettled: MemberAction,
+) {
+  const { status, retry } = useSettledStatus(groupId, memberId);
+  const reviewBalances = () =>
+    router.navigate({ pathname: "/split/groups/balances/[groupId]", params: { groupId } });
+
+  if (status === "open")
+    return {
+      isUnsettled: true,
+      action: { title: messages.reviewBalances, onPress: reviewBalances },
+    };
+  if (status === "unavailable")
+    return {
+      isUnsettled: false,
+      action: { title: messages.retry, onPress: retry },
+      notice: BALANCE_MESSAGES.unavailable,
+    };
+  return {
+    isUnsettled: false,
+    action: {
+      ...whenSettled,
+      variant: "danger" as const,
+      loading: whenSettled.loading || status === "loading",
+    },
+  };
 }
 
 export function useRemoveMember(groupId: string, memberId: string) {

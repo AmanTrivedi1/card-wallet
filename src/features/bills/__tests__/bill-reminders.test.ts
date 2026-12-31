@@ -9,6 +9,7 @@ function makeCard(overrides: Partial<PaymentCard> = {}): PaymentCard {
     cardName: "Platinum",
     network: "visa",
     lastFour: "1111",
+    design: null,
     dueDay: 7,
     reminderEnabled: true,
     reminderDaysBefore: 2,

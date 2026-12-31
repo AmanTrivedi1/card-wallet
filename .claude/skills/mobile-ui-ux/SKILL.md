@@ -214,7 +214,7 @@ Design every state that can occur, with these patterns:
 - Use `lucide-react-native` with the sizes and strokes above and a theme colour. One icon means one thing across the app.
 - Illustrations are local SVGs drawn with `react-native-svg`. Give a feature one style: same line weight, detail and shading, using the shades in `split/shared/cover-shades.ts` so they follow the accent.
 - Size an illustration by its container and keep its aspect ratio. Empty states use one illustration at most, below the size that pushes the action off a small screen.
-- Never use remote images, emoji or stock art. Record the source and licence of third-party marks beside them.
+- Never use remote images, emoji or stock art. The only exception is a bank's card picture, shown with `CardPicture` from the private `card-pictures` bucket. Text over it uses `text-on-artwork text-shadow-artwork` and never covers a printed logo. Record the source and licence of third-party marks beside them.
 
 ## Must: writing
 

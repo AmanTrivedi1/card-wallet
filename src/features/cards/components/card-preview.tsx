@@ -12,6 +12,7 @@ export type CardPreviewProps = {
   issuerName: string;
   cardName: string;
   cardType: CardType;
+  design: string | null;
   className?: string;
 };
 
@@ -23,6 +24,7 @@ export function CardPreview({
   issuerName,
   cardName,
   cardType,
+  design,
   className,
 }: CardPreviewProps) {
   return (
@@ -34,6 +36,7 @@ export function CardPreview({
       nameOnCard={nameOnCard.trim() || "Your name"}
       expiry={expiry || "MM/YY"}
       network={network}
+      designId={design}
     />
   );
 }

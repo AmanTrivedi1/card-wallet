@@ -23,6 +23,7 @@ const cardRowSchema = z.object({
   card_name: z.string().nullable(),
   network: z.enum(CARD_NETWORKS),
   last_four: z.string(),
+  design: z.string().nullable(),
   due_day: z.number().int().nullable(),
   reminder_enabled: z.boolean(),
   reminder_days_before: z.number().int(),
@@ -36,7 +37,7 @@ const cardRowSchema = z.object({
 });
 
 const CARD_COLUMNS =
-  "id, card_type, issuer_name, card_name, network, last_four, due_day, reminder_enabled, reminder_days_before, paid_due_date, encrypted_payload, payload_nonce, key_version, schema_version, created_at, updated_at";
+  "id, card_type, issuer_name, card_name, network, last_four, design, due_day, reminder_enabled, reminder_days_before, paid_due_date, encrypted_payload, payload_nonce, key_version, schema_version, created_at, updated_at";
 
 const CURRENT_KEY_VERSION = 1;
 
@@ -59,6 +60,7 @@ function toCard(data: unknown): PaymentCard {
     cardName: row.card_name,
     network: row.network,
     lastFour: row.last_four,
+    design: row.design,
     dueDay: row.due_day,
     reminderEnabled: row.reminder_enabled,
     reminderDaysBefore: row.reminder_days_before,
@@ -110,6 +112,7 @@ export function toCardRow(
     card_name: input.cardName,
     network: detectNetwork(input.secrets.number),
     last_four: getLastFour(input.secrets.number),
+    design: input.design,
     due_day: input.cardType === "credit" ? input.dueDay : null,
     reminder_enabled: input.reminderEnabled,
     reminder_days_before: input.reminderDaysBefore,

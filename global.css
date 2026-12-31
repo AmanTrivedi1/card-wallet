@@ -132,6 +132,7 @@
   --radius-xl: calc(20px * var(--radius-scale));
   --radius-3xl: calc(24px * var(--radius-scale));
   --shadow-card: 0 24px 30px rgb(0 0 0 / 0.6);
+  --text-shadow-artwork: 0 1px 6px rgb(0 0 0 / 0.9);
   --animate-shimmer: shimmer 1.8s ease-in-out 600ms infinite backwards;
   --animate-skeleton: skeleton 1.6s ease-in-out infinite;
 

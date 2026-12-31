@@ -34,6 +34,7 @@ export function CardListItem({ card, copiedField, onCopy, onPress, className }: 
         nameOnCard={nameOnCard}
         expiry={expiry}
         network={card.network}
+        designId={card.design}
         badge={billDate ? CARD_HOME_MESSAGES.billPill(billDate) : undefined}
         onPress={onPress}
         accessibilityLabel={CARD_HOME_MESSAGES.openCard(card.issuerName, card.lastFour)}

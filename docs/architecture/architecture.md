@@ -973,6 +973,7 @@ The passphrase, recovery key and plaintext vault key are **never** sent to Supab
 | card_name               | text        | No         | Product or nickname, e.g. "Platinum"               |
 | network                 | text        | No         | `visa`, `mastercard`, `rupay`, `amex`, `other`     |
 | last_four               | text        | No         | Last 4 digits, for the masked list                 |
+| design                  | text        | No         | Chosen card picture, e.g. `axis/rewards`, or empty |
 | due_day                 | smallint    | No         | Payment due day of month (1–31), credit cards only |
 | reminder_enabled        | boolean     | No         | Due-date reminder on/off                           |
 | reminder_days_before    | smallint    | No         | Days before the due date                           |
@@ -1427,7 +1428,13 @@ payload locally and places only the selected value on the clipboard with 30 s cl
 The empty state offers "Add a card".
 
 All card art goes through one `CardFace` component (Home, Add card preview,
-later card details). `CardFrame` gives it the shape of a real card, 85.60 × 53.98 mm. BIN-lookup bank names are
+later card details). `CardFrame` gives it the shape of a real card, 85.60 × 53.98 mm. When the person
+has chosen their card in "Which card is it?", it shows that picture: a lying card has the
+details printed on it, a standing one has them beside it. Without a picture, while it loads or
+when it cannot load, it is the plain card. The pictures are in the private `card-pictures`
+bucket, which signed-in people can only read, and `card-designs.constants.ts` lists them. To add
+one, upload `<bank>/<card>.webp` (1131 px wide, or high when it stands) and a small copy in
+`<bank>/small/`, then add its line to the list. BIN-lookup bank names are
 tidied ("SBI CARDS AND PAYMENT SERVICES LIMITED" → "SBI Card") and stay editable.
 
 **Stage 7 — Card details** is done: tapping a card opens its details. Number

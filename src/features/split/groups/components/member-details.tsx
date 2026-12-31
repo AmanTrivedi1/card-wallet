@@ -13,21 +13,21 @@ import { splitTitle } from "@/features/split/shared/split-title";
 import { MemberDetailsSkeleton } from "./member-details-skeleton";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { balanceLabel } from "@/features/split/balances/utils/format-balance";
-import { BALANCE_MESSAGES } from "@/features/split/balances/balances.messages";
 import { useAllMembers } from "@/features/split/invitations/hooks/use-invitations";
 import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
+import { useFriendRowsInGroup } from "@/features/split/balances/hooks/use-balances";
 import { GROUP_MESSAGES as messages } from "@/features/split/groups/groups.messages";
-import {
-  useFriendRowsInGroup,
-  useSettledStatus,
-} from "@/features/split/balances/hooks/use-balances";
+import { useSettledMemberAction } from "@/features/split/groups/hooks/use-group-action";
 
 export type MemberDetailsProps = { group: Group; memberId: string };
 export function MemberDetails({ group, memberId }: MemberDetailsProps) {
   const query = useAllMembers(group.id);
   const balances = useFriendRowsInGroup(memberId, group.id);
-  const { status, retry } = useSettledStatus(group.id, memberId);
   const [isRemoving, setIsRemoving] = useState(false);
+  const { action, isUnsettled, notice } = useSettledMemberAction(group.id, memberId, {
+    title: messages.remove,
+    onPress: () => setIsRemoving(true),
+  });
   const member = query.data?.find((person) => person.user_id === memberId);
   if (query.isPending) return <MemberDetailsSkeleton />;
 
@@ -46,28 +46,8 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
       <FormScreen
         sensitive
         contentClassName="gap-space-md"
-        action={
-          status === "open"
-            ? {
-                title: messages.reviewBalances,
-                onPress: () =>
-                  router.navigate({
-                    pathname: "/split/groups/balances/[groupId]",
-                    params: { groupId: group.id },
-                  }),
-              }
-            : status === "unavailable"
-              ? { title: messages.retry, onPress: retry }
-              : {
-                  title: messages.remove,
-                  variant: "danger",
-                  loading: status === "loading",
-                  onPress: () => setIsRemoving(true),
-                }
-        }
-        actionHint={
-          status === "unavailable" ? <Notice message={BALANCE_MESSAGES.unavailable} /> : null
-        }
+        action={action}
+        actionHint={notice ? <Notice message={notice} /> : null}
       >
         <ScreenHeader back="/split" {...splitTitle(name)} />
         <Card className="gap-space-2xs">
@@ -81,7 +61,7 @@ export function MemberDetails({ group, memberId }: MemberDetailsProps) {
             {messages.memberSince} {formatDayMonth(joined)} {joined.getFullYear()}
           </Text>
         </Card>
-        {status === "open" && (
+        {isUnsettled && (
           <Text className="rounded-lg bg-accent/10 p-space-md type-description text-foreground">
             {messages.memberUnsettled}
           </Text>

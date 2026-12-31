@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { CardFace } from "./card-face";
 import { Text, View } from "react-native";
 import { Card } from "@/components/ui/card";
+import { CardPicture } from "./card-picture";
 import { formatOrdinal } from "@/utils/date";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -11,6 +12,7 @@ import { AccentText } from "@/components/ui/accent-text";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import type { PaymentCard } from "@/features/cards/cards.types";
+import { findCardDesign } from "@/features/cards/utils/card-design";
 import { getCardSubtitle } from "@/features/cards/utils/card-format";
 import { Eye, EyeOff, FileUp, Pencil, Trash2 } from "lucide-react-native";
 import type { CardDetailsState } from "@/features/cards/hooks/use-card-details";
@@ -45,6 +47,7 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
     removeMessage,
   } = details;
   const face = useCardFaceDetails(card);
+  const design = findCardDesign(card.design);
   const maskedNumber = maskCardNumberLong(card.lastFour);
   const numberText = revealed ? formatCardNumber(revealed.number) : maskedNumber;
   const reminderText =
@@ -62,15 +65,23 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
         accent={CARD_DETAILS_MESSAGES.titleAccent}
       />
 
-      <CardFace
-        className="mt-space-md"
-        issuerName={card.issuerName}
-        subtitle={getCardSubtitle(card.cardName, card.cardType)}
-        numberText={numberText}
-        nameOnCard={face.nameOnCard}
-        expiry={face.expiry}
-        network={card.network}
-      />
+      {design?.isUpright ? (
+        <CardPicture
+          design={design}
+          className="mt-space-md w-1/2 self-center rounded-xl border border-border-strong bg-raised"
+        />
+      ) : (
+        <CardFace
+          className="mt-space-md"
+          issuerName={card.issuerName}
+          subtitle={getCardSubtitle(card.cardName, card.cardType)}
+          numberText={numberText}
+          nameOnCard={face.nameOnCard}
+          expiry={face.expiry}
+          network={card.network}
+          designId={card.design}
+        />
+      )}
 
       <Button
         className="mt-space-md"

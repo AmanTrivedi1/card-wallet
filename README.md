@@ -107,7 +107,7 @@ Each card is split into two parts:
 
 | Stored as readable data (needed for lists and reminders) | Stored **only encrypted** (`encrypted_payload`) |
 | -------------------------------------------------------- | ----------------------------------------------- |
-| Bank and card name, credit or debit, network             | Full card number                                |
+| Bank and card name, credit or debit, network, picture    | Full card number                                |
 | Last four digits                                         | CVV                                             |
 | Bill day and reminder settings                           | Expiry date                                     |
 |                                                          | Name on card                                    |

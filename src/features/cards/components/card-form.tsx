@@ -3,6 +3,7 @@ import { Chip } from "@/components/ui/chip";
 import { Controller } from "react-hook-form";
 import { CardPreview } from "./card-preview";
 import { Input } from "@/components/ui/input";
+import { CardDesignField } from "./card-design-field";
 import { FormField } from "@/components/ui/form-field";
 import { FieldLabel } from "@/components/ui/field-label";
 import { formatExpiryInput } from "@/features/cards/utils/card-expiry";
@@ -40,6 +41,8 @@ export function CardForm({ form }: CardFormProps) {
     selectReminder,
     isLookingUp,
     markManual,
+    cardDesign,
+    pickDesign,
   } = form;
 
   return (
@@ -172,6 +175,12 @@ export function CardForm({ form }: CardFormProps) {
             </Text>
           ) : null}
         </View>
+
+        <CardDesignField
+          cardDesign={cardDesign}
+          pickDesign={pickDesign}
+          issuerName={preview.issuerName}
+        />
 
         <FormField control={control} name="cardName" label="Card name">
           {(input) => (

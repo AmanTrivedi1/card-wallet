@@ -4,6 +4,18 @@ import type { CARD_NETWORKS, CARD_TYPES } from "./cards.constants";
 export type CardNetwork = (typeof CARD_NETWORKS)[number];
 export type CardType = (typeof CARD_TYPES)[number];
 
+export type CardDesign = {
+  id: string;
+  name: string;
+  isUpright?: boolean;
+  hasCornerLogo?: boolean;
+};
+
+export type BankDesigns = {
+  bank: string;
+  designs: readonly CardDesign[];
+};
+
 export type ScannedCard = {
   number: string;
   expiry?: string;
@@ -33,6 +45,7 @@ export type PaymentCard = {
   cardName: string | null;
   network: CardNetwork;
   lastFour: string;
+  design: string | null;
   dueDay: number | null;
   reminderEnabled: boolean;
   reminderDaysBefore: number;
@@ -48,6 +61,7 @@ export type PaymentCardInput = {
   cardType: CardType;
   issuerName: string;
   cardName: string | null;
+  design: string | null;
   dueDay: number | null;
   reminderEnabled: boolean;
   reminderDaysBefore: number;

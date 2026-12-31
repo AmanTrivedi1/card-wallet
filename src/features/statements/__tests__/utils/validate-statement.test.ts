@@ -14,6 +14,7 @@ const card = (overrides: Partial<PaymentCard>): PaymentCard => ({
   cardName: null,
   network: "visa",
   lastFour: "4321",
+  design: null,
   dueDay: 27,
   reminderEnabled: false,
   reminderDaysBefore: 2,
