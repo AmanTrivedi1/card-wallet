@@ -26,42 +26,42 @@ export function CardListItem({ card, copiedField, onCopy, onPress, className }: 
       : undefined;
 
   return (
-    <CardFace
-      className={className}
-      issuerName={card.issuerName}
-      subtitle={getCardSubtitle(card.cardName, card.cardType)}
-      numberText={maskCardNumberLong(card.lastFour)}
-      nameOnCard={nameOnCard}
-      expiry={expiry}
-      network={card.network}
-      color={card.color}
-      badge={billDate ? CARD_HOME_MESSAGES.billPill(billDate) : undefined}
-      onPress={onPress}
-      accessibilityLabel={CARD_HOME_MESSAGES.openCard(card.issuerName, card.lastFour)}
-    >
-      <View className="flex-row border-t border-border">
-        {COPY_FIELDS.map((field, index) => (
-          <CopyButton
-            key={field}
-            label={CARD_COPY_MESSAGES[field]}
-            accessibilityLabel={CARD_COPY_MESSAGES.copyAction(
-              CARD_COPY_MESSAGES[field],
-              card.lastFour,
-            )}
-            isCopied={copiedField === field}
-            hasDivider={index > 0}
-            onPress={() => onCopy(card, field)}
-          />
-        ))}
-      </View>
+    <View className={className}>
+      <CardFace
+        issuerName={card.issuerName}
+        subtitle={getCardSubtitle(card.cardName, card.cardType)}
+        numberText={maskCardNumberLong(card.lastFour)}
+        nameOnCard={nameOnCard}
+        expiry={expiry}
+        network={card.network}
+        badge={billDate ? CARD_HOME_MESSAGES.billPill(billDate) : undefined}
+        onPress={onPress}
+        accessibilityLabel={CARD_HOME_MESSAGES.openCard(card.issuerName, card.lastFour)}
+      >
+        <View className="flex-row border-t border-border">
+          {COPY_FIELDS.map((field, index) => (
+            <CopyButton
+              key={field}
+              label={CARD_COPY_MESSAGES[field]}
+              accessibilityLabel={CARD_COPY_MESSAGES.copyAction(
+                CARD_COPY_MESSAGES[field],
+                card.lastFour,
+              )}
+              isCopied={copiedField === field}
+              hasDivider={index > 0}
+              onPress={() => onCopy(card, field)}
+            />
+          ))}
+        </View>
+      </CardFace>
       {copiedField ? (
         <Text
           accessibilityLiveRegion="polite"
-          className="pb-space-sm text-center type-caption text-success"
+          className="mt-space-xs text-center type-caption text-success"
         >
           {CARD_COPY_MESSAGES.copied(CARD_COPY_MESSAGES[copiedField])}
         </Text>
       ) : null}
-    </CardFace>
+    </View>
   );
 }

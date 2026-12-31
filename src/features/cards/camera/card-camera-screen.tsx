@@ -9,12 +9,12 @@ import { AccentText } from "@/components/ui/accent-text";
 import { ScreenArea } from "@/components/ui/screen-area";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { SegmentedControl } from "@/components/ui/segmented-control";
+import { CARD_ASPECT_RATIO } from "@/features/cards/cards.constants";
 import { CardCameraView, type CameraHandle } from "./card-camera-view";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 
 export type CardCameraScreenProps = { camera: CardCamera };
 
-const CARD_ASPECT_RATIO = 1.586;
 const SCAN_MODES = [
   { value: "horizontal", label: CAMERA_MESSAGES.horizontal },
   { value: "vertical", label: CAMERA_MESSAGES.vertical },

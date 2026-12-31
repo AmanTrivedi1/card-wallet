@@ -3,7 +3,6 @@ import { Chip } from "@/components/ui/chip";
 import { Controller } from "react-hook-form";
 import { CardPreview } from "./card-preview";
 import { Input } from "@/components/ui/input";
-import { CardColorPicker } from "./card-color-picker";
 import { FormField } from "@/components/ui/form-field";
 import { FieldLabel } from "@/components/ui/field-label";
 import { formatExpiryInput } from "@/features/cards/utils/card-expiry";
@@ -189,17 +188,6 @@ export function CardForm({ form }: CardFormProps) {
             />
           )}
         </FormField>
-
-        <View className="gap-space-xs">
-          <FieldLabel label={CARD_SCREEN_MESSAGES.cardColor} />
-          <Controller
-            control={control}
-            name="color"
-            render={({ field }) => (
-              <CardColorPicker value={field.value} onChange={field.onChange} />
-            )}
-          />
-        </View>
 
         {isCredit ? (
           <View className="gap-space-xs">

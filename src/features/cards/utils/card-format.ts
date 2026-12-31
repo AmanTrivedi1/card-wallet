@@ -1,8 +1,7 @@
 import { formatExpiry } from "./card-expiry";
 import { normalizeCardNumber } from "./card-number";
-import { CARD_COLORS } from "@/features/cards/cards.constants";
 import { CARD_TYPE_LABELS } from "@/features/cards/cards.messages";
-import type { CardColor, CardSecrets, CardType, PaymentCard } from "@/features/cards/cards.types";
+import type { CardSecrets, CardType, PaymentCard } from "@/features/cards/cards.types";
 
 export function getCardSubtitle(cardName: string | null, cardType: CardType): string {
   const name = cardName?.trim();
@@ -17,13 +16,6 @@ export function getCardLabel(
   card: Pick<PaymentCard, "issuerName" | "cardName" | "lastFour">,
 ): string {
   return `${getCardTitle(card)} •• ${card.lastFour}`;
-}
-
-export function pickNextCardColor(usedColors: CardColor[]): CardColor {
-  return (
-    CARD_COLORS.find((color) => !usedColors.includes(color)) ??
-    CARD_COLORS[usedColors.length % CARD_COLORS.length]!
-  );
 }
 
 export type CardDetailField = "number" | "cvv" | "expiry";

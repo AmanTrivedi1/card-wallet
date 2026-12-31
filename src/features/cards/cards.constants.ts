@@ -13,9 +13,9 @@ export const CARD_NETWORKS = [
 
 export const CARD_TYPES = ["credit", "debit"] as const;
 
-export const CARD_COLORS = ["graphite", "gold", "jade", "navy", "plum"] as const;
+/** Bank cards are 85.60 × 53.98 mm (ISO/IEC 7810, ID-1). */
+export const CARD_ASPECT_RATIO = 85.6 / 53.98;
 
-export const DEFAULT_CARD_COLOR = "graphite";
 export const DEFAULT_REMINDER_DAYS_BEFORE = 2;
 export const MAX_REMINDER_DAYS_BEFORE = 30;
 export const MAX_ISSUER_NAME_LENGTH = 60;

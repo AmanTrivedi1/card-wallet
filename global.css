@@ -11,7 +11,7 @@
  * `rounded-md`, `font-body-semibold`, `text-display-md`).
  *
  * The theme provider supplies shared palette variables from src/theme/colors.ts.
- * Card artwork stays dark across display modes.
+ * The sample cards on the welcome page stay dark across display modes.
  *
  * --text-scale, --radius-scale and --button-growth come from src/theme/sizes.ts, so the
  * Appearance sliders resize the app. The numbers here are the Normal size.
@@ -57,13 +57,6 @@
   --color-card-gold: var(--card-gold);
   --color-card-jade: var(--card-jade);
   --color-card-graphite: var(--card-graphite);
-  --color-card-navy: var(--card-navy);
-  --color-card-plum: var(--card-plum);
-  --color-card-graphite-edge: var(--card-graphite-edge);
-  --color-card-gold-edge: var(--card-gold-edge);
-  --color-card-jade-edge: var(--card-jade-edge);
-  --color-card-navy-edge: var(--card-navy-edge);
-  --color-card-plum-edge: var(--card-plum-edge);
 }
 
 @theme {
@@ -132,7 +125,6 @@
   --spacing-row: 64px;
   --spacing-row-compact: 56px;
   --spacing-divider: 1px;
-  --spacing-card-face: 208px;
   --radius-xs: calc(4px * var(--radius-scale));
   --radius-sm: calc(6px * var(--radius-scale));
   --radius-md: calc(14px * var(--radius-scale));
@@ -315,11 +307,4 @@
   --card-gold: #211f19;
   --card-jade: #172019;
   --card-graphite: #1b1b1b;
-  --card-navy: #171b23;
-  --card-plum: #211923;
-  --card-graphite-edge: rgba(255, 255, 255, 0.12);
-  --card-gold-edge: rgba(207, 180, 119, 0.3);
-  --card-jade-edge: rgba(165, 217, 106, 0.28);
-  --card-navy-edge: rgba(145, 165, 205, 0.28);
-  --card-plum-edge: rgba(190, 145, 205, 0.28);
 }

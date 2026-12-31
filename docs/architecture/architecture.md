@@ -96,7 +96,7 @@ setting applies across accounts and does not follow the operating system.
   shades. The same colors supply NativeWind variables, native props and navigation.
 - In Size, three sliders with five steps change the text, the buttons and inputs, and the
   corners. `src/theme/sizes.ts` turns the steps into the variables that `global.css` multiplies
-  its sizes by. Text never goes below 11 px, and text on card artwork keeps its size.
+  its sizes by. Text never goes below 11 px, and text on the welcome page’s sample cards keeps its size.
   Back to normal clears the saved sizes. Unreadable sizes fall back to Normal and keep the colors.
 - `AppThemeProvider` restores the preference before the navigator mounts.
   It also sets the status bar icon style. The native splash stays unchanged.
@@ -112,8 +112,8 @@ setting applies across accounts and does not follow the operating system.
   Mode changes always start from the original HEX value.
 - An invalid or unreadable preference falls back to Dark with Lime. A failed
   save leaves the sheet open for retry or cancellation.
-- `CardSurface` keeps card text and copy controls readable on the five fixed
-  dark card backgrounds. Changing appearance never changes saved card colors.
+- Payment cards use the shared `Card`, so they follow the mode and text size like
+  the rest of the app. `CardSurface` keeps only the welcome page’s sample cards dark.
 
 ---
 
@@ -973,7 +973,6 @@ The passphrase, recovery key and plaintext vault key are **never** sent to Supab
 | card_name               | text        | No         | Product or nickname, e.g. "Platinum"               |
 | network                 | text        | No         | `visa`, `mastercard`, `rupay`, `amex`, `other`     |
 | last_four               | text        | No         | Last 4 digits, for the masked list                 |
-| color                   | text        | No         | Card art theme                                     |
 | due_day                 | smallint    | No         | Payment due day of month (1–31), credit cards only |
 | reminder_enabled        | boolean     | No         | Due-date reminder on/off                           |
 | reminder_days_before    | smallint    | No         | Days before the due date                           |
@@ -1428,10 +1427,8 @@ payload locally and places only the selected value on the clipboard with 30 s cl
 The empty state offers "Add a card".
 
 All card art goes through one `CardFace` component (Home, Add card preview,
-later card details). Cards have five colors (graphite, gold, jade, navy,
-plum); Add card suggests an unused one. BIN-lookup bank names are tidied
-("SBI CARDS AND PAYMENT SERVICES LIMITED" → "SBI Card") and stay editable.
-The extra colors need migration `20261213120000_extend_card_colors.sql`.
+later card details). `CardFrame` gives it the shape of a real card, 85.60 × 53.98 mm. BIN-lookup bank names are
+tidied ("SBI CARDS AND PAYMENT SERVICES LIMITED" → "SBI Card") and stay editable.
 
 **Stage 7 — Card details** is done: tapping a card opens its details. Number
 and CVV are revealed on demand and hide again after 30 s or when the app

@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Card } from "@/components/ui/card";
+import { CardFrame } from "./card-frame";
 import type { PropsWithChildren } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -7,8 +7,8 @@ export type CardFaceSkeletonProps = PropsWithChildren<{ className?: string }>;
 
 export function CardFaceSkeleton({ className, children }: CardFaceSkeletonProps) {
   return (
-    <Card variant="flush" className={className}>
-      <View className="h-card-face justify-between p-space-lg">
+    <CardFrame className={className}>
+      <View className="grow justify-between gap-space-md p-space-lg">
         <View className="flex-row items-start justify-between gap-space-sm">
           <View className="flex-1">
             <Skeleton text="type-item" className="w-1/2" />
@@ -23,6 +23,6 @@ export function CardFaceSkeleton({ className, children }: CardFaceSkeletonProps)
         </View>
       </View>
       {children}
-    </Card>
+    </CardFrame>
   );
 }

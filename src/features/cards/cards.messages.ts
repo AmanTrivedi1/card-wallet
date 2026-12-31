@@ -1,15 +1,7 @@
-import type { CardColor, CardType } from "./cards.types";
+import type { CardType } from "./cards.types";
 import { MAX_ISSUER_NAME_LENGTH, MAX_NAME_ON_CARD_LENGTH } from "./cards.constants";
 
 export const CARD_TYPE_LABELS: Record<CardType, string> = { credit: "Credit", debit: "Debit" };
-
-export const CARD_COLOR_LABELS: Record<CardColor, string> = {
-  graphite: "Graphite",
-  gold: "Gold",
-  jade: "Jade",
-  navy: "Navy",
-  plum: "Plum",
-};
 
 export const CARD_VALIDATION_MESSAGES = {
   numberRequired: "Enter the card number.",
@@ -43,7 +35,6 @@ export const CARD_SCREEN_MESSAGES = {
   cardNotFound: "This card isn’t in your vault.",
   backToCards: "Back to my cards",
   lookingUpBank: "Looking up your bank…",
-  cardColor: "Card color",
   issuerPlaceholder: "Your bank",
   encryptedBeforeSave: "Encrypted before it’s saved",
   savedSummary: (cardTitle: string, lastFour: string) =>

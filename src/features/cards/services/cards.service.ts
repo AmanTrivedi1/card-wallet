@@ -3,17 +3,12 @@ import { supabase } from "@/lib/supabase";
 import type { EncryptedData } from "@/features/vault/vault.types";
 import { detectNetwork, getLastFour } from "@/features/cards/utils/card-number";
 import type { CardSecrets, PaymentCard, PaymentCardInput } from "@/features/cards/cards.types";
+import { CARD_NETWORKS, CARD_PAYLOAD_VERSION, CARD_TYPES } from "@/features/cards/cards.constants";
 import {
   decryptText,
   encryptText,
   VaultDecryptError,
 } from "@/features/vault/security/vault-crypto";
-import {
-  CARD_COLORS,
-  CARD_NETWORKS,
-  CARD_PAYLOAD_VERSION,
-  CARD_TYPES,
-} from "@/features/cards/cards.constants";
 
 /*
  * Reads and writes `payment_cards`. Card secrets are encrypted with the vault
@@ -28,7 +23,6 @@ const cardRowSchema = z.object({
   card_name: z.string().nullable(),
   network: z.enum(CARD_NETWORKS),
   last_four: z.string(),
-  color: z.enum(CARD_COLORS),
   due_day: z.number().int().nullable(),
   reminder_enabled: z.boolean(),
   reminder_days_before: z.number().int(),
@@ -42,7 +36,7 @@ const cardRowSchema = z.object({
 });
 
 const CARD_COLUMNS =
-  "id, card_type, issuer_name, card_name, network, last_four, color, due_day, reminder_enabled, reminder_days_before, paid_due_date, encrypted_payload, payload_nonce, key_version, schema_version, created_at, updated_at";
+  "id, card_type, issuer_name, card_name, network, last_four, due_day, reminder_enabled, reminder_days_before, paid_due_date, encrypted_payload, payload_nonce, key_version, schema_version, created_at, updated_at";
 
 const CURRENT_KEY_VERSION = 1;
 
@@ -65,7 +59,6 @@ function toCard(data: unknown): PaymentCard {
     cardName: row.card_name,
     network: row.network,
     lastFour: row.last_four,
-    color: row.color,
     dueDay: row.due_day,
     reminderEnabled: row.reminder_enabled,
     reminderDaysBefore: row.reminder_days_before,
@@ -117,7 +110,6 @@ export function toCardRow(
     card_name: input.cardName,
     network: detectNetwork(input.secrets.number),
     last_four: getLastFour(input.secrets.number),
-    color: input.color,
     due_day: input.cardType === "credit" ? input.dueDay : null,
     reminder_enabled: input.reminderEnabled,
     reminder_days_before: input.reminderDaysBefore,

@@ -8,7 +8,6 @@ import {
   normalizeCardNumber,
 } from "@/features/cards/utils/card-number";
 import {
-  CARD_COLORS,
   CARD_TYPES,
   MAX_CARD_NAME_LENGTH,
   MAX_ISSUER_NAME_LENGTH,
@@ -49,7 +48,6 @@ export const cardFormSchema = z
       .min(1, CARD_VALIDATION_MESSAGES.issuerRequired)
       .max(MAX_ISSUER_NAME_LENGTH, CARD_VALIDATION_MESSAGES.issuerTooLong),
     cardName: z.string().trim().max(MAX_CARD_NAME_LENGTH),
-    color: z.enum(CARD_COLORS),
     dueDay: z.string().trim(),
     reminderEnabled: z.boolean(),
     reminderDaysBefore: z.number().int().min(0).max(MAX_REMINDER_DAYS_BEFORE),
@@ -88,7 +86,6 @@ export function toPaymentCardInput(values: ParsedCardForm): PaymentCardInput {
     cardType: values.cardType,
     issuerName: values.issuerName,
     cardName: values.cardName || null,
-    color: values.color,
     dueDay,
     reminderEnabled: dueDay !== null && values.reminderEnabled,
     reminderDaysBefore: values.reminderDaysBefore,
@@ -111,7 +108,6 @@ export function toCardFormValues(card: PaymentCard, secrets: CardSecrets): CardF
     cvv: secrets.cvv,
     issuerName: card.issuerName,
     cardName: card.cardName ?? "",
-    color: card.color,
     dueDay: card.dueDay === null ? "" : String(card.dueDay),
     reminderEnabled: card.dueDay === null ? true : card.reminderEnabled,
     reminderDaysBefore: card.reminderDaysBefore,

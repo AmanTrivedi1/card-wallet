@@ -30,13 +30,13 @@ Every shared value has exactly one definition. Use NativeWind with Tailwind and 
 | Chart colours                                                    | `CHART_SERIES_COLORS` in the same file                 | `useCategoryColors` and `useSplitCategoryColors`                  |
 | Text styles: font, size, line height and tracking together       | `@utility type-*` in [global.css](../../../global.css) | `type-title text-foreground`                                      |
 | Radii and shadow                                                 | `@theme` in `global.css`                               | `rounded-xl`, `shadow-card`                                       |
-| Card artwork colours                                             | `:root` in `global.css`                                | `bg-card-gold`                                                    |
+| Welcome page sample card colours                                 | `:root` in `global.css`                                | `bg-card-gold`                                                    |
 | Padding, margin and gap                                          | `--spacing-*` in `global.css`                          | `gap-space-sm`, `p-card`, `px-screen`, `pb-tab-bar`               |
 | Shared heights: `button`, `input`, `touch`, `row`, `row-compact` | `--spacing-*` in `global.css`                          | `h-button`, `size-touch`, `min-h-row`                             |
 | Other widths and heights                                         | Tailwind's scale, 1 unit = 4 px                        | `w-16`, `size-9`                                                  |
 | Heights, padding, icon size and states of a control              | Its component in `src/components/ui/`                  | Use the component, never copy its classes                         |
 
-People can resize text, buttons with inputs, and corners in Appearance. The steps are in [sizes.ts](../../../src/theme/sizes.ts), and `global.css` multiplies its Normal sizes by them. A new text size or radius must use the same `calc()`. Text on card artwork keeps its size inside `CardSurface`. After changing a token, check the smallest and largest steps.
+People can resize text, buttons with inputs, and corners in Appearance. The steps are in [sizes.ts](../../../src/theme/sizes.ts), and `global.css` multiplies its Normal sizes by them. A new text size or radius must use the same `calc()`. Text on the welcome page’s sample cards keeps its size inside `CardSurface`. After changing a token, check the smallest and largest steps.
 
 Colours flow one way: `colors.ts` → `getThemeVariables()` → CSS variables → classes. Native props and navigation read the same object. That is why an accent change reaches everything. `cn()` must know every custom token name, so register new ones in `src/utils/cn.ts`.
 
@@ -73,7 +73,7 @@ Use these for new UI. They are what most of the app already uses.
 ### Adding or changing a token
 
 - Never write Tailwind's numbered spacing, such as `py-3`, `mt-4` or `gap-[10px]`. ESLint rejects it. Use a name with one purpose when it fits, otherwise a step of the `space-3xs` to `space-5xl` scale. When you add a spacing token, add it to `src/utils/cn.ts` too.
-- Give every text one `type-*` style and a colour. ESLint rejects loose fonts and sizes such as `font-body text-md`. Card artwork and codes with `tracking-card` are the exception.
+- Give every text one `type-*` style and a colour. ESLint rejects loose fonts and sizes such as `font-body text-md`. Card numbers and codes with `tracking-card` are the exception.
 - Reuse an existing token first. Add one when several places must change together, not for each isolated number.
 - Name it for its purpose, not its value: `screen-padding`, not `space-24`.
 - Define a value used only in classes in `global.css`. Define a value that native code also needs, such as an icon size, once in `src/theme/` and pass it to classes through the theme variables, the way colours work. Never type the same number in both.

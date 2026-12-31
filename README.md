@@ -7,7 +7,7 @@ Expo (React Native), Expo Router, NativeWind and Supabase.
 Choose **Profile → Appearance** to preview Light or Dark with one of five
 accent colors or enter a six-digit HEX code such as `#FF8855`. The app keeps your
 original color and adjusts its shade for contrast when needed. Tap **Done** to remember it on this device, or dismiss
-the sheet to cancel. The default is Dark with Lime. Saved card colors stay the same.
+the sheet to cancel. The default is Dark with Lime.
 
 > Card Wallet stores card details for your own reference. It never makes
 > payments and never asks for a PIN or OTP. The full card number and CVV are
@@ -107,7 +107,7 @@ Each card is split into two parts:
 
 | Stored as readable data (needed for lists and reminders) | Stored **only encrypted** (`encrypted_payload`) |
 | -------------------------------------------------------- | ----------------------------------------------- |
-| Bank and card name, credit or debit, network, color      | Full card number                                |
+| Bank and card name, credit or debit, network             | Full card number                                |
 | Last four digits                                         | CVV                                             |
 | Bill day and reminder settings                           | Expiry date                                     |
 |                                                          | Name on card                                    |

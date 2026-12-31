@@ -2,7 +2,6 @@ import { cleanIssuerName } from "@/features/cards/utils/bin-prefill";
 import {
   getCardDetailValue,
   getCardSubtitle,
-  pickNextCardColor,
   getCardLabel,
   getCardTitle,
 } from "@/features/cards/utils/card-format";
@@ -24,13 +23,6 @@ describe("display helpers", () => {
     expect(getCardSubtitle(" Platinum ", "credit")).toBe("Platinum · Credit");
     expect(getCardSubtitle("  ", "debit")).toBe("Debit");
     expect(getCardSubtitle(null, "credit")).toBe("Credit");
-  });
-
-  it("picks the first unused color, then cycles", () => {
-    expect(pickNextCardColor([])).toBe("graphite");
-    expect(pickNextCardColor(["graphite", "gold"])).toBe("jade");
-    expect(pickNextCardColor(["graphite", "graphite"])).toBe("gold");
-    expect(pickNextCardColor(["graphite", "gold", "jade", "navy", "plum"])).toBe("graphite");
   });
 
   it("returns the value each copy button copies", () => {

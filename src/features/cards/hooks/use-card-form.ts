@@ -1,5 +1,4 @@
 import { toast } from "@/lib/toast";
-import { useCards } from "./use-cards";
 import { useBinLookup } from "./use-bin-lookup";
 import { useSaveCard } from "./use-card-mutations";
 import { useForm, useWatch } from "react-hook-form";
@@ -8,19 +7,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { router, usePreventRemove } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getBinPrefill } from "@/features/cards/utils/bin-prefill";
-import { pickNextCardColor } from "@/features/cards/utils/card-format";
 import type { PaymentCard, ScannedCard } from "@/features/cards/cards.types";
 import { CARD_ERROR_MESSAGES, CARD_TOAST_MESSAGES } from "@/features/cards/cards.messages";
+import { BILL_DAY_PRESETS, DEFAULT_REMINDER_DAYS_BEFORE } from "@/features/cards/cards.constants";
 import {
   detectNetwork,
   getCvvLength,
   getFormattedCardNumberMaxLength,
 } from "@/features/cards/utils/card-number";
-import {
-  BILL_DAY_PRESETS,
-  DEFAULT_CARD_COLOR,
-  DEFAULT_REMINDER_DAYS_BEFORE,
-} from "@/features/cards/cards.constants";
 import {
   cardFormSchema,
   toCardFormValues,
@@ -37,7 +31,6 @@ const EMPTY_VALUES: CardFormValues = {
   cvv: "",
   issuerName: "",
   cardName: "",
-  color: DEFAULT_CARD_COLOR,
   dueDay: "",
   reminderEnabled: true,
   reminderDaysBefore: DEFAULT_REMINDER_DAYS_BEFORE,
@@ -81,13 +74,11 @@ export function useCardForm(card?: PaymentCard) {
   const dueDay = useWatch({ control, name: "dueDay" });
   const issuerName = useWatch({ control, name: "issuerName" });
   const cardName = useWatch({ control, name: "cardName" });
-  const color = useWatch({ control, name: "color" });
   const reminderEnabled = useWatch({ control, name: "reminderEnabled" });
   const reminderDaysBefore = useWatch({ control, name: "reminderDaysBefore" });
-  const { data: savedCards } = useCards();
   const { binInfo, isLookingUp } = useBinLookup(number);
   const saveCard = useSaveCard(card?.id);
-  const { dirtyFields, isSubmitting } = form.formState;
+  const { isSubmitting } = form.formState;
   const protectedFields = useRef({
     issuerName: Boolean(initial.values.issuerName),
     cardName: Boolean(initial.values.cardName),
@@ -97,14 +88,6 @@ export function useCardForm(card?: PaymentCard) {
   const markManual = (field: keyof typeof protectedFields.current) => {
     protectedFields.current[field] = true;
   };
-
-  useEffect(() => {
-    if (!isEditing && savedCards && !dirtyFields.color) {
-      setValue("color", pickNextCardColor(savedCards.map((saved) => saved.color)), {
-        shouldDirty: false,
-      });
-    }
-  }, [isEditing, savedCards, dirtyFields.color, setValue]);
 
   useEffect(() => {
     const prefill = getBinPrefill(binInfo, getValues(), protectedFields.current);
@@ -207,7 +190,6 @@ export function useCardForm(card?: PaymentCard) {
       issuerName,
       cardName,
       cardType,
-      color,
     },
     numberInputMaxLength: getFormattedCardNumberMaxLength(number),
     cvvLength: getCvvLength(number),

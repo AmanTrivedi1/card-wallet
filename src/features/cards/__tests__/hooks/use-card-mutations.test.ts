@@ -65,7 +65,6 @@ const input: PaymentCardInput = {
   cardType: "credit",
   issuerName: "Example",
   cardName: null,
-  color: "gold",
   dueDay: 3,
   reminderEnabled: true,
   reminderDaysBefore: 1,

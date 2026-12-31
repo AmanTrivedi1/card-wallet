@@ -70,7 +70,6 @@ export function CardDetailsView({ card, details, extraSections }: CardDetailsVie
         nameOnCard={face.nameOnCard}
         expiry={face.expiry}
         network={card.network}
-        color={card.color}
       />
 
       <Button

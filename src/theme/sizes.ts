@@ -22,7 +22,7 @@ const RADIUS_SCALE: Record<SizeStep, number> = {
   extraLarge: 1.5,
 };
 
-/** Card artwork has a fixed size, so its text does too. */
+/** The sample cards on the welcome page have a fixed size, so their text does too. */
 export const ARTWORK_SIZE_VARIABLES = { "--text-scale": TEXT_SCALE.normal };
 
 export function getSizeVariables({ text, buttons, corners }: ThemeSizes = DEFAULT_SIZES) {

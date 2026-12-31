@@ -1,8 +1,8 @@
 import { CardFace } from "./card-face";
 import { getCardSubtitle } from "@/features/cards/utils/card-format";
 import { CARD_SCREEN_MESSAGES } from "@/features/cards/cards.messages";
+import type { CardNetwork, CardType } from "@/features/cards/cards.types";
 import { formatCardNumberPreview } from "@/features/cards/utils/card-number";
-import type { CardColor, CardNetwork, CardType } from "@/features/cards/cards.types";
 
 export type CardPreviewProps = {
   number: string;
@@ -12,7 +12,6 @@ export type CardPreviewProps = {
   issuerName: string;
   cardName: string;
   cardType: CardType;
-  color: CardColor;
   className?: string;
 };
 
@@ -24,7 +23,6 @@ export function CardPreview({
   issuerName,
   cardName,
   cardType,
-  color,
   className,
 }: CardPreviewProps) {
   return (
@@ -36,7 +34,6 @@ export function CardPreview({
       nameOnCard={nameOnCard.trim() || "Your name"}
       expiry={expiry || "MM/YY"}
       network={network}
-      color={color}
     />
   );
 }
