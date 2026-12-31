@@ -104,6 +104,7 @@ export const GROUP_MESSAGES = {
   pastEmptyAccent: "groups",
   pastEmptyHint: "Groups you delete appear here, and any member can restore them.",
   deleted: "deleted",
+  savedToast: { edited: "Group updated", left: "You left the group" },
   restoreHint: "Restore the group to bring back its expenses and balances for everyone.",
   restore: "Restore group",
   formerMember: "Former member",

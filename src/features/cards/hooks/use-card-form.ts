@@ -1,15 +1,16 @@
-import { router } from "expo-router";
+import { toast } from "@/lib/toast";
 import { useCards } from "./use-cards";
 import { useBinLookup } from "./use-bin-lookup";
 import { useSaveCard } from "./use-card-mutations";
 import { useForm, useWatch } from "react-hook-form";
 import { useCardSecrets } from "./use-card-secrets";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { router, usePreventRemove } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getBinPrefill } from "@/features/cards/utils/bin-prefill";
-import { CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
 import { pickNextCardColor } from "@/features/cards/utils/card-format";
 import type { PaymentCard, ScannedCard } from "@/features/cards/cards.types";
+import { CARD_ERROR_MESSAGES, CARD_TOAST_MESSAGES } from "@/features/cards/cards.messages";
 import {
   detectNetwork,
   getCvvLength,
@@ -63,6 +64,7 @@ export function useCardForm(card?: PaymentCard) {
   const isEditing = Boolean(card);
   const initial = useInitialValues(card);
   const [submitError, setSubmitError] = useState<string>();
+  const [isSaved, setIsSaved] = useState(false);
   const [isOtherDaySelected, setIsOtherDaySelected] = useState(() => {
     const day = Number(initial.values.dueDay);
     return Boolean(initial.values.dueDay) && !BILL_DAY_PRESET_SET.has(day);
@@ -85,14 +87,13 @@ export function useCardForm(card?: PaymentCard) {
   const { data: savedCards } = useCards();
   const { binInfo, isLookingUp } = useBinLookup(number);
   const saveCard = useSaveCard(card?.id);
-  const { dirtyFields } = form.formState;
+  const { dirtyFields, isSubmitting } = form.formState;
   const protectedFields = useRef({
     issuerName: Boolean(initial.values.issuerName),
     cardName: Boolean(initial.values.cardName),
     cardType: isEditing,
   });
 
-  // A deliberate edit can match the default value, so dirtyFields alone is insufficient.
   const markManual = (field: keyof typeof protectedFields.current) => {
     protectedFields.current[field] = true;
   };
@@ -172,13 +173,17 @@ export function useCardForm(card?: PaymentCard) {
     }
   };
 
+  const allowLeaving = usePreventRemove(isSubmitting && !isSaved);
   const submit = form.handleSubmit(async (values) => {
     setSubmitError(undefined);
     const input = toPaymentCardInput(values);
     try {
       const saved = await saveCard(input);
+      setIsSaved(true);
+      allowLeaving();
       if (card) {
         router.back();
+        toast.add({ title: CARD_TOAST_MESSAGES.updated });
       } else {
         router.replace({ pathname: "/cards/saved", params: { cardId: saved.id } });
       }
@@ -218,7 +223,7 @@ export function useCardForm(card?: PaymentCard) {
     isLookingUp,
     submit,
     submitError,
-    isSubmitting: form.formState.isSubmitting,
+    isSubmitting,
   };
 }
 

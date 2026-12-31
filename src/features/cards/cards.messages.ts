@@ -34,6 +34,8 @@ export const CARD_ERROR_MESSAGES = {
   decryptFailed: "Couldn’t open this card’s details. Lock and unlock your vault, then try again.",
 } as const;
 
+export const CARD_TOAST_MESSAGES = { updated: "Card updated", removed: "Card removed" } as const;
+
 export const CARD_SCREEN_MESSAGES = {
   openingSavedCard: "Opening your saved card…",
   cardUnavailableTitle: "Card unavailable",

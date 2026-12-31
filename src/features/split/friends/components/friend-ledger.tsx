@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { View } from "react-native";
 import { Ban } from "lucide-react-native";
-import { Notice } from "@/components/ui/notice";
 import type { FriendView } from "./friend-loader";
+import { useLocalSearchParams } from "expo-router";
 import { BlockFriendSheet } from "./block-friend-sheet";
 import { FriendExpenseRow } from "./friend-expense-row";
 import { IconButton } from "@/components/ui/icon-button";
@@ -18,7 +18,6 @@ import { timelineIllustration } from "@/components/ui/illustrations";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { GROUP_MESSAGES } from "@/features/split/groups/groups.messages";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { useSavedMessage } from "@/features/split/expenses/hooks/use-expenses";
 import { useFriendHistory } from "@/features/split/balances/hooks/use-balances";
 import { INVITE_MESSAGES } from "@/features/split/invitations/invitations.messages";
 import { BALANCE_MESSAGES as messages } from "@/features/split/balances/balances.messages";
@@ -28,7 +27,7 @@ import { DatedExpenseRowsSkeleton } from "@/features/split/expenses/components/d
 export type FriendLedgerProps = { friend: FriendView };
 export function FriendLedger({ friend }: FriendLedgerProps) {
   const user = useSplitUser();
-  const savedMessage = useSavedMessage();
+  const { savedExpenseId } = useLocalSearchParams<{ savedExpenseId?: string }>();
   const query = useFriendHistory(friend.id);
   const [isBlocking, setIsBlocking] = useState(false);
   const expenses = query.data?.pages.flat() ?? [];
@@ -51,7 +50,6 @@ export function FriendLedger({ friend }: FriendLedgerProps) {
           )
         }
       />
-      {savedMessage && <Notice variant="success" message={savedMessage} />}
       <FriendBalanceCard friendId={friend.id} />
       <ListHeading title={latest ? formatMonth(latest.occurred_on) : EXPENSE_MESSAGES.history} />
     </View>
@@ -62,7 +60,7 @@ export function FriendLedger({ friend }: FriendLedgerProps) {
       <View className="flex-1">
         <HistoryList
           header={header}
-          startAtTop={!!savedMessage}
+          savedId={savedExpenseId}
           query={query}
           items={expenses}
           empty={

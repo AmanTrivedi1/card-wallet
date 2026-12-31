@@ -1,3 +1,4 @@
+import { toast } from "@/lib/toast";
 import { useGroup } from "./use-groups";
 import { randomUUID } from "expo-crypto";
 import { useRef, useState } from "react";
@@ -62,6 +63,7 @@ export function useGroupForm(group?: Group) {
     allowLeaving();
     if (original && router.canGoBack()) router.back();
     else router.replace({ pathname: "/split/groups/[groupId]", params: { groupId: result.id } });
+    if (original) toast.add({ title: messages.savedToast.edited });
   };
   const submit = () => handleSubmit(save)();
   return {

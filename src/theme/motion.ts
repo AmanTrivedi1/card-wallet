@@ -7,3 +7,6 @@ export const SAVE_WAIT_MS = 6000;
 export const SAVE_FINISH_MS = 450;
 export const TICK_DRAW_MS = 250;
 export const PAID_SHOWN_MS = 900;
+export const TOAST_DELAY_MS = 400;
+export const TOAST_SLIDE_MS = 250;
+export const TOAST_TIMEOUT_MS = 3000;

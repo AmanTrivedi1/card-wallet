@@ -1,9 +1,8 @@
 import { SplitPicker } from "./split-picker";
-import { router, usePreventRemove } from "expo-router";
+import type { Member } from "@/features/split/expenses/expenses.types";
 import type { Settings } from "@/features/split/expenses/expenses.schemas";
 import { EXAMPLE_SPLIT } from "@/features/split/expenses/expenses.constants";
 import { useDefaultSplit } from "@/features/split/expenses/hooks/use-expenses";
-import type { Member, Share, SplitRule } from "@/features/split/expenses/expenses.types";
 
 export type DefaultSplitProps = { ledgerId: string; members: Member[]; settings: Settings };
 export function DefaultSplit({ ledgerId, members, settings }: DefaultSplitProps) {
@@ -12,15 +11,6 @@ export function DefaultSplit({ ledgerId, members, settings }: DefaultSplitProps)
     members,
     settings,
   );
-  const allowLeaving = usePreventRemove(saving);
-  async function save(value: SplitRule, shares: Share[]) {
-    if (!(await apply(value, shares))) return;
-    allowLeaving();
-    router.dismissTo({
-      pathname: "/split/groups/[groupId]",
-      params: { groupId: ledgerId, saved: "default" },
-    });
-  }
   return (
     <SplitPicker
       defaults
@@ -32,7 +22,7 @@ export function DefaultSplit({ ledgerId, members, settings }: DefaultSplitProps)
       busy={saving}
       readOnly={uncertain}
       error={error}
-      onApply={save}
+      onApply={apply}
     />
   );
 }

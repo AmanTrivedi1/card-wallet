@@ -1,8 +1,8 @@
 import { Text } from "react-native";
+import { router } from "expo-router";
 import { GroupCover } from "./group-cover";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { router, usePreventRemove } from "expo-router";
 import { FormScreen } from "@/components/ui/form-screen";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import type { Group } from "@/features/split/groups/groups.schemas";
@@ -17,13 +17,7 @@ export function LeaveGroup({ group }: LeaveGroupProps) {
   const user = useSplitUser();
   const { status, retry } = useSettledStatus(group.id, user?.id);
   const { leave, busy, error } = useLeaveGroup(group.id);
-  const allowLeaving = usePreventRemove(busy);
   const notice = error ?? (status === "unavailable" ? BALANCE_MESSAGES.unavailable : undefined);
-  async function confirm() {
-    if (!(await leave())) return;
-    allowLeaving();
-    router.dismissTo("/split");
-  }
   return (
     <FormScreen
       sensitive
@@ -44,7 +38,7 @@ export function LeaveGroup({ group }: LeaveGroupProps) {
                 title: messages.leave,
                 variant: "danger",
                 loading: busy || status === "loading",
-                onPress: () => void confirm(),
+                onPress: () => void leave(),
               }
       }
       actionHint={notice ? <Notice message={notice} /> : null}

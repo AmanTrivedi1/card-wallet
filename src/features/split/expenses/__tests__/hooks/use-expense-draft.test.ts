@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast } from "@/lib/toast";
 import { router, useNavigation } from "expo-router";
 import { useSaveExpense } from "@/features/split/expenses/hooks/use-expenses";
 import {
@@ -11,6 +12,7 @@ const save = jest.fn();
 const mockValues = values;
 
 jest.mock("@/features/split/expenses/hooks/use-expenses", () => ({ useSaveExpense: jest.fn() }));
+jest.mock("@/lib/toast", () => ({ toast: { add: jest.fn() } }));
 jest.mock("react-native", () => ({ Keyboard: { dismiss: jest.fn() } }));
 jest.mock("expo-router", () => ({
   router: { dismissTo: jest.fn(), navigate: jest.fn() },
@@ -81,16 +83,26 @@ beforeEach(() => {
 });
 
 it.each([
-  [false, { pathname: "/split/groups/[groupId]", params: { groupId: "group", saved: "purchase" } }],
+  [
+    false,
+    {
+      pathname: "/split/groups/[groupId]",
+      params: { groupId: "group", savedExpenseId: "expense" },
+    },
+  ],
   [
     true,
-    { pathname: "/split/friends/[friendId]", params: { friendId: "friend", saved: "purchase" } },
+    {
+      pathname: "/split/friends/[friendId]",
+      params: { friendId: "friend", savedExpenseId: "expense" },
+    },
   ],
 ])("returns to the open list after saving (direct: %s)", async (direct, list) => {
   useRendered({ direct }).submit();
   await settle();
   expect(jest.mocked(router.dismissTo).mock.calls).toEqual([[list]]);
   expect(router.navigate).not.toHaveBeenCalled();
+  expect(toast.add).toHaveBeenCalledWith({ title: "Expense added" });
   expect(useRendered({ direct }).saving).toBe(true);
 });
 
@@ -109,6 +121,7 @@ it("stays on the form and resends the same entry after a lost answer", async () 
   useRendered().submit();
   await settle();
   expect(router.dismissTo).not.toHaveBeenCalled();
+  expect(toast.add).not.toHaveBeenCalled();
 
   saveState({ uncertain: true });
   const draft = useRendered();
@@ -153,4 +166,5 @@ it("returns an edited expense to its details", async () => {
   expect(jest.mocked(router.dismissTo).mock.calls).toEqual([
     [{ pathname: "/split/expenses/[expenseId]", params: { expenseId: "expense" } }],
   ]);
+  expect(toast.add).toHaveBeenCalledWith({ title: "Changes saved" });
 });

@@ -110,10 +110,11 @@ export function useExpenseDraft({
   }
   async function save(draft: ExpenseDraft) {
     setEntry(draft);
-    if (!(await write.save(draft))) return;
+    const savedExpenseId = await write.save(draft);
+    if (!savedExpenseId) return;
     setIsSaved(true);
     allowLeaving();
-    openSaved(draft);
+    openSaved(draft.type, savedExpenseId);
   }
   function open(next: Picker) {
     if (isLocked) return;

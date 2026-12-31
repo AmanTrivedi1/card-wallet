@@ -1,8 +1,9 @@
 import { useId } from "react";
 import { usePreventScreenCapture } from "expo-screen-capture";
 
-/** Stacked screens need independent keys so leaving one cannot release another's protection. */
+const useCaptureProtection = __DEV__ ? () => undefined : usePreventScreenCapture;
+
 export function useSensitiveScreen() {
   const key = useId();
-  usePreventScreenCapture(key);
+  useCaptureProtection(key);
 }

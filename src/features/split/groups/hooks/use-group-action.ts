@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { toast } from "@/lib/toast";
 import { useGroup, useGroups } from "./use-groups";
+import { router, usePreventRemove } from "expo-router";
 import type { Group } from "@/features/split/groups/groups.schemas";
 import { useSplitAction } from "@/features/split/shared/use-split-action";
 import { useMembers } from "@/features/split/invitations/hooks/use-invitations";
@@ -39,10 +41,15 @@ export function useSetGroupDeleted({ id: groupId, revision }: Group, deleted: bo
 }
 
 export function useLeaveGroup(groupId: string) {
-  // Reload the list shown next. Reloading this group would close the screen too early.
   const { refetch } = useGroups();
   const { submit, busy, error } = useGroupAction(refetch);
-  const leave = () => submit((userId, signal) => removeMember(userId, groupId, userId, signal));
+  const allowLeaving = usePreventRemove(busy);
+  async function leave() {
+    if (!(await submit((userId, signal) => removeMember(userId, groupId, userId, signal)))) return;
+    allowLeaving();
+    router.dismissTo("/split");
+    toast.add({ title: messages.savedToast.left });
+  }
   return { leave, busy, error };
 }
 

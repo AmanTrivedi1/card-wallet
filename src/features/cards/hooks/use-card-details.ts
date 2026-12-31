@@ -1,3 +1,4 @@
+import { toast } from "@/lib/toast";
 import { useCard } from "./use-cards";
 import { AppState } from "react-native";
 import { useCardSecrets } from "./use-card-secrets";
@@ -8,7 +9,11 @@ import { useCopyCardDetail } from "./use-copy-card-detail";
 import type { CardSecrets } from "@/features/cards/cards.types";
 import { useSensitiveScreen } from "@/lib/use-sensitive-screen";
 import { REVEAL_TIMEOUT_MS } from "@/features/cards/cards.constants";
-import { CARD_DETAILS_MESSAGES, CARD_ERROR_MESSAGES } from "@/features/cards/cards.messages";
+import {
+  CARD_DETAILS_MESSAGES,
+  CARD_ERROR_MESSAGES,
+  CARD_TOAST_MESSAGES,
+} from "@/features/cards/cards.messages";
 
 export function useCardDetails(cardId: string) {
   useSensitiveScreen();
@@ -67,6 +72,7 @@ export function useCardDetails(cardId: string) {
       await deleteCard.remove(card.id);
       setIsRemoveOpen(false);
       router.dismissTo("/home");
+      toast.add({ title: CARD_TOAST_MESSAGES.removed });
     } catch {
       setIsRemoveOpen(false);
       setActionError(CARD_ERROR_MESSAGES.deleteFailed);

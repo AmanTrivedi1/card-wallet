@@ -30,7 +30,7 @@ export type HistoryListProps<T extends HistoryItem> = {
   skeleton: ReactElement;
   errorMessage: string;
   moreLabel?: string;
-  startAtTop?: boolean;
+  savedId?: string;
   renderItem: (item: T) => ReactElement;
 };
 
@@ -42,15 +42,15 @@ export function HistoryList<T extends HistoryItem>({
   skeleton,
   errorMessage,
   moreLabel = messages.earlier,
-  startAtTop = false,
+  savedId,
   renderItem,
 }: HistoryListProps<T>) {
   const list = useRef<FlatList<T>>(null);
   const isLoading = isOutdated(query);
   const isRefreshError = items.length > 0 && !query.isFetchNextPageError;
   useEffect(() => {
-    if (startAtTop) list.current?.scrollToOffset({ offset: 0, animated: false });
-  }, [startAtTop]);
+    if (savedId) list.current?.scrollToOffset({ offset: 0, animated: false });
+  }, [savedId]);
   return (
     <FlatList
       ref={list}

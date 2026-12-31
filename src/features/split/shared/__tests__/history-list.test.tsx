@@ -26,12 +26,12 @@ const loaded: Query = {
   fetchNextPage: jest.fn(),
 };
 
-function render(query: Partial<Query>, items: Item[] = [], startAtTop = false) {
+function render(query: Partial<Query>, items: Item[] = [], savedId?: string) {
   const { data, ListEmptyComponent, ListFooterComponent } = HistoryList({
     header: <></>,
     query: { ...loaded, ...query },
     items,
-    startAtTop,
+    savedId,
     empty,
     skeleton,
     errorMessage: "Couldn’t load.",
@@ -78,6 +78,6 @@ it("says the rows may be old when a refresh fails", () => {
 it("goes back to the top only when asked, such as after a save", () => {
   render({}, [item]);
   expect(mockScroll).not.toHaveBeenCalled();
-  render({}, [item], true);
+  render({}, [item], "a");
   expect(mockScroll).toHaveBeenCalledWith({ offset: 0, animated: false });
 });

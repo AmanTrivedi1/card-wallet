@@ -26,6 +26,7 @@ describe.each(THEME_MODES)("%s appearance", (mode) => {
     expect(contrastRatio(colors.primary, colors.primaryForeground)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(colors.accent, colors.accentForeground)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(colors.accent, colors.raised)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(colors.toast, colors.toastForeground)).toBeGreaterThanOrEqual(4.5);
     for (const surface of [colors.background, colors.card]) {
       for (const text of [
         colors.foreground,

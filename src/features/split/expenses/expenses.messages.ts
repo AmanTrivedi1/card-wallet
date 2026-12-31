@@ -65,10 +65,12 @@ export const EXPENSE_MESSAGES = {
   apply: "Apply split",
   defaultTitle: "default ",
   defaultAction: "Save group default",
-  savedNotice: {
-    default: "Group default saved.",
-    purchase: "Expense added.",
-    iou: "IOU added.",
+  savedToast: {
+    default: "Group default saved",
+    purchase: "Expense added",
+    iou: "IOU added",
+    edited: "Changes saved",
+    refund: "Refund recorded",
   },
   defaultHint: "Apply to new group expenses only. Example using ₹2,000.",
   staleRule: "Group members changed. Review the split before continuing.",

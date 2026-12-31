@@ -5,7 +5,7 @@ description: Card Wallet structure and code quality rules. Use for every change 
 
 # Clean code and architecture
 
-**Covers:** scope, simplicity, file ownership, naming, TypeScript, result types.
+**Covers:** official docs, scope, simplicity, file ownership, naming, TypeScript, result types.
 **Elsewhere:** hooks, queries and forms in [react-native-development](../react-native-development/SKILL.md). Tests and final review in [testing-code-review](../testing-code-review/SKILL.md). Folder tree and flows in the [architecture guide](../../../docs/architecture/architecture.md#5-current-project-structure).
 
 ## Must
@@ -16,8 +16,32 @@ description: Card Wallet structure and code quality rules. Use for every change 
 - Define the expected behavior, failure case and verification. For a diagnosis, separate verified causes from hypotheses. For a review or proposal, wait for an implementation request.
 - Keep changes focused. Preserve the UI, stored data, public contracts and navigation unless the task calls for a change. Never change a product decision silently.
 
+### Official docs first
+
+Code that works is not enough. It must also be the way the official docs describe.
+
+1. Before writing or changing code that uses a library, read its page for the version in `package.json`. Never answer from memory or copy a blog.
+2. Use the documented pattern and names. When the library already has a hook, prop or method for the job, use it instead of writing one.
+3. If the docs do not cover the case, or a rule in this repository differs, say so and give the reason before writing the code.
+4. In the report, link the page that the approach follows. Existing code is not proof that a pattern is right.
+5. When stuck, return to the docs. Never add a workaround, delay or flag only to make something work.
+
+| For                              | Read                                                                                                                                                                                                                 |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| React Native components and APIs | [reactnative.dev](https://reactnative.dev/docs/components-and-apis)                                                                                                                                                  |
+| Hooks, state and effects         | [react.dev reference](https://react.dev/reference/react), [when not to use an effect](https://react.dev/learn/you-might-not-need-an-effect), [custom hooks](https://react.dev/learn/reusing-logic-with-custom-hooks) |
+| Expo packages                    | `https://docs.expo.dev/versions/v<major>.0.0/`, and [llms.txt](https://docs.expo.dev/llms.txt) for the rest                                                                                                          |
+| Screens, routes and parameters   | [Expo Router](https://docs.expo.dev/router/introduction/). It is built on [React Navigation](https://reactnavigation.org/docs/getting-started), which explains the concepts in more depth                            |
+| Animation                        | [Reanimated](https://docs.swmansion.com/react-native-reanimated/)                                                                                                                                                    |
+| Server data                      | [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview)                                                                                                                                    |
+| Forms and validation             | [React Hook Form](https://react-hook-form.com/docs), [Zod](https://zod.dev)                                                                                                                                          |
+| Styles                           | [NativeWind v5](https://www.nativewind.dev/v5)                                                                                                                                                                       |
+| Database, auth and functions     | [Supabase](https://supabase.com/docs), [PostgreSQL](https://www.postgresql.org/docs/current/)                                                                                                                        |
+| Types and tests                  | [TypeScript](https://www.typescriptlang.org/docs/), [Jest](https://jestjs.io/docs/getting-started)                                                                                                                   |
+
 ### Simplicity
 
+- Write plain code that a beginner can follow. Use everyday words and the library's own terms in names. No clever tricks, no function that hides what it does, and no unexplained value such as `=== "1"`.
 - Choose the simplest design that meets today's requirements, including security, error handling and expected data volume. Fix a small bug with the smallest change.
 - Reuse before creating. Add a file, table, helper or dependency only when no existing one fits, and say why.
 - Make the execution path easy to trace. Give a function one clear job. Make side effects such as saving obvious at the call site.
@@ -72,6 +96,7 @@ description: Card Wallet structure and code quality rules. Use for every change 
 | `status: string` plus several booleans                          | One discriminated union                      |
 | `catch {}` that hides a failed action                           | Return or throw a reason the caller can show |
 | Splitting a file only to reduce its length                      | Extract a named job, or leave it             |
+| Code written from memory that happens to work                   | The pattern on the library's own page        |
 
 ```ts
 // Bad: the caller compares words, and a new failure looks like success.
@@ -85,6 +110,8 @@ type WriteResult = { ok: true; id: string } | { ok: false; error: "stale" };
 
 ## Verify
 
+- [ ] Each library is used the way its official page shows, and the report links that page.
+- [ ] Names are plain, and no value or function needs explaining.
 - [ ] Another developer can trace the normal and failure paths and find where to change the rule.
 - [ ] Every new file, helper or dependency was needed after checking what exists.
 - [ ] No logic in routes or components, no feature import in shared code.

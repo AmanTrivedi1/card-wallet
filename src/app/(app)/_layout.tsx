@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import { Toaster } from "@/components/ui/toaster";
 import { useVault } from "@/features/vault/hooks/use-vault";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { useAppUpdate } from "@/features/releases/hooks/use-app-update";
@@ -85,7 +86,12 @@ export default function AppLayout() {
           <Stack.Screen name="analytics/split" />
         </Stack.Protected>
       </Stack>
-      {status === "unlocked" && <InvitationHost />}
+      {status === "unlocked" && (
+        <>
+          <InvitationHost />
+          <Toaster />
+        </>
+      )}
     </>
   );
 }

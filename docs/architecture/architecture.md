@@ -1161,7 +1161,7 @@ Native crypto, biometrics and screen protection need an **Expo development build
 | Key protection         | Expo SecureStore (Android Keystore) with biometric access                         |
 | Biometrics             | Expo SecureStore `requireAuthentication` (no extra library needed)                |
 | Copy to clipboard      | `expo-clipboard` through `src/lib/clipboard.ts` (30 s cleanup, see §6.3)          |
-| Screenshot protection  | `expo-screen-capture`                                                             |
+| Screenshot protection  | `expo-screen-capture`, off in development builds                                  |
 | Card number validation | `card-validator` (Luhn, network detection, expiry; custom RuPay rules if missing) |
 | Bank detection         | Supabase Edge Function `bin-lookup` + `bin_cache` table                           |
 | Database schema        | Supabase CLI migrations in `supabase/migrations/`                                 |

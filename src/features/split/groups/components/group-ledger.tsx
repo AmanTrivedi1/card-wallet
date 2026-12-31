@@ -1,15 +1,14 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { router } from "expo-router";
 import { useTheme } from "@/theme/use-theme";
 import { ActivityRow } from "./activity-row";
-import { Notice } from "@/components/ui/notice";
 import { LedgerSettings } from "./ledger-settings";
 import { GroupBalanceCard } from "./group-balance-card";
 import { LedgerExpenseRow } from "./ledger-expense-row";
 import { IconButton } from "@/components/ui/icon-button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ScreenArea } from "@/components/ui/screen-area";
+import { router, useLocalSearchParams } from "expo-router";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { ActivityRowsSkeleton } from "./activity-rows-skeleton";
 import { splitTitle } from "@/features/split/shared/split-title";
@@ -23,7 +22,6 @@ import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { ScreenCaptureGuard } from "@/components/ui/screen-capture-guard";
 import { SEARCH_MESSAGES } from "@/features/split/search/search.messages";
 import { EXPENSE_MESSAGES } from "@/features/split/expenses/expenses.messages";
-import { useSavedMessage } from "@/features/split/expenses/hooks/use-expenses";
 import { InviteSheet } from "@/features/split/invitations/components/invite-sheet";
 import { useAllMembers } from "@/features/split/invitations/hooks/use-invitations";
 import { ChartPie, Search, Settings, SlidersHorizontal } from "lucide-react-native";
@@ -43,7 +41,7 @@ export type GroupLedgerProps = { group: Group };
 export function GroupLedger({ group }: GroupLedgerProps) {
   const { colors } = useTheme();
   const user = useSplitUser();
-  const savedMessage = useSavedMessage();
+  const { savedExpenseId } = useLocalSearchParams<{ savedExpenseId?: string }>();
   const members = useAllMembers(group.id);
   const query = useGroupExpenses(group.id);
   const [sheet, setSheet] = useState<Sheet | null>(null);
@@ -73,7 +71,6 @@ export function GroupLedger({ group }: GroupLedgerProps) {
           />
         }
       />
-      {savedMessage && <Notice variant="success" message={savedMessage} />}
       <GroupBalanceCard
         group={group}
         count={members.data?.filter((member) => member.status === "active").length}
@@ -120,7 +117,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
             {events.some((event) => event.expense_id) && <ScreenCaptureGuard />}
             <HistoryList
               header={header}
-              startAtTop={!!savedMessage}
+              savedId={savedExpenseId}
               query={history}
               items={events}
               empty={
@@ -146,7 +143,7 @@ export function GroupLedger({ group }: GroupLedgerProps) {
         ) : (
           <HistoryList
             header={header}
-            startAtTop={!!savedMessage}
+            savedId={savedExpenseId}
             query={query}
             items={expenses}
             empty={

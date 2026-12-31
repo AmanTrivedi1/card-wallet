@@ -10,13 +10,9 @@ description: Card Wallet rules for React Native, Expo and Expo Router code. Use 
 
 ## Must
 
-### Expo APIs
+### Docs
 
-Expo changes with every SDK. Before using an Expo, EAS or React Native API:
-
-1. Read the major version of `expo` in `package.json`.
-2. Read `https://docs.expo.dev/versions/v<major>.0.0/` for that API.
-3. For anything else start from https://docs.expo.dev/llms.txt. Never answer from memory.
+Follow [Official docs first](../clean-code-architecture/SKILL.md#official-docs-first), which lists every page. Expo changes with every SDK, so use the major version of `expo` in `package.json` in the address.
 
 ### Components, hooks and effects
 
@@ -43,6 +39,7 @@ Expo changes with every SDK. Before using an Expo, EAS or React Native API:
 - Separate a refusal from a missing answer. A refusal saved nothing, so explain why. A timeout or lost connection leaves the outcome unknown, so lock the fields and offer a retry.
 - Create one request ID per logical submit. Reuse the same ID and payload until the server gives a definite answer.
 - Bound retries and timeouts. Retry a write only when it is safe against duplicates.
+- After a save, the screen's hook calls `allowLeaving()`, navigates and calls `toast.add` with text from the message file. When the guard uses React Hook Form's `isSubmitting`, which is still true then, add an `isSaved` state like `use-card-form.ts`. Never call it from a hook that only saves data, such as a `useMutation` hook, because every screen using it would show the same toast. Never call it from an effect or a component. [mobile-ui-ux](../mobile-ui-ux/SKILL.md) says when a toast fits.
 - Preserve manual edits during autofill and check the latest input before applying a delayed result.
 
 ### Navigation
@@ -50,6 +47,8 @@ Expo changes with every SDK. Before using an Expo, EAS or React Native API:
 - Use Expo Router only. Every file in `src/app/` is a route and `_layout.tsx` defines a navigator, so keep everything else outside. Import `Link`, `router`, `useLocalSearchParams` and `usePreventRemove` from `expo-router`.
 - Protect routes with `Stack.Protected` in the layouts. Never rely on it for data security.
 - Parse route parameters with a schema and give each one a safe fallback. Never put secrets in them.
+- To give a result to the previous screen, pass its ID with `router.dismissTo` and react to that ID in an effect, as in [passing params to a previous screen](https://reactnavigation.org/docs/params#passing-params-to-a-previous-screen). [Parameters hold IDs and screen state](https://reactnavigation.org/docs/params#what-should-be-in-params), never a one-time flag that has to be cleared.
+- For work tied to a screen gaining or losing focus use [`useFocusEffect`](https://reactnavigation.org/docs/use-focus-effect), not your own `focus` and `blur` listeners.
 - In multi-step screens make Back close one step at a time with `usePreventRemove`. Block it while saving. Confirm before losing edits or leaving a save whose outcome is unknown, using `useLeaveConfirmation` with a `ConfirmSheet`, or `LeaveSheet` when the outcome is unknown.
 
 ### Native features
@@ -86,7 +85,7 @@ const { status, retry } = useSettledStatus(group.id);
 if (status === "unavailable") return <Button title={messages.retry} onPress={retry} />;
 ```
 
-**Examples to follow:** `split/balances/hooks/use-balances.ts` (`useSettledStatus`, `useSimplifyDebts`), `split/expenses/hooks/use-save-entry.ts` (safe retry), `split/groups/hooks/use-group-form.ts` (form with a Back guard), `cards/nfc/use-card-nfc.ts` (native session).
+**Examples to follow:** `split/balances/hooks/use-balances.ts` (`useSettledStatus`, `useSimplifyDebts`), `split/expenses/hooks/use-save-entry.ts` (safe retry), `split/groups/hooks/use-group-form.ts` (Back guard, then navigation and toast), `cards/nfc/use-card-nfc.ts` (native session).
 
 ## Verify
 
