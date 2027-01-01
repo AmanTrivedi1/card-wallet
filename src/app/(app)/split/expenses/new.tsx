@@ -3,6 +3,7 @@ import { useLocalSearchParams } from "expo-router";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { GroupLoader } from "@/features/split/groups/components/group-loader";
+import { findReceiptDraft } from "@/features/split/purchases/utils/shared-receipt";
 import { ExpenseLoader } from "@/features/split/expenses/components/expense-loader";
 import { PurchaseLoader } from "@/features/split/purchases/components/purchase-loader";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
@@ -46,6 +47,8 @@ export default function NewExpenseScreen() {
       <ExpenseLoader key={key} userId={user.id} ledgerId={id.data} purchase={draft} />
     );
   if (!purchase) return renderExpense();
+  const receipt = findReceiptDraft(purchase);
+  if (receipt) return renderExpense(receipt);
   return (
     <PurchaseLoader
       source={purchase}

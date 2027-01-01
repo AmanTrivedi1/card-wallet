@@ -614,7 +614,23 @@ The parser accepts one valid number and optional expiry and name. It never fills
 Both readers call `applyScan`. The user reviews the result before saving. Camera startup and
 reading each time out after 15 seconds. Closing, losing focus or backgrounding discards pending results.
 A new native build is required for camera support. Older binaries keep their existing entry methods.
-`readImage` reads the text of one picture on the phone, for a shared payment receipt. No screen uses it yet.
+`readImage` reads the text of one picture on the phone, for a shared payment receipt.
+
+### Sharing a payment receipt
+
+`useOpenSharedReceipt` checks for a shared receipt after the unlock and whenever the app returns to the
+front, then opens `split/receipt`. It doesn't use the `cardwallet://expo-sharing` link: that link needs the
+text resource `share_into_scheme`, which the preview APK loses when unused resources are removed. A receipt
+that arrives just before the vault locks itself opens after the unlock. `readSharedReceipt` reads the picture or text on the
+phone and always deletes the shared copy. `parseReceipt` finds the name, amount, date and transaction ID. The text reader can turn ₹ into
+a digit, so ₹99 was read as 799. When no reading confirms the amount, the person picks between the two or
+types another one.
+
+The receipt becomes a `PurchaseDraft`, kept only in memory and dropped when the vault locks after it was shown. It uses
+the group picker and expense form of card purchases. Its `source` is a keyed hash of the transaction
+ID, saved in `split_purchase_links`, so sharing the same receipt again shows the expense it became. Two payments of the
+same amount to the same person have different IDs, so both can be added. A receipt without a readable ID
+is never refused.
 
 ### Lookup and save
 
@@ -925,8 +941,8 @@ its link, including offline startup, vault unlock, camera, NFC and PDF import.
 Version 1.1.0 holds the native parts of features whose screens follow over the air:
 
 - `expo-video` for the launch video and `expo-web-browser` for connecting a Google account.
-- `expo-sharing` puts Card Wallet in Android's share list for one picture or text. Until the
-  share screen exists, `+native-intent.ts` opens the home screen.
+- `expo-sharing` puts Card Wallet in Android's share list for one picture or text. See
+  [Sharing a payment receipt](#sharing-a-payment-receipt).
 - `modules/bank-sms` reads received messages whose sender is a name, such as `VM-HDFCBK`.
   It never returns messages from phone numbers. `plugins/with-bank-sms.js` asks for the SMS
   permission in the `development` build only, because Google may block installing an APK from

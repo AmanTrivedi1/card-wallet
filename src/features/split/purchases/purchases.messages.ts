@@ -34,5 +34,10 @@ export const PURCHASE_MESSAGES = {
   back: "Back to purchases",
   unnamed: "Card purchase",
   failed: "Couldn’t load your card purchases. Try again in a moment.",
+  readingReceipt: "Reading your receipt…",
+  receiptName: "Payment",
+  whichAmount: "Which amount is right?",
+  otherAmount: "Enter another amount",
+  unreadable: "Couldn’t read this receipt. Choose who to split with, then enter the amount.",
   missing: "This purchase is no longer in your statements. You can enter it manually.",
 } as const;

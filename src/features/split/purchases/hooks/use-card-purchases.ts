@@ -6,15 +6,19 @@ import { useReadableStatements } from "@/features/statements/hooks/use-readable-
 import { fetchSharedPurchases } from "@/features/split/purchases/services/purchases.service";
 import { useMerchantPreferences } from "@/features/statements/hooks/use-merchant-preferences";
 
-export function useCardPurchases() {
+export function useSharedPurchases() {
   const user = useSplitUser();
-  const { getVaultKey } = useVault();
-  const { preferences } = useMerchantPreferences();
-  const statements = useReadableStatements();
-  const shared = useQuery({
+  return useQuery({
     queryKey: ["split", user?.id, "shared-purchases"],
     queryFn: user ? ({ signal }) => fetchSharedPurchases(user.id, signal) : skipToken,
   });
+}
+
+export function useCardPurchases() {
+  const { getVaultKey } = useVault();
+  const { preferences } = useMerchantPreferences();
+  const statements = useReadableStatements();
+  const shared = useSharedPurchases();
 
   return {
     purchases:

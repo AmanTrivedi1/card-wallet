@@ -60,7 +60,7 @@ export function ExpenseForm({
   const categoryIcon = CATEGORIES.find((item) => item.key === category)?.icon;
   function submitTitle() {
     if (draft.uncertain) return messages.retry;
-    if (purchase) return messages.reviewAction;
+    if (draft.needsReview) return messages.reviewAction;
     if (original) return messages.saveChanges;
     return draft.type === "iou" ? messages.saveIou : messages.save;
   }

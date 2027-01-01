@@ -7,6 +7,7 @@ import { useSplitRealtime } from "@/features/split/shared/use-split-realtime";
 import { useBillReminderSync } from "@/features/bills/hooks/use-bill-reminder-sync";
 import { useVersionTracking } from "@/features/releases/hooks/use-version-tracking";
 import { InvitationHost } from "@/features/split/invitations/components/invitation-host";
+import { useOpenSharedReceipt } from "@/features/split/purchases/hooks/use-shared-receipt";
 import { useNotificationTap } from "@/features/split/notifications/hooks/use-notification-tap";
 import { usePushRegistration } from "@/features/split/notifications/hooks/use-push-registration";
 import { useSharedBillReminders } from "@/features/split/recurring/hooks/use-shared-bill-reminders";
@@ -22,6 +23,7 @@ export default function AppLayout() {
   useSplitRealtime();
   usePushRegistration();
   useNotificationTap();
+  useOpenSharedReceipt();
 
   if (status === "loading") {
     return <StatusScreen loading message="Opening your vault…" />;
@@ -70,6 +72,7 @@ export default function AppLayout() {
           <Stack.Screen name="split/settlements/history" />
           <Stack.Screen name="split/settlements/[paymentId]" />
           <Stack.Screen name="split/search" />
+          <Stack.Screen name="split/receipt" />
           <Stack.Screen name="split/groups/balances/[groupId]" />
           <Stack.Screen name="split/groups/new" />
           <Stack.Screen name="split/groups/[groupId]" />

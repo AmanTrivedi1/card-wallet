@@ -51,9 +51,9 @@ export type PurchaseDraft = {
   source: string;
   values: ExpenseFormValues;
   category: Category;
+  isChecked?: boolean;
 };
 
-/** The only details of a purchase that can reach a shared expense. */
 export function toPurchaseDraft(purchase: CardPurchase): PurchaseDraft {
   return {
     source: purchase.source,

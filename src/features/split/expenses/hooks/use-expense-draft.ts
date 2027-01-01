@@ -91,7 +91,8 @@ export function useExpenseDraft({
   const saving = isSubmitting || write.saving || isSaved;
   const isLocked = saving || write.uncertain;
   const hasConflict = write.rejection === "outdated";
-  const isReviewing = !!purchase && !!entry;
+  const needsReview = !!purchase && !purchase.isChecked;
+  const isReviewing = needsReview && !!entry;
   const allowLeaving = usePreventRemove(
     !isLeaving && !isSaved && (isDirty || changed || saving || !!picker || !!entry),
     (attempt) => {
@@ -131,7 +132,7 @@ export function useExpenseDraft({
     setChanged(true);
     setPicker(null);
   }
-  const proceed = purchase ? setEntry : save;
+  const proceed = needsReview ? setEntry : save;
   const submitForm = handleSubmit(async ({ title, amount, currency, date, note }) => {
     Keyboard.dismiss();
     setIssue("");
@@ -242,6 +243,7 @@ export function useExpenseDraft({
     repeat,
     picker,
     entry,
+    needsReview,
     isReviewing,
     error,
     submit: () => void (entry && (isReviewing || write.uncertain) ? save(entry) : submitForm()),

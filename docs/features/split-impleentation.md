@@ -367,7 +367,7 @@ Browse the 108 numbered screens in [dark](../design/split/dark/) or [light](../d
 | 17   | Assign food and charges | Not built. Out of scope                                                              | —          |
 | 18   | Use a saved transaction | 04 Cards shortcut → 51 Wallet transaction → 03 Add an expense                        | 09         |
 | 19   | Select a purchase       | 49 Import sources → 50 Select a purchase → 51 Wallet transaction                     | 09         |
-| 20   | Choose an import source | 52 Existing PDF import                                                               | 09         |
+| 20   | Choose an import source | 52 Existing PDF import, or a receipt shared from a payment app                       | 09         |
 | 21   | Handle a duplicate      | 50 Select a purchase → 93 Duplicate warning → 98 Hotel detail                        | 09         |
 | 22   | Edit an expense         | 38 Expense details → 39 Edit or delete → 38 Expense details                          | 08         |
 | 23   | Discuss a purchase      | 14 Recent activity → 38 Expense details → 40 Discussion                              | 08         |

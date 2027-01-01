@@ -1,10 +1,10 @@
-import { useState } from "react";
 import { router } from "expo-router";
 import { ExpenseRow } from "./expense-row";
 import { Card } from "@/components/ui/card";
 import { useTheme } from "@/theme/use-theme";
 import { Button } from "@/components/ui/button";
 import { CreditCard } from "lucide-react-native";
+import { useState, type PropsWithChildren } from "react";
 import { IconButton } from "@/components/ui/icon-button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FieldLabel } from "@/components/ui/field-label";
@@ -19,11 +19,9 @@ import { useLedgerChoices } from "@/features/split/expenses/hooks/use-expenses";
 import { peopleIllustration, searchIllustration } from "@/components/ui/illustrations";
 import { EXPENSE_MESSAGES as messages } from "@/features/split/expenses/expenses.messages";
 
-export type LedgerPickerProps = {
-  purchase?: string;
-};
+export type LedgerPickerProps = PropsWithChildren<{ purchase?: string }>;
 
-export function LedgerPicker({ purchase }: LedgerPickerProps) {
+export function LedgerPicker({ purchase, children }: LedgerPickerProps) {
   const { colors } = useTheme();
   const [search, setSearch] = useState("");
   const { groups, friends, ...choices } = useLedgerChoices(search);
@@ -53,6 +51,7 @@ export function LedgerPicker({ purchase }: LedgerPickerProps) {
           )
         }
       />
+      {children}
       {choices.isLoading && (
         <SkeletonGroup className="gap-space-md">
           <FieldLabel label={messages.groups} />

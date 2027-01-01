@@ -2,6 +2,7 @@ import { useState } from "react";
 import { toast } from "@/lib/toast";
 import { router, useNavigation } from "expo-router";
 import { useSaveExpense } from "@/features/split/expenses/hooks/use-expenses";
+import type { PurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
 import {
   useExpenseDraft,
   type DraftOptions,
@@ -40,14 +41,11 @@ const options: DraftOptions = {
   lastCurrency: "INR",
   refreshMembers: async () => ({ ids: ["me", "friend"], revision: 1 }),
 };
-const purchase = {
-  title: "Dinner",
-  amount: "2322",
-  currency: "INR",
-  date: "2026-12-31",
-  category: "dining",
+const purchase: PurchaseDraft = {
   source: "purchase",
-} as unknown as DraftOptions["purchase"];
+  values: { title: "Dinner", amount: "2322", currency: "INR", date: "2026-12-31", note: "" },
+  category: "dining",
+};
 
 // Keeps state between calls, so calling the hook again reads like a new render.
 let slots: unknown[];
@@ -167,4 +165,10 @@ it("returns an edited expense to its details", async () => {
     [{ pathname: "/split/expenses/[expenseId]", params: { expenseId: "expense" } }],
   ]);
   expect(toast.add).toHaveBeenCalledWith({ title: "Changes saved" });
+});
+
+it("saves a receipt at once, because every detail was already shown", async () => {
+  useRendered({ purchase: { ...purchase, isChecked: true } }).submit();
+  await settle();
+  expect(save).toHaveBeenCalledTimes(1);
 });
