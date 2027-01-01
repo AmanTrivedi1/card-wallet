@@ -44,6 +44,7 @@ const bases = {
 
 const FIXED_COLORS = {
   onArtwork: "#ffffff",
+  onLightArtwork: bases.light.foreground,
   scrim: "#000000",
   toast: bases.light.success,
   toastForeground: "#ffffff",

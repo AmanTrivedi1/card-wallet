@@ -46,6 +46,7 @@
   --color-track: var(--track);
   --color-track-strong: var(--track-strong);
   --color-on-artwork: var(--on-artwork);
+  --color-on-light-artwork: var(--on-light-artwork);
   --color-scrim: var(--scrim);
   --color-toast: var(--toast);
   --color-toast-foreground: var(--toast-foreground);

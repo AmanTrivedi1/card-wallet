@@ -9,6 +9,7 @@ export type CardDesign = {
   name: string;
   isUpright?: boolean;
   hasCornerLogo?: boolean;
+  hasLightBackground?: boolean;
 };
 
 export type BankDesigns = {

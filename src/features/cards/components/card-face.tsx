@@ -67,7 +67,7 @@ export function CardFace({
             />
           ) : null}
           {isPictureShown ? (
-            <CardPictureDetails hasCornerLogo={design.hasCornerLogo} {...details} />
+            <CardPictureDetails design={design} {...details} />
           ) : (
             <CardPlainDetails {...details} />
           )}
