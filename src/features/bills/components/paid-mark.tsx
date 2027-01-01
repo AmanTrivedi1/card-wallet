@@ -1,12 +1,11 @@
-import { View } from "react-native";
 import { useTheme } from "@/theme/use-theme";
 import Svg, { Circle, Path } from "react-native-svg";
+import { ProgressRing } from "@/components/ui/progress-ring";
 import Animated, { useAnimatedProps, type SharedValue } from "react-native-reanimated";
 
 const SIZE = 72;
-const STROKE = 3;
-const RADIUS = (SIZE - STROKE) / 2;
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+const CENTER = SIZE / 2;
+const TICK_STROKE = 4;
 const TICK = "M25 37 l8 8 L48 28";
 const TICK_LENGTH = 34;
 
@@ -22,39 +21,30 @@ export type PaidMarkProps = {
 
 export function PaidMark({ progress, tick }: PaidMarkProps) {
   const { colors } = useTheme();
-  const ringProps = useAnimatedProps(() => ({
-    strokeDashoffset: CIRCUMFERENCE * (1 - progress.get()),
-  }));
   const fillProps = useAnimatedProps(() => ({ opacity: tick.get() }));
   const hintProps = useAnimatedProps(() => ({ opacity: Math.max(0, 1 - progress.get() * 4) }));
   const tickProps = useAnimatedProps(() => ({
     opacity: tick.get() > 0 ? 1 : 0,
     strokeDashoffset: TICK_LENGTH * (1 - tick.get()),
   }));
-  const center = { cx: SIZE / 2, cy: SIZE / 2, r: RADIUS };
   const line = {
     d: TICK,
     fill: "none",
-    strokeWidth: STROKE + 1,
+    strokeWidth: TICK_STROKE,
     strokeLinecap: "round",
     strokeLinejoin: "round",
   } as const;
 
   return (
-    <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <ProgressRing size={SIZE} color={colors.success} progress={progress}>
       <Svg width={SIZE} height={SIZE}>
-        <Circle {...center} fill="none" stroke={colors.trackStrong} strokeWidth={STROKE} />
         <AnimatedPath {...line} stroke={colors.mutedForeground} animatedProps={hintProps} />
-        <AnimatedCircle {...center} fill={colors.success} animatedProps={fillProps} />
         <AnimatedCircle
-          {...center}
-          fill="none"
-          stroke={colors.success}
-          strokeWidth={STROKE}
-          strokeDasharray={CIRCUMFERENCE}
-          rotation={-90}
-          origin={[SIZE / 2, SIZE / 2]}
-          animatedProps={ringProps}
+          cx={CENTER}
+          cy={CENTER}
+          r={CENTER}
+          fill={colors.success}
+          animatedProps={fillProps}
         />
         <AnimatedPath
           {...line}
@@ -63,6 +53,6 @@ export function PaidMark({ progress, tick }: PaidMarkProps) {
           animatedProps={tickProps}
         />
       </Svg>
-    </View>
+    </ProgressRing>
   );
 }

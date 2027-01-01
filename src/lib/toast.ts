@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from "react";
 import { TOAST_ACTION_TIMEOUT_MS, TOAST_DELAY_MS, TOAST_TIMEOUT_MS } from "@/theme/motion";
 
-type ToastContent = { title: string; action?: { label: string; onPress: () => void } };
+export type ToastAction = { label: string; onPress: () => void };
+type ToastContent = { title: string; action?: ToastAction };
 type Toast = ToastContent & { id: number };
 
 let toasts: Toast[] = [];

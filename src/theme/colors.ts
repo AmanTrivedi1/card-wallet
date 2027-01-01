@@ -46,8 +46,6 @@ const FIXED_COLORS = {
   onArtwork: "#ffffff",
   onLightArtwork: bases.light.foreground,
   scrim: "#000000",
-  toast: bases.light.success,
-  toastForeground: "#ffffff",
   tintOrange: "#ff8904",
   tintPurple: "#c27aff",
   tintPink: "#fb64b6",

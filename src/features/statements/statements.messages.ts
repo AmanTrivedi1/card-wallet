@@ -248,7 +248,7 @@ export const GMAIL_MESSAGES = {
   add: "Add",
   hide: "Hide",
   hidden: "Statement hidden",
-  undo: "Undo",
+  undo: "Tap to undo",
   onlyNew:
     "New statements stay here until you add or hide them. Ones from before you connected can be added as a PDF.",
   reconnect: "Reconnect",

@@ -31,7 +31,6 @@ export type IconButtonProps = Omit<
   variant?: keyof typeof VARIANT_CLASSES;
   size?: keyof typeof SIZE_CLASSES;
   color?: string;
-  /** How many things wait behind the button. Say it in `label` too. */
   count?: number;
   disabled?: boolean;
   className?: string;
