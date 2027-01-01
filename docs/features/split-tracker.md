@@ -6,12 +6,12 @@
 
 **Product rule** — Split follows Splitwise. Check the [Splitwise rules](./split-impleentation.md#splitwise-rules) before starting any phase.
 
-**Next step** — Finish 14.1 with the 1.1.0 build, then 14.2. The open checks of Phases 8, 9, 11, 12 and 13 remain.
+**Next step** — Run `20270113080000_split_push_text.sql`, then build 14.3. The open checks below remain. The open checks of Phases 8, 9, 11, 12 and 13 remain.
 
 ## Phase 14 — Push notifications
 
-- [ ] **14.1** The app saves the phone for the signed-in account after unlock, and forgets it at sign-out. No permission prompt is added yet: the Notifications screen in 14.3 asks. Tested on a throwaway database with two accounts, sign-out, a shared phone, bad tokens and no login. Firebase is set up, Expo has its key and `20270106080000_push_devices.sql` is live. Pending: a new build, then check that a row appears after unlock and goes away at sign-out.
-- [ ] **14.2** Send the pushes.
+- [ ] **14.1** The app saves the phone for the signed-in account after unlock, and forgets it at sign-out. No permission prompt is added yet: the Notifications screen in 14.3 asks. Tested on a throwaway database with two accounts, sign-out, a shared phone, bad tokens and no login. Firebase is set up, Expo has its key and `20270106080000_push_devices.sql` is live. The 1.1.0 build received a real push on the emulator. Pending: check that the row goes away at sign-out.
+- [x] **14.2** A trigger sends a push for expenses, edits, deletions, refunds, comments and payments, and a tap opens the entry. Tested on a throwaway database with five accounts, a second phone, a repeated request, blocks, someone who left, sign-out, a failing sender and phones that are gone. A tap was tested on the emulator. `20270112080000_split_push.sql` is live, and a second account’s phone received pushes with the app closed.
 - [ ] **14.3** Notifications screen and group mute.
 
 ## Phase 13 — Search and charts

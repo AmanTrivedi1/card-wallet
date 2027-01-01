@@ -1,0 +1,24 @@
+import { z } from "zod";
+import { useEffect } from "react";
+import { router } from "expo-router";
+import { useSplitUser } from "@/features/split/shared/use-split-user";
+import { clearLastNotificationResponse, useLastNotificationResponse } from "expo-notifications";
+
+const tapSchema = z.union([z.object({ expenseId: z.uuid() }), z.object({ paymentId: z.uuid() })]);
+
+export function useNotificationTap() {
+  const isUnlocked = useSplitUser() !== null;
+  const response = useLastNotificationResponse();
+
+  useEffect(() => {
+    const tap = tapSchema.safeParse(response?.notification.request.content.data);
+    if (!isUnlocked || !tap.success) return;
+
+    clearLastNotificationResponse();
+    if ("expenseId" in tap.data) {
+      router.navigate({ pathname: "/split/expenses/[expenseId]", params: tap.data });
+    } else {
+      router.navigate({ pathname: "/split/settlements/[paymentId]", params: tap.data });
+    }
+  }, [isUnlocked, response]);
+}

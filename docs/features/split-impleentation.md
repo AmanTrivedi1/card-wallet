@@ -307,7 +307,7 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 Bill reminders stay local: each phone schedules its own. Push covers what other people do, which a closed app cannot know.
 
 - **14.1** Set up Firebase and a build that can receive push. Ask permission from a user action. Save which signed-in account each phone belongs to, and remove it on sign-out.
-- **14.2** Send a push from the server for new expenses, edits and deletions, comments and payments. Never notify the person who acted. Send nothing to someone who signed out, left the group, or blocked or was blocked by that person. Use general text such as “New activity in Split”, without names or amounts. Tapping it opens the entry after unlock.
+- **14.2** Send a push from the server for new expenses, edits and deletions, comments and payments. Never notify the person who acted. Send nothing to someone who signed out, left the group, or blocked or was blocked by that person. The title is the group. The text says who changed what, the amount, and what the reader owes or gets back, as Splitwise does. Comments are never quoted. Tapping it opens the entry after unlock.
 - **14.3** Add a Notifications row to Profile that opens a switch for each kind, and a mute setting in each group. The server checks them before sending. “Send reminder” stays a message the user shares.
 
 Firebase setup, the new build, the migration and the function deployment each need the owner.

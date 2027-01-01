@@ -752,7 +752,18 @@ reads `split_recurring`. An hourly `pg_cron` job runs
 Push covers what other people do. After unlock, `usePushRegistration` saves the
 phone’s Expo push token through `register_push_device`. Each row in `push_devices`
 belongs to one login session and is deleted with it. A signed-out app also deletes
-its token, which covers an offline sign-out. Sending is not built yet.
+its token, which covers an offline sign-out.
+
+Every Split change writes one `split_activity` row. For expenses, refunds, comments and
+payments, a trigger on that table sends a push to the other active members through `pg_net`,
+which starts only after the change is committed. A push that fails never undoes the change.
+People who blocked the actor or were blocked by them get nothing. `split_private.push_text` writes the
+text for each reader, with names, the expense title and amounts, but never a comment. `data` holds
+only the expense or payment ID. `useNotificationTap` opens it after the unlock.
+Repeating bills send no push, because the server adds them at night and the app reminds about them.
+
+Expo reports phones that are gone in a ticket or a receipt. `split_private.push_checks` remembers
+which request belongs to which phone, and an hourly `pg_cron` job removes those phones.
 
 ## 6.5 Importing a statement PDF
 

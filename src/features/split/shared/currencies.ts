@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** Digits are the decimal places. Keep the codes in sync with the check on `split_expenses`. */
+/** Digits are the decimal places. Keep the codes in sync with the check on `split_expenses`, and the digits with `split_private.money_text`. */
 export const CURRENCIES = {
   INR: { name: "Indian rupee", symbol: "₹", digits: 2 },
   USD: { name: "US dollar", symbol: "$", digits: 2 },
