@@ -940,13 +940,20 @@ its link, including offline startup, vault unlock, camera, NFC and PDF import.
 
 Version 1.1.0 holds the native parts of features whose screens follow over the air:
 
-- `expo-video` for the launch video and `expo-web-browser` for connecting a Google account.
+- `expo-video` for the launch video.
 - `expo-sharing` puts Card Wallet in Android's share list for one picture or text. See
   [Sharing a payment receipt](#sharing-a-payment-receipt).
 - `modules/bank-sms` reads received messages whose sender is a name, such as `VM-HDFCBK`.
   It never returns messages from phone numbers. `plugins/with-bank-sms.js` asks for the SMS
   permission in the `development` build only, because Google may block installing an APK from
   outside the Play Store that can read SMS.
+
+Version 1.2.0 adds the native parts of [new statements from Gmail](../features/analytics-plan.md#phase-9--new-statements-from-gmail):
+
+- `modules/google-access` asks Google for read-only Gmail access and returns a token. It needs no client ID or
+  secret: Google recognizes the app by its package name and signing certificate.
+- `expo-background-task` and `expo-task-manager` look for new statements while the app is closed.
+- `expo-sharing` also accepts one PDF, for a statement shared from another app. The screen for it is not built yet.
 
 `src/features/releases/` owns the release query, installation tracking and update UI.
 The box on Profile appears after vault unlock and opens the notes in a sheet.

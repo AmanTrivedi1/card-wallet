@@ -41,8 +41,8 @@ order and do not start a step until the previous one passes lint, typecheck and 
 | Storage              | Supabase tables with RLS. Sensitive fields AES-256-GCM encrypted            | Same vault boundary as card secrets. Survives reinstall.                           |
 | Duplicate protection | Keyed fingerprint of the PDF + unique `(card_id, period_end)`               | Same statement can never be saved twice.                                           |
 | Charts               | Bars and a donut chart using existing `react-native-svg`                    | Include text equivalents.                                                          |
-| Gmail (later)        | Optional Google authorization separate from Supabase sign-in                | Verify the Android flow before selecting packages.                                 |
-| Background checks    | Optional discovery of candidate message IDs near the expected date          | Check again on foreground. Unlock, review and save in the foreground only.         |
+| Gmail (phase 9)      | Google read access on the phone, separate from Supabase login               | Emails never reach our server.                                                     |
+| Background checks    | About once a day, for new message IDs only                                  | Check again on foreground. Unlock, review and save in the foreground only.         |
 
 **Phase 1 native dependencies** for the first compatible Android build
 
@@ -427,25 +427,65 @@ Suggested order: SBI Card, ICICI, HDFC, RBL, IndusInd, American Express.
 | 8.2  | Add missing label wording or a date format | `parsing/statement-labels.ts` | The bank's fixture reconciles and every earlier fixture still passes.           |
 | 8.3  | Verify end to end                          | Import, history and analytics | Totals match fixtures, duplicates are blocked and all earlier bank tests pass.  |
 
-### Phase 9 — Optional Gmail discovery and reviewed import
+### Phase 9 — New statements from Gmail
 
-Start with test accounts. Check the current [Gmail permission requirements](https://developers.google.com/workspace/gmail/api/auth/scopes)
-and [Expo background scheduling limits](https://docs.expo.dev/versions/latest/sdk/background-task/)
-before implementation. Consider `expo-auth-session`, `expo-web-browser` and
-`expo-background-task` only after validating the Android flow. If background
-access is unavailable, use foreground checks. No fixed delivery time is promised.
+Agreed on 2027-01-02. After a person connects Gmail, the phone looks for **new** statement emails only,
+starting from the day they connect. Older statements stay a manual PDF import.
 
-| Step | What                                                                                                                                                                           | Files                                          | Done when                                                                                                                                                                                                                  |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 9.1  | Check consent, Android OAuth redirect and refresh support before choosing packages                                                                                             | Google project and EAS development build       | Validate the minimum required read scope, token renewal and disconnect on device. Never embed a client secret. Add only the verified native dependencies.                                                                  |
-| 9.2  | Explain optional Gmail access, mockups [14](../design/14%20Analytics%20%E2%80%94%20getting%20started.png) and [21](../design/21%20Analytics%20%E2%80%94%20connect%20Gmail.png) | Analytics, Profile and `src/lib/gmail-auth.ts` | Show what read access permits before consent. Manual PDF import remains available after refusal. Keep tokens in device SecureStore scoped to app user and Google account.                                                  |
-| 9.3  | Bank sender config: sender, subject words, parser id                                                                                                                           | `statements/statements.constants.ts`           | Axis credit card entry only                                                                                                                                                                                                |
-| 9.4  | Search by bank, attachment and date with overlap for late arrivals                                                                                                             | `statements/services/gmail.service.ts`         | Handle pagination and multiple attachments. Treat sender and filename as hints. Track each attachment separately by mailbox, message and attachment ID.                                                                    |
-| 9.5  | Discover candidates separately from import                                                                                                                                     | `statements/hooks/use-gmail-import.ts`         | Queue minimal identifiers only. Download selected attachments while active and unlocked. Reuse Phases 1-4, including preview and explicit confirmation for each save or replacement.                                       |
-| 9.6  | Check on foreground and optionally around the expected date in the background                                                                                                  | `statements/utils/next-statement-date.ts`      | Use statement generation day, not bill due day. Missed runs recover on app open. No background vault access, PDF extraction or automatic saving.                                                                           |
-| 9.7  | "Statement not found yet" notice a few days after the expected date                                                                                                            | `statements/components/missing-statement.tsx`  | Offers manual import                                                                                                                                                                                                       |
-| 9.8  | Handle expired grants, disconnect, logout and account switches                                                                                                                 | Gmail authorization and queue                  | Refresh where supported. Prompt for reconnect on revoked access. Stop old jobs, clear local tokens and pending IDs, and revoke access on explicit disconnect. Keep previously imported statements.                         |
-| 9.9  | Check release readiness                                                                                                                                                        | Google consent and device tests                | Verify applicable Google requirements before wider distribution. Test wrong password, cancellation, offline retry, duplicate attachments, partial mailbox failures and switching accounts. Keep manual import independent. |
+- The phone reads Gmail directly. Emails, PDFs and Google access never reach Supabase. No migration is needed.
+- A found statement waits until the person taps Add. Then its PDF enters the same import as a picked file,
+  with the same password, checks, review and save. Nothing is saved without a tap.
+- Only the message ID, sender and date of a found email are kept, on the phone, for the signed-in user.
+  Disconnect and logout remove them.
+- Google access uses [`AuthorizationClient`](https://developer.android.com/identity/authorization) in a small
+  local module, because Google no longer accepts custom URL schemes on Android. Access tokens stay in memory.
+- The Google project stays unverified, which is
+  [allowed for fewer than 100 people known to the owner](https://support.google.com/cloud/answer/13464323).
+  They see an "unverified app" warning once.
+
+**9A — Prove it works.** One development build, no finished screens.
+
+| Step | What                                                                                     | Files                                  |
+| ---- | ---------------------------------------------------------------------------------------- | -------------------------------------- |
+| 9A.1 | The user creates the Google project, consent screen and Android client                   | None. Steps are given in chat          |
+| 9A.2 | Local module: ask for read access, get a token without a prompt later, revoke            | `modules/google-access/`               |
+| 9A.3 | Search for bank emails with a PDF and download one attachment                            | `statements/services/gmail.service.ts` |
+| 9A.4 | Add `expo-background-task` and `expo-task-manager`. Remove the unused `expo-web-browser` | `package.json`, `app.json`             |
+
+Done on 2027-01-02 in the 1.2.0 development build. Google access worked, a second token came without a prompt,
+the search found only credit card statements from four banks, and one PDF downloaded and passed the file check.
+While the Google project is in testing, only listed test users can connect, for 7 days at a time. Publishing it
+needs a home page and a privacy policy.
+
+**9B — Connect and disconnect.**
+
+| Step | What                                                                              | Files                                           |
+| ---- | --------------------------------------------------------------------------------- | ----------------------------------------------- |
+| 9B.1 | Keep the connected account, start date, last check and found emails for each user | `statements/utils/statement-inbox.ts`           |
+| 9B.2 | Connect, check now, disconnect and reconnect                                      | `statements/hooks/use-gmail.ts`                 |
+| 9B.3 | Connect Gmail and Email statements screens, with the Disconnect sheet             | `app/(app)/statements/connect.tsx`, `email.tsx` |
+| 9B.4 | Ways in from Analytics and Profile. Clear everything at logout                    | Existing files                                  |
+
+**9C — Add a found statement.**
+
+| Step | What                                                                       | Files                                                                                 |
+| ---- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 9C.1 | Show found statements in Analytics and Email statements, with Add and Hide | `statements/components/found-statements.tsx`                                          |
+| 9C.2 | Let the import start from a found email instead of the file picker         | `use-statement-import.ts`, `use-statement-file.ts`, `statement-file.ts`, `import.tsx` |
+| 9C.3 | Remove it from the list once saved, or when that month is already saved    | `use-statement-review.ts`                                                             |
+| 9C.4 | Open the same import for a statement PDF shared from another app           | `use-shared-receipt.ts`, `receipt.service.ts`, `import.tsx`                           |
+
+**9D — Automatic check, and clean up.**
+
+| Step | What                                                                                               | Files                                             |
+| ---- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| 9D.1 | Check when the app opens, and about once a day in the background                                   | `statements/hooks/use-gmail-check.ts`             |
+| 9D.2 | "New statement found" notification that opens it after the unlock                                  | `lib/notifications.ts`, `use-notification-tap.ts` |
+| 9D.3 | No internet, access ended, wrong account and two phones                                            | Existing files                                    |
+| 9D.4 | Review the whole feature for unused and repeated code. Update this plan and the architecture guide | All touched files                                 |
+
+Android decides [when a background task runs](https://docs.expo.dev/versions/latest/sdk/background-task/), so
+no time is promised. Opening the app always checks.
 
 ---
 

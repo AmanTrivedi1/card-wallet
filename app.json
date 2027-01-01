@@ -2,7 +2,7 @@
   "expo": {
     "name": "Card Wallet",
     "slug": "card-wallet",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "cardwallet",
@@ -50,12 +50,12 @@
         {
           "android": {
             "enabled": true,
-            "singleShareMimeTypes": ["image/*", "text/plain"]
+            "singleShareMimeTypes": ["image/*", "text/plain", "application/pdf"]
           }
         }
       ],
       "expo-video",
-      "expo-web-browser"
+      "expo-background-task"
     ],
     "experiments": {
       "typedRoutes": true,
