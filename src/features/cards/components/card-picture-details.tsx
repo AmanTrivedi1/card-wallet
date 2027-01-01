@@ -44,11 +44,7 @@ export function CardPictureDetails({
           ) : null}
         </View>
       </View>
-      {badge ? (
-        <View style={design.hasCornerLogo ? { marginBottom: "17%" } : undefined}>
-          <CardBillBadge isOnPicture label={badge} />
-        </View>
-      ) : null}
+      {badge ? <CardBillBadge isOnPicture label={badge} /> : null}
     </View>
   );
 }

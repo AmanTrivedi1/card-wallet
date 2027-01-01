@@ -8,7 +8,6 @@ export type CardDesign = {
   id: string;
   name: string;
   isUpright?: boolean;
-  hasCornerLogo?: boolean;
   hasLightBackground?: boolean;
 };
 
