@@ -72,7 +72,7 @@ export default function ProfileScreen() {
         <SettingsRow
           hasDivider
           label={GMAIL_MESSAGES.setting}
-          onPress={gmail.openSettings}
+          onPress={gmail.open}
           value={gmail.connection ? GMAIL_MESSAGES.on : GMAIL_MESSAGES.off}
         />
       </Card>

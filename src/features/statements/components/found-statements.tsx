@@ -9,6 +9,7 @@ import { FieldLabel } from "@/components/ui/field-label";
 import { IconButton } from "@/components/ui/icon-button";
 import { useFoundStatements } from "@/features/statements/hooks/use-gmail";
 import { GMAIL_MESSAGES as messages } from "@/features/statements/statements.messages";
+import { bankInitials, statementCardName } from "@/features/statements/utils/statement-email";
 
 export function FoundStatements() {
   const { colors } = useTheme();
@@ -17,7 +18,7 @@ export function FoundStatements() {
 
   return (
     <View className="gap-space-xs">
-      <FieldLabel label={messages.foundTitle} />
+      <FieldLabel label={messages.found(found.length)} />
       <Card variant="list">
         {found.map((email, index) => (
           <View
@@ -27,8 +28,15 @@ export function FoundStatements() {
               index > 0 && "border-t border-border",
             )}
           >
+            <View className="size-10 items-center justify-center rounded-lg bg-raised">
+              <Text className="type-small-strong text-foreground">
+                {bankInitials(statementCardName(email.subject))}
+              </Text>
+            </View>
             <View className="min-w-0 flex-1 gap-space-3xs">
-              <Text className="type-row-title text-foreground">{email.subject}</Text>
+              <Text className="type-row-title text-foreground">
+                {statementCardName(email.subject)}
+              </Text>
               <Text className="type-caption text-muted-foreground">
                 {messages.arrived(formatDayMonth(new Date(email.receivedAtMs)))}
               </Text>

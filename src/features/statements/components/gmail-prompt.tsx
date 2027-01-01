@@ -6,7 +6,7 @@ import { useGmailConnection } from "@/features/statements/hooks/use-gmail";
 export type GmailPromptProps = { className?: string };
 
 export function GmailPrompt({ className }: GmailPromptProps) {
-  const { connection, isLoading, openConnect } = useGmailConnection();
+  const { connection, isLoading, open } = useGmailConnection();
   if (isLoading || (connection && !connection.hasAccessEnded)) return null;
 
   return (
@@ -14,7 +14,7 @@ export function GmailPrompt({ className }: GmailPromptProps) {
       <SettingsRow
         label={connection ? GMAIL_MESSAGES.reconnectTitle : GMAIL_MESSAGES.promptTitle}
         description={connection ? GMAIL_MESSAGES.reconnectBody : GMAIL_MESSAGES.promptBody}
-        onPress={openConnect}
+        onPress={open}
       />
     </Card>
   );

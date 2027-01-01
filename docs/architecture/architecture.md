@@ -972,7 +972,8 @@ the front (`useGmailCheck`), and about once a day while it is closed (`gmail-dai
 needs no vault: it reads only the saved connection, and its notification never names a bank or card. `index.ts` loads
 it before the router, because a background start opens no screen. A failed check stays quiet and runs again on the
 next return. When Google wants to ask the person again, the connection is kept and marked, and Analytics and Email
-statements offer to reconnect. Each phone keeps its own list, so a statement saved on one phone can still be listed on
+statements offer to reconnect. Connecting, the found statements and disconnecting share one page,
+`statements/email.tsx`. It reads only from the phone, so it needs no skeleton. Each phone keeps its own list, so a statement saved on one phone can still be listed on
 another. Importing it there reports that it is already saved and takes it off the list.
 
 `src/features/releases/` owns the release query, installation tracking and update UI.

@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import type { ReactNode } from "react";
 import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
 import { ChevronRight } from "lucide-react-native";
@@ -12,6 +13,8 @@ export type SettingsRowProps = {
   disabled?: boolean;
   onPress?: () => void;
   hasDivider?: boolean;
+  picture?: ReactNode;
+  action?: ReactNode;
 };
 
 export function SettingsRow({
@@ -22,11 +25,14 @@ export function SettingsRow({
   disabled = false,
   onPress,
   hasDivider = false,
+  picture,
+  action,
 }: SettingsRowProps) {
   const { colors } = useTheme();
   const isSwitch = isOn !== undefined;
   const content = (
     <>
+      {picture}
       <View className="min-w-0 flex-1 gap-space-3xs">
         <Text className="type-body text-foreground">{label}</Text>
         {description ? (
@@ -45,6 +51,7 @@ export function SettingsRow({
       ) : onPress ? (
         <ChevronRight color={colors.mutedForeground} size={ICON_SIZE.md} />
       ) : null}
+      {action}
     </>
   );
   const className = cn(

@@ -35,8 +35,7 @@ export function useGmailConnection() {
   return {
     connection: connection ?? null,
     isLoading: isPending,
-    openConnect: () => router.navigate("/statements/connect"),
-    openSettings: () => router.navigate(connection ? "/statements/email" : "/statements/connect"),
+    open: () => router.navigate("/statements/email"),
   };
 }
 
@@ -95,35 +94,24 @@ export function useFoundStatements() {
   };
 }
 
-export function useConnectGmail() {
+export function useEmailStatements() {
   const userId = useUnlockedUserId();
   const refresh = useRefreshGmail();
   const queryClient = useQueryClient();
+  const { connection, isLoading } = useGmailConnection();
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
+  const closeAccount = () => setIsAccountOpen(false);
+
   const connect = useMutation({
     mutationFn: async () => (userId ? connectGmail(userId) : false),
     onSuccess: async (isConnected) => {
       if (!isConnected) return;
       await refresh();
       void queryClient.invalidateQueries({ queryKey: statementQueryKeys.gmailCheck(userId) });
-      router.replace("/statements/email");
       toast.add({ title: GMAIL_MESSAGES.connected });
       await ensureNotificationPermission();
     },
   });
-
-  return {
-    connect: () => connect.mutate(),
-    isConnecting: connect.isPending,
-    error: connect.isError ? GMAIL_MESSAGES.connectFailed : undefined,
-    choosePdf: () => router.replace("/statements/import"),
-  };
-}
-
-export function useGmailSettings() {
-  const userId = useUnlockedUserId();
-  const refresh = useRefreshGmail();
-  const { connection, openConnect } = useGmailConnection();
-  const [isDisconnectOpen, setIsDisconnectOpen] = useState(false);
   const check = useMutation({
     mutationFn: async () => (userId ? checkGmail(userId) : 0),
     onSuccess: (count) => void toast.add({ title: GMAIL_MESSAGES.found(count) }),
@@ -134,23 +122,38 @@ export function useGmailSettings() {
       if (connection) await disconnectGmail(connection);
     },
     onSuccess: async () => {
-      router.back();
+      closeAccount();
       toast.add({ title: GMAIL_MESSAGES.disconnected });
       await refresh();
     },
   });
 
+  const problem = connect.isError
+    ? GMAIL_MESSAGES.connectFailed
+    : connection?.hasAccessEnded
+      ? `${GMAIL_MESSAGES.reconnectTitle}. ${GMAIL_MESSAGES.reconnectBody}.`
+      : check.isError
+        ? GMAIL_MESSAGES.checkFailed
+        : null;
+
   return {
     connection,
-    reconnect: openConnect,
-    check: () => check.mutate(),
-    isChecking: check.isPending,
-    checkError:
-      check.isError && !connection?.hasAccessEnded ? GMAIL_MESSAGES.checkFailed : undefined,
-    isDisconnectOpen,
-    openDisconnect: () => setIsDisconnectOpen(true),
-    closeDisconnect: () => setIsDisconnectOpen(false),
+    isLoading,
+    problem,
+    accountStatus: check.isPending
+      ? GMAIL_MESSAGES.checking
+      : (connection?.email ?? GMAIL_MESSAGES.accountHint),
+    connect: () => connect.mutate(),
+    isConnecting: connect.isPending,
+    check: () => {
+      closeAccount();
+      check.mutate();
+    },
     disconnect: () => disconnect.mutate(),
     isDisconnecting: disconnect.isPending,
+    choosePdf: () => router.navigate("/statements/import"),
+    isAccountOpen,
+    openAccount: () => setIsAccountOpen(true),
+    closeAccount,
   };
 }

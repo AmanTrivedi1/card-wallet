@@ -4,7 +4,7 @@ import { useGmailConnection } from "@/features/statements/hooks/use-gmail";
 import { GMAIL_MESSAGES } from "@/features/statements/statements.messages";
 
 export function FoundStatementsButton() {
-  const { connection, openSettings } = useGmailConnection();
+  const { connection, open } = useGmailConnection();
   if (!connection?.found.length) return null;
 
   return (
@@ -13,7 +13,7 @@ export function FoundStatementsButton() {
       label={GMAIL_MESSAGES.found(connection.found.length)}
       variant="outline"
       count={connection.found.length}
-      onPress={openSettings}
+      onPress={open}
     />
   );
 }
