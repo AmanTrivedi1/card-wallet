@@ -243,6 +243,7 @@ export const GMAIL_MESSAGES = {
     count === 0
       ? "No new statements yet"
       : `${count} new ${count === 1 ? "statement" : "statements"} found`,
+  openToAdd: "Tap to check and add.",
   foundTitle: "New from your email",
   arrived: (date: string) => `Arrived ${date}`,
   add: "Add",

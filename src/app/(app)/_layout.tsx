@@ -2,6 +2,7 @@ import { Stack } from "expo-router";
 import { Toaster } from "@/components/ui/toaster";
 import { useVault } from "@/features/vault/hooks/use-vault";
 import { StatusScreen } from "@/components/ui/status-screen";
+import { useGmailCheck } from "@/features/statements/hooks/use-gmail";
 import { useAppUpdate } from "@/features/releases/hooks/use-app-update";
 import { useSplitRealtime } from "@/features/split/shared/use-split-realtime";
 import { useBillReminderSync } from "@/features/bills/hooks/use-bill-reminder-sync";
@@ -26,6 +27,7 @@ export default function AppLayout() {
   useNotificationTap();
   useOpenSharedReceipt();
   useOpenSharedStatement();
+  useGmailCheck();
 
   if (status === "loading") {
     return <StatusScreen loading message="Opening your vault…" />;

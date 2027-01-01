@@ -7,7 +7,7 @@ import {
   type ResolvedSharePayload,
 } from "expo-sharing";
 
-export type SharedKind = "file" | "pictureOrText";
+type SharedKind = "file" | "pictureOrText";
 
 let isReading = false;
 

@@ -34,6 +34,12 @@ it.each([
   expect(clearLastNotificationResponse).toHaveBeenCalledTimes(1);
 });
 
+it("opens Email statements for a new statement", () => {
+  mockTapped = { kind: "statement" };
+  useNotificationTap();
+  expect(router.navigate).toHaveBeenCalledWith("/statements/email");
+});
+
 it("keeps a tap on a locked app until the vault opens", () => {
   mockTapped = { expenseId: id };
   mockUser = null;

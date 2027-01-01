@@ -10,6 +10,7 @@ export const statementQueryKeys = {
   merchantPreferences: (userId: string | null) => ["merchant-preferences", userId] as const,
   savedPasswords: (userId: string | null) => ["statement-settings", userId] as const,
   gmail: (userId: string | null) => ["gmail", userId] as const,
+  gmailCheck: (userId: string | null) => ["gmail-check", userId] as const,
 };
 
 export function isSingleStatementQuery(queryKey: readonly unknown[]): boolean {

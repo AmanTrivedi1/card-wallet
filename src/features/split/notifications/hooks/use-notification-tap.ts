@@ -4,7 +4,11 @@ import { router } from "expo-router";
 import { useSplitUser } from "@/features/split/shared/use-split-user";
 import { clearLastNotificationResponse, useLastNotificationResponse } from "expo-notifications";
 
-const tapSchema = z.union([z.object({ expenseId: z.uuid() }), z.object({ paymentId: z.uuid() })]);
+const tapSchema = z.union([
+  z.object({ expenseId: z.uuid() }),
+  z.object({ paymentId: z.uuid() }),
+  z.object({ kind: z.literal("statement") }),
+]);
 
 export function useNotificationTap() {
   const isUnlocked = useSplitUser() !== null;
@@ -17,8 +21,10 @@ export function useNotificationTap() {
     clearLastNotificationResponse();
     if ("expenseId" in tap.data) {
       router.navigate({ pathname: "/split/expenses/[expenseId]", params: tap.data });
-    } else {
+    } else if ("paymentId" in tap.data) {
       router.navigate({ pathname: "/split/settlements/[paymentId]", params: tap.data });
+    } else {
+      router.navigate("/statements/email");
     }
   }, [isUnlocked, response]);
 }

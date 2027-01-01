@@ -480,15 +480,18 @@ IndusInd opens but its transactions can't be read yet; that belongs to Phase 8.
 
 **9D — Automatic check, and clean up.**
 
-| Step | What                                                                                               | Files                                             |
-| ---- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| 9D.1 | Check when the app opens, and about once a day in the background                                   | `statements/hooks/use-gmail-check.ts`             |
-| 9D.2 | "New statement found" notification that opens it after the unlock                                  | `lib/notifications.ts`, `use-notification-tap.ts` |
-| 9D.3 | No internet, access ended, wrong account and two phones                                            | Existing files                                    |
-| 9D.4 | Review the whole feature for unused and repeated code. Update this plan and the architecture guide | All touched files                                 |
+| Step | What                                                                                               | Files                                                      |
+| ---- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| 9D.1 | Check when the app opens, and about once a day in the background                                   | `use-gmail.ts`, `gmail-daily-check.service.ts`, `index.ts` |
+| 9D.2 | "New statement found" notification that opens it after the unlock                                  | `lib/notifications.ts`, `use-notification-tap.ts`          |
+| 9D.3 | No internet, access ended, wrong account and two phones                                            | Existing files                                             |
+| 9D.4 | Review the whole feature for unused and repeated code. Update this plan and the architecture guide | All touched files                                          |
 
 Android decides [when a background task runs](https://docs.expo.dev/versions/latest/sdk/background-task/), so
-no time is promised. Opening the app always checks.
+no time is promised. Opening the app always checks. 9D was built on 2027-01-02.
+
+Before friends connect their own Gmail: publish the Google project, which needs a home page and a privacy policy.
+Until then only its test users can connect, and each connection ends after seven days.
 
 ---
 

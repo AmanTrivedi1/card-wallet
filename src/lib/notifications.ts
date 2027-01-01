@@ -18,6 +18,7 @@ import {
 
 const REMINDER_CHANNEL = { id: "bill-reminders", name: "Bill reminders" } as const;
 const SPLIT_CHANNEL = { id: "split-activity", name: "Split activity" } as const;
+const STATEMENT_CHANNEL = { id: "new-statements", name: "New statements" } as const;
 
 export type LocalNotification = {
   title: string;
@@ -25,7 +26,6 @@ export type LocalNotification = {
   date: Date;
 };
 
-/** Each kind is replaced on its own, so one list never removes the other's reminders. */
 export type ReminderKind = "card" | "shared";
 
 const scheduledKeys = new Map<ReminderKind, string>();
@@ -183,6 +183,14 @@ export async function scheduleTestNotification(
       seconds: afterSeconds,
       channelId: REMINDER_CHANNEL.id,
     },
+  });
+}
+
+export async function showStatementNotification(title: string, body: string): Promise<void> {
+  await ensureChannel(STATEMENT_CHANNEL);
+  await scheduleNotificationAsync({
+    content: { title, body, data: { kind: "statement" } },
+    trigger: { channelId: STATEMENT_CHANNEL.id },
   });
 }
 

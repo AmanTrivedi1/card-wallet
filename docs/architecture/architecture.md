@@ -967,8 +967,13 @@ It also keeps the found statements that wait for Add or Hide, and the finished o
 reaches them. Analytics shows how many wait on a mail icon, which opens Email statements. Add opens `statements/import` with the email's ID: the PDF is downloaded to the app cache, goes
 through the same import as a picked file, and is deleted when that screen closes. Saving takes it off the list.
 The import tries every saved PDF password, the chosen card's first.
-A check searches only from the day of connecting. When Google wants to ask the person again, the connection is
-kept and marked, and Analytics and Email statements offer to reconnect.
+A check searches only from the day of connecting. The app checks after each unlock and each time it comes back to
+the front (`useGmailCheck`), and about once a day while it is closed (`gmail-daily-check.service.ts`). That task
+needs no vault: it reads only the saved connection, and its notification never names a bank or card. `index.ts` loads
+it before the router, because a background start opens no screen. A failed check stays quiet and runs again on the
+next return. When Google wants to ask the person again, the connection is kept and marked, and Analytics and Email
+statements offer to reconnect. Each phone keeps its own list, so a statement saved on one phone can still be listed on
+another. Importing it there reports that it is already saved and takes it off the list.
 
 `src/features/releases/` owns the release query, installation tracking and update UI.
 The box on Profile appears after vault unlock and opens the notes in a sheet.
