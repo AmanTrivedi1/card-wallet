@@ -457,16 +457,18 @@ the search found only credit card statements from four banks, and one PDF downlo
 While the Google project is in testing, only listed test users can connect, for 7 days at a time. Publishing it
 needs a home page and a privacy policy.
 
-**9B — Connect and disconnect.**
+**9B — Connect and disconnect.** Built on 2027-01-02. The saved connection is in `lib/gmail-connection.ts`, so
+logout can clear it, and a found email is counted but not listed until 9C.
 
 | Step | What                                                                              | Files                                           |
 | ---- | --------------------------------------------------------------------------------- | ----------------------------------------------- |
-| 9B.1 | Keep the connected account, start date, last check and found emails for each user | `statements/utils/statement-inbox.ts`           |
+| 9B.1 | Keep the connected account, start date, last check and found emails for each user | `lib/gmail-connection.ts`                       |
 | 9B.2 | Connect, check now, disconnect and reconnect                                      | `statements/hooks/use-gmail.ts`                 |
 | 9B.3 | Connect Gmail and Email statements screens, with the Disconnect sheet             | `app/(app)/statements/connect.tsx`, `email.tsx` |
 | 9B.4 | Ways in from Analytics and Profile. Clear everything at logout                    | Existing files                                  |
 
-**9C — Add a found statement.**
+**9C — Add a found statement.** 9C.1 to 9C.3 were built on 2027-01-02 and tested with a real Axis statement.
+IndusInd opens but its transactions can't be read yet; that belongs to Phase 8.
 
 | Step | What                                                                       | Files                                                                                 |
 | ---- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |

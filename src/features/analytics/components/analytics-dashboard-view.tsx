@@ -17,6 +17,8 @@ import { formatMonth } from "@/features/analytics/utils/months";
 import { SharedSpendingSkeleton } from "./shared-spending-skeleton";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { statementIllustration } from "@/components/ui/illustrations";
+import { GmailPrompt } from "@/features/statements/components/gmail-prompt";
+import { FoundStatements } from "@/features/statements/components/found-statements";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
 import { StatementPrivacyNote } from "@/features/statements/components/statement-privacy-note";
 import type { AnalyticsDashboardState } from "@/features/analytics/hooks/use-analytics-dashboard";
@@ -75,6 +77,13 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
     <CardRefreshNotice isRetrying={dashboard.isRetrying} onRetry={dashboard.retry} />
   ) : null;
 
+  const emailStatements = (
+    <>
+      <GmailPrompt className="mt-space-xl" />
+      <FoundStatements className="mt-space-xl" />
+    </>
+  );
+
   const tabs = (
     <SegmentedControl className="mt-space-xl" segments={SEGMENTS} value={view} onChange={setView} />
   );
@@ -98,6 +107,7 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
       <Screen contentClassName="pb-tab-bar">
         {heading}
         {refreshNotice}
+        {emailStatements}
         <EmptyState
           className="flex-1"
           illustration={statementIllustration}
@@ -137,6 +147,7 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
       ) : (
         <>
           {refreshNotice}
+          {emailStatements}
           <CardSpending dashboard={dashboard} summary={summary} />
         </>
       )}

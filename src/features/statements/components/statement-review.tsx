@@ -31,6 +31,7 @@ export type StatementReviewProps = {
   statement: ParsedStatement;
   fingerprint: string;
   preferredCardId: string | null;
+  emailId?: string;
   takeRememberedPassword: () => string | null;
   onChooseAnother: () => void;
 };
@@ -40,6 +41,7 @@ export function StatementReview({
   statement,
   fingerprint,
   preferredCardId,
+  emailId,
   takeRememberedPassword,
   onChooseAnother,
 }: StatementReviewProps) {
@@ -47,6 +49,7 @@ export function StatementReview({
     statement,
     fingerprint,
     preferredCardId,
+    emailId,
     takeRememberedPassword,
   });
   const { state } = review;

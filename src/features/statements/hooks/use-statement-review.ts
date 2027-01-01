@@ -1,3 +1,4 @@
+import { useFinishFoundEmail } from "./use-gmail";
 import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/features/auth/hooks/use-auth";
@@ -47,6 +48,7 @@ type ReviewInput = {
   statement: ParsedStatement;
   fingerprint: string;
   preferredCardId: string | null;
+  emailId?: string;
   takeRememberedPassword: () => string | null;
 };
 
@@ -54,11 +56,13 @@ export function useStatementReview({
   statement,
   fingerprint,
   preferredCardId,
+  emailId,
   takeRememberedPassword,
 }: ReviewInput) {
   const { user } = useAuth();
   const { getVaultKey } = useVault();
   const queryClient = useQueryClient();
+  const finishEmail = useFinishFoundEmail();
   const { data: cards = [] } = useCards();
   const { candidates, selectedCardId: matchedCardId } = matchStatementCards({
     statement,
@@ -161,7 +165,7 @@ export function useStatementReview({
       await saveStatementSettings(toStatementSettingsRow(vaultKey, userId, cardId, password));
       pendingPasswordRef.current = null;
       await queryClient.invalidateQueries({
-        queryKey: statementQueryKeys.savedPassword(userId, cardId),
+        queryKey: statementQueryKeys.savedPasswords(userId),
       });
       if (isActiveRef.current) {
         setPasswordStatus("saved");
@@ -196,6 +200,7 @@ export function useStatementReview({
         setState({ step: "saved", outcome: outcome.outcome });
         if (user) {
           void queryClient.invalidateQueries({ queryKey: statementQueryKeys.statements(user.id) });
+          if (emailId) finishEmail(emailId);
         }
         pendingPasswordRef.current = takeRememberedPassword();
         void rememberPassword(cardId);

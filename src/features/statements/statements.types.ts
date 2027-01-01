@@ -4,13 +4,16 @@ import type { APP_CATEGORIES, TRANSACTION_KINDS } from "./statements.constants";
 export type PickedStatementFile = {
   uri: string;
   name: string;
+  /** Set when the file came from a statement email. */
+  emailId?: string;
 };
 
 export type StatementFile = PickedStatementFile & {
   sizeBytes: number;
 };
 
-export type StatementFileError = "pickerFailed" | "unreadable" | "empty" | "tooLarge" | "notPdf";
+export type StatementFileError =
+  "pickerFailed" | "downloadFailed" | "unreadable" | "empty" | "tooLarge" | "notPdf";
 
 export type StatementFileCheck =
   { ok: true; file: StatementFile } | { ok: false; error: StatementFileError };

@@ -8,8 +8,8 @@ export const statementQueryKeys = {
   statement: (userId: string | null, statementId: string) =>
     ["statements", userId, "statement", statementId] as const,
   merchantPreferences: (userId: string | null) => ["merchant-preferences", userId] as const,
-  savedPassword: (userId: string | null, cardId: string | null) =>
-    ["statement-settings", userId, cardId] as const,
+  savedPasswords: (userId: string | null) => ["statement-settings", userId] as const,
+  gmail: (userId: string | null) => ["gmail", userId] as const,
 };
 
 export function isSingleStatementQuery(queryKey: readonly unknown[]): boolean {

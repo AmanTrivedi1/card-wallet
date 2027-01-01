@@ -21,6 +21,7 @@ export const STATEMENT_IMPORT_MESSAGES = {
   choosePdf: "Choose PDF",
   chooseAnother: "Choose another PDF",
   selectedFile: "Selected statement",
+  downloading: "Getting your statement from Gmail…",
   opening: "Opening PDF…",
   readingPage: (page: number, pageCount: number) => `Reading page ${page} of ${pageCount}…`,
   locked: "This PDF is password-protected.",
@@ -49,6 +50,7 @@ export const STATEMENT_VALIDATION_MESSAGES = {
 
 export const STATEMENT_FILE_ERROR_MESSAGES: Record<StatementFileError, string> = {
   pickerFailed: "Couldn’t open the file picker. Try again.",
+  downloadFailed: "Couldn’t get this statement from Gmail. Try again in a moment.",
   unreadable: "Couldn’t read this file. Download it again, then try again.",
   empty: "This file is empty. Choose the statement PDF from your bank.",
   tooLarge: `This file is larger than ${MAX_FILE_MEGABYTES} MB. Choose a monthly statement PDF.`,
@@ -206,4 +208,53 @@ export const CATEGORY_MESSAGES = {
   saveFailed: "Couldn’t save this category. Check your connection and try again.",
   changeCategory: "Change category",
   splitPurchase: "Split this purchase",
+} as const;
+
+export const GMAIL_MESSAGES = {
+  promptTitle: "Get statements by email",
+  promptBody: "New ones appear here by themselves",
+  reconnectTitle: "Gmail needs you again",
+  reconnectBody: "Reconnect to keep finding statements",
+  connectTitleStart: "connect ",
+  connectTitleAccent: "Gmail",
+  connectHeading: "Import monthly statements",
+  connectBody:
+    "New credit card statements from your banks are found for you. You check each one before it’s saved.",
+  factPermission: "Google’s permission covers all your email.",
+  factSearch: "Card Wallet looks only for credit card statements.",
+  factPrivate: "Your email is read on this phone only.",
+  unverified: "Google may warn that it hasn’t verified this app, because the app is private.",
+  continue: "Continue with Google",
+  choosePdf: "Choose a PDF instead",
+  connected: "Gmail connected",
+  connectFailed:
+    "Couldn’t connect Gmail. Allow Card Wallet to view your email messages, then try again.",
+  titleStart: "email ",
+  titleAccent: "statements",
+  setting: "Email statements",
+  on: "On",
+  off: "Off",
+  account: "Gmail",
+  notChecked: "Not checked yet",
+  checked: (time: string) => `Checked ${time}`,
+  check: "Check now",
+  checkFailed: "Couldn’t check Gmail. Try again in a moment.",
+  found: (count: number) =>
+    count === 0
+      ? "No new statements yet"
+      : `${count} new ${count === 1 ? "statement" : "statements"} found`,
+  foundTitle: "New from your email",
+  arrived: (date: string) => `Arrived ${date}`,
+  add: "Add",
+  hide: "Hide",
+  hidden: "Statement hidden",
+  undo: "Undo",
+  onlyNew:
+    "New statements stay here until you add or hide them. Ones from before you connected can be added as a PDF.",
+  reconnect: "Reconnect",
+  disconnect: "Disconnect",
+  disconnectTitle: "disconnect ",
+  disconnectBody: "New statements won’t be found any more. Everything you saved stays.",
+  keep: "Stay connected",
+  disconnected: "Gmail disconnected",
 } as const;

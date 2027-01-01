@@ -15,8 +15,8 @@ import {
 } from "@/features/statements/statements.messages";
 
 export default function ImportStatementScreen() {
-  const { cardId } = useLocalSearchParams<{ cardId?: string }>();
-  const statementImport = useStatementImport(cardId ?? null);
+  const { cardId, emailId } = useLocalSearchParams<{ cardId?: string; emailId?: string }>();
+  const statementImport = useStatementImport(cardId ?? null, emailId ?? null);
   const { state } = statementImport;
   const heading = state.step === "parsed" ? STATEMENT_REVIEW_MESSAGES : STATEMENT_IMPORT_MESSAGES;
   const passwordError =
@@ -45,6 +45,7 @@ export default function ImportStatementScreen() {
           statement={state.statement}
           fingerprint={state.fingerprint}
           preferredCardId={cardId ?? null}
+          emailId={state.file.emailId}
           takeRememberedPassword={statementImport.takeRememberedPassword}
           onChooseAnother={statementImport.chooseFile}
         />

@@ -11,7 +11,7 @@ import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { STATEMENT_PASSWORD_SETTING_MESSAGES } from "@/features/statements/statements.messages";
 import {
   useForgetStatementPassword,
-  useSavedStatementPassword,
+  useSavedStatementPasswords,
 } from "@/features/statements/hooks/use-saved-statement-password";
 
 export type StatementPasswordSettingProps = {
@@ -21,11 +21,11 @@ export type StatementPasswordSettingProps = {
 
 export function StatementPasswordSetting({ cardId, className }: StatementPasswordSettingProps) {
   const { colors } = useTheme();
-  const { data: savedPassword } = useSavedStatementPassword(cardId);
+  const { data: savedPasswords } = useSavedStatementPasswords();
   const { forget, isPending, hasFailed } = useForgetStatementPassword(cardId);
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
-  if (!savedPassword) {
+  if (!savedPasswords?.some((saved) => saved.cardId === cardId)) {
     return null;
   }
 

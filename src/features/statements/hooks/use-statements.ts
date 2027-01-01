@@ -1,5 +1,5 @@
 import { useAuth } from "@/features/auth/hooks/use-auth";
-import { useVault } from "@/features/vault/hooks/use-vault";
+import { useUnlockedUserId } from "@/features/vault/hooks/use-unlocked-user-id";
 import { isSingleStatementQuery, statementQueryKeys } from "./statement-query-keys";
 import { skipToken, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -10,14 +10,8 @@ import {
   fetchStatementsDueFrom,
 } from "@/features/statements/services/statements.service";
 
-function useStatementOwner() {
-  const { status } = useVault();
-  const { user } = useAuth();
-  return status === "unlocked" && user ? user.id : null;
-}
-
 export function useAllStatements() {
-  const userId = useStatementOwner();
+  const userId = useUnlockedUserId();
   return useQuery({
     queryKey: statementQueryKeys.allStatements(userId),
     queryFn: userId ? () => fetchAllStatements(userId) : skipToken,
@@ -25,7 +19,7 @@ export function useAllStatements() {
 }
 
 export function useStatementsDueFrom(from: string) {
-  const userId = useStatementOwner();
+  const userId = useUnlockedUserId();
   return useQuery({
     queryKey: statementQueryKeys.dueStatements(userId, from),
     queryFn: userId ? () => fetchStatementsDueFrom(userId, from) : skipToken,
@@ -33,7 +27,7 @@ export function useStatementsDueFrom(from: string) {
 }
 
 export function useCardStatements(cardId: string) {
-  const userId = useStatementOwner();
+  const userId = useUnlockedUserId();
   return useQuery({
     queryKey: statementQueryKeys.cardStatements(userId, cardId),
     queryFn: userId ? () => fetchStatements(userId, cardId) : skipToken,
@@ -41,7 +35,7 @@ export function useCardStatements(cardId: string) {
 }
 
 export function useStatement(statementId: string) {
-  const userId = useStatementOwner();
+  const userId = useUnlockedUserId();
   return useQuery({
     queryKey: statementQueryKeys.statement(userId, statementId),
     queryFn: userId ? () => fetchStatement(userId, statementId) : skipToken,

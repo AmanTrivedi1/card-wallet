@@ -1,21 +1,19 @@
 import { useState } from "react";
 import { useAuth } from "@/features/auth/hooks/use-auth";
-import { useVault } from "@/features/vault/hooks/use-vault";
 import { statementQueryKeys } from "./statement-query-keys";
+import { useUnlockedUserId } from "@/features/vault/hooks/use-unlocked-user-id";
 import { skipToken, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   deleteStatementSettings,
-  fetchSavedPassword,
+  fetchSavedPasswords,
 } from "@/features/statements/services/statement-settings.service";
 
-export function useSavedStatementPassword(cardId: string | null) {
-  const { status } = useVault();
-  const { user } = useAuth();
-  const userId = status === "unlocked" && user ? user.id : null;
+export function useSavedStatementPasswords() {
+  const userId = useUnlockedUserId();
 
   return useQuery({
-    queryKey: statementQueryKeys.savedPassword(userId, cardId),
-    queryFn: userId && cardId ? () => fetchSavedPassword(userId, cardId) : skipToken,
+    queryKey: statementQueryKeys.savedPasswords(userId),
+    queryFn: userId ? () => fetchSavedPasswords(userId) : skipToken,
   });
 }
 
@@ -26,7 +24,7 @@ export function useForgetStatementPassword(cardId: string) {
   const { mutateAsync, isPending } = useMutation({
     mutationFn: (userId: string) => deleteStatementSettings(userId, cardId),
     onSuccess: (_, userId) =>
-      queryClient.invalidateQueries({ queryKey: statementQueryKeys.savedPassword(userId, cardId) }),
+      queryClient.invalidateQueries({ queryKey: statementQueryKeys.savedPasswords(userId) }),
   });
 
   return {

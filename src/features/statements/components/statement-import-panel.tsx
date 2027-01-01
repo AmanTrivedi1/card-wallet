@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { StatementFileRow } from "./statement-file-row";
 import { EmptyState } from "@/components/ui/empty-state";
+import { LoadingState } from "@/components/ui/loading-state";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { StatementPrivacyNote } from "./statement-privacy-note";
 import { StatementImportStatus } from "./statement-import-status";
@@ -20,7 +21,9 @@ export function StatementImportPanel({ statementImport }: StatementImportPanelPr
 
   return (
     <>
-      {state.step === "idle" || state.step === "parsed" ? (
+      {statementImport.isOpeningEmail ? (
+        <LoadingState message={STATEMENT_IMPORT_MESSAGES.downloading} />
+      ) : state.step === "idle" || state.step === "parsed" ? (
         <EmptyState
           className="mt-space-xl"
           illustration={statementIllustration}
@@ -55,7 +58,7 @@ export function StatementImportPanel({ statementImport }: StatementImportPanelPr
           />
         ) : null}
         <Button
-          variant={state.step === "idle" ? "primary" : "secondary"}
+          variant={state.step === "idle" && !statementImport.canRetry ? "primary" : "secondary"}
           icon={Upload}
           title={
             state.step === "idle"

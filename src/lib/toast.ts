@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from "react";
-import { TOAST_DELAY_MS, TOAST_TIMEOUT_MS } from "@/theme/motion";
+import { TOAST_ACTION_TIMEOUT_MS, TOAST_DELAY_MS, TOAST_TIMEOUT_MS } from "@/theme/motion";
 
-type Toast = { id: number; title: string };
+type ToastContent = { title: string; action?: { label: string; onPress: () => void } };
+type Toast = ToastContent & { id: number };
 
 let toasts: Toast[] = [];
 let nextId = 0;
@@ -19,10 +20,13 @@ function subscribe(listener: () => void) {
 }
 
 export const toast = {
-  add({ title }: { title: string }) {
+  add({ title, action }: ToastContent) {
     clearTimeout(timer);
-    emit([{ id: nextId++, title }]);
-    timer = setTimeout(toast.close, TOAST_DELAY_MS + TOAST_TIMEOUT_MS);
+    emit([{ id: nextId++, title, action }]);
+    timer = setTimeout(
+      toast.close,
+      TOAST_DELAY_MS + (action ? TOAST_ACTION_TIMEOUT_MS : TOAST_TIMEOUT_MS),
+    );
   },
   close: () => emit([]),
 };

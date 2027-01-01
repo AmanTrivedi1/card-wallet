@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { validatePdfFile } from "@/features/statements/utils/validate-pdf";
 import { STATEMENT_FILE_ERROR_MESSAGES } from "@/features/statements/statements.messages";
+import { downloadFoundStatement } from "@/features/statements/services/gmail-account.service";
 import {
   discardStatementFile,
   pickStatementFile,
@@ -12,10 +13,10 @@ import type {
 } from "@/features/statements/statements.types";
 
 /**
- * Picks and checks one statement PDF. The cached copy lives only while the
+ * Picks or downloads one statement PDF and checks it. The cached copy lives only while the
  * screen is open: it is deleted when replaced, rejected or on unmount, which
  * also covers vault lock and sign-out because both unmount the screen.
- * `chooseFile` resolves with the newly accepted file, or `null`.
+ * `chooseFile` and `openEmail` resolve with the newly accepted file, or `null`.
  */
 export function useStatementFile() {
   const [file, setFile] = useState<StatementFile | null>(null);
@@ -66,7 +67,10 @@ export function useStatementFile() {
     return check.file;
   };
 
-  const chooseFile = async (): Promise<StatementFile | null> => {
+  const openFile = async (
+    getFile: () => Promise<PickedStatementFile | null>,
+    failure: StatementFileError,
+  ): Promise<StatementFile | null> => {
     if (isBusyRef.current) {
       return null;
     }
@@ -76,11 +80,11 @@ export function useStatementFile() {
     setError(undefined);
 
     try {
-      const picked = await pickStatementFile();
+      const picked = await getFile();
       return picked ? await checkPicked(picked) : null;
     } catch {
       if (isMountedRef.current) {
-        setError("pickerFailed");
+        setError(failure);
       }
       return null;
     } finally {
@@ -95,6 +99,8 @@ export function useStatementFile() {
     file,
     error: error ? STATEMENT_FILE_ERROR_MESSAGES[error] : undefined,
     isBusy,
-    chooseFile,
+    chooseFile: () => openFile(pickStatementFile, "pickerFailed"),
+    openEmail: (userId: string, emailId: string) =>
+      openFile(() => downloadFoundStatement(userId, emailId), "downloadFailed"),
   };
 }

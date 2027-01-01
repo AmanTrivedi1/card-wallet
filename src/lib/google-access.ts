@@ -14,8 +14,6 @@ function requireAccess() {
   return googleAccess;
 }
 
-export const canConnectGoogle = googleAccess !== null;
-
 export const requestGoogleAccess = () => requireAccess().requestAccess();
 
 export const getGoogleToken = (email: string) => requireAccess().getToken(email);

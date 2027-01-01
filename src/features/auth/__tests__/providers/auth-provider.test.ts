@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import { forgetGmailConnection } from "@/lib/gmail-connection";
 import { AuthProvider } from "@/features/auth/providers/auth-provider";
 import { cancelScheduledNotifications, removePushToken } from "@/lib/notifications";
 
@@ -10,6 +11,9 @@ jest.mock("@/lib/supabase", () => ({ supabase: { auth: { onAuthStateChange: jest
 jest.mock("@/lib/notifications", () => ({
   cancelScheduledNotifications: jest.fn().mockResolvedValue(undefined),
   removePushToken: jest.fn().mockResolvedValue(undefined),
+}));
+jest.mock("@/lib/gmail-connection", () => ({
+  forgetGmailConnection: jest.fn().mockResolvedValue(undefined),
 }));
 jest.mock("@/features/auth/hooks/use-supabase-auto-refresh", () => ({
   useSupabaseAutoRefresh: jest.fn(),
@@ -53,8 +57,10 @@ it("follows every auth event and clears reminders when the account changes", () 
   emit("SIGNED_IN", { user: { id: "bob" } });
   expect(cancelScheduledNotifications).toHaveBeenCalledTimes(1);
   expect(removePushToken).not.toHaveBeenCalled();
+  expect(forgetGmailConnection).not.toHaveBeenCalled();
   emit("SIGNED_OUT", null);
   expect(removePushToken).toHaveBeenCalledTimes(1);
+  expect(forgetGmailConnection).toHaveBeenCalledTimes(1);
   expect(cancelScheduledNotifications).toHaveBeenCalledTimes(2);
   expect(setSession).toHaveBeenLastCalledWith(null);
 

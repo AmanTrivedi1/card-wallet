@@ -3,6 +3,7 @@ import { useVault } from "@/features/vault/hooks/use-vault";
 import { statementQueryKeys } from "./statement-query-keys";
 import type { AppCategory } from "@/features/statements/statements.types";
 import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useUnlockedUserId } from "@/features/vault/hooks/use-unlocked-user-id";
 import type { MerchantPreferences } from "@/features/statements/utils/categories";
 import {
   decryptMerchantPreferences,
@@ -26,9 +27,8 @@ function readPreferences(vaultKey: Uint8Array, saved: SavedMerchantPreferences |
 }
 
 export function useMerchantPreferences() {
-  const { status, getVaultKey } = useVault();
-  const { user } = useAuth();
-  const userId = status === "unlocked" && user ? user.id : null;
+  const { getVaultKey } = useVault();
+  const userId = useUnlockedUserId();
   const { data } = useQuery({
     queryKey: statementQueryKeys.merchantPreferences(userId),
     queryFn: userId ? () => fetchMerchantPreferences(userId) : skipToken,

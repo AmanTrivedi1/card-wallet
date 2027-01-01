@@ -1,12 +1,16 @@
 import { z } from "zod";
 import { File, Paths } from "expo-file-system";
+import type { FoundEmail } from "@/lib/gmail-connection";
+import { clearGoogleToken, getGoogleToken } from "@/lib/google-access";
 import type { PickedStatementFile } from "@/features/statements/statements.types";
 import { MAX_STATEMENT_FILE_BYTES } from "@/features/statements/statements.constants";
 
 const MAILBOX_URL = "https://gmail.googleapis.com/gmail/v1/users/me";
 const REQUEST_TIMEOUT_MS = 30_000;
 const MAX_EMAILS = 25;
+const MAX_SUBJECT_LENGTH = 100;
 const ACCESS_REFUSED = 401;
+const NO_CONTENT = 204;
 const STATEMENT_WORDS = 'has:attachment filename:pdf subject:statement "credit card"';
 
 /** Leaves out the email text, so it never reaches the phone. */
@@ -14,13 +18,6 @@ const PART_FIELDS = "filename,mimeType,body(attachmentId,size)";
 const EMAIL_FIELDS = `id,internalDate,payload(headers,${PART_FIELDS},parts(${PART_FIELDS},parts(${PART_FIELDS},parts(${PART_FIELDS}))))`;
 
 export class GmailAccessError extends Error {}
-
-export type StatementEmail = {
-  id: string;
-  sender: string;
-  subject: string;
-  receivedAtMs: number;
-};
 
 type EmailPart = {
   filename?: string;
@@ -63,7 +60,7 @@ async function readMailbox<T>(
     });
     if (response.status === ACCESS_REFUSED) throw new GmailAccessError();
     if (!response.ok) throw new Error("Gmail is unavailable.");
-    return schema.parse(await response.json());
+    return schema.parse(response.status === NO_CONTENT ? {} : await response.json());
   } finally {
     clearTimeout(timeout);
   }
@@ -89,10 +86,26 @@ export async function fetchGmailAddress(token: string): Promise<string> {
   return profile.emailAddress;
 }
 
-export async function findStatementEmails(
-  token: string,
-  sinceMs: number,
-): Promise<StatementEmail[]> {
+/** Google can hand out a token that has just ended, so a refused one is replaced once. */
+async function withToken<T>(email: string, read: (token: string) => Promise<T>): Promise<T> {
+  const token = await getGoogleToken(email);
+  if (!token) throw new GmailAccessError();
+  try {
+    return await read(token);
+  } catch (error) {
+    if (!(error instanceof GmailAccessError)) throw error;
+    await clearGoogleToken(token);
+    const fresh = await getGoogleToken(email);
+    if (!fresh) throw error;
+    return read(fresh);
+  }
+}
+
+export function findStatementEmails(email: string, sinceMs: number): Promise<FoundEmail[]> {
+  return withToken(email, (token) => searchStatementEmails(token, sinceMs));
+}
+
+async function searchStatementEmails(token: string, sinceMs: number): Promise<FoundEmail[]> {
   const { messages } = await readMailbox(token, "messages", listSchema, {
     q: `${STATEMENT_WORDS} after:${Math.floor(sinceMs / 1000)}`,
     maxResults: String(MAX_EMAILS),
@@ -102,17 +115,19 @@ export async function findStatementEmails(
 
   return emails.flatMap(({ id, internalDate, payload }) => {
     if (!findPdf(payload)) return [];
-    const header = (wanted: string) =>
-      payload.headers.find(({ name }) => name.toLowerCase() === wanted)?.value ?? "";
-    return [{ id, sender: header("from"), subject: header("subject"), receivedAtMs: internalDate }];
+    const subject = payload.headers.find(({ name }) => name.toLowerCase() === "subject")?.value;
+    return [
+      { id, subject: subject?.slice(0, MAX_SUBJECT_LENGTH) ?? "", receivedAtMs: internalDate },
+    ];
   });
 }
 
 /** Saves the PDF in the app cache, like a picked file. The import deletes it. */
-export async function downloadStatementPdf(
-  token: string,
-  emailId: string,
-): Promise<PickedStatementFile> {
+export function downloadStatementPdf(email: string, id: string): Promise<PickedStatementFile> {
+  return withToken(email, (token) => savePdf(token, id));
+}
+
+async function savePdf(token: string, emailId: string): Promise<PickedStatementFile> {
   const { payload } = await readEmail(token, emailId);
   const pdf = findPdf(payload);
   if (!pdf) throw new Error("This email has no PDF.");
@@ -121,5 +136,5 @@ export async function downloadStatementPdf(
   const { data } = await readMailbox(token, path, attachmentSchema, { fields: "data" });
   const file = new File(Paths.cache, `gmail-${emailId.replace(/\W/g, "")}.pdf`);
   await file.write(data.replaceAll("-", "+").replaceAll("_", "/"), { encoding: "base64" });
-  return { uri: file.uri, name: pdf.name };
+  return { uri: file.uri, name: pdf.name, emailId };
 }

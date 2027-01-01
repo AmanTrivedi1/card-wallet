@@ -1,5 +1,5 @@
 import { toast, useToastManager } from "@/lib/toast";
-import { TOAST_DELAY_MS, TOAST_TIMEOUT_MS } from "@/theme/motion";
+import { TOAST_ACTION_TIMEOUT_MS, TOAST_DELAY_MS, TOAST_TIMEOUT_MS } from "@/theme/motion";
 
 jest.mock("react", () => ({
   ...jest.requireActual("react"),
@@ -27,4 +27,12 @@ it("gives a newer toast its full time", () => {
   toast.add({ title: "Card removed" });
   jest.advanceTimersByTime(SHOWN_MS - 1);
   expect(useTitles()).toEqual(["Card removed"]);
+});
+
+it("stays longer when it offers an action such as Undo", () => {
+  toast.add({ title: "Statement hidden", action: { label: "Undo", onPress: jest.fn() } });
+  jest.advanceTimersByTime(TOAST_DELAY_MS + TOAST_ACTION_TIMEOUT_MS - 1);
+  expect(useTitles()).toEqual(["Statement hidden"]);
+  jest.advanceTimersByTime(1);
+  expect(useTitles()).toEqual([]);
 });

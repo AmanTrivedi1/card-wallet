@@ -955,6 +955,15 @@ Version 1.2.0 adds the native parts of [new statements from Gmail](../features/a
 - `expo-background-task` and `expo-task-manager` look for new statements while the app is closed.
 - `expo-sharing` also accepts one PDF, for a statement shared from another app. The screen for it is not built yet.
 
+`statements/services/gmail-account.service.ts` connects, checks and disconnects one Gmail account. SecureStore
+keeps the address, the day it was connected and the last check, for the signed-in user only. Logout clears it.
+It also keeps the found statements that wait for Add or Hide, and the finished ones until the search no longer
+reaches them. Add opens `statements/import` with the email's ID: the PDF is downloaded to the app cache, goes
+through the same import as a picked file, and is deleted when that screen closes. Saving takes it off the list.
+The import tries every saved PDF password, the chosen card's first.
+A check searches only from the day of connecting. When Google wants to ask the person again, the connection is
+kept and marked, and Analytics and Email statements offer to reconnect.
+
 `src/features/releases/` owns the release query, installation tracking and update UI.
 The box on Profile appears after vault unlock and opens the notes in a sheet.
 

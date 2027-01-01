@@ -11,6 +11,8 @@ import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { useProfile } from "@/features/profile/hooks/use-profile";
 import { PROFILE_MESSAGES } from "@/features/profile/profile.messages";
 import { useAppearance } from "@/features/profile/hooks/use-appearance";
+import { GMAIL_MESSAGES } from "@/features/statements/statements.messages";
+import { useGmailConnection } from "@/features/statements/hooks/use-gmail";
 import { UpdateBanner } from "@/features/releases/components/update-banner";
 import { AppearanceSheet } from "@/features/profile/components/appearance-sheet";
 import { NOTIFICATION_MESSAGES } from "@/features/split/notifications/notifications.messages";
@@ -20,6 +22,7 @@ import { useNotificationsSheet } from "@/features/split/notifications/hooks/use-
 export default function ProfileScreen() {
   const appearance = useAppearance();
   const notifications = useNotificationsSheet();
+  const gmail = useGmailConnection();
   const { mode, accent, customColor } = appearance.preference;
   const {
     fullName,
@@ -65,6 +68,12 @@ export default function ProfileScreen() {
           label={NOTIFICATION_MESSAGES.title}
           onPress={notifications.open}
           value={notifications.isBlocked ? NOTIFICATION_MESSAGES.off : NOTIFICATION_MESSAGES.on}
+        />
+        <SettingsRow
+          hasDivider
+          label={GMAIL_MESSAGES.setting}
+          onPress={gmail.openSettings}
+          value={gmail.connection ? GMAIL_MESSAGES.on : GMAIL_MESSAGES.off}
         />
       </Card>
       <FieldLabel className="mt-space-2xl mb-space-sm" label={PROFILE_MESSAGES.security} />

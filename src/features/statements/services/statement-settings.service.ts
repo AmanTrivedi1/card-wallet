@@ -8,6 +8,7 @@ import {
 } from "@/features/statements/statements.constants";
 
 const settingsRecordSchema = z.object({
+  card_id: z.string(),
   encrypted_payload: z.string(),
   payload_nonce: z.string(),
 });
@@ -41,29 +42,49 @@ export function toStatementSettingsRow(
 
 export type EncryptedStatementSettingsRow = ReturnType<typeof toStatementSettingsRow>;
 
+export type SavedStatementPassword = { cardId: string; encrypted: EncryptedData };
+
 export function decryptStatementPassword(vaultKey: Uint8Array, encrypted: EncryptedData): string {
   return payloadSchema.parse(JSON.parse(decryptText(vaultKey, encrypted))).password;
 }
 
-export async function fetchSavedPassword(
-  userId: string,
-  cardId: string,
-): Promise<EncryptedData | null> {
+/** The passwords to try on a PDF, with the one of the chosen card first. */
+export function readSavedPasswords(
+  vaultKey: Uint8Array,
+  saved: readonly SavedStatementPassword[],
+  cardId: string | null,
+): string[] {
+  const chosenFirst = [
+    ...saved.filter((item) => item.cardId === cardId),
+    ...saved.filter((item) => item.cardId !== cardId),
+  ];
+  const passwords = chosenFirst.flatMap(({ encrypted }) => {
+    try {
+      return [decryptStatementPassword(vaultKey, encrypted)];
+    } catch {
+      return [];
+    }
+  });
+  return [...new Set(passwords)];
+}
+
+export async function fetchSavedPasswords(userId: string): Promise<SavedStatementPassword[]> {
   const { data, error } = await supabase
     .from("card_statement_settings")
-    .select("encrypted_payload, payload_nonce")
+    .select("card_id, encrypted_payload, payload_nonce")
     .eq("user_id", userId)
-    .eq("card_id", cardId)
-    .maybeSingle();
+    .order("card_id");
 
   if (error) {
     throw error;
   }
-  if (!data) {
-    return null;
-  }
-  const record = settingsRecordSchema.parse(data);
-  return { ciphertext: record.encrypted_payload, nonce: record.payload_nonce };
+  return z
+    .array(settingsRecordSchema)
+    .parse(data)
+    .map((record) => ({
+      cardId: record.card_id,
+      encrypted: { ciphertext: record.encrypted_payload, nonce: record.payload_nonce },
+    }));
 }
 
 export async function saveStatementSettings(row: EncryptedStatementSettingsRow): Promise<void> {
