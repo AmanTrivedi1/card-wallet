@@ -21,6 +21,7 @@ Split follows Splitwise. When this plan leaves a product choice open, do what Sp
 | Recurring expenses         | Any expense can repeat weekly, every 2 weeks, monthly or yearly. The server adds a copy on each date. Editing the latest one changes the later ones, never the earlier ones. Set it to not repeat to stop.                                                     | [Splitwise help](https://kb.splitwise.com/balances-and-expenses/how-can-i-manage-recurring-expenses). No pause, skip or end date, same as Splitwise. Reminders are phone notifications instead of email.                                                                     |
 | Currencies                 | Choose a currency for each expense. It stays in that currency. New expenses start with the last one used there. Balances are kept separately per currency and settled in that currency. Refunds and repeats keep the currency of their expense. No conversion. | [Splitwise help](https://kb.splitwise.com/balances-and-expenses/how-can-i-manage-a-friendship-or-group-with-multiple-currencies). Conversion is a Splitwise Pro tool. Leaving it out is a user decision, December 2026. The payment, refund and repeat rules are our choice. |
 | Charts                     | Spending by category and month, and group totals. IOUs count as expenses and refunds lower the month they were recorded in. Payments are not spending. Available to everyone here, although Splitwise charges for charts. No export.                           | [Splitwise Pro](https://www.splitwise.com/pro). No export is a user decision, December 2026. The IOU and refund rules are our choice.                                                                                                                                        |
+| Notifications              | A push when someone else adds, edits, deletes, comments or records a payment. Each kind has a switch and a group can be muted. The text never shows names or amounts. No email or monthly summary. User decision, December 2026.                               | Our choice                                                                                                                                                                                                                                                                   |
 
 Differences we keep on purpose:
 
@@ -50,10 +51,10 @@ The roadmap below is a proposal. Decide the details for one chunk at a time. Pre
 | 11    | Recurring expenses and reminders                        | 05, 08                               |
 | 12    | Expenses, balances and payments in other currencies     | 06, 08                               |
 | 13    | Search and charts                                       | 06, 08                               |
-| 14    | Preferences, permissions and notifications              | 03, 07, 08                           |
+| 14    | Push notifications and their settings                   | 03, 07, 08                           |
 | 18    | Cross-feature release review                            | All chunks selected for that release |
 
-**Out of scope:** receipt scanning and itemized bills, CSV import, any export of Split data, bank connections, payment app links, paid membership and saving while offline, formerly chunks 10 and 15 to 17. Every tool stays available without ads, quotas or paywalls. Later chunks keep their numbers.
+**Out of scope:** receipt scanning and itemized bills, CSV import, any export of Split data, bank connections, payment app links, paid membership, email notifications, a monthly summary, language selection, a separate Split settings page and saving while offline, including the former chunks 10 and 15 to 17. Every tool stays available without ads, quotas or paywalls. Later chunks keep their numbers.
 
 **First useful end-to-end milestone:** two accounts join a group, split a meal, see opposite balances, record one repayment and both return to zero. Deliver through 7.3 before starting later chunks. Advanced split modes can follow that milestone. Navigation alone is an internal preview.
 
@@ -301,13 +302,17 @@ Use generated IDs, server timestamps and foreign keys. Index membership by user 
 
 **Exit:** The same filters give matching totals in the ledger and charts, including refunds. No option exports or shares the data.
 
-### 14 — Preferences and notifications
+### 14 — Push notifications
 
-- **14.1** Add Split preferences to Profile. Keep app appearance and vault settings shared. Scope preferences to the signed-in account.
-- **14.2** Define event preferences, mute, block and quiet notification content. There are no group permissions to set. Never include private amounts or member names on the lock screen by default.
-- **14.3** Add language selection only with translated messages, locale-aware currency and date tests. Gate remote push or email on explicit consent and available infrastructure.
+Bill reminders stay local: each phone schedules its own. Push covers what other people do, which a closed app cannot know.
 
-**Exit:** Opt-outs survive restart. A signed-out or removed member receives no new private content.
+- **14.1** Set up Firebase and a build that can receive push. Ask permission from a user action. Save which signed-in account each phone belongs to, and remove it on sign-out.
+- **14.2** Send a push from the server for new expenses, edits and deletions, comments and payments. Never notify the person who acted. Send nothing to someone who signed out, left the group, or blocked or was blocked by that person. Use general text such as “New activity in Split”, without names or amounts. Tapping it opens the entry after unlock.
+- **14.3** Add a Notifications row to Profile that opens a switch for each kind, and a mute setting in each group. The server checks them before sending. “Send reminder” stays a message the user shares.
+
+Firebase setup, the new build, the migration and the function deployment each need the owner.
+
+**Exit:** Opt-outs survive restart. A signed-out, removed or blocked person receives nothing. Bill reminders still work.
 
 ### 18 — Release review
 
@@ -341,55 +346,55 @@ Check formatting on touched files, including untracked files. Validate SQL and s
 
 Browse the 108 numbered screens in [dark](../design/split/dark/) or [light](../design/split/light/) mode. Follow the 50 journeys in the [dark flow guide](../design/split/reference/Flow.pdf) or [light flow guide](../design/split/reference/Flow-light.pdf). The interactive originals remain in `Card-Wallet-Split-Review` beside the repository. Screen numbers follow the prototype. Use the chunk list for implementation order. Screens 013 and 017 were updated for the compact friend rows, and 017a shows the block confirmation. Their earlier versions are in the reference folder. Reuse controls and parameterized routes across equivalent states. Screen 106 is not built because every member has the same rights. In 107, leave out Hide group. Use 012 and 108 for deleted groups instead of hidden ones. A journey may span several chunks.
 
-| Flow | Journey                 | Screen sequence or alternatives                                                    | Chunks     |
-| ---- | ----------------------- | ---------------------------------------------------------------------------------- | ---------- |
-| 01   | Create a trip           | 07 First visit → 08 Create group → 09 Invite members                               | 01, 02, 03 |
-| 02   | Join the trip           | 10 Share invitation → 11 Accept invitation → 02 Group ledger                       | 03         |
-| 03   | Add your first expense  | 02 Group ledger → 03 Add an expense → 31 Equal split                               | 04, 05     |
-| 04   | Save and verify         | 03 Add an expense → group or friend, newest first → 38 Expense details on a tap    | 05         |
-| 05   | Collect a balance       | 20 Who owes whom → 57 Neha → You → 60 Settlement receipt                           | 06, 07     |
-| 06   | Choose a group type     | 103 Home setup or 104 Couple setup or 105 Other setup                              | 02         |
-| 07   | Split outside a group   | 13 Friends → 15 Add friend → 66 Personal debt                                      | 03, 05     |
-| 08   | Invite from contacts    | 16 Contact picker → 09 Invite members → 10 Share invitation                        | 03         |
-| 09   | Choose who shares       | 01 Split overview → 03 Add an expense → 25 Choose participants                     | 04         |
-| 10   | Choose who paid         | 03 Add an expense → 26 One or many payers → 27 Multiple payments                   | 04         |
-| 11   | Select a split method   | 31 Equal split or 32 Exact amounts or 33 Percentages                               | 05         |
-| 12   | More split methods      | 34 Weighted shares or 35 Adjustments or 22 Saved split rules                       | 05         |
-| 13   | Set the details         | 28 Expense options → 29 Categories or 30 Expense date                              | 04         |
-| 14   | Record a refund         | 28 Expense options → 100 Expense types → 101 Refund split                          | 08         |
-| 15   | Capture and read        | Not built. Out of scope                                                            | —          |
-| 16   | Correct a mismatch      | Not built. Out of scope                                                            | —          |
-| 17   | Assign food and charges | Not built. Out of scope                                                            | —          |
-| 18   | Use a saved transaction | 04 Cards shortcut → 51 Wallet transaction → 03 Add an expense                      | 09         |
-| 19   | Select a purchase       | 49 Import sources → 50 Select a purchase → 51 Wallet transaction                   | 09         |
-| 20   | Choose an import source | 52 Existing PDF import                                                             | 09         |
-| 21   | Handle a duplicate      | 50 Select a purchase → 93 Duplicate warning → 98 Hotel detail                      | 09         |
-| 22   | Edit an expense         | 38 Expense details → 39 Edit or delete → 38 Expense details                        | 08         |
-| 23   | Discuss a purchase      | 14 Recent activity → 38 Expense details → 40 Discussion                            | 08         |
-| 24   | Check a change          | 14 Recent activity → 41 Revision history → 97 Taxi detail                          | 08         |
-| 25   | Delete or restore       | 39 Edit or delete → 42 Delete confirmation → 99 Restore entry                      | 08         |
-| 26   | Simplify debts          | 20 Who owes whom → 21 Simplify debts → 20 Who owes whom                            | 06         |
-| 27   | Pay a housemate         | 01 Split overview → 24 Household ledger → 56 You → Arjun                           | 07         |
-| 28   | Use a payment app       | Not built. Out of scope                                                            | —          |
-| 29   | Record money received   | 57 Neha → You or 58 Kabir → You or 59 Sara → You                                   | 07         |
-| 30   | Settle a direct loan    | 18 Direct IOU → 59 Sara → You → 60 Settlement receipt                              | 07         |
-| 31   | Send a reminder         | 13 Friends → 17 Individual ledger → 65 Friendly reminder                           | 07         |
-| 32   | Inspect past payments   | 55 Payment overview → 63 Payment history → 64 Payment details                      | 07         |
-| 33   | Manage people           | 19 Group settings → 09 Invite members → 23 Member details                          | 03         |
-| 34   | Review permissions      | Not built. Every member has the same rights                                        | —          |
-| 35   | Choose defaults         | 19 Group settings → 22 Saved split rules → 19 Group settings                       | 05         |
-| 36   | Leave, delete, restore  | 107 Leave group → 12 Past groups → 108 Restore group                               | 08         |
-| 37   | Schedule a shared bill  | Add or edit an expense → Repeat → 78 Repeat options. 76 is a list in the Bills tab | 11         |
-| 38   | Adjust the schedule     | 05 Bills → latest expense → Edit → Repeat. 77 is not built                         | 11         |
-| 39   | Choose a currency       | Add expense → 73 Currency picker. 74 and 75 are not built                          | 12         |
-| 40   | Explore your share      | 06 Analytics shortcut → 67 Spending trends → 68 Category breakdown                 | 13         |
-| 41   | View group totals       | 70 Date filter → 69 Group totals. No export                                        | 13         |
-| 42   | Find a past expense     | 72 Expense search → 96 Search filters → 38 Expense details                         | 13         |
-| 43   | Recover an empty search | 95 Search empty state → 72 Expense search → 96 Search filters                      | 13         |
-| 44   | Choose preferences      | 79 Profile integration → 80 Split settings → 81 Notification preferences           | 14         |
-| 45   | Personal settings       | 82 Privacy controls or 102 Friend settings or 83 Language                          | 14         |
-| 46   | Recover offline edits   | Not built. Out of scope                                                            | —          |
-| 47   | Choose a plan           | Not built. Out of scope                                                            | —          |
-| 48   | Share a Duo plan        | Not built. Out of scope                                                            | —          |
-| 49   | Activate a Trip Pass    | Not built. Out of scope                                                            | —          |
-| 50   | Try early features      | Not built. Out of scope                                                            | —          |
+| Flow | Journey                 | Screen sequence or alternatives                                                      | Chunks     |
+| ---- | ----------------------- | ------------------------------------------------------------------------------------ | ---------- |
+| 01   | Create a trip           | 07 First visit → 08 Create group → 09 Invite members                                 | 01, 02, 03 |
+| 02   | Join the trip           | 10 Share invitation → 11 Accept invitation → 02 Group ledger                         | 03         |
+| 03   | Add your first expense  | 02 Group ledger → 03 Add an expense → 31 Equal split                                 | 04, 05     |
+| 04   | Save and verify         | 03 Add an expense → group or friend, newest first → 38 Expense details on a tap      | 05         |
+| 05   | Collect a balance       | 20 Who owes whom → 57 Neha → You → 60 Settlement receipt                             | 06, 07     |
+| 06   | Choose a group type     | 103 Home setup or 104 Couple setup or 105 Other setup                                | 02         |
+| 07   | Split outside a group   | 13 Friends → 15 Add friend → 66 Personal debt                                        | 03, 05     |
+| 08   | Invite from contacts    | 16 Contact picker → 09 Invite members → 10 Share invitation                          | 03         |
+| 09   | Choose who shares       | 01 Split overview → 03 Add an expense → 25 Choose participants                       | 04         |
+| 10   | Choose who paid         | 03 Add an expense → 26 One or many payers → 27 Multiple payments                     | 04         |
+| 11   | Select a split method   | 31 Equal split or 32 Exact amounts or 33 Percentages                                 | 05         |
+| 12   | More split methods      | 34 Weighted shares or 35 Adjustments or 22 Saved split rules                         | 05         |
+| 13   | Set the details         | 28 Expense options → 29 Categories or 30 Expense date                                | 04         |
+| 14   | Record a refund         | 28 Expense options → 100 Expense types → 101 Refund split                            | 08         |
+| 15   | Capture and read        | Not built. Out of scope                                                              | —          |
+| 16   | Correct a mismatch      | Not built. Out of scope                                                              | —          |
+| 17   | Assign food and charges | Not built. Out of scope                                                              | —          |
+| 18   | Use a saved transaction | 04 Cards shortcut → 51 Wallet transaction → 03 Add an expense                        | 09         |
+| 19   | Select a purchase       | 49 Import sources → 50 Select a purchase → 51 Wallet transaction                     | 09         |
+| 20   | Choose an import source | 52 Existing PDF import                                                               | 09         |
+| 21   | Handle a duplicate      | 50 Select a purchase → 93 Duplicate warning → 98 Hotel detail                        | 09         |
+| 22   | Edit an expense         | 38 Expense details → 39 Edit or delete → 38 Expense details                          | 08         |
+| 23   | Discuss a purchase      | 14 Recent activity → 38 Expense details → 40 Discussion                              | 08         |
+| 24   | Check a change          | 14 Recent activity → 41 Revision history → 97 Taxi detail                            | 08         |
+| 25   | Delete or restore       | 39 Edit or delete → 42 Delete confirmation → 99 Restore entry                        | 08         |
+| 26   | Simplify debts          | 20 Who owes whom → 21 Simplify debts → 20 Who owes whom                              | 06         |
+| 27   | Pay a housemate         | 01 Split overview → 24 Household ledger → 56 You → Arjun                             | 07         |
+| 28   | Use a payment app       | Not built. Out of scope                                                              | —          |
+| 29   | Record money received   | 57 Neha → You or 58 Kabir → You or 59 Sara → You                                     | 07         |
+| 30   | Settle a direct loan    | 18 Direct IOU → 59 Sara → You → 60 Settlement receipt                                | 07         |
+| 31   | Send a reminder         | 13 Friends → 17 Individual ledger → 65 Friendly reminder                             | 07         |
+| 32   | Inspect past payments   | 55 Payment overview → 63 Payment history → 64 Payment details                        | 07         |
+| 33   | Manage people           | 19 Group settings → 09 Invite members → 23 Member details                            | 03         |
+| 34   | Review permissions      | Not built. Every member has the same rights                                          | —          |
+| 35   | Choose defaults         | 19 Group settings → 22 Saved split rules → 19 Group settings                         | 05         |
+| 36   | Leave, delete, restore  | 107 Leave group → 12 Past groups → 108 Restore group                                 | 08         |
+| 37   | Schedule a shared bill  | Add or edit an expense → Repeat → 78 Repeat options. 76 is a list in the Bills tab   | 11         |
+| 38   | Adjust the schedule     | 05 Bills → latest expense → Edit → Repeat. 77 is not built                           | 11         |
+| 39   | Choose a currency       | Add expense → 73 Currency picker. 74 and 75 are not built                            | 12         |
+| 40   | Explore your share      | 06 Analytics shortcut → 67 Spending trends → 68 Category breakdown                   | 13         |
+| 41   | View group totals       | 70 Date filter → 69 Group totals. No export                                          | 13         |
+| 42   | Find a past expense     | 72 Expense search → 96 Search filters → 38 Expense details                           | 13         |
+| 43   | Recover an empty search | 95 Search empty state → 72 Expense search → 96 Search filters                        | 13         |
+| 44   | Choose notifications    | Profile → 81 Notification preferences. No 79 or 80, and no email or summary switches | 14         |
+| 45   | Personal settings       | Not built. Out of scope. Blocking a friend is in the friend’s screen                 | —          |
+| 46   | Recover offline edits   | Not built. Out of scope                                                              | —          |
+| 47   | Choose a plan           | Not built. Out of scope                                                              | —          |
+| 48   | Share a Duo plan        | Not built. Out of scope                                                              | —          |
+| 49   | Activate a Trip Pass    | Not built. Out of scope                                                              | —          |
+| 50   | Try early features      | Not built. Out of scope                                                              | —          |

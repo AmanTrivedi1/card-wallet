@@ -286,6 +286,7 @@ src/
 │   ├── split/expenses/               # Currency choice, allocations, defaults, IOUs, edits, refunds, comments and edit history
 │   ├── split/recurring/              # Repeat choice, shared bill list and its reminders
 │   ├── split/search/                 # Expense search and its filters
+│   ├── split/notifications/          # Links this phone to the signed-in account for push
 │   ├── split/spending/               # Shared spending totals, shown by analytics/
 │   ├── split/settlements/            # Repayment review, reminders, receipts and reversals
 │   ├── split/shared/                 # Currencies, exact money, unlocked user, requests and parts used by group and friend screens
@@ -613,6 +614,7 @@ The parser accepts one valid number and optional expiry and name. It never fills
 Both readers call `applyScan`. The user reviews the result before saving. Camera startup and
 reading each time out after 15 seconds. Closing, losing focus or backgrounding discards pending results.
 A new native build is required for camera support. Older binaries keep their existing entry methods.
+`readImage` reads the text of one picture on the phone, for a shared payment receipt. No screen uses it yet.
 
 ### Lookup and save
 
@@ -746,6 +748,11 @@ tab and their own reminders, one day before. Each scheduled notification carries
 its kind, `card` or `shared`, so replacing one list keeps the other. The app only
 reads `split_recurring`. An hourly `pg_cron` job runs
 `split_private.add_due_bills()`, which adds each due expense once.
+
+Push covers what other people do. After unlock, `usePushRegistration` saves the
+phone’s Expo push token through `register_push_device`. Each row in `push_devices`
+belongs to one login session and is deleted with it. A signed-out app also deletes
+its token, which covers an offline sign-out. Sending is not built yet.
 
 ## 6.5 Importing a statement PDF
 
@@ -901,6 +908,16 @@ libraries and the JavaScript bundle, enable R8 and shrink unused resources.
 Use the `development` profile for x86 and x86_64 emulators. Packaging changes
 require a new APK. Test the signed preview on an ARM64 phone before publishing
 its link, including offline startup, vault unlock, camera, NFC and PDF import.
+
+Version 1.1.0 holds the native parts of features whose screens follow over the air:
+
+- `expo-video` for the launch video and `expo-web-browser` for connecting a Google account.
+- `expo-sharing` puts Card Wallet in Android's share list for one picture or text. Until the
+  share screen exists, `+native-intent.ts` opens the home screen.
+- `modules/bank-sms` reads received messages whose sender is a name, such as `VM-HDFCBK`.
+  It never returns messages from phone numbers. `plugins/with-bank-sms.js` asks for the SMS
+  permission in the `development` build only, because Google may block installing an APK from
+  outside the Play Store that can read SMS.
 
 `src/features/releases/` owns the release query, installation tracking and update UI.
 The box on Profile appears after vault unlock and opens the notes in a sheet.

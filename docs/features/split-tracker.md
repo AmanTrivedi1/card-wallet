@@ -6,7 +6,13 @@
 
 **Product rule** — Split follows Splitwise. Check the [Splitwise rules](./split-impleentation.md#splitwise-rules) before starting any phase.
 
-**Next step** — Run the open checks of Phases 8, 9, 11, 12 and 13.
+**Next step** — Finish 14.1 with the 1.1.0 build, then 14.2. The open checks of Phases 8, 9, 11, 12 and 13 remain.
+
+## Phase 14 — Push notifications
+
+- [ ] **14.1** The app saves the phone for the signed-in account after unlock, and forgets it at sign-out. No permission prompt is added yet: the Notifications screen in 14.3 asks. Tested on a throwaway database with two accounts, sign-out, a shared phone, bad tokens and no login. Firebase is set up, Expo has its key and `20270106080000_push_devices.sql` is live. Pending: a new build, then check that a row appears after unlock and goes away at sign-out.
+- [ ] **14.2** Send the pushes.
+- [ ] **14.3** Notifications screen and group mute.
 
 ## Phase 13 — Search and charts
 
@@ -232,7 +238,7 @@ Before enabling invitations, replace private-owner deletion with retention rules
 | 11    | Recurring expenses and reminders                        | In progress |
 | 12    | Expenses, balances and payments in other currencies     | In progress |
 | 13    | Search and charts                                       | In progress |
-| 14    | Preferences, permissions and notifications              | Planned     |
+| 14    | Push notifications and their settings                   | In progress |
 | 18    | Cross-feature release review                            | Planned     |
 
 ## Maintaining this tracker

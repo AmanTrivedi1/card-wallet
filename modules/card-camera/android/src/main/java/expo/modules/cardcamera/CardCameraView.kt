@@ -2,7 +2,6 @@ package expo.modules.cardcamera
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.Rect
 import android.util.Size
 import android.widget.LinearLayout.LayoutParams
 import androidx.camera.core.ImageProxy
@@ -100,20 +99,10 @@ class CardCameraView(context: Context, appContext: AppContext) : ExpoView(contex
             promise.resolve(emptyList<String>())
             return@addOnCompleteListener
           }
-          val lines = task.result.textBlocks.flatMap { it.lines }
-          if (request.includeLayout) {
-            promise.resolve(lines.map { line ->
-              mapOf(
-                "text" to line.text,
-                "bounds" to line.boundingBox?.coordinates(),
-                "elements" to line.elements.map { element ->
-                  mapOf("text" to element.text, "bounds" to element.boundingBox?.coordinates())
-                }
-              )
-            })
-          } else {
-            promise.resolve(lines.map { it.text })
-          }
+          val text = task.result
+          promise.resolve(
+            if (request.includeLayout) text.linesWithLayout() else text.lines.map { it.text }
+          )
         } finally {
           reader.close()
           card.recycle()
@@ -134,10 +123,6 @@ class CardCameraView(context: Context, appContext: AppContext) : ExpoView(contex
     pending.getAndSet(null)?.promise?.resolve(emptyList<String>())
     super.onDetachedFromWindow()
   }
-
-  private fun Rect.coordinates() = mapOf(
-    "x" to centerX(), "y" to centerY(), "width" to width(), "height" to height()
-  )
 
   private companion object {
     val executor = Executors.newSingleThreadExecutor()

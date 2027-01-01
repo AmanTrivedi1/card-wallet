@@ -30,6 +30,10 @@ yarn-error.*
 .DS_Store
 *.pem
 
+# Firebase service account keys
+*firebase-adminsdk*.json
+*service-account*.json
+
 # local env files
 .env
 .env.*

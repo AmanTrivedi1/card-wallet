@@ -4,16 +4,20 @@ import {
   cancelAllScheduledNotificationsAsync,
   cancelScheduledNotificationAsync,
   getAllScheduledNotificationsAsync,
+  getExpoPushTokenAsync,
   getPermissionsAsync,
   type NotificationRequest,
   requestPermissionsAsync,
   scheduleNotificationAsync,
   SchedulableTriggerInputTypes,
+  setAutoServerRegistrationEnabledAsync,
   setNotificationChannelAsync,
   setNotificationHandler,
+  unregisterForNotificationsAsync,
 } from "expo-notifications";
 
 const REMINDER_CHANNEL = { id: "bill-reminders", name: "Bill reminders" } as const;
+const SPLIT_CHANNEL = { id: "split-activity", name: "Split activity" } as const;
 
 export type LocalNotification = {
   title: string;
@@ -28,14 +32,17 @@ const scheduledKeys = new Map<ReminderKind, string>();
 
 let permissionRequest: Promise<boolean> | null = null;
 
-/** Runs schedule changes one at a time, so two syncs can't interleave and duplicate. */
-let queue: Promise<void> = Promise.resolve();
-
-function enqueue(task: () => Promise<void>): Promise<void> {
-  const run = queue.then(task);
-  queue = run.catch(() => undefined);
-  return run;
+function createQueue() {
+  let last: Promise<unknown> = Promise.resolve();
+  return <T>(task: () => Promise<T>): Promise<T> => {
+    const run = last.then(task);
+    last = run.catch(() => undefined);
+    return run;
+  };
 }
+
+const enqueue = createQueue();
+const enqueuePush = createQueue();
 
 export function configureNotifications(reminderTitle: string): void {
   void enqueue(() => migrateReminders(reminderTitle)).catch(() => {
@@ -51,19 +58,12 @@ export function configureNotifications(reminderTitle: string): void {
   });
 }
 
-async function ensureReminderChannel(): Promise<void> {
+async function ensureChannel({ id, name }: { id: string; name: string }): Promise<void> {
   if (Platform.OS === "android") {
-    await setNotificationChannelAsync(REMINDER_CHANNEL.id, {
-      name: REMINDER_CHANNEL.name,
-      importance: AndroidImportance.HIGH,
-    });
+    await setNotificationChannelAsync(id, { name, importance: AndroidImportance.HIGH });
   }
 }
 
-/**
- * True when notifications are allowed. Asks the user only while Android still
- * lets us ask; never nags after a final "Don't allow".
- */
 export function ensureNotificationPermission(): Promise<boolean> {
   permissionRequest ??= requestPermission().finally(() => {
     permissionRequest = null;
@@ -76,8 +76,7 @@ export async function areNotificationsAllowed(): Promise<boolean> {
 }
 
 async function requestPermission(): Promise<boolean> {
-  // Android 13+ needs a channel before it shows the permission prompt.
-  await ensureReminderChannel();
+  await ensureChannel(REMINDER_CHANNEL);
   const current = await getPermissionsAsync();
   if (current.granted) {
     return true;
@@ -113,12 +112,10 @@ async function replaceNow(kind: ReminderKind, notifications: LocalNotification[]
   scheduledKeys.set(kind, key);
 }
 
-// Reminders from before shared bills have no kind and belong to cards.
 function reminderKind({ content }: NotificationRequest): ReminderKind {
   return content.data?.kind === "shared" ? "shared" : "card";
 }
 
-// Expo's Android scheduler returns an absolute date as "value" in the native bundle.
 function reminderDate({ trigger }: NotificationRequest): Date | null {
   if (!trigger || !("type" in trigger) || trigger.type !== SchedulableTriggerInputTypes.DATE)
     return null;
@@ -128,7 +125,6 @@ function reminderDate({ trigger }: NotificationRequest): Date | null {
   return date.getTime() > Date.now() ? date : null;
 }
 
-// Before unlock, replace only legacy alerts whose original delivery time is known.
 async function migrateReminders(title: string) {
   const scheduled = await getAllScheduledNotificationsAsync();
   const legacy: NotificationRequest[] = [];
@@ -151,7 +147,7 @@ async function swapReminders(
 ) {
   const added: string[] = [];
   try {
-    if (notifications.length) await ensureReminderChannel();
+    if (notifications.length) await ensureChannel(REMINDER_CHANNEL);
     for (const item of notifications) {
       const id = await scheduleNotificationAsync({
         content: { title: item.title, body: item.body, data: { kind } },
@@ -164,7 +160,6 @@ async function swapReminders(
       added.push(id);
     }
   } catch (error) {
-    // Roll back just this attempt. The previous schedule is still intact.
     await Promise.allSettled(added.map((id) => cancelScheduledNotificationAsync(id)));
     throw error;
   }
@@ -189,5 +184,20 @@ export function cancelScheduledNotifications(): Promise<void> {
   return enqueue(async () => {
     scheduledKeys.clear();
     await cancelAllScheduledNotificationsAsync();
+  });
+}
+
+export function getPushToken(): Promise<string | null> {
+  return enqueuePush(async () => {
+    if (!(await areNotificationsAllowed())) return null;
+    await ensureChannel(SPLIT_CHANNEL);
+    return (await getExpoPushTokenAsync()).data;
+  });
+}
+
+export function removePushToken(): Promise<void> {
+  return enqueuePush(async () => {
+    await setAutoServerRegistrationEnabledAsync(false);
+    await unregisterForNotificationsAsync();
   });
 }

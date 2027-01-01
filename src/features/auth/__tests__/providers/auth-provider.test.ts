@@ -1,6 +1,6 @@
 import { supabase } from "@/lib/supabase";
-import { cancelScheduledNotifications } from "@/lib/notifications";
 import { AuthProvider } from "@/features/auth/providers/auth-provider";
+import { cancelScheduledNotifications, removePushToken } from "@/lib/notifications";
 
 const mockSetters: jest.Mock[] = [];
 let mockCleanup: (() => void) | undefined;
@@ -9,6 +9,7 @@ const unsubscribe = jest.fn();
 jest.mock("@/lib/supabase", () => ({ supabase: { auth: { onAuthStateChange: jest.fn() } } }));
 jest.mock("@/lib/notifications", () => ({
   cancelScheduledNotifications: jest.fn().mockResolvedValue(undefined),
+  removePushToken: jest.fn().mockResolvedValue(undefined),
 }));
 jest.mock("@/features/auth/hooks/use-supabase-auto-refresh", () => ({
   useSupabaseAutoRefresh: jest.fn(),
@@ -51,9 +52,14 @@ it("follows every auth event and clears reminders when the account changes", () 
 
   emit("SIGNED_IN", { user: { id: "bob" } });
   expect(cancelScheduledNotifications).toHaveBeenCalledTimes(1);
+  expect(removePushToken).not.toHaveBeenCalled();
   emit("SIGNED_OUT", null);
+  expect(removePushToken).toHaveBeenCalledTimes(1);
   expect(cancelScheduledNotifications).toHaveBeenCalledTimes(2);
   expect(setSession).toHaveBeenLastCalledWith(null);
+
+  emit("INITIAL_SESSION", null);
+  expect(removePushToken).toHaveBeenCalledTimes(2);
 
   mockCleanup?.();
   expect(unsubscribe).toHaveBeenCalledTimes(1);

@@ -21,6 +21,9 @@ it("keeps the token out of navigation and makes it available after sign-in", () 
   expect(currentInvite()).toBeNull();
   unsubscribe();
 });
+it("opens the home screen for something shared from another app", () => {
+  expect(redirectSystemPath({ path: "cardwallet://expo-sharing" })).toBe("/");
+});
 it("leaves auth callbacks and unrelated routes alone", () => {
   for (const path of ["cardwallet://callback", "/home", "cardwallet://expo-development-client/"]) {
     expect(redirectSystemPath({ path })).toBe(path);

@@ -7,6 +7,7 @@ import { useSplitRealtime } from "@/features/split/shared/use-split-realtime";
 import { useBillReminderSync } from "@/features/bills/hooks/use-bill-reminder-sync";
 import { useVersionTracking } from "@/features/releases/hooks/use-version-tracking";
 import { InvitationHost } from "@/features/split/invitations/components/invitation-host";
+import { usePushRegistration } from "@/features/split/notifications/hooks/use-push-registration";
 import { useSharedBillReminders } from "@/features/split/recurring/hooks/use-shared-bill-reminders";
 
 export { ErrorScreen as ErrorBoundary } from "@/components/ui/error-screen";
@@ -18,6 +19,7 @@ export default function AppLayout() {
   useVersionTracking();
   useAppUpdate();
   useSplitRealtime();
+  usePushRegistration();
 
   if (status === "loading") {
     return <StatusScreen loading message="Opening your vault…" />;

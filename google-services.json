@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "664642896024",
+    "project_id": "card-wallet-8c3c2",
+    "storage_bucket": "card-wallet-8c3c2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:664642896024:android:e7cdb9388161e34319d0ed",
+        "android_client_info": {
+          "package_name": "com.amantrivedi.cardwallet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB6rcVa-ojrn9mhEfSnKeKmELjO4y6A_Z4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

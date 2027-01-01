@@ -2,6 +2,8 @@ import * as Notifications from "expo-notifications";
 import {
   configureNotifications,
   ensureNotificationPermission,
+  getPushToken,
+  removePushToken,
   replaceScheduledNotifications,
 } from "@/lib/notifications";
 
@@ -27,6 +29,9 @@ jest.mock("expo-notifications", () => ({
   cancelScheduledNotificationAsync: jest.fn(),
   cancelAllScheduledNotificationsAsync: jest.fn(),
   scheduleNotificationAsync: jest.fn(),
+  getExpoPushTokenAsync: jest.fn(async () => ({ data: "token" })),
+  setAutoServerRegistrationEnabledAsync: jest.fn(),
+  unregisterForNotificationsAsync: jest.fn(),
   SchedulableTriggerInputTypes: { DATE: "date" },
 }));
 
@@ -88,4 +93,30 @@ it("shows one permission prompt to callers that ask together", async () => {
   ]);
   expect(answers).toEqual([true, true]);
   expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+});
+
+it("asks for a push token only when notifications are allowed", async () => {
+  await expect(getPushToken()).resolves.toBeNull();
+  expect(Notifications.getExpoPushTokenAsync).not.toHaveBeenCalled();
+  jest
+    .mocked(Notifications.getPermissionsAsync)
+    .mockResolvedValueOnce({ granted: true } as Notifications.NotificationPermissionsStatus);
+  await expect(getPushToken()).resolves.toBe("token");
+});
+
+it("finishes a sign-out before the next account gets a token, even when it fails", async () => {
+  jest
+    .mocked(Notifications.unregisterForNotificationsAsync)
+    .mockRejectedValueOnce(new Error("offline"));
+  jest
+    .mocked(Notifications.getPermissionsAsync)
+    .mockResolvedValueOnce({ granted: true } as Notifications.NotificationPermissionsStatus);
+  const removal = removePushToken();
+  const token = getPushToken();
+  await expect(removal).rejects.toThrow("offline");
+  await expect(token).resolves.toBe("token");
+  const [removed] = jest.mocked(Notifications.unregisterForNotificationsAsync).mock
+    .invocationCallOrder;
+  const [asked] = jest.mocked(Notifications.getExpoPushTokenAsync).mock.invocationCallOrder;
+  expect(asked).toBeGreaterThan(removed!);
 });

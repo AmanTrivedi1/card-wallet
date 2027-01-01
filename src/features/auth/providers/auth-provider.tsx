@@ -1,8 +1,8 @@
 import { supabase } from "@/lib/supabase";
 import type { Session } from "@supabase/supabase-js";
-import { cancelScheduledNotifications } from "@/lib/notifications";
 import { useEffect, useState, type PropsWithChildren } from "react";
 import * as authService from "@/features/auth/services/auth.service";
+import { cancelScheduledNotifications, removePushToken } from "@/lib/notifications";
 import { AuthContext, type AuthContextValue } from "@/features/auth/hooks/use-auth";
 import { useSupabaseAutoRefresh } from "@/features/auth/hooks/use-supabase-auto-refresh";
 
@@ -21,6 +21,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
         setIsRecoveryPending(false);
         void cancelScheduledNotifications().catch(() => undefined);
       }
+      if (!nextSession) void removePushToken().catch(() => undefined);
       previousUserId = nextUserId;
       setSession(nextSession);
 
