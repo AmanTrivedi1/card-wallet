@@ -1521,7 +1521,11 @@ out with confirmation. `useUserIdentity` (auth)
 provides name, initials and email to Home and Profile.
 
 Polish after Stage 8: the intro screen (design 01, `(auth)/intro`, named
-"card wallet.") is the first screen signed-out users see, and "Get started"
+"card wallet.") is the first screen signed-out users see. `LaunchVideo` plays `launch-video.mp4` from the
+public `launch-video` bucket over it, muted and in a loop, so the video is in neither the APK nor an
+update. The still screen covers the video until its first picture is ready, and stays when it can't play.
+It tries again every five seconds while that screen is open.
+The phone keeps a copy for each address, so a changed video needs a new file name and an update. "Get started"
 leads to Welcome; Log out opens the slide-up sheet from design 13
 (`ConfirmSheet`, built on `BottomSheet`); Remove card uses the same
 `ConfirmSheet`. Use `ConfirmSheet` for every final or destructive confirmation

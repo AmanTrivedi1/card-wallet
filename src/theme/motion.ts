@@ -1,6 +1,7 @@
 export const HEADER_SWAP_MS = 200;
 export const TOGGLE_SLIDE_MS = 200;
 export const STEP_SLIDE_MS = 250;
+export const VIDEO_FADE_MS = 400;
 export const BILL_MOVE_MS = 450;
 export const BILL_MOVE_DELAY_MS = 200;
 export const SAVE_WAIT_MS = 6000;

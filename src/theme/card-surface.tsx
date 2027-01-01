@@ -4,7 +4,6 @@ import { ThemeContext, useTheme } from "./use-theme";
 import { useMemo, type PropsWithChildren } from "react";
 import { getColors, getThemeVariables } from "./colors";
 
-// The sample cards on the welcome page stay dark in both modes.
 export function CardSurface({ children }: PropsWithChildren) {
   const theme = useTheme();
   const colors = useMemo(

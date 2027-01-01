@@ -35,5 +35,7 @@ export const INTRO_MESSAGES = {
   taglineFirst: "every card you own.",
   taglineSecond: "locked, organised, never late.",
   getStarted: "Get started",
+  soundOn: "Turn sound on",
+  soundOff: "Turn sound off",
   securityNote: "AES-256 encrypted · only you hold the key",
 } as const;
