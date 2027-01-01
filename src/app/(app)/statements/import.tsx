@@ -15,8 +15,12 @@ import {
 } from "@/features/statements/statements.messages";
 
 export default function ImportStatementScreen() {
-  const { cardId, emailId } = useLocalSearchParams<{ cardId?: string; emailId?: string }>();
-  const statementImport = useStatementImport(cardId ?? null, emailId ?? null);
+  const { cardId, emailId, sharedId } = useLocalSearchParams<{
+    cardId?: string;
+    emailId?: string;
+    sharedId?: string;
+  }>();
+  const statementImport = useStatementImport(cardId ?? null, emailId ?? null, sharedId ?? null);
   const { state } = statementImport;
   const heading = state.step === "parsed" ? STATEMENT_REVIEW_MESSAGES : STATEMENT_IMPORT_MESSAGES;
   const passwordError =

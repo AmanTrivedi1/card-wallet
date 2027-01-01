@@ -468,14 +468,15 @@ logout can clear it, and a found email is counted but not listed until 9C.
 | 9B.4 | Ways in from Analytics and Profile. Clear everything at logout                    | Existing files                                  |
 
 **9C — Add a found statement.** 9C.1 to 9C.3 were built on 2027-01-02 and tested with a real Axis statement.
+9C.4 was built the same day and tested with a synthetic PDF.
 IndusInd opens but its transactions can't be read yet; that belongs to Phase 8.
 
-| Step | What                                                                       | Files                                                                                 |
-| ---- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 9C.1 | Show found statements in Analytics and Email statements, with Add and Hide | `statements/components/found-statements.tsx`                                          |
-| 9C.2 | Let the import start from a found email instead of the file picker         | `use-statement-import.ts`, `use-statement-file.ts`, `statement-file.ts`, `import.tsx` |
-| 9C.3 | Remove it from the list once saved, or when that month is already saved    | `use-statement-review.ts`                                                             |
-| 9C.4 | Open the same import for a statement PDF shared from another app           | `use-shared-receipt.ts`, `receipt.service.ts`, `import.tsx`                           |
+| Step | What                                                                                                       | Files                                                                                 |
+| ---- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 9C.1 | Show found statements in Email statements, with Add and Hide, and their number on a mail icon in Analytics | `statements/components/found-statements.tsx`, `found-statements-button.tsx`           |
+| 9C.2 | Let the import start from a found email instead of the file picker                                         | `use-statement-import.ts`, `use-statement-file.ts`, `statement-file.ts`, `import.tsx` |
+| 9C.3 | Remove it from the list once saved, or when that month is already saved                                    | `use-statement-review.ts`                                                             |
+| 9C.4 | Open the same import for a statement PDF shared from another app                                           | `lib/shared-content.ts`, `shared-statement.service.ts`, `use-shared-statement.ts`     |
 
 **9D — Automatic check, and clean up.**
 

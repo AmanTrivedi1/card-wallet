@@ -10,15 +10,13 @@ import { IconButton } from "@/components/ui/icon-button";
 import { useFoundStatements } from "@/features/statements/hooks/use-gmail";
 import { GMAIL_MESSAGES as messages } from "@/features/statements/statements.messages";
 
-export type FoundStatementsProps = { className?: string };
-
-export function FoundStatements({ className }: FoundStatementsProps) {
+export function FoundStatements() {
   const { colors } = useTheme();
   const { found, add, hide } = useFoundStatements();
   if (!found.length) return null;
 
   return (
-    <View className={cn("gap-space-xs", className)}>
+    <View className="gap-space-xs">
       <FieldLabel label={messages.foundTitle} />
       <Card variant="list">
         {found.map((email, index) => (
@@ -30,9 +28,7 @@ export function FoundStatements({ className }: FoundStatementsProps) {
             )}
           >
             <View className="min-w-0 flex-1 gap-space-3xs">
-              <Text className="type-row-title text-foreground" numberOfLines={2}>
-                {email.subject}
-              </Text>
+              <Text className="type-row-title text-foreground">{email.subject}</Text>
               <Text className="type-caption text-muted-foreground">
                 {messages.arrived(formatDayMonth(new Date(email.receivedAtMs)))}
               </Text>

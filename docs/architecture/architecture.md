@@ -616,13 +616,19 @@ reading each time out after 15 seconds. Closing, losing focus or backgrounding d
 A new native build is required for camera support. Older binaries keep their existing entry methods.
 `readImage` reads the text of one picture on the phone, for a shared payment receipt.
 
-### Sharing a payment receipt
+### Sharing into the app
 
-`useOpenSharedReceipt` checks for a shared receipt after the unlock and whenever the app returns to the
-front, then opens `split/receipt`. It doesn't use the `cardwallet://expo-sharing` link: that link needs the
-text resource `share_into_scheme`, which the preview APK loses when unused resources are removed. A receipt
-that arrives just before the vault locks itself opens after the unlock. `readSharedReceipt` reads the picture or text on the
-phone and always deletes the shared copy. `parseReceipt` finds the name, amount, date and transaction ID. The text reader can turn ₹ into
+`useSharedContent` in `lib/shared-content.ts` checks for something shared after the unlock and whenever the app
+returns to the front. A file is a statement PDF and opens `statements/import`. A picture or text is a payment
+receipt and opens `split/receipt`. It doesn't use the `cardwallet://expo-sharing` link: that link needs the
+text resource `share_into_scheme`, which the preview APK loses when unused resources are removed. Something
+that arrives just before the vault locks itself opens after the unlock. `readSharedContent` always deletes the
+shared copy.
+
+A shared PDF is moved into the app cache, and the import deletes it like a picked file. The route gets only a
+random ID, never the file's path, so a link can't point the import at another file.
+
+`readSharedReceipt` reads the picture or text on the phone. `parseReceipt` finds the name, amount, date and transaction ID. The text reader can turn ₹ into
 a digit, so ₹99 was read as 799. When no reading confirms the amount, the person picks between the two or
 types another one.
 
@@ -942,7 +948,7 @@ Version 1.1.0 holds the native parts of features whose screens follow over the a
 
 - `expo-video` for the launch video.
 - `expo-sharing` puts Card Wallet in Android's share list for one picture or text. See
-  [Sharing a payment receipt](#sharing-a-payment-receipt).
+  [Sharing into the app](#sharing-into-the-app).
 - `modules/bank-sms` reads received messages whose sender is a name, such as `VM-HDFCBK`.
   It never returns messages from phone numbers. `plugins/with-bank-sms.js` asks for the SMS
   permission in the `development` build only, because Google may block installing an APK from
@@ -953,12 +959,12 @@ Version 1.2.0 adds the native parts of [new statements from Gmail](../features/a
 - `modules/google-access` asks Google for read-only Gmail access and returns a token. It needs no client ID or
   secret: Google recognizes the app by its package name and signing certificate.
 - `expo-background-task` and `expo-task-manager` look for new statements while the app is closed.
-- `expo-sharing` also accepts one PDF, for a statement shared from another app. The screen for it is not built yet.
+- `expo-sharing` also accepts one PDF, for a statement shared from another app. See [Sharing into the app](#sharing-into-the-app).
 
 `statements/services/gmail-account.service.ts` connects, checks and disconnects one Gmail account. SecureStore
 keeps the address, the day it was connected and the last check, for the signed-in user only. Logout clears it.
 It also keeps the found statements that wait for Add or Hide, and the finished ones until the search no longer
-reaches them. Add opens `statements/import` with the email's ID: the PDF is downloaded to the app cache, goes
+reaches them. Analytics shows how many wait on a mail icon, which opens Email statements. Add opens `statements/import` with the email's ID: the PDF is downloaded to the app cache, goes
 through the same import as a picked file, and is deleted when that screen closes. Saving takes it off the list.
 The import tries every saved PDF password, the chosen card's first.
 A check searches only from the day of connecting. When Google wants to ask the person again, the connection is

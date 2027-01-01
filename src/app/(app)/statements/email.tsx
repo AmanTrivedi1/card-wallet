@@ -26,6 +26,13 @@ export default function EmailStatementsScreen() {
           ) : gmail.checkError ? (
             <Notice message={gmail.checkError} />
           ) : null}
+          <FoundStatements />
+          <Button
+            variant="secondary"
+            title={connection.hasAccessEnded ? messages.reconnect : messages.check}
+            loading={gmail.isChecking}
+            onPress={connection.hasAccessEnded ? gmail.reconnect : gmail.check}
+          />
           <View className="gap-space-xs">
             <FieldLabel label={messages.account} />
             <Card variant="flush">
@@ -45,13 +52,6 @@ export default function EmailStatementsScreen() {
               />
             </Card>
           </View>
-          <Button
-            variant="secondary"
-            title={connection.hasAccessEnded ? messages.reconnect : messages.check}
-            loading={gmail.isChecking}
-            onPress={connection.hasAccessEnded ? gmail.reconnect : gmail.check}
-          />
-          <FoundStatements />
           <Text className="type-caption text-muted-foreground">{messages.onlyNew}</Text>
         </View>
       ) : null}

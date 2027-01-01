@@ -6,7 +6,7 @@ import type {
   PdfHostCommand,
 } from "./pdf.types";
 
-type Send = (command: PdfHostCommand) => void;
+type PdfHostPage = { postMessage: (message: string) => void };
 
 type SessionOptions = {
   timeoutMs: number;
@@ -46,11 +46,13 @@ export function splitIntoChunks(data: string, chunkLength: number): string[] {
 }
 
 export function createPdfExtractionSession({ timeoutMs, limits, chunkLength }: SessionOptions) {
-  let send: Send | null = null;
+  let page: PdfHostPage | null = null;
   let isReady = false;
   let isUnavailable = false;
   let nextJobId = 1;
   let active: ActiveJob | null = null;
+
+  const send = (command: PdfHostCommand) => page?.postMessage(JSON.stringify(command));
 
   const finish = (result: PdfExtractionResult) => {
     if (!active) {
@@ -64,20 +66,19 @@ export function createPdfExtractionSession({ timeoutMs, limits, chunkLength }: S
 
   const stop = (result: PdfExtractionResult) => {
     if (active && !active.pending) {
-      send?.({ type: "cancel", jobId: active.jobId });
+      send({ type: "cancel", jobId: active.jobId });
     }
     finish(result);
   };
 
   const flushPending = () => {
-    const target = send;
-    if (!active?.pending || !target || !isReady) {
+    if (!active?.pending || !page || !isReady) {
       return;
     }
     const { command, chunks } = active.pending;
     active.pending = null;
-    target(command);
-    chunks.forEach((data, index) => target({ type: "chunk", jobId: command.jobId, index, data }));
+    send(command);
+    chunks.forEach((data, index) => send({ type: "chunk", jobId: command.jobId, index, data }));
   };
 
   const extract = ({ data, password, onProgress }: ExtractRequest) => {
@@ -147,8 +148,10 @@ export function createPdfExtractionSession({ timeoutMs, limits, chunkLength }: S
     }
   };
 
-  const attach = (next: Send | null) => {
-    send = next;
+  /** Keep this function the same between renders, because React passes `null` when a ref changes. */
+  const attach = (next: PdfHostPage | null) => {
+    page = next;
+    if (!next) isReady = false;
     flushPending();
   };
 

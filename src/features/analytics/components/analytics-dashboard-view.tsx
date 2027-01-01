@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { View } from "react-native";
 import { router } from "expo-router";
 import { CardSpending } from "./card-spending";
 import { PeriodButton } from "./period-button";
@@ -18,9 +19,9 @@ import { SharedSpendingSkeleton } from "./shared-spending-skeleton";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { statementIllustration } from "@/components/ui/illustrations";
 import { GmailPrompt } from "@/features/statements/components/gmail-prompt";
-import { FoundStatements } from "@/features/statements/components/found-statements";
 import { CardRefreshNotice } from "@/features/cards/components/card-refresh-notice";
 import { StatementPrivacyNote } from "@/features/statements/components/statement-privacy-note";
+import { FoundStatementsButton } from "@/features/statements/components/found-statements-button";
 import type { AnalyticsDashboardState } from "@/features/analytics/hooks/use-analytics-dashboard";
 import {
   ANALYTICS_MESSAGES,
@@ -60,15 +61,18 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
         )
       }
       action={
-        summary || dashboard.isLoading ? (
-          <IconButton
-            icon={Plus}
-            label={ANALYTICS_MESSAGES.importStatement}
-            variant="outline"
-            disabled={!summary}
-            onPress={dashboard.openImport}
-          />
-        ) : null
+        <View className="flex-row gap-space-xs">
+          <FoundStatementsButton />
+          {summary || dashboard.isLoading ? (
+            <IconButton
+              icon={Plus}
+              label={ANALYTICS_MESSAGES.importStatement}
+              variant="outline"
+              disabled={!summary}
+              onPress={dashboard.openImport}
+            />
+          ) : null}
+        </View>
       }
     />
   );
@@ -76,13 +80,6 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
   const refreshNotice = dashboard.isRefetchError ? (
     <CardRefreshNotice isRetrying={dashboard.isRetrying} onRetry={dashboard.retry} />
   ) : null;
-
-  const emailStatements = (
-    <>
-      <GmailPrompt className="mt-space-xl" />
-      <FoundStatements className="mt-space-xl" />
-    </>
-  );
 
   const tabs = (
     <SegmentedControl className="mt-space-xl" segments={SEGMENTS} value={view} onChange={setView} />
@@ -107,7 +104,7 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
       <Screen contentClassName="pb-tab-bar">
         {heading}
         {refreshNotice}
-        {emailStatements}
+        <GmailPrompt className="mt-space-xl" />
         <EmptyState
           className="flex-1"
           illustration={statementIllustration}
@@ -147,7 +144,7 @@ export function AnalyticsDashboardView({ dashboard }: AnalyticsDashboardViewProp
       ) : (
         <>
           {refreshNotice}
-          {emailStatements}
+          <GmailPrompt className="mt-space-xl" />
           <CardSpending dashboard={dashboard} summary={summary} />
         </>
       )}

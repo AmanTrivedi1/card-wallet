@@ -16,7 +16,7 @@ const raw = (message: unknown) => JSON.stringify(message);
 function setup() {
   const sent: PdfHostCommand[] = [];
   const session = createPdfExtractionSession({ timeoutMs: 30_000, limits, chunkLength: 4 });
-  session.attach((command) => sent.push(command));
+  session.attach({ postMessage: (message) => sent.push(JSON.parse(message)) });
   return { session, sent };
 }
 
@@ -65,7 +65,7 @@ describe("createPdfExtractionSession", () => {
     session.handleMessage(raw({ type: "ready" }));
     const result = session.extract({ data: "AAAA" });
 
-    session.attach((command) => sent.push(command));
+    session.attach({ postMessage: (message) => sent.push(JSON.parse(message)) });
     expect(sent).toEqual([
       { type: "extract", jobId: 1, password: undefined, limits, chunkCount: 1 },
       { type: "chunk", jobId: 1, index: 0, data: "AAAA" },
@@ -73,6 +73,17 @@ describe("createPdfExtractionSession", () => {
 
     session.handleMessage(raw({ type: "error", jobId: 1, error: "noText" }));
     await expect(result).resolves.toEqual({ status: "error", error: "noText" });
+  });
+
+  it("waits for a new page to be ready after the last one closed", () => {
+    const { session, sent } = setup();
+    session.handleMessage(raw({ type: "ready" }));
+    session.attach(null);
+    void session.extract({ data: "AAAA" });
+    session.attach({ postMessage: (message) => sent.push(JSON.parse(message)) });
+    expect(sent).toEqual([]);
+    session.handleMessage(raw({ type: "ready" }));
+    expect(sent).toHaveLength(2);
   });
 
   it("reports progress and password requests for the active job", async () => {

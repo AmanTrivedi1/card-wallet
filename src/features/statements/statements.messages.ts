@@ -212,7 +212,7 @@ export const CATEGORY_MESSAGES = {
 
 export const GMAIL_MESSAGES = {
   promptTitle: "Get statements by email",
-  promptBody: "New ones appear here by themselves",
+  promptBody: "New ones are found for you",
   reconnectTitle: "Gmail needs you again",
   reconnectBody: "Reconnect to keep finding statements",
   connectTitleStart: "connect ",

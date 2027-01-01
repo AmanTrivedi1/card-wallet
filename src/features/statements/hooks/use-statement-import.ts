@@ -37,7 +37,11 @@ const RETRYABLE_ERRORS: readonly StatementImportError[] = [
   "failed",
 ];
 
-export function useStatementImport(cardId: string | null, emailId: string | null) {
+export function useStatementImport(
+  cardId: string | null,
+  emailId: string | null,
+  sharedId: string | null,
+) {
   useSensitiveScreen();
   const files = useStatementFile();
   const extractor = usePdfExtractor();
@@ -152,11 +156,19 @@ export function useStatementImport(cardId: string | null, emailId: string | null
       await read(file);
     }
   };
-  const openFirstEmail = useEffectEvent(openEmail);
+
+  const openShared = async () => {
+    const file = await files.openShared();
+    if (file) {
+      await read(file);
+    }
+  };
+
+  const openFirstFile = useEffectEvent(() => (sharedId ? openShared() : openEmail()));
 
   useEffect(() => {
-    void Promise.resolve().then(() => openFirstEmail());
-  }, []);
+    void Promise.resolve().then(() => openFirstFile());
+  }, [sharedId]);
 
   const unlock = (values: StatementPasswordValues) => {
     if (state.step === "locked") {

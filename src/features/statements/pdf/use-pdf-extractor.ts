@@ -41,8 +41,7 @@ export function usePdfExtractor() {
   };
 
   const props: PdfExtractorHostProps = {
-    ref: (webView) =>
-      session.attach(webView ? (command) => webView.postMessage(JSON.stringify(command)) : null),
+    ref: session.attach,
     onMessage: session.handleMessage,
     onHostLost: restartHost,
   };

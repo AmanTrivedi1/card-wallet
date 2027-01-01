@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { validatePdfFile } from "@/features/statements/utils/validate-pdf";
 import { STATEMENT_FILE_ERROR_MESSAGES } from "@/features/statements/statements.messages";
 import { downloadFoundStatement } from "@/features/statements/services/gmail-account.service";
+import { takeSharedStatement } from "@/features/statements/services/shared-statement.service";
 import {
   discardStatementFile,
   pickStatementFile,
@@ -13,10 +14,10 @@ import type {
 } from "@/features/statements/statements.types";
 
 /**
- * Picks or downloads one statement PDF and checks it. The cached copy lives only while the
+ * Picks, downloads or receives one statement PDF and checks it. The cached copy lives only while the
  * screen is open: it is deleted when replaced, rejected or on unmount, which
  * also covers vault lock and sign-out because both unmount the screen.
- * `chooseFile` and `openEmail` resolve with the newly accepted file, or `null`.
+ * `chooseFile`, `openEmail` and `openShared` resolve with the newly accepted file, or `null`.
  */
 export function useStatementFile() {
   const [file, setFile] = useState<StatementFile | null>(null);
@@ -102,5 +103,6 @@ export function useStatementFile() {
     chooseFile: () => openFile(pickStatementFile, "pickerFailed"),
     openEmail: (userId: string, emailId: string) =>
       openFile(() => downloadFoundStatement(userId, emailId), "downloadFailed"),
+    openShared: () => openFile(takeSharedStatement, "unreadable"),
   };
 }

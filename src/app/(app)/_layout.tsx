@@ -7,6 +7,7 @@ import { useSplitRealtime } from "@/features/split/shared/use-split-realtime";
 import { useBillReminderSync } from "@/features/bills/hooks/use-bill-reminder-sync";
 import { useVersionTracking } from "@/features/releases/hooks/use-version-tracking";
 import { InvitationHost } from "@/features/split/invitations/components/invitation-host";
+import { useOpenSharedStatement } from "@/features/statements/hooks/use-shared-statement";
 import { useOpenSharedReceipt } from "@/features/split/purchases/hooks/use-shared-receipt";
 import { useNotificationTap } from "@/features/split/notifications/hooks/use-notification-tap";
 import { usePushRegistration } from "@/features/split/notifications/hooks/use-push-registration";
@@ -24,6 +25,7 @@ export default function AppLayout() {
   usePushRegistration();
   useNotificationTap();
   useOpenSharedReceipt();
+  useOpenSharedStatement();
 
   if (status === "loading") {
     return <StatusScreen loading message="Opening your vault…" />;

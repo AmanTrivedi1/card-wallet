@@ -1,7 +1,6 @@
 import { router } from "expo-router";
-import { AppState } from "react-native";
+import { useSharedContent } from "@/lib/shared-content";
 import type { PurchaseDraft } from "@/features/split/purchases/utils/card-purchases";
-import { hasSharedReceipt } from "@/features/split/purchases/services/receipt.service";
 import {
   useOpenSharedReceipt,
   useSharedReceipt,
@@ -29,9 +28,7 @@ jest.mock("react", () => ({
     return [mockState[slot], (next: unknown) => (mockState[slot] = next)];
   },
 }));
-jest.mock("react-native", () => ({
-  AppState: { addEventListener: jest.fn(() => ({ remove: jest.fn() })) },
-}));
+jest.mock("@/lib/shared-content", () => ({ useSharedContent: jest.fn() }));
 jest.mock("expo-router", () => ({ router: { navigate: jest.fn() } }));
 jest.mock("@/features/vault/hooks/use-vault", () => ({
   useVault: () => ({ getVaultKey: jest.fn() }),
@@ -45,12 +42,10 @@ jest.mock("@/features/split/purchases/hooks/use-card-purchases", () => ({
   useSharedPurchases: () => ({ data: [], isPending: false }),
 }));
 jest.mock("@/features/split/purchases/services/receipt.service", () => ({
-  hasSharedReceipt: jest.fn(),
   readSharedReceipt: jest.fn(async () => []),
 }));
 
-const share = () => jest.mocked(hasSharedReceipt).mockReturnValueOnce(true);
-const returnToApp = () => jest.mocked(AppState.addEventListener).mock.lastCall?.[1]("active");
+const share = () => jest.mocked(useSharedContent).mock.lastCall?.[2]();
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -61,39 +56,24 @@ afterEach(() => {
   mockLock?.();
 });
 
-it("opens a receipt shared while the app was closed", () => {
-  share();
+it("opens the receipt screen for a shared picture or text", () => {
   useOpenSharedReceipt();
+  expect(useSharedContent).toHaveBeenCalledWith("pictureOrText", true, expect.any(Function));
+  share();
   expect(router.navigate).toHaveBeenCalledWith("/split/receipt");
-});
-
-it("opens a receipt shared while the app was open, and only once", () => {
-  useOpenSharedReceipt();
-  expect(router.navigate).not.toHaveBeenCalled();
-  share();
-  returnToApp();
-  returnToApp();
-  expect(router.navigate).toHaveBeenCalledTimes(1);
-});
-
-it("waits for the unlock", () => {
-  mockUser = null;
-  useOpenSharedReceipt();
-  expect(hasSharedReceipt).not.toHaveBeenCalled();
 });
 
 it("keeps a receipt that arrived just before the vault locked itself", () => {
   useOpenSharedReceipt();
   share();
-  returnToApp();
   mockLock?.();
   useOpenSharedReceipt();
   expect(router.navigate).toHaveBeenCalledTimes(2);
 });
 
 it("forgets a receipt that was already shown when the vault locks", () => {
-  share();
   useOpenSharedReceipt();
+  share();
   keepReceiptDraft({} as PurchaseDraft);
   mockLock?.();
   expect(currentReceipt()).toBeNull();

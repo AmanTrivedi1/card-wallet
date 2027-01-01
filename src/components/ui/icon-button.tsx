@@ -3,7 +3,7 @@ import { ICON_SIZE } from "@/theme/icons";
 import { BUTTON_HIT_SLOP } from "./button";
 import { useTheme } from "@/theme/use-theme";
 import type { LucideIcon } from "lucide-react-native";
-import { Pressable, type PressableProps } from "react-native";
+import { Pressable, Text, View, type PressableProps } from "react-native";
 
 const VARIANT_CLASSES = {
   primary: "rounded-full bg-primary",
@@ -20,6 +20,8 @@ const SIZE_CLASSES = {
   lg: "size-button-lg",
 } as const;
 
+const MAX_SHOWN_COUNT = 9;
+
 export type IconButtonProps = Omit<
   PressableProps,
   "children" | "style" | "disabled" | "accessibilityLabel"
@@ -29,6 +31,8 @@ export type IconButtonProps = Omit<
   variant?: keyof typeof VARIANT_CLASSES;
   size?: keyof typeof SIZE_CLASSES;
   color?: string;
+  /** How many things wait behind the button. Say it in `label` too. */
+  count?: number;
   disabled?: boolean;
   className?: string;
 };
@@ -39,6 +43,7 @@ export function IconButton({
   variant = "plain",
   size = "default",
   color,
+  count = 0,
   disabled = false,
   accessibilityState,
   className,
@@ -70,6 +75,13 @@ export function IconButton({
       )}
     >
       <Icon color={color ?? variantColors[variant]} size={ICON_SIZE.xxl} />
+      {count > 0 ? (
+        <View className="absolute -top-space-2xs -right-space-2xs min-w-5 items-center rounded-full bg-primary px-space-2xs">
+          <Text className="type-small-strong text-primary-foreground">
+            {count > MAX_SHOWN_COUNT ? `${MAX_SHOWN_COUNT}+` : count}
+          </Text>
+        </View>
+      ) : null}
     </Pressable>
   );
 }

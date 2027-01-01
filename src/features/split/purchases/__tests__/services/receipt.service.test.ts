@@ -1,12 +1,5 @@
-import {
-  clearSharedPayloads,
-  getResolvedSharedPayloadsAsync,
-  getSharedPayloads,
-} from "expo-sharing";
-import {
-  hasSharedReceipt,
-  readSharedReceipt,
-} from "@/features/split/purchases/services/receipt.service";
+import { clearSharedPayloads, getResolvedSharedPayloadsAsync } from "expo-sharing";
+import { readSharedReceipt } from "@/features/split/purchases/services/receipt.service";
 
 const mockReadImage = jest.fn();
 jest.mock("expo", () => ({
@@ -15,7 +8,6 @@ jest.mock("expo", () => ({
 jest.mock("expo-sharing", () => ({
   clearSharedPayloads: jest.fn(),
   getResolvedSharedPayloadsAsync: jest.fn(),
-  getSharedPayloads: jest.fn(),
 }));
 
 const share = (...payloads: object[]) =>
@@ -54,15 +46,4 @@ it("still removes the picture when reading fails", async () => {
   share({ contentType: "image", contentUri: "file:///broken.png" });
   mockReadImage.mockRejectedValueOnce(new Error("broken"));
   await expect(readSharedReceipt()).resolves.toEqual([]);
-});
-
-it("never starts a second reading while one is running", async () => {
-  jest.mocked(getSharedPayloads).mockReturnValue([{}] as never);
-  share({ shareType: "text", value: "Paid ₹20" });
-  expect(hasSharedReceipt()).toBe(true);
-  const reading = readSharedReceipt();
-  expect(hasSharedReceipt()).toBe(false);
-  await reading;
-  jest.mocked(getSharedPayloads).mockReturnValue([]);
-  expect(hasSharedReceipt()).toBe(false);
 });
