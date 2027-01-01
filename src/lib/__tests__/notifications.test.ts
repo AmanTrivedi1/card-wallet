@@ -1,5 +1,7 @@
+import { Linking } from "react-native";
 import * as Notifications from "expo-notifications";
 import {
+  allowNotifications,
   configureNotifications,
   ensureNotificationPermission,
   getPushToken,
@@ -119,4 +121,25 @@ it("finishes a sign-out before the next account gets a token, even when it fails
     .invocationCallOrder;
   const [asked] = jest.mocked(Notifications.getExpoPushTokenAsync).mock.invocationCallOrder;
   expect(asked).toBeGreaterThan(removed!);
+});
+
+it("asks for permission, or opens the phone settings when Android no longer asks", async () => {
+  const openSettings = jest.spyOn(Linking, "openSettings").mockResolvedValue();
+  const answer = (canAskAgain: boolean) =>
+    jest.mocked(Notifications.getPermissionsAsync).mockResolvedValueOnce({
+      granted: false,
+      canAskAgain,
+    } as Notifications.NotificationPermissionsStatus);
+  jest.mocked(Notifications.requestPermissionsAsync).mockClear();
+
+  answer(true);
+  answer(true);
+  await allowNotifications();
+  expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+  expect(openSettings).not.toHaveBeenCalled();
+
+  answer(false);
+  await allowNotifications();
+  expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+  expect(openSettings).toHaveBeenCalledTimes(1);
 });

@@ -760,6 +760,8 @@ which starts only after the change is committed. A push that fails never undoes 
 People who blocked the actor or were blocked by them get nothing. `split_private.push_text` writes the
 text for each reader, with names, the expense title and amounts, but never a comment. `data` holds
 only the expense or payment ID. `useNotificationTap` opens it after the unlock.
+`push_settings` holds each person’s switches for expenses, comments and payments, and
+`split_muted_groups` the groups they muted. The trigger checks both, and no row means everything is on.
 Repeating bills send no push, because the server adds them at night and the app reminds about them.
 
 Expo reports phones that are gone in a ticket or a receipt. `split_private.push_checks` remembers

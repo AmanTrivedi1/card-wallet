@@ -13,9 +13,13 @@ import { PROFILE_MESSAGES } from "@/features/profile/profile.messages";
 import { useAppearance } from "@/features/profile/hooks/use-appearance";
 import { UpdateBanner } from "@/features/releases/components/update-banner";
 import { AppearanceSheet } from "@/features/profile/components/appearance-sheet";
+import { NOTIFICATION_MESSAGES } from "@/features/split/notifications/notifications.messages";
+import { NotificationsSheet } from "@/features/split/notifications/components/notifications-sheet";
+import { useNotificationsSheet } from "@/features/split/notifications/hooks/use-notifications-sheet";
 
 export default function ProfileScreen() {
   const appearance = useAppearance();
+  const notifications = useNotificationsSheet();
   const { mode, accent, customColor } = appearance.preference;
   const {
     fullName,
@@ -56,6 +60,12 @@ export default function ProfileScreen() {
           onPress={appearance.open}
           value={`${PROFILE_MESSAGES.modes[mode]} · ${customColor ?? PROFILE_MESSAGES.accents[accent]}`}
         />
+        <SettingsRow
+          hasDivider
+          label={NOTIFICATION_MESSAGES.title}
+          onPress={notifications.open}
+          value={notifications.isBlocked ? NOTIFICATION_MESSAGES.off : NOTIFICATION_MESSAGES.on}
+        />
       </Card>
       <FieldLabel className="mt-space-2xl mb-space-sm" label={PROFILE_MESSAGES.security} />
       <Card variant="flush">
@@ -92,6 +102,7 @@ export default function ProfileScreen() {
       </Text>
 
       <AppearanceSheet appearance={appearance} />
+      <NotificationsSheet notifications={notifications} />
       <ConfirmSheet
         isOpen={isLogOutOpen}
         onClose={closeLogOut}

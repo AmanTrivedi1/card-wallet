@@ -4,9 +4,9 @@ import { useBillDate } from "./use-bill-date";
 import { formatMonthYear } from "@/utils/date";
 import { useBillAmount } from "./use-bill-amount";
 import { useBillPayment } from "./use-bill-payment";
-import { useRemindersBlocked } from "./use-reminder-sync";
 import { useCards } from "@/features/cards/hooks/use-cards";
 import { CARD_BILLS_MESSAGES } from "@/features/bills/bills.messages";
+import { useNotificationsBlocked } from "@/lib/use-notifications-blocked";
 import { getSharedReminderDays, getUpcomingBills, type Bill } from "@/features/bills/bill-schedule";
 
 export function useBills() {
@@ -30,7 +30,7 @@ export function useBills() {
   }));
 
   const reminderDays = getSharedReminderDays(cards);
-  const areRemindersBlocked = useRemindersBlocked() && reminderDays !== null;
+  const areRemindersBlocked = useNotificationsBlocked() && reminderDays !== null;
 
   return {
     monthLabel: formatMonthYear(today),

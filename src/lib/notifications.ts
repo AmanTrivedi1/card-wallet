@@ -1,4 +1,4 @@
-import { Platform } from "react-native";
+import { Linking, Platform } from "react-native";
 import {
   AndroidImportance,
   cancelAllScheduledNotificationsAsync,
@@ -73,6 +73,12 @@ export function ensureNotificationPermission(): Promise<boolean> {
 
 export async function areNotificationsAllowed(): Promise<boolean> {
   return (await getPermissionsAsync()).granted;
+}
+
+export async function allowNotifications(): Promise<void> {
+  const { granted, canAskAgain } = await getPermissionsAsync();
+  if (granted || canAskAgain) await ensureNotificationPermission();
+  else await Linking.openSettings();
 }
 
 async function requestPermission(): Promise<boolean> {
