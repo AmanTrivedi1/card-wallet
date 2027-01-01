@@ -23,7 +23,7 @@ export const EXPENSE_MESSAGES = {
   date: "Date",
   note: "Note (optional)",
   noteHint: "Add a note",
-  descriptionHint: "Dinner at Olive",
+  descriptionHint: "What was it for?",
   you: "You",
   participants: "Participants",
   payers: "Paid by",

@@ -1,18 +1,20 @@
 import { cn } from "@/utils/cn";
 import { Text, View } from "react-native";
+import { NetworkMark } from "./network-mark";
 import type { CardFaceProps } from "./card-face";
 import { CardBillBadge } from "./card-bill-badge";
 import type { CardDesign } from "@/features/cards/cards.types";
 
 export type CardPictureDetailsProps = Pick<
   CardFaceProps,
-  "numberText" | "nameOnCard" | "expiry" | "badge"
+  "numberText" | "nameOnCard" | "expiry" | "network" | "badge"
 > & { design: CardDesign };
 
 export function CardPictureDetails({
   numberText,
   nameOnCard,
   expiry,
+  network,
   badge,
   design,
 }: CardPictureDetailsProps) {
@@ -44,7 +46,10 @@ export function CardPictureDetails({
           ) : null}
         </View>
       </View>
-      {badge ? <CardBillBadge isOnPicture label={badge} /> : null}
+      <View className="items-end gap-space-xs">
+        {badge ? <CardBillBadge isOnPicture label={badge} /> : null}
+        <NetworkMark network={network} />
+      </View>
     </View>
   );
 }

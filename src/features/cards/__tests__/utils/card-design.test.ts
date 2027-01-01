@@ -16,6 +16,17 @@ it("finds a bank's cards by one word of its name", () => {
   expect(getBankDesigns("")).toEqual([]);
 });
 
+it("finds IndusInd when its capital I is typed as the L it looks like", () => {
+  const indusind = getBankDesigns("IndusInd Bank");
+  expect(indusind.length).toBeGreaterThan(0);
+  expect(getBankDesigns("Induslnd Bank")).toBe(indusind);
+  expect(getBankDesigns("INDUSLND")).toBe(indusind);
+});
+
+it("still finds every bank by its own name", () => {
+  for (const { bank, designs } of CARD_DESIGNS) expect(getBankDesigns(bank)).toBe(designs);
+});
+
 it("gives every card its own ID, in the form the database accepts", () => {
   const ids = CARD_DESIGNS.flatMap(({ designs }) => designs.map(({ id }) => id));
   expect(new Set(ids).size).toBe(ids.length);

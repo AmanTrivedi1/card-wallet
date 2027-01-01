@@ -5,9 +5,8 @@ import { CardBillBadge } from "./card-bill-badge";
 
 export type CardPlainDetailsProps = Pick<
   CardFaceProps,
-  "issuerName" | "subtitle" | "numberText" | "nameOnCard" | "expiry" | "badge"
-> &
-  Partial<Pick<CardFaceProps, "network">>;
+  "issuerName" | "subtitle" | "numberText" | "nameOnCard" | "expiry" | "network" | "badge"
+>;
 
 export function CardPlainDetails({
   issuerName,
@@ -31,7 +30,7 @@ export function CardPlainDetails({
             </Text>
           ) : null}
         </View>
-        {network ? <NetworkMark network={network} /> : null}
+        <NetworkMark network={network} />
       </View>
 
       <Text

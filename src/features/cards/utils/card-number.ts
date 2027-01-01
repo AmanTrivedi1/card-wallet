@@ -4,7 +4,16 @@ import type { CardNetwork } from "@/features/cards/cards.types";
 cardValidator.creditCardType.addCard({
   niceType: "RuPay",
   type: "rupay",
-  patterns: [[508500, 508999], [606985, 607984], [608001, 608500], [652150, 653149], 81, 82],
+  patterns: [
+    [353000, 353999],
+    [356000, 356999],
+    [508500, 508999],
+    [606985, 607984],
+    [608001, 608500],
+    [652150, 653149],
+    81,
+    82,
+  ],
   gaps: [4, 8, 12],
   lengths: [16],
   code: { name: "CVV", size: 3 },

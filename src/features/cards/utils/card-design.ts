@@ -1,9 +1,12 @@
 import type { CardDesign } from "@/features/cards/cards.types";
 import { CARD_DESIGNS } from "@/features/cards/card-designs.constants";
 
+/** A capital I looks like a small L, so people type IndusInd as "Induslnd". */
+const foldLookalikes = (text: string) => text.toLowerCase().replaceAll("l", "i");
+
 export function getBankDesigns(issuerName: string): readonly CardDesign[] {
-  const words = issuerName.toLowerCase().split(/\s+/);
-  return CARD_DESIGNS.find(({ bank }) => words.includes(bank))?.designs ?? [];
+  const words = foldLookalikes(issuerName).split(/\s+/);
+  return CARD_DESIGNS.find(({ bank }) => words.includes(foldLookalikes(bank)))?.designs ?? [];
 }
 
 export function findBankDesign(issuerName: string, id: string | null): CardDesign | undefined {

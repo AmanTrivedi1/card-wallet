@@ -1,7 +1,6 @@
 import { Text, View } from "react-native";
 import { Plus } from "lucide-react-native";
 import { Button } from "@/components/ui/button";
-import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { FieldLabel } from "@/components/ui/field-label";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -26,9 +25,6 @@ export default function HomeScreen() {
     isRefetchError,
     isRetrying,
     retry,
-    copyDetail,
-    getCopiedField,
-    copyError,
     upcomingBill,
     upcomingBillAmount,
     nextBillLabel,
@@ -90,17 +86,9 @@ export default function HomeScreen() {
             </Text>
           </View>
 
-          {copyError ? <Notice className="mb-space-md" message={copyError} /> : null}
-
           <View className="gap-space-md pb-space-xl">
             {cards.map((card) => (
-              <CardListItem
-                key={card.id}
-                card={card}
-                copiedField={getCopiedField(card.id)}
-                onCopy={copyDetail}
-                onPress={() => openCard(card.id)}
-              />
+              <CardListItem key={card.id} card={card} onPress={() => openCard(card.id)} />
             ))}
           </View>
 

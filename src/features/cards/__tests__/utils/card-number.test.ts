@@ -45,6 +45,9 @@ describe("card numbers", () => {
     [AMEX, "amex"],
     [RUPAY, "rupay"],
     ["6080010000000009", "rupay"],
+    ["3530111333300000", "rupay"],
+    ["3566002020360505", "rupay"],
+    ["3528000700000000", "jcb"],
     ["9999", "other"],
   ])("detects %s as %s", (number, network) => {
     expect(detectNetwork(number)).toBe(network);

@@ -19,7 +19,7 @@ export function useCardDetails(cardId: string) {
   useSensitiveScreen();
   const { data: card, isLoading, isError, refetch } = useCard(cardId);
   const { revealSecrets } = useCardSecrets();
-  const { copyDetail, copied, copyError } = useCopyCardDetail();
+  const { copyDetail, copiedField, copyError } = useCopyCardDetail();
   const deleteCard = useDeleteCard();
   const [revealed, setRevealed] = useState<CardSecrets | null>(null);
   const [actionError, setActionError] = useState<string>();
@@ -87,7 +87,7 @@ export function useCardDetails(cardId: string) {
     revealed,
     toggleReveal,
     copyDetail: (...args: Parameters<typeof copyDetail>) => void copyDetail(...args),
-    copiedField: copied && copied.cardId === cardId ? copied.field : null,
+    copiedField,
     error: actionError ?? copyError,
     openEdit: () => router.navigate({ pathname: "/cards/edit/[cardId]", params: { cardId } }),
     openStatementImport: () =>

@@ -9,7 +9,6 @@ import { CARD_HOME_MESSAGES } from "@/features/cards/cards.messages";
 import { useBillAmount } from "@/features/bills/hooks/use-bill-amount";
 import { CARD_REMINDER_MESSAGES } from "@/features/bills/bills.messages";
 import { useUserIdentity } from "@/features/auth/hooks/use-user-identity";
-import { useCopyCardDetail } from "@/features/cards/hooks/use-copy-card-detail";
 import { ensureNotificationPermission, scheduleTestNotification } from "@/lib/notifications";
 
 export function useWalletHome() {
@@ -23,7 +22,6 @@ export function useWalletHome() {
     isFetching,
     refetch,
   } = useCards();
-  const { copyDetail, copied, copyError } = useCopyCardDetail();
 
   const upcomingBill = getNextUnpaidBill(cards, today);
   const getAmount = useBillAmount(today);
@@ -59,9 +57,6 @@ export function useWalletHome() {
     isRefetchError,
     isRetrying: isFetching,
     retry: () => void refetch(),
-    copyDetail: (...args: Parameters<typeof copyDetail>) => void copyDetail(...args),
-    getCopiedField: (cardId: string) => (copied?.cardId === cardId ? copied.field : null),
-    copyError,
     upcomingBill,
     upcomingBillAmount: upcomingBill ? getAmount(upcomingBill) : null,
     nextBillLabel: upcomingBill ? formatDaysUntil(upcomingBill.daysUntil) : null,

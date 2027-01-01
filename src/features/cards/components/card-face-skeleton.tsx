@@ -1,12 +1,11 @@
 import { View } from "react-native";
 import { CardFrame } from "./card-frame";
 import { Card } from "@/components/ui/card";
-import type { PropsWithChildren } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export type CardFaceSkeletonProps = PropsWithChildren<{ className?: string }>;
+export type CardFaceSkeletonProps = { className?: string };
 
-export function CardFaceSkeleton({ className, children }: CardFaceSkeletonProps) {
+export function CardFaceSkeleton({ className }: CardFaceSkeletonProps) {
   return (
     <Card variant="flush" className={className}>
       <CardFrame>
@@ -24,7 +23,6 @@ export function CardFaceSkeleton({ className, children }: CardFaceSkeletonProps)
             <Skeleton text="type-caption-medium" className="w-1/5" />
           </View>
         </View>
-        {children}
       </CardFrame>
     </Card>
   );

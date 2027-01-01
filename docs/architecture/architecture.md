@@ -712,7 +712,7 @@ protection on card details, Add/Edit, vault setup, unlock, recovery, login,
 registration and password reset. Each mounted form uses its own capture key
 so leaving one screen does not remove another screen's protection.
 
-**Copy** works independently of Reveal on Home and Card Details. The app
+**Copy** works independently of Reveal on Card Details. The app
 decrypts the payload locally and copies only the selected number, CVV or
 expiry. The same helper handles the recovery key. Android copies use the
 sensitive flag. After 30 seconds the helper compares the clipboard text and
@@ -1076,7 +1076,9 @@ encrypted in `encrypted_payload`. Same ownership reference, cascade and RLS as
 
 The wallet, details and live preview share `NetworkMark`. It renders one of nine
 local SVGs from `src/features/cards/assets/network-logos.json`. Unknown networks
-leave the logo area empty. No network request is needed for the artwork.
+leave the logo area empty. No network request is needed for the artwork. The logo is beside the bank name,
+or at the bottom right of a lying card's picture. The pictures themselves have none, because the same
+card can be issued by more than one network.
 
 Authentication, vault and card forms pass their primary action to `FormScreen`.
 It keeps that button above the keyboard while secondary actions scroll with the fields.
@@ -1420,7 +1422,7 @@ before the next begins. Do not start work from a later stage early.
 | **3. Cards data layer** (no UI) ✅  | `payment_cards` table; types, schemas (Luhn, expiry, CVV), utils (network, formatting, masking, next due date); service with encryption; query hooks | `features/cards/cards.*.ts`, `hooks/use-cards.ts`, migration                                                                           | Unit tests cover validation, utils and the encrypt-on-save path                      |
 | **4. BIN lookup** ✅                | Edge Function, `bin_cache`, `use-bin-lookup` hook                                                                                                    | `supabase/functions/bin-lookup/`, migration, `features/cards/services/bin-lookup.service.ts`, `features/cards/hooks/use-bin-lookup.ts` | BIN metadata lookup is cached; failures fall back to manual entry                    |
 | **5. Add card** ✅                  | Add-card screen (design 08) with live card preview, formatting, network mark, pre-fill; "Card saved" (09)                                            | `app/(app)/cards/add.tsx`, `saved.tsx`, `features/cards/components/card-preview.tsx`, `hooks/use-add-card-form.ts`                     | A card is saved encrypted and shows on the saved screen                              |
-| **6. Home** ✅                      | Empty state (06) and scrolling card list with quick copy                                                                                             | `app/(app)/home.tsx`, `features/cards/components/card-list-item.tsx`                                                                   | Saved cards list masked; empty state for new users                                   |
+| **6. Home** ✅                      | Empty state (06) and scrolling card list                                                                                                             | `app/(app)/home.tsx`, `features/cards/components/card-list-item.tsx`                                                                   | Saved cards list masked; empty state for new users                                   |
 | **7. Card details** ✅              | Reveal, copy with 30 s clipboard clear, screenshot blocking, edit, remove with confirmation (10)                                                     | `app/(app)/cards/[cardId]/*`                                                                                                           | Copy works and clears; edit and remove update the list                               |
 | **8. Bills** ✅                     | Upcoming due dates for credit cards (11)                                                                                                             | `app/(app)/bills.tsx`, `features/cards/components/bill-*`                                                                              | Cards sorted by next due date                                                        |
 
@@ -1469,8 +1471,7 @@ Still open:
 **Stage 6 — Home** is done: greeting with the user's first name and initials,
 "Cards saved" and "Next bill" tiles, the upcoming-bill banner, a vertical
 list of full cards (name and expiry decrypted in memory for display; number
-masked) with quick-copy buttons for Number · CVV · Expiry. Copy decrypts the
-payload locally and places only the selected value on the clipboard with 30 s cleanup (§6.3).
+masked). Copying is on Card details only, one tap away.
 The empty state offers "Add a card".
 
 All card art goes through one `CardFace` component (Home, Add card preview,
