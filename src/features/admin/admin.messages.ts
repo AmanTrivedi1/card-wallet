@@ -40,17 +40,22 @@ export const ADMIN_MESSAGES = {
   openingPerson: "Opening this person…",
   personMissing: "This person no longer has an account.",
   backToPeople: "Back to people",
-  email: "Email",
   version: "App version",
   joined: "Joined",
   lastOpened: "Last opened",
-  notifications: "Notifications",
-  on: "On",
-  off: "Off",
   never: "Never",
-  privacy: "Cards, statements and expenses are never shown here.",
+  deleteRow: "Delete account",
+  canUse: "Can use the app",
+  turnOff: "Turn off to block",
+  blocked: "Blocked",
+  turnOn: "Turn on to unblock",
+  logOutRow: "Log out everywhere",
+  logOutRowHint: "If a phone was lost",
+  typeName: "Type the name to delete",
+  cancelAction: "Cancel",
+  actionUnconfirmed: "Couldn’t confirm that it worked. Try again. It won’t happen twice.",
   cannotReceive:
-    "This person can’t get messages. Notifications are off, or their app is too old to show them.",
+    "This person can’t get messages now. Notifications are off, their app is too old, or they haven’t opened it since you unblocked them or logged them out.",
   messageStart: "send a ",
   messageAccent: "message",
   to: "To",
@@ -72,6 +77,43 @@ export const ADMIN_MESSAGES = {
   unconfirmed: "Couldn’t confirm that it was sent. Try again. Nobody gets it twice.",
   leaveHint: "This message may or may not have been sent.",
 } as const;
+
+export const ACTION_MESSAGES = {
+  blocked: {
+    title: "block ",
+    message:
+      "Are you sure you want to block this person? They can’t use the app, and you can unblock them later.",
+    confirm: "Block",
+    done: (name: string) => `${name} is blocked`,
+  },
+  unblocked: {
+    title: "unblock ",
+    message:
+      "Are you sure you want to unblock this person? They can use the app again straight away.",
+    confirm: "Unblock",
+    done: (name: string) => `${name} is unblocked`,
+  },
+  logged_out: {
+    title: "log out ",
+    message: "They must log in again on every phone. Nothing is deleted.",
+    confirm: "Log out everywhere",
+    done: (name: string) => `${name} is logged out`,
+  },
+  deleted: {
+    title: "delete ",
+    message:
+      "Cards and statements are gone forever. Shared expenses stay as “Deleted user”. You can’t undo this.",
+    confirm: "Delete forever",
+    done: (name: string) => `${name} is deleted`,
+  },
+} as const;
+
+export const ACTION_REJECTIONS: Record<Rejection, string> = {
+  changed: "This person no longer has an account.",
+  invalid: "Couldn’t do this. Update the app and try again.",
+  unavailable: "Couldn’t do this. An admin can’t be changed here.",
+  departed: "This person no longer has an account.",
+};
 
 export const SEND_REJECTIONS: Record<Rejection, string> = {
   changed: "Couldn’t send this message. Try again.",

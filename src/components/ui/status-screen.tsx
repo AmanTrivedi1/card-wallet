@@ -18,6 +18,7 @@ export type StatusScreenProps = {
   loading?: boolean;
   onRetry?: () => void;
   isRetrying?: boolean;
+  corner?: ReactNode;
   children?: ReactNode;
 };
 
@@ -28,6 +29,7 @@ export function StatusScreen({
   loading = false,
   onRetry,
   isRetrying,
+  corner,
   children,
 }: StatusScreenProps) {
   const isOffline = useIsOffline();
@@ -63,6 +65,7 @@ export function StatusScreen({
           </Link>
         ) : null}
         {children ? <View className="mt-space-md self-stretch">{children}</View> : null}
+        {corner ? <View className="absolute top-screen-top right-screen">{corner}</View> : null}
       </View>
     </ScreenArea>
   );

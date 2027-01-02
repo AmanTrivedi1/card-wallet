@@ -39,3 +39,14 @@ export const INTRO_MESSAGES = {
   soundOff: "Turn sound off",
   securityNote: "AES-256 encrypted · only you hold the key",
 } as const;
+
+export const ACCESS_PAUSED_MESSAGES = {
+  title: "Access paused",
+  body: "You can’t use Card Wallet right now. Your cards and statements are still saved. Tap the email icon to ask for help.",
+  noEmailApp: (address: string) => `This phone has no email app. Write to ${address} for help.`,
+  askForHelp: "Email for help",
+  emailSubject: "Card Wallet: my access is paused",
+  emailBody: (account: string) =>
+    `Hi,\r\n\r\nMy Card Wallet access is paused. Can you help me?\r\n\r\nMy account: ${account}`,
+  logOut: "Log out",
+} as const;

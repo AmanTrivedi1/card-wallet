@@ -1,4 +1,4 @@
-import { isOffline, subscribeToConnection, trackedFetch } from "@/lib/connection";
+import { isAccessPaused, isOffline, subscribeToConnection, trackedFetch } from "@/lib/connection";
 
 const server = jest.spyOn(globalThis, "fetch");
 const reach = (status = 200) => server.mockResolvedValueOnce({ status } as Response);
@@ -47,4 +47,19 @@ it("tells listeners only when the connection changes", async () => {
   reach();
   await trackedFetch("https://example.com");
   expect(listener).toHaveBeenCalledTimes(1);
+});
+
+it("pauses access until a data request is allowed again", async () => {
+  const data = "https://example.com/rest/v1/payment_cards";
+  reach(451);
+  await trackedFetch(data);
+  expect(isAccessPaused()).toBe(true);
+  reach();
+  await trackedFetch("https://example.com/auth/v1/token");
+  lose();
+  await expect(trackedFetch(data)).rejects.toThrow();
+  expect(isAccessPaused()).toBe(true);
+  reach();
+  await trackedFetch(data);
+  expect(isAccessPaused()).toBe(false);
 });

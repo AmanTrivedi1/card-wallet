@@ -35,6 +35,8 @@ export const personSchema = z
     last_seen_at: z.string().nullable(),
     is_old_version: z.boolean(),
     has_notifications: z.boolean(),
+    is_blocked: z.boolean(),
+    is_admin: z.boolean(),
   })
   .transform((row) => ({
     id: row.id,
@@ -45,6 +47,8 @@ export const personSchema = z
     lastSeenAt: row.last_seen_at,
     isOldVersion: row.is_old_version,
     hasNotifications: row.has_notifications,
+    isBlocked: row.is_blocked,
+    isAdmin: row.is_admin,
   }));
 export type AdminPerson = z.infer<typeof personSchema>;
 export type PeopleCursor = Pick<AdminPerson, "id" | "joinedAt">;

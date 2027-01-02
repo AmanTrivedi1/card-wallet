@@ -33,6 +33,7 @@ describe.each(THEME_MODES)("%s appearance", (mode) => {
         colors.accent,
         colors.destructive,
         colors.success,
+        colors.warning,
       ]) {
         expect(contrastRatio(surface, text)).toBeGreaterThanOrEqual(4.5);
       }

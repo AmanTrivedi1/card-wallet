@@ -310,6 +310,12 @@ export function VaultProvider({ children }: PropsWithChildren) {
     }
   };
 
+  // Loading again discards the key, so an open vault must be locked too.
+  const retry = () => {
+    lock();
+    setLoadAttempt((attempt) => attempt + 1);
+  };
+
   const getVaultKey = () => getVaultSession().getKey(loaded?.token);
 
   const value: VaultContextValue = {
@@ -321,7 +327,7 @@ export function VaultProvider({ children }: PropsWithChildren) {
     checkRecoveryKey,
     resetPassphrase,
     lock,
-    retry: () => setLoadAttempt((attempt) => attempt + 1),
+    retry,
     getVaultKey,
   };
 

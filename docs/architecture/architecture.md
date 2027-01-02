@@ -1013,7 +1013,7 @@ flowchart TD
 `split_private.admins` lists who is an admin. A row is added only with SQL by the owner, never by the app. `is_admin`
 decides whether Profile shows the row, and hiding it is not the protection: `check_admin` runs inside every admin
 function. `read_admin_people` returns 30 people at a time, newest first, with a search by name or email and a filter. It reads
-the private view `admin_people`: name, email, app version, last opening and whether notifications are on, never cards,
+the private view `admin_people`: name, email, app version, last opening, whether notifications are on and whether they are blocked, never cards,
 statements or expenses. `read_admin_summary` counts on the server, so the app never downloads everyone.
 
 `send_admin_message` takes an audience, not a list: everyone, people on old versions, or one person. It sends one
@@ -1021,8 +1021,20 @@ request for each 100 phones and keeps the message in `split_private.admin_action
 repeated request sends nothing twice. It names no notification channel, because an older app drops a message for a
 channel it doesn't have. Expo accepts 600 notifications a second, so many thousands of phones would need a queue.
 
-Messages and the people list are built. Next: blocking, logging out and deleting a person, then app controls, pause
-and the history page.
+`manage_admin_person` blocks, unblocks, logs out or deletes one person, and records it in `admin_actions`. It refuses an
+admin as the target, so an admin can't lock themselves out.
+
+`public.check_request` runs before every API request ([`db_pre_request`](https://supabase.com/docs/guides/api/securing-your-api)),
+because a login token works until it expires. It answers 401 when the session was removed and 451 when the person is
+blocked. `lib/supabase.ts` then asks Auth who is logged in, which clears a removed login, and `lib/connection.ts` makes
+the app layout show **Access paused**. It doesn't cover Realtime, whose signals have no content, or the bank lookup.
+To switch it off: `alter role authenticator reset pgrst.db_pre_request; notify pgrst, 'reload config';`.
+
+Deleting someone who shared expenses keeps an empty account named "Deleted user", like a soft delete in Supabase Auth.
+Removing the row would make the whole group's balance unavailable. `erase_person` empties every table that cascades
+from `auth.users`, including ones added later. Anyone else is deleted completely.
+
+Messages, the people list and these actions are built. Next: app controls, pause and the history page.
 
 ### `profiles`
 

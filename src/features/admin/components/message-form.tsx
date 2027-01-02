@@ -102,7 +102,7 @@ export function MessageForm({ person }: MessageFormProps) {
         )}
       </FormField>
       <ConfirmSheet
-        isDestructive={false}
+        tone="accent"
         isOpen={form.isConfirmOpen}
         onClose={form.closeConfirm}
         onConfirm={() => void form.confirm()}

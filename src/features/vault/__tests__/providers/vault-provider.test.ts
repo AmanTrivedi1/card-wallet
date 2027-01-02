@@ -19,6 +19,8 @@ import {
 } from "@/features/vault/security/vault-crypto";
 
 let mockHasLoaded = 0;
+const mockReset = jest.fn(() => Symbol("new"));
+let mockSetters: jest.Mock[] = [];
 const mockUnlock = jest.fn((_token: symbol, _key: Uint8Array) => true);
 const mockLoaded: Record<string, unknown> = {
   userId: "me",
@@ -37,7 +39,7 @@ jest.mock("@/features/vault/services/vault.service", () => ({
   updateVaultPassphrase: jest.fn(),
 }));
 jest.mock("@/features/vault/security/vault-session", () => ({
-  createVaultSession: () => ({ isCurrent: () => true, unlock: mockUnlock }),
+  createVaultSession: () => ({ isCurrent: () => true, unlock: mockUnlock, reset: mockReset }),
 }));
 jest.mock("@/features/vault/security/vault-key-storage", () => ({
   canUseBiometricUnlock: () => false,
@@ -51,14 +53,16 @@ jest.mock("react", () => ({
   useLayoutEffect: jest.fn(),
   useRef: (current: unknown) => ({ current }),
   // The provider's first state is the loaded vault. The others keep their initial values.
-  useState: (value: unknown) => [
-    value === null && !mockHasLoaded++ ? mockLoaded : value,
-    jest.fn(),
-  ],
+  useState: (value: unknown) => {
+    const setter = jest.fn();
+    mockSetters.push(setter);
+    return [value === null && !mockHasLoaded++ ? mockLoaded : value, setter];
+  },
 }));
 
 function openProvider(vault: unknown = null) {
   mockHasLoaded = 0;
+  mockSetters = [];
   mockLoaded.vault = vault;
   const provider = VaultProvider({ children: null }) as { props: { value: VaultContextValue } };
   return provider.props.value;
@@ -116,4 +120,13 @@ it("finishes a vault whose first save lost its answer", async () => {
   expect(await createVault("a passphrase", recoveryKey)).toEqual({ ok: true });
   expect(encodeKey(mockUnlock.mock.calls[0][1])).toBe(encodeKey(savedKey));
   expect(updateVaultPassphrase).toHaveBeenCalledTimes(1);
+});
+
+it("locks an open vault before loading it again", () => {
+  const { retry } = openProvider({});
+  const [, setLoadAttempt, setUnlockedUserId] = mockSetters;
+  retry();
+  expect(mockReset).toHaveBeenCalledTimes(1);
+  expect(setUnlockedUserId).toHaveBeenCalledWith(null);
+  expect(setLoadAttempt).toHaveBeenCalledTimes(1);
 });

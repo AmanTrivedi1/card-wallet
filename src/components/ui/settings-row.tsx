@@ -5,10 +5,17 @@ import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { Pressable, Switch, Text, View } from "react-native";
 import { Check, ChevronRight, ExternalLink } from "lucide-react-native";
 
+const TONE_CLASSES = {
+  default: "text-foreground",
+  warning: "text-warning",
+  destructive: "text-destructive",
+} as const;
+
 export type SettingsRowProps = {
   label: string;
   value?: string;
   description?: string;
+  tone?: keyof typeof TONE_CLASSES;
   isOn?: boolean;
   isSelected?: boolean;
   disabled?: boolean;
@@ -23,6 +30,7 @@ export function SettingsRow({
   label,
   value,
   description,
+  tone = "default",
   isOn,
   isSelected,
   disabled = false,
@@ -41,7 +49,7 @@ export function SettingsRow({
     <>
       {picture}
       <View className="min-w-0 flex-1 gap-space-3xs">
-        <Text className="type-body text-foreground">{label}</Text>
+        <Text className={cn("type-body", TONE_CLASSES[tone])}>{label}</Text>
         {description ? (
           <Text className="type-caption text-muted-foreground">{description}</Text>
         ) : null}
@@ -59,7 +67,7 @@ export function SettingsRow({
         isSelected && (
           <Check color={colors.accent} size={ICON_SIZE.lg} strokeWidth={ICON_STROKE.tick} />
         )
-      ) : onPress ? (
+      ) : onPress && !action ? (
         <OpenIcon color={colors.mutedForeground} size={ICON_SIZE.md} />
       ) : null}
       {action}

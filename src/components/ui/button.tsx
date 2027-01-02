@@ -14,6 +14,7 @@ const buttonVariants = cva("flex-row items-center justify-center gap-space-xs", 
       link: "self-center py-space-xs",
       destructive: "rounded-lg border border-destructive/40 px-button-side",
       danger: "rounded-lg bg-destructive px-button-side",
+      warning: "rounded-lg bg-warning px-button-side",
     },
     size: {
       default: "h-button",
@@ -36,6 +37,7 @@ const labelVariants = cva("", {
       link: "type-strong text-accent",
       destructive: "type-item text-destructive",
       danger: "type-item text-background",
+      warning: "type-item text-background",
     },
   },
   defaultVariants: {
@@ -72,6 +74,7 @@ export function Button({
     link: colors.accent,
     destructive: colors.destructive,
     danger: colors.background,
+    warning: colors.background,
   } as const;
   const isDisabled = Boolean(disabled) || loading;
 

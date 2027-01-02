@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import { setAccessPaused } from "@/lib/connection";
 import type { Session } from "@supabase/supabase-js";
 import { forgetGmailConnection } from "@/lib/gmail-connection";
 import { useEffect, useState, type PropsWithChildren } from "react";
@@ -23,6 +24,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
         void cancelScheduledNotifications().catch(() => undefined);
       }
       if (!nextSession) {
+        setAccessPaused(false);
         void removePushToken().catch(() => undefined);
         void forgetGmailConnection().catch(() => undefined);
       }

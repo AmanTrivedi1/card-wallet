@@ -1,5 +1,6 @@
 import { Stack } from "expo-router";
 import { Toaster } from "@/components/ui/toaster";
+import { useIsAccessPaused } from "@/lib/connection";
 import { useVault } from "@/features/vault/hooks/use-vault";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { useGmailCheck } from "@/features/statements/hooks/use-gmail";
@@ -7,6 +8,7 @@ import { useAppUpdate } from "@/features/releases/hooks/use-app-update";
 import { useSplitRealtime } from "@/features/split/shared/use-split-realtime";
 import { useBillReminderSync } from "@/features/bills/hooks/use-bill-reminder-sync";
 import { useVersionTracking } from "@/features/releases/hooks/use-version-tracking";
+import { AccessPausedScreen } from "@/features/auth/components/access-paused-screen";
 import { InvitationHost } from "@/features/split/invitations/components/invitation-host";
 import { useOpenSharedStatement } from "@/features/statements/hooks/use-shared-statement";
 import { useOpenSharedReceipt } from "@/features/split/purchases/hooks/use-shared-receipt";
@@ -18,6 +20,7 @@ export { ErrorScreen as ErrorBoundary } from "@/components/ui/error-screen";
 
 export default function AppLayout() {
   const { status, retry } = useVault();
+  const isAccessPaused = useIsAccessPaused();
   useBillReminderSync();
   useSharedBillReminders();
   useVersionTracking();
@@ -28,6 +31,10 @@ export default function AppLayout() {
   useOpenSharedReceipt();
   useOpenSharedStatement();
   useGmailCheck();
+
+  if (isAccessPaused) {
+    return <AccessPausedScreen isRetrying={status === "loading"} onRetry={retry} />;
+  }
 
   if (status === "loading") {
     return <StatusScreen loading message="Opening your vault…" />;
