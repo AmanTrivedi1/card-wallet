@@ -34,10 +34,13 @@ it.each([
   expect(clearLastNotificationResponse).toHaveBeenCalledTimes(1);
 });
 
-it("opens Email statements for a new statement", () => {
-  mockTapped = { kind: "statement" };
+it.each([
+  [{ kind: "statement" }, "/statements/email"],
+  [{ announcement: "version" }, "/profile"],
+])("opens the right screen for %p", (tapped, screen) => {
+  mockTapped = tapped;
   useNotificationTap();
-  expect(router.navigate).toHaveBeenCalledWith("/statements/email");
+  expect(router.navigate).toHaveBeenCalledWith(screen);
 });
 
 it("keeps a tap on a locked app until the vault opens", () => {
@@ -48,8 +51,11 @@ it("keeps a tap on a locked app until the vault opens", () => {
   expect(clearLastNotificationResponse).not.toHaveBeenCalled();
 });
 
-it.each([undefined, { kind: "card" }, { expenseId: "../cards/add" }])("ignores %p", (tapped) => {
-  mockTapped = tapped;
-  useNotificationTap();
-  expect(router.navigate).not.toHaveBeenCalled();
-});
+it.each([undefined, { kind: "card" }, { expenseId: "../cards/add" }, { announcement: "news" }])(
+  "ignores %p",
+  (tapped) => {
+    mockTapped = tapped;
+    useNotificationTap();
+    expect(router.navigate).not.toHaveBeenCalled();
+  },
+);

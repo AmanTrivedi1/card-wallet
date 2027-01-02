@@ -30,6 +30,7 @@ export type HistoryListProps<T extends HistoryItem> = {
   skeleton: ReactElement;
   errorMessage: string;
   moreLabel?: string;
+  moreSkeleton?: ReactElement;
   savedId?: string;
   renderItem: (item: T) => ReactElement;
 };
@@ -42,6 +43,7 @@ export function HistoryList<T extends HistoryItem>({
   skeleton,
   errorMessage,
   moreLabel = messages.earlier,
+  moreSkeleton,
   savedId,
   renderItem,
 }: HistoryListProps<T>) {
@@ -78,7 +80,7 @@ export function HistoryList<T extends HistoryItem>({
       )}
       ListEmptyComponent={isLoading ? skeleton : query.isError ? undefined : empty}
       ListFooterComponent={
-        <View className="mt-space-sm">
+        <View className={moreSkeleton ? undefined : "mt-space-sm"}>
           {query.isError ? (
             <RetryNotice
               isFirstLoad={!items.length}
@@ -87,12 +89,14 @@ export function HistoryList<T extends HistoryItem>({
               onRetry={() => retryPage(query)}
             />
           ) : query.hasNextPage ? (
-            <Button
-              variant="link"
-              title={moreLabel}
-              loading={query.isFetchingNextPage}
-              onPress={() => void query.fetchNextPage()}
-            />
+            (moreSkeleton ?? (
+              <Button
+                variant="link"
+                title={moreLabel}
+                loading={query.isFetchingNextPage}
+                onPress={() => void query.fetchNextPage()}
+              />
+            ))
           ) : null}
         </View>
       }

@@ -1,0 +1,85 @@
+import { z } from "zod";
+import { supabase } from "@/lib/supabase";
+import { toRejection, type Rejection } from "@/features/split/shared/rejection";
+import {
+  personSchema,
+  summarySchema,
+  type AdminPerson,
+  type AdminSummary,
+  type Audience,
+  type MessageFormValues,
+  type PeopleCursor,
+  type PeopleFilter,
+} from "@/features/admin/admin.schemas";
+
+export const PEOPLE_PAGE_SIZE = 30;
+
+export type AdminMessage = MessageFormValues & { audience: Audience; personId: string | null };
+
+export type SendResult = { ok: true; reached: number } | { ok: false; error: Rejection };
+
+export async function fetchIsAdmin(signal: AbortSignal): Promise<boolean> {
+  const { data, error } = await supabase.rpc("is_admin").abortSignal(signal);
+  if (error) throw new Error("Admin access unavailable");
+  return z.boolean().parse(data);
+}
+
+export async function fetchSummary(userId: string, signal: AbortSignal): Promise<AdminSummary> {
+  const { data, error } = await supabase
+    .rpc("read_admin_summary", { p_user: userId })
+    .abortSignal(signal);
+  if (error) throw new Error("Admin numbers unavailable");
+  return summarySchema.parse(data);
+}
+
+export async function fetchPeople(
+  userId: string,
+  search: string,
+  filter: PeopleFilter,
+  after: PeopleCursor | null,
+  signal: AbortSignal,
+): Promise<AdminPerson[]> {
+  const { data, error } = await supabase
+    .rpc("read_admin_people", {
+      p_user: userId,
+      p_search: search,
+      p_filter: filter,
+      p_joined_before: after?.joinedAt ?? null,
+      p_id_before: after?.id ?? null,
+      p_limit: PEOPLE_PAGE_SIZE,
+    })
+    .abortSignal(signal);
+  if (error) throw new Error("People unavailable");
+  return z.array(personSchema).parse(data);
+}
+
+export async function fetchPerson(
+  userId: string,
+  personId: string,
+  signal: AbortSignal,
+): Promise<AdminPerson | null> {
+  const { data, error } = await supabase
+    .rpc("read_admin_person", { p_user: userId, p_person: personId })
+    .abortSignal(signal);
+  if (error) throw new Error("Person unavailable");
+  return z.array(personSchema).parse(data)[0] ?? null;
+}
+
+export async function sendMessage(
+  userId: string,
+  requestId: string,
+  { audience, personId, title, body }: AdminMessage,
+): Promise<SendResult> {
+  const { data, error } = await supabase.rpc("send_admin_message", {
+    p_user: userId,
+    p_request_id: requestId,
+    p_audience: audience,
+    p_person: personId,
+    p_title: title,
+    p_body: body,
+  });
+  if (!error) return { ok: true, reached: z.number().parse(data) };
+  const rejection = toRejection(error.code);
+  if (!rejection) throw new Error("Message not confirmed");
+  return { ok: false, error: rejection };
+}

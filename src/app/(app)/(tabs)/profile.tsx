@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { Text, View } from "react-native";
 import { Card } from "@/components/ui/card";
 import { LogOut } from "lucide-react-native";
@@ -9,6 +10,8 @@ import { FieldLabel } from "@/components/ui/field-label";
 import { openPrivacyPolicy } from "@/lib/privacy-policy";
 import { SettingsRow } from "@/components/ui/settings-row";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
+import { useIsAdmin } from "@/features/admin/hooks/use-admin";
+import { ADMIN_MESSAGES } from "@/features/admin/admin.messages";
 import { useProfile } from "@/features/profile/hooks/use-profile";
 import { PROFILE_MESSAGES } from "@/features/profile/profile.messages";
 import { useAppearance } from "@/features/profile/hooks/use-appearance";
@@ -24,6 +27,7 @@ export default function ProfileScreen() {
   const appearance = useAppearance();
   const notifications = useNotificationsSheet();
   const gmail = useGmailConnection();
+  const isAdmin = useIsAdmin();
   const { mode, accent, customColor } = appearance.preference;
   const {
     fullName,
@@ -92,6 +96,18 @@ export default function ProfileScreen() {
           onPress={openPrivacyPolicy}
         />
       </Card>
+      {isAdmin ? (
+        <>
+          <FieldLabel className="mt-space-2xl mb-space-sm" label={ADMIN_MESSAGES.section} />
+          <Card variant="flush">
+            <SettingsRow
+              label={ADMIN_MESSAGES.row}
+              description={ADMIN_MESSAGES.rowHint}
+              onPress={() => router.navigate("/admin/home")}
+            />
+          </Card>
+        </>
+      ) : null}
 
       <Button
         className="mt-space-2xl"

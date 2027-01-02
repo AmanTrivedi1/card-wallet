@@ -1,3 +1,4 @@
+import { cn } from "@/utils/cn";
 import { Button } from "./button";
 import { Notice } from "./notice";
 import type { ReactNode } from "react";
@@ -18,6 +19,7 @@ export type ConfirmSheetProps = {
   message: string;
   confirmLabel: string;
   cancelLabel: string;
+  isDestructive?: boolean;
   isConfirming?: boolean;
   error?: string;
 };
@@ -32,6 +34,7 @@ export function ConfirmSheet({
   message,
   confirmLabel,
   cancelLabel,
+  isDestructive = true,
   isConfirming = false,
   error,
 }: ConfirmSheetProps) {
@@ -39,8 +42,19 @@ export function ConfirmSheet({
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose}>
       <View className="items-center">
-        <View className="size-18 items-center justify-center rounded-full border border-destructive/40 bg-destructive/10">
-          <Icon color={colors.destructive} size={ICON_SIZE.badge} strokeWidth={ICON_STROKE.line} />
+        <View
+          className={cn(
+            "size-18 items-center justify-center rounded-full border",
+            isDestructive
+              ? "border-destructive/40 bg-destructive/10"
+              : "border-accent/40 bg-accent/10",
+          )}
+        >
+          <Icon
+            color={isDestructive ? colors.destructive : colors.accent}
+            size={ICON_SIZE.badge}
+            strokeWidth={ICON_STROKE.line}
+          />
         </View>
         <Text
           accessibilityRole="header"
@@ -58,7 +72,12 @@ export function ConfirmSheet({
 
       <View className="mt-space-2xl gap-space-sm">
         {error ? <Notice message={error} /> : null}
-        <Button variant="danger" title={confirmLabel} loading={isConfirming} onPress={onConfirm} />
+        <Button
+          variant={isDestructive ? "danger" : "primary"}
+          title={confirmLabel}
+          loading={isConfirming}
+          onPress={onConfirm}
+        />
         <Button variant="secondary" title={cancelLabel} disabled={isConfirming} onPress={onClose} />
       </View>
     </BottomSheet>

@@ -8,6 +8,7 @@ const tapSchema = z.union([
   z.object({ expenseId: z.uuid() }),
   z.object({ paymentId: z.uuid() }),
   z.object({ kind: z.literal("statement") }),
+  z.object({ announcement: z.literal("version") }),
 ]);
 
 export function useNotificationTap() {
@@ -23,8 +24,10 @@ export function useNotificationTap() {
       router.navigate({ pathname: "/split/expenses/[expenseId]", params: tap.data });
     } else if ("paymentId" in tap.data) {
       router.navigate({ pathname: "/split/settlements/[paymentId]", params: tap.data });
-    } else {
+    } else if ("kind" in tap.data) {
       router.navigate("/statements/email");
+    } else {
+      router.navigate("/profile");
     }
   }, [isUnlocked, response]);
 }

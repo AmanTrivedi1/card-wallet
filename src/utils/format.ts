@@ -33,3 +33,7 @@ export function getInitials(fullName: string): string {
     .map((part) => part[0]!.toUpperCase())
     .join("");
 }
+
+export function formatCount(count: number): string {
+  return count.toLocaleString("en-IN");
+}

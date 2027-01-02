@@ -249,6 +249,7 @@ src/
 │       ├── screen-area.tsx           # Safe area for screens with their own list
 │       └── status-screen.tsx         # Full-screen loading / message / error state
 ├── features/
+│   ├── admin/                        # Admin area: people, versions and messages to everyone
 │   ├── analytics/
 │   │   ├── __tests__/                # Mirrors utils/; fixtures/ holds synthetic rows
 │   │   ├── components/               # Dashboard, card, breakdown and history views; bars and donut
@@ -1006,6 +1007,22 @@ flowchart TD
   native runtime compatibility. For a compatible rebuild, publish a release with the same version and the new build number. EAS increments the preview build number. Publish compatible JS separately for each
   supported `preview` runtime using its own source and dependencies. Never change just the
   version of a bundle that needs newer native modules. An OTA needs no release.
+
+### Admin area
+
+`split_private.admins` lists who is an admin. A row is added only with SQL by the owner, never by the app. `is_admin`
+decides whether Profile shows the row, and hiding it is not the protection: `check_admin` runs inside every admin
+function. `read_admin_people` returns 30 people at a time, newest first, with a search by name or email and a filter. It reads
+the private view `admin_people`: name, email, app version, last opening and whether notifications are on, never cards,
+statements or expenses. `read_admin_summary` counts on the server, so the app never downloads everyone.
+
+`send_admin_message` takes an audience, not a list: everyone, people on old versions, or one person. It sends one
+request for each 100 phones and keeps the message in `split_private.admin_actions`, whose ID is the request ID, so a
+repeated request sends nothing twice. It names no notification channel, because an older app drops a message for a
+channel it doesn't have. Expo accepts 600 notifications a second, so many thousands of phones would need a queue.
+
+Messages and the people list are built. Next: blocking, logging out and deleting a person, then app controls, pause
+and the history page.
 
 ### `profiles`
 

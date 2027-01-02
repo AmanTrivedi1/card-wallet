@@ -1,15 +1,16 @@
 import { cn } from "@/utils/cn";
 import type { ReactNode } from "react";
-import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
+import { ICON_SIZE, ICON_STROKE } from "@/theme/icons";
 import { Pressable, Switch, Text, View } from "react-native";
-import { ChevronRight, ExternalLink } from "lucide-react-native";
+import { Check, ChevronRight, ExternalLink } from "lucide-react-native";
 
 export type SettingsRowProps = {
   label: string;
   value?: string;
   description?: string;
   isOn?: boolean;
+  isSelected?: boolean;
   disabled?: boolean;
   onPress?: () => void;
   hasDivider?: boolean;
@@ -23,6 +24,7 @@ export function SettingsRow({
   value,
   description,
   isOn,
+  isSelected,
   disabled = false,
   onPress,
   hasDivider = false,
@@ -32,6 +34,8 @@ export function SettingsRow({
 }: SettingsRowProps) {
   const { colors } = useTheme();
   const isSwitch = isOn !== undefined;
+  const isChoice = isSelected !== undefined;
+  const role = isSwitch ? "switch" : isChoice ? "radio" : opensBrowser ? "link" : "button";
   const OpenIcon = opensBrowser ? ExternalLink : ChevronRight;
   const content = (
     <>
@@ -51,6 +55,10 @@ export function SettingsRow({
             trackColor={{ true: colors.trackStrong, false: colors.track }}
           />
         </View>
+      ) : isChoice ? (
+        isSelected && (
+          <Check color={colors.accent} size={ICON_SIZE.lg} strokeWidth={ICON_STROKE.tick} />
+        )
       ) : onPress ? (
         <OpenIcon color={colors.mutedForeground} size={ICON_SIZE.md} />
       ) : null}
@@ -65,8 +73,8 @@ export function SettingsRow({
 
   return onPress ? (
     <Pressable
-      accessibilityRole={isSwitch ? "switch" : opensBrowser ? "link" : "button"}
-      accessibilityState={isSwitch ? { checked: isOn, disabled } : { disabled }}
+      accessibilityRole={role}
+      accessibilityState={{ checked: isSwitch ? isOn : isSelected, disabled }}
       disabled={disabled}
       onPress={onPress}
       className={cn(className, "active:bg-raised")}
