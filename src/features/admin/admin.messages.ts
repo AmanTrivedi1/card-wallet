@@ -72,7 +72,7 @@ export const ADMIN_MESSAGES = {
   cancelAction: "Cancel",
   actionUnconfirmed: "Couldn’t confirm that it worked. Try again. It won’t happen twice.",
   cannotReceive:
-    "This person can’t get messages now. Notifications are off, their app is too old, or they haven’t opened it since you unblocked them or logged them out.",
+    "No phone can get messages for this account now. The person is logged out, turned notifications off, has an old version, or hasn’t opened it since you unblocked them.",
   messageStart: "send a ",
   messageAccent: "message",
   to: "To",
