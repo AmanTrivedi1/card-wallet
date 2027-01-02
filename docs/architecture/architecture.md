@@ -1041,6 +1041,11 @@ admin can always log in and open the app again. Without the app, run
 `read_admin_history` returns 30 rows of `admin_actions` at a time, newest first. It looks the name up when it is read, so
 a deleted person has none. The page can't change or remove a row.
 
+`read_admin_health` only reads: the database size, the last successful run of the hourly jobs
+([`cron.job_run_details`](https://github.com/citusdata/pg_cron)), failed notifications of the last 6 hours and people on
+old versions. The app adds how long the answer took. `utils/health.ts` holds every limit and decides what is a problem.
+Crashes on phones are not reported anywhere.
+
 Feature switches and an oldest allowed version were left out on purpose while there are only a few users.
 
 ### `profiles`

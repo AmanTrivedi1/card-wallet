@@ -9,6 +9,8 @@ const TONE_CLASSES = {
   default: "text-foreground",
   warning: "text-warning",
   destructive: "text-destructive",
+  success: "text-success",
+  muted: "text-muted-foreground",
 } as const;
 
 export type SettingsRowProps = {
@@ -16,6 +18,7 @@ export type SettingsRowProps = {
   value?: string;
   description?: string;
   tone?: keyof typeof TONE_CLASSES;
+  descriptionTone?: keyof typeof TONE_CLASSES;
   isOn?: boolean;
   isSelected?: boolean;
   disabled?: boolean;
@@ -31,6 +34,7 @@ export function SettingsRow({
   value,
   description,
   tone = "default",
+  descriptionTone = "muted",
   isOn,
   isSelected,
   disabled = false,
@@ -51,7 +55,7 @@ export function SettingsRow({
       <View className="min-w-0 flex-1 gap-space-3xs">
         <Text className={cn("type-body", TONE_CLASSES[tone])}>{label}</Text>
         {description ? (
-          <Text className="type-caption text-muted-foreground">{description}</Text>
+          <Text className={cn("type-caption", TONE_CLASSES[descriptionTone])}>{description}</Text>
         ) : null}
       </View>
       {value ? <Text className="type-description text-muted-foreground">{value}</Text> : null}

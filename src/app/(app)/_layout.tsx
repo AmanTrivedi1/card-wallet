@@ -105,6 +105,7 @@ export default function AppLayout() {
           <Stack.Screen name="admin/person/[personId]" />
           <Stack.Screen name="admin/message" />
           <Stack.Screen name="admin/history" />
+          <Stack.Screen name="admin/health" />
           <Stack.Screen name="statements/import" />
           <Stack.Screen name="statements/email" />
           <Stack.Screen name="statements/[statementId]" />

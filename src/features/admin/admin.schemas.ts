@@ -81,3 +81,14 @@ export const historyEntrySchema = z
   }));
 export type HistoryEntry = z.infer<typeof historyEntrySchema>;
 export type HistoryCursor = Pick<HistoryEntry, "id" | "createdAt">;
+
+export type HealthCheckId = "server" | "space" | "jobs" | "notifications" | "versions";
+
+export const healthSchema = z.object({
+  spaceUsed: z.number(),
+  jobsRanAt: z.string().nullable(),
+  notificationsFailed: z.number(),
+  people: z.number(),
+  oldVersions: z.number(),
+});
+export type AppHealth = z.infer<typeof healthSchema> & { answeredInMs: number };

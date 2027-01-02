@@ -5,20 +5,24 @@ import { Card } from "@/components/ui/card";
 import { useTheme } from "@/theme/use-theme";
 import { Screen } from "@/components/ui/screen";
 import { FieldLabel } from "@/components/ui/field-label";
-import { History, Send, Users } from "lucide-react-native";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { SettingsRow } from "@/components/ui/settings-row";
 import { ScreenHeader } from "@/components/ui/screen-header";
-import { useAdminSummary } from "@/features/admin/hooks/use-admin";
 import { PauseCard } from "@/features/admin/components/pause-card";
 import { AdminStats } from "@/features/admin/components/admin-stats";
-import { ADMIN_MESSAGES as messages } from "@/features/admin/admin.messages";
+import { HeartPulse, History, Send, Users } from "lucide-react-native";
+import { useAdminSummary, useAppHealth } from "@/features/admin/hooks/use-admin";
+import { ADMIN_MESSAGES as messages, HEALTH_MESSAGES } from "@/features/admin/admin.messages";
 
 export default function AdminScreen() {
   const { colors } = useTheme();
   const query = useAdminSummary();
+  const health = useAppHealth();
   return (
-    <Screen contentClassName="gap-space-md" onRefresh={query.refetch}>
+    <Screen
+      contentClassName="gap-space-md"
+      onRefresh={() => Promise.all([query.refetch(), health.refetch()])}
+    >
       <ScreenHeader back="/profile" title={messages.homeStart} accent={messages.homeAccent} />
       {query.isLoadingError || query.isRefetchError ? (
         <RetryNotice
@@ -51,6 +55,14 @@ export default function AdminScreen() {
             label={messages.historyRow}
             description={messages.historyRowHint}
             onPress={() => router.navigate("/admin/history")}
+          />
+          <SettingsRow
+            hasDivider
+            picture={<HeartPulse color={colors.accent} size={ICON_SIZE.lg} />}
+            label={HEALTH_MESSAGES.row}
+            description={health.rowStatus}
+            descriptionTone={health.rowTone}
+            onPress={() => router.navigate("/admin/health")}
           />
         </Card>
       </View>

@@ -1,7 +1,10 @@
+import { checkHealth } from "@/features/admin/utils/health";
+import { HEALTH_MESSAGES } from "@/features/admin/admin.messages";
 import { skipToken, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useUnlockedUserId } from "@/features/vault/hooks/use-unlocked-user-id";
 import type { HistoryCursor, PeopleCursor, PeopleFilter } from "@/features/admin/admin.schemas";
 import {
+  fetchHealth,
   fetchHistory,
   fetchIsAdmin,
   fetchPeople,
@@ -58,4 +61,33 @@ export function useAdminHistory() {
       : skipToken,
     getNextPageParam: (page) => (page.length === HISTORY_PAGE_SIZE ? page.at(-1) : undefined),
   });
+}
+
+const ROW_TONES = {
+  checking: "muted",
+  fine: "success",
+  problem: "warning",
+  unreachable: "warning",
+} as const;
+
+export function useAppHealth() {
+  const userId = useUnlockedUserId();
+  const { data, isError, dataUpdatedAt, isFetching, refetch } = useQuery({
+    queryKey: ["admin", userId, "health"],
+    queryFn: userId ? ({ signal }) => fetchHealth(userId, signal) : skipToken,
+  });
+  const checks = data ? checkHealth(data, dataUpdatedAt) : [];
+  const problems = checks.filter((check) => !check.isFine).length;
+  const status = isError ? "unreachable" : !data ? "checking" : problems ? "problem" : "fine";
+  const { rowStatus } = HEALTH_MESSAGES;
+  return {
+    status,
+    checks,
+    problems,
+    checkedAt: dataUpdatedAt,
+    isChecking: isFetching,
+    refetch,
+    rowStatus: status === "problem" ? rowStatus.problem(problems) : rowStatus[status],
+    rowTone: ROW_TONES[status],
+  } as const;
 }

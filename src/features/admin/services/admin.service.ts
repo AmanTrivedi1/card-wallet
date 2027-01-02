@@ -2,11 +2,13 @@ import { z } from "zod";
 import { supabase } from "@/lib/supabase";
 import { toRejection, type Rejection } from "@/features/split/shared/rejection";
 import {
+  healthSchema,
   historyEntrySchema,
   personSchema,
   summarySchema,
   type AdminPerson,
   type AdminSummary,
+  type AppHealth,
   type Audience,
   type HistoryCursor,
   type HistoryEntry,
@@ -142,4 +144,13 @@ export async function fetchHistory(
     .abortSignal(signal);
   if (error) throw new Error("History unavailable");
   return z.array(historyEntrySchema).parse(data);
+}
+
+export async function fetchHealth(userId: string, signal: AbortSignal): Promise<AppHealth> {
+  const startedAt = Date.now();
+  const { data, error } = await supabase
+    .rpc("read_admin_health", { p_user: userId })
+    .abortSignal(signal);
+  if (error) throw new Error("Health unavailable");
+  return { ...healthSchema.parse(data), answeredInMs: Date.now() - startedAt };
 }
