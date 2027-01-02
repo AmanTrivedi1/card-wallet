@@ -39,6 +39,7 @@ export const PROFILE_MESSAGES = {
   lockVault: "Lock vault now",
   autoLock: "Auto-lock",
   autoLockValue: `After ${Math.round(AUTO_LOCK_AFTER_MS / 60_000)} min`,
+  privacyPolicy: "Privacy policy",
   logOut: "Log out",
   logOutTitleStart: "log out of ",
   logOutTitleAccent: "card wallet",

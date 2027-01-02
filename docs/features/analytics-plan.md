@@ -490,8 +490,8 @@ IndusInd opens but its transactions can't be read yet; that belongs to Phase 8.
 Android decides [when a background task runs](https://docs.expo.dev/versions/latest/sdk/background-task/), so
 no time is promised. Opening the app always checks. 9D was built on 2027-01-02.
 
-Before friends connect their own Gmail: publish the Google project, which needs a home page and a privacy policy.
-Until then only its test users can connect, and each connection ends after seven days.
+The Google project was published on 2027-01-02, with the home page and privacy policy from `website/`. It is not
+verified by Google, so people see a warning, and at most 100 people can ever connect.
 
 ---
 

@@ -267,4 +267,5 @@ export const GMAIL_INFO_MESSAGES = {
   warningReason: "This app is private, so Google hasn’t verified it.",
   older: "Older statements",
   olderDetail: "Add the ones from before you connected as a PDF.",
+  policy: "Read the privacy policy",
 } as const;

@@ -1,8 +1,9 @@
-import { View } from "react-native";
 import { router } from "expo-router";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
+import { Pressable, Text, View } from "react-native";
 import { FormField } from "@/components/ui/form-field";
+import { openPrivacyPolicy } from "@/lib/privacy-policy";
 import { FormScreen } from "@/components/ui/form-screen";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { ScreenActions } from "@/components/ui/screen-actions";
@@ -39,6 +40,18 @@ export default function SignUpScreen() {
         <FormScreen
           sensitive
           action={{ title: "Continue", loading: isSubmitting, onPress: submit }}
+          actionHint={
+            <Pressable
+              accessibilityRole="link"
+              className="min-h-touch justify-center active:opacity-70"
+              onPress={openPrivacyPolicy}
+            >
+              <Text className="text-center type-caption text-muted-foreground">
+                See how we use your data in the{" "}
+                <Text className="text-foreground underline">privacy policy</Text>.
+              </Text>
+            </Pressable>
+          }
         >
           <ScreenHeader
             back="/welcome"

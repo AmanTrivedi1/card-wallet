@@ -1,6 +1,8 @@
 import { Text, View } from "react-native";
 import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
+import { Button } from "@/components/ui/button";
+import { openPrivacyPolicy } from "@/lib/privacy-policy";
 import { InfoButton } from "@/components/ui/info-button";
 import { Info, Mail, ReceiptText, Smartphone, Upload } from "lucide-react-native";
 import { GMAIL_INFO_MESSAGES as messages } from "@/features/statements/statements.messages";
@@ -27,6 +29,12 @@ export function GmailInfoButton() {
             </View>
           </View>
         ))}
+        <Button
+          variant="link"
+          accessibilityRole="link"
+          title={messages.policy}
+          onPress={openPrivacyPolicy}
+        />
       </View>
     </InfoButton>
   );

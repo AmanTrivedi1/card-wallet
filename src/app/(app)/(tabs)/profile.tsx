@@ -6,6 +6,7 @@ import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
 import { AccentText } from "@/components/ui/accent-text";
 import { FieldLabel } from "@/components/ui/field-label";
+import { openPrivacyPolicy } from "@/lib/privacy-policy";
 import { SettingsRow } from "@/components/ui/settings-row";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { useProfile } from "@/features/profile/hooks/use-profile";
@@ -83,6 +84,12 @@ export default function ProfileScreen() {
           hasDivider
           label={PROFILE_MESSAGES.autoLock}
           value={PROFILE_MESSAGES.autoLockValue}
+        />
+        <SettingsRow
+          hasDivider
+          opensBrowser
+          label={PROFILE_MESSAGES.privacyPolicy}
+          onPress={openPrivacyPolicy}
         />
       </Card>
 

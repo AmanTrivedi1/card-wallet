@@ -2,8 +2,8 @@ import { cn } from "@/utils/cn";
 import type { ReactNode } from "react";
 import { ICON_SIZE } from "@/theme/icons";
 import { useTheme } from "@/theme/use-theme";
-import { ChevronRight } from "lucide-react-native";
 import { Pressable, Switch, Text, View } from "react-native";
+import { ChevronRight, ExternalLink } from "lucide-react-native";
 
 export type SettingsRowProps = {
   label: string;
@@ -13,6 +13,7 @@ export type SettingsRowProps = {
   disabled?: boolean;
   onPress?: () => void;
   hasDivider?: boolean;
+  opensBrowser?: boolean;
   picture?: ReactNode;
   action?: ReactNode;
 };
@@ -25,11 +26,13 @@ export function SettingsRow({
   disabled = false,
   onPress,
   hasDivider = false,
+  opensBrowser = false,
   picture,
   action,
 }: SettingsRowProps) {
   const { colors } = useTheme();
   const isSwitch = isOn !== undefined;
+  const OpenIcon = opensBrowser ? ExternalLink : ChevronRight;
   const content = (
     <>
       {picture}
@@ -49,7 +52,7 @@ export function SettingsRow({
           />
         </View>
       ) : onPress ? (
-        <ChevronRight color={colors.mutedForeground} size={ICON_SIZE.md} />
+        <OpenIcon color={colors.mutedForeground} size={ICON_SIZE.md} />
       ) : null}
       {action}
     </>
@@ -62,7 +65,7 @@ export function SettingsRow({
 
   return onPress ? (
     <Pressable
-      accessibilityRole={isSwitch ? "switch" : "button"}
+      accessibilityRole={isSwitch ? "switch" : opensBrowser ? "link" : "button"}
       accessibilityState={isSwitch ? { checked: isOn, disabled } : { disabled }}
       disabled={disabled}
       onPress={onPress}
