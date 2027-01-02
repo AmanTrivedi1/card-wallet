@@ -1025,16 +1025,23 @@ channel it doesn't have. Expo accepts 600 notifications a second, so many thousa
 admin as the target, so an admin can't lock themselves out.
 
 `public.check_request` runs before every API request ([`db_pre_request`](https://supabase.com/docs/guides/api/securing-your-api)),
-because a login token works until it expires. It answers 401 when the session was removed and 451 when the person is
-blocked. `lib/supabase.ts` then asks Auth who is logged in, which clears a removed login, and `lib/connection.ts` makes
-the app layout show **Access paused**. It doesn't cover Realtime, whose signals have no content, or the bank lookup.
+because a login token works until it expires. It answers 401 when the session was removed, 451 when the person is
+blocked and 418 when the app is paused and the person is not an admin. `lib/supabase.ts` then asks Auth who is logged in, which clears a removed login, and `lib/connection.ts` makes
+the app layout show **Access paused** or **Back soon**. It doesn't cover Realtime, whose signals have no content, or the bank lookup.
 To switch it off: `alter role authenticator reset pgrst.db_pre_request; notify pgrst, 'reload config';`.
 
 Deleting someone who shared expenses keeps an empty account named "Deleted user", like a soft delete in Supabase Auth.
 Removing the row would make the whole group's balance unavailable. `erase_person` empties every table that cascades
 from `auth.users`, including ones added later. Anyone else is deleted completely.
 
-Messages, the people list and these actions are built. Next: app controls, pause and the history page.
+`set_app_paused` changes the one row of `split_private.app_state`. Logging in doesn't pass through `check_request`, so an
+admin can always log in and open the app again. Without the app, run
+`update split_private.app_state set is_paused=false;` in the SQL editor.
+
+`read_admin_history` returns 30 rows of `admin_actions` at a time, newest first. It looks the name up when it is read, so
+a deleted person has none. The page can't change or remove a row.
+
+Feature switches and an oldest allowed version were left out on purpose while there are only a few users.
 
 ### `profiles`
 

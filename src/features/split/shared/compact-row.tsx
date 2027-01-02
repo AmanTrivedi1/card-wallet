@@ -10,7 +10,7 @@ export type CompactRowProps = PropsWithChildren<{
   title: string;
   detail?: string;
   hasDivider: boolean;
-  onPress: () => void;
+  onPress?: () => void;
 }>;
 
 export function CompactRow({
@@ -24,7 +24,9 @@ export function CompactRow({
   const { colors } = useTheme();
   return (
     <Pressable
-      accessibilityRole="button"
+      accessible
+      accessibilityRole={onPress && "button"}
+      disabled={!onPress}
       className={cn(
         "min-h-row flex-row items-center gap-space-xs py-space-xs active:opacity-70",
         hasDivider && "border-t border-border",
@@ -43,7 +45,7 @@ export function CompactRow({
         ) : null}
       </View>
       <View className="max-w-[42%] items-end">{children}</View>
-      <ChevronRight color={colors.mutedForeground} size={ICON_SIZE.md} />
+      {onPress ? <ChevronRight color={colors.mutedForeground} size={ICON_SIZE.md} /> : null}
     </Pressable>
   );
 }

@@ -1,4 +1,5 @@
 import { formatCount } from "@/utils/format";
+import type { HistoryEntry } from "./admin.schemas";
 import type { Rejection } from "@/features/split/shared/rejection";
 
 const countPeople = (count: number) => `${formatCount(count)} ${count === 1 ? "person" : "people"}`;
@@ -20,6 +21,21 @@ export const ADMIN_MESSAGES = {
   sendRowHint: "Notify everyone, or people on old versions",
   peopleRow: "People",
   peopleRowHint: "Find someone and see their app version",
+  historyRow: "History",
+  historyRowHint: "See what was done, and when",
+  historyStart: "admin ",
+  historyAccent: "history",
+  historyFailed: "Couldn’t load the history. Try again in a moment.",
+  historyEmptyStart: "nothing ",
+  historyEmptyAccent: "yet",
+  historyEmptyBody: "Messages you send and people you block show up here.",
+  deletedUser: "Deleted user",
+  emergency: "Emergency",
+  appRunning: "App is running",
+  turnOffApp: "Turn off to pause it for everyone",
+  appPaused: "App is paused",
+  turnOnApp: "Turn on to open it for everyone",
+  theApp: "the app",
   peopleStart: "your ",
   peopleAccent: "people",
   search: "Search by name or email",
@@ -107,6 +123,35 @@ export const ACTION_MESSAGES = {
     done: (name: string) => `${name} is deleted`,
   },
 } as const;
+
+export const PAUSE_MESSAGES = {
+  paused: {
+    title: "pause ",
+    message:
+      "Nobody can use Card Wallet until you turn it on again. You still can. Nothing is deleted.",
+    confirm: "Pause for everyone",
+    done: "The app is paused",
+  },
+  resumed: {
+    title: "open ",
+    message: "Everyone can use Card Wallet again straight away.",
+    confirm: "Open for everyone",
+    done: "The app is running again",
+  },
+} as const;
+
+export const HISTORY_TITLES: Record<
+  HistoryEntry["action"],
+  (name: string, reached: number) => string
+> = {
+  message_sent: (_, reached) => `Message sent to ${countPeople(reached)}`,
+  blocked: (name) => `${name} blocked`,
+  unblocked: (name) => `${name} unblocked`,
+  logged_out: (name) => `${name} logged out`,
+  deleted: () => "An account was deleted",
+  paused: () => "App paused",
+  resumed: () => "App running again",
+};
 
 export const ACTION_REJECTIONS: Record<Rejection, string> = {
   changed: "This person no longer has an account.",

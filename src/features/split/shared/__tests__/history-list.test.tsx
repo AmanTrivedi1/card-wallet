@@ -82,3 +82,21 @@ it("goes back to the top only when asked, such as after a save", () => {
   render({}, [item], "a");
   expect(mockScroll).toHaveBeenCalledWith({ offset: 0, animated: false });
 });
+
+it("puts one heading above each group", () => {
+  const items = ["Today a", "Today b", "Yesterday c"].map((id) => ({ id }));
+  const { renderItem } = HistoryList({
+    header: <></>,
+    query: loaded,
+    items,
+    empty,
+    skeleton,
+    errorMessage: "",
+    groupOf: ({ id }) => id.split(" ")[0]!,
+    renderItem: () => <></>,
+  }).props;
+  const headings = items.map(
+    (entry, index) => renderItem({ item: entry, index }).props.children[0]?.props.children ?? null,
+  );
+  expect(headings).toEqual(["Today", null, "Yesterday"]);
+});

@@ -4,12 +4,13 @@ import { ICON_SIZE } from "@/theme/icons";
 import { Card } from "@/components/ui/card";
 import { useTheme } from "@/theme/use-theme";
 import { Screen } from "@/components/ui/screen";
-import { Send, Users } from "lucide-react-native";
 import { FieldLabel } from "@/components/ui/field-label";
+import { History, Send, Users } from "lucide-react-native";
 import { RetryNotice } from "@/components/ui/retry-notice";
 import { SettingsRow } from "@/components/ui/settings-row";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { useAdminSummary } from "@/features/admin/hooks/use-admin";
+import { PauseCard } from "@/features/admin/components/pause-card";
 import { AdminStats } from "@/features/admin/components/admin-stats";
 import { ADMIN_MESSAGES as messages } from "@/features/admin/admin.messages";
 
@@ -44,8 +45,21 @@ export default function AdminScreen() {
             description={messages.peopleRowHint}
             onPress={() => router.navigate("/admin/people")}
           />
+          <SettingsRow
+            hasDivider
+            picture={<History color={colors.accent} size={ICON_SIZE.lg} />}
+            label={messages.historyRow}
+            description={messages.historyRowHint}
+            onPress={() => router.navigate("/admin/history")}
+          />
         </Card>
       </View>
+      {query.data ? (
+        <View className="gap-space-xs">
+          <FieldLabel label={messages.emergency} />
+          <PauseCard isPaused={query.data.isPaused} />
+        </View>
+      ) : null}
     </Screen>
   );
 }

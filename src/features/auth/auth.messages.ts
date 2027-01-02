@@ -50,3 +50,8 @@ export const ACCESS_PAUSED_MESSAGES = {
     `Hi,\r\n\r\nMy Card Wallet access is paused. Can you help me?\r\n\r\nMy account: ${account}`,
   logOut: "Log out",
 } as const;
+
+export const APP_PAUSED_MESSAGES = {
+  title: "Back soon",
+  body: "We’re fixing something. Your cards and statements are safe.",
+} as const;

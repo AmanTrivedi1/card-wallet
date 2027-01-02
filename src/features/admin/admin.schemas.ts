@@ -22,6 +22,7 @@ export const summarySchema = z.object({
   notificationsOn: z.number(),
   oldVersions: z.number(),
   oldVersionsReached: z.number(),
+  isPaused: z.boolean(),
 });
 export type AdminSummary = z.infer<typeof summarySchema>;
 
@@ -52,3 +53,31 @@ export const personSchema = z
   }));
 export type AdminPerson = z.infer<typeof personSchema>;
 export type PeopleCursor = Pick<AdminPerson, "id" | "joinedAt">;
+
+export const historyEntrySchema = z
+  .object({
+    id: z.uuid(),
+    action: z.enum([
+      "message_sent",
+      "blocked",
+      "unblocked",
+      "logged_out",
+      "deleted",
+      "paused",
+      "resumed",
+    ]),
+    person_name: z.string().nullable(),
+    title: z.string().nullable(),
+    reached: z.number().nullable(),
+    created_at: z.string(),
+  })
+  .transform((row) => ({
+    id: row.id,
+    action: row.action,
+    personName: row.person_name,
+    title: row.title,
+    reached: row.reached ?? 0,
+    createdAt: row.created_at,
+  }));
+export type HistoryEntry = z.infer<typeof historyEntrySchema>;
+export type HistoryCursor = Pick<HistoryEntry, "id" | "createdAt">;

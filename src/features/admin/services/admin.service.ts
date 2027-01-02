@@ -2,17 +2,21 @@ import { z } from "zod";
 import { supabase } from "@/lib/supabase";
 import { toRejection, type Rejection } from "@/features/split/shared/rejection";
 import {
+  historyEntrySchema,
   personSchema,
   summarySchema,
   type AdminPerson,
   type AdminSummary,
   type Audience,
+  type HistoryCursor,
+  type HistoryEntry,
   type MessageFormValues,
   type PeopleCursor,
   type PeopleFilter,
 } from "@/features/admin/admin.schemas";
 
 export const PEOPLE_PAGE_SIZE = 30;
+export const HISTORY_PAGE_SIZE = 30;
 
 export type AdminMessage = MessageFormValues & { audience: Audience; personId: string | null };
 
@@ -88,6 +92,13 @@ export async function sendMessage(
   return { ok: false, error: rejection };
 }
 
+function toActionResult(error: { code: string } | null): ActionResult {
+  if (!error) return { ok: true };
+  const rejection = toRejection(error.code);
+  if (!rejection) throw new Error("Action not confirmed");
+  return { ok: false, error: rejection };
+}
+
 export async function managePerson(
   userId: string,
   requestId: string,
@@ -100,8 +111,35 @@ export async function managePerson(
     p_person: personId,
     p_action: action,
   });
-  if (!error) return { ok: true };
-  const rejection = toRejection(error.code);
-  if (!rejection) throw new Error("Action not confirmed");
-  return { ok: false, error: rejection };
+  return toActionResult(error);
+}
+
+export async function setAppPaused(
+  userId: string,
+  requestId: string,
+  isPaused: boolean,
+): Promise<ActionResult> {
+  const { error } = await supabase.rpc("set_app_paused", {
+    p_user: userId,
+    p_request_id: requestId,
+    p_paused: isPaused,
+  });
+  return toActionResult(error);
+}
+
+export async function fetchHistory(
+  userId: string,
+  after: HistoryCursor | null,
+  signal: AbortSignal,
+): Promise<HistoryEntry[]> {
+  const { data, error } = await supabase
+    .rpc("read_admin_history", {
+      p_user: userId,
+      p_before: after?.createdAt ?? null,
+      p_id_before: after?.id ?? null,
+      p_limit: HISTORY_PAGE_SIZE,
+    })
+    .abortSignal(signal);
+  if (error) throw new Error("History unavailable");
+  return z.array(historyEntrySchema).parse(data);
 }

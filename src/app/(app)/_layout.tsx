@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 import { Toaster } from "@/components/ui/toaster";
-import { useIsAccessPaused } from "@/lib/connection";
+import { useAccessRefusal } from "@/lib/connection";
 import { useVault } from "@/features/vault/hooks/use-vault";
 import { StatusScreen } from "@/components/ui/status-screen";
 import { useGmailCheck } from "@/features/statements/hooks/use-gmail";
@@ -8,7 +8,7 @@ import { useAppUpdate } from "@/features/releases/hooks/use-app-update";
 import { useSplitRealtime } from "@/features/split/shared/use-split-realtime";
 import { useBillReminderSync } from "@/features/bills/hooks/use-bill-reminder-sync";
 import { useVersionTracking } from "@/features/releases/hooks/use-version-tracking";
-import { AccessPausedScreen } from "@/features/auth/components/access-paused-screen";
+import { AccessRefusedScreen } from "@/features/auth/components/access-refused-screen";
 import { InvitationHost } from "@/features/split/invitations/components/invitation-host";
 import { useOpenSharedStatement } from "@/features/statements/hooks/use-shared-statement";
 import { useOpenSharedReceipt } from "@/features/split/purchases/hooks/use-shared-receipt";
@@ -20,7 +20,7 @@ export { ErrorScreen as ErrorBoundary } from "@/components/ui/error-screen";
 
 export default function AppLayout() {
   const { status, retry } = useVault();
-  const isAccessPaused = useIsAccessPaused();
+  const refusal = useAccessRefusal();
   useBillReminderSync();
   useSharedBillReminders();
   useVersionTracking();
@@ -32,8 +32,10 @@ export default function AppLayout() {
   useOpenSharedStatement();
   useGmailCheck();
 
-  if (isAccessPaused) {
-    return <AccessPausedScreen isRetrying={status === "loading"} onRetry={retry} />;
+  if (refusal) {
+    return (
+      <AccessRefusedScreen reason={refusal} isRetrying={status === "loading"} onRetry={retry} />
+    );
   }
 
   if (status === "loading") {
@@ -100,6 +102,7 @@ export default function AppLayout() {
           <Stack.Screen name="admin/people" />
           <Stack.Screen name="admin/person/[personId]" />
           <Stack.Screen name="admin/message" />
+          <Stack.Screen name="admin/history" />
           <Stack.Screen name="statements/import" />
           <Stack.Screen name="statements/email" />
           <Stack.Screen name="statements/[statementId]" />

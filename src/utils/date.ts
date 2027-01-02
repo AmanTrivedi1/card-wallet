@@ -85,10 +85,22 @@ export function formatDayMonth(date: Date): string {
   return `${date.getDate()} ${MONTHS[date.getMonth()]}`;
 }
 
-export function formatDateTime(date: Date, now = new Date()): string {
+function formatDate(date: Date, now: Date): string {
   const year = date.getFullYear() === now.getFullYear() ? "" : ` ${date.getFullYear()}`;
-  const time = date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  return `${formatDayMonth(date)}${year}, ${time}`;
+  return `${formatDayMonth(date)}${year}`;
+}
+
+export function formatTime(date: Date): string {
+  return date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+}
+
+export function formatDateTime(date: Date, now = new Date()): string {
+  return `${formatDate(date, now)}, ${formatTime(date)}`;
+}
+
+export function formatPastDay(date: Date, now = new Date()): string {
+  const days = daysUntil(date, now);
+  return days === 0 ? "Today" : days === -1 ? "Yesterday" : formatDate(date, now);
 }
 
 export function formatShortMonth(date: Date): string {

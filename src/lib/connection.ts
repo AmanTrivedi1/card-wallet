@@ -1,11 +1,13 @@
 import { useSyncExternalStore } from "react";
 
-// The server's check_request function refuses a blocked person with this status.
-const ACCESS_PAUSED_STATUS = 451;
+export type AccessRefusal = "blocked" | "appPaused";
+
+// The statuses the server's check_request function refuses with.
+const REFUSALS: Partial<Record<number, AccessRefusal>> = { 451: "blocked", 418: "appPaused" };
 
 const listeners = new Set<() => void>();
 let isUnreachable = false;
-let isPaused = false;
+let refusal: AccessRefusal | null = null;
 
 const notify = () => listeners.forEach((listener) => listener());
 
@@ -15,9 +17,9 @@ function setUnreachable(next: boolean) {
   notify();
 }
 
-export function setAccessPaused(next: boolean) {
-  if (next === isPaused) return;
-  isPaused = next;
+export function setAccessRefusal(next: AccessRefusal | null) {
+  if (next === refusal) return;
+  refusal = next;
   notify();
 }
 
@@ -29,7 +31,7 @@ export const trackedFetch: typeof fetch = async (input, init) => {
   try {
     const response = await fetch(input, init);
     setUnreachable(false);
-    if (isDataRequest(input)) setAccessPaused(response.status === ACCESS_PAUSED_STATUS);
+    if (isDataRequest(input)) setAccessRefusal(REFUSALS[response.status] ?? null);
     return response;
   } catch (error) {
     if (!init?.signal?.aborted) setUnreachable(true);
@@ -38,7 +40,7 @@ export const trackedFetch: typeof fetch = async (input, init) => {
 };
 
 export const isOffline = () => isUnreachable;
-export const isAccessPaused = () => isPaused;
+export const getAccessRefusal = () => refusal;
 
 export function subscribeToConnection(listener: () => void) {
   listeners.add(listener);
@@ -51,6 +53,6 @@ export function useIsOffline() {
   return useSyncExternalStore(subscribeToConnection, isOffline);
 }
 
-export function useIsAccessPaused() {
-  return useSyncExternalStore(subscribeToConnection, isAccessPaused);
+export function useAccessRefusal() {
+  return useSyncExternalStore(subscribeToConnection, getAccessRefusal);
 }

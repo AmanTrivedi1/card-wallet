@@ -33,6 +33,8 @@ export type HistoryListProps<T extends HistoryItem> = {
   moreSkeleton?: ReactElement;
   savedId?: string;
   onRefresh?: () => Promise<unknown>;
+  /** A heading above the first item of each group. Without it, dated items are grouped by month. */
+  groupOf?: (item: T) => string;
   renderItem: (item: T) => ReactElement;
 };
 
@@ -47,12 +49,19 @@ export function HistoryList<T extends HistoryItem>({
   moreSkeleton,
   savedId,
   onRefresh,
+  groupOf,
   renderItem,
 }: HistoryListProps<T>) {
   const list = useRef<FlatList<T>>(null);
   const refreshControl = usePullToRefresh(onRefresh);
   const isLoading = isOutdated(query);
   const isRefreshError = items.length > 0 && !query.isFetchNextPageError;
+  const headingAt = (item: T, index: number) => {
+    if (!groupOf)
+      return item.occurred_on && startsMonth(items, index) ? formatMonth(item.occurred_on) : null;
+    const group = groupOf(item);
+    return index > 0 && groupOf(items[index - 1]) === group ? null : group;
+  };
   useEffect(() => {
     if (savedId) list.current?.scrollToOffset({ offset: 0, animated: false });
   }, [savedId]);
@@ -69,19 +78,22 @@ export function HistoryList<T extends HistoryItem>({
         if (query.hasNextPage && !query.isFetching && !query.isError) void query.fetchNextPage();
       }}
       keyExtractor={(item) => item.id}
-      renderItem={({ item, index }) => (
-        <>
-          {item.occurred_on && startsMonth(items, index) ? (
-            <Text
-              accessibilityRole="header"
-              className="pt-space-lg pb-space-xs type-section text-foreground"
-            >
-              {formatMonth(item.occurred_on)}
-            </Text>
-          ) : null}
-          {renderItem(item)}
-        </>
-      )}
+      renderItem={({ item, index }) => {
+        const heading = headingAt(item, index);
+        return (
+          <>
+            {heading ? (
+              <Text
+                accessibilityRole="header"
+                className="pt-space-lg pb-space-xs type-section text-foreground"
+              >
+                {heading}
+              </Text>
+            ) : null}
+            {renderItem(item)}
+          </>
+        );
+      }}
       ListEmptyComponent={isLoading ? skeleton : query.isError ? undefined : empty}
       ListFooterComponent={
         <View className={moreSkeleton ? undefined : "mt-space-sm"}>
