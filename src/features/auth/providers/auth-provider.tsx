@@ -58,6 +58,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
     signIn: authService.signIn,
     signOut: authService.signOut,
     sendPasswordRecovery: authService.sendPasswordRecovery,
+    updateName: authService.updateName,
     updatePassword: authService.updatePassword,
     completeAuthLink: authService.completeAuthLink,
   };

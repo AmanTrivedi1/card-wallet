@@ -9,8 +9,8 @@ import { ScreenHeader } from "@/components/ui/screen-header";
 import { ScreenActions } from "@/components/ui/screen-actions";
 import { StepTransition } from "@/components/ui/step-transition";
 import { AuthFooter } from "@/features/auth/components/auth-footer";
-import { MIN_PASSWORD_LENGTH } from "@/features/auth/auth.constants";
 import { useSignUpForm } from "@/features/auth/hooks/use-sign-up-form";
+import { MAX_NAME_LENGTH, MIN_PASSWORD_LENGTH } from "@/features/auth/auth.constants";
 import { PasswordStrengthMeter } from "@/features/auth/components/password-strength-meter";
 
 export default function SignUpScreen() {
@@ -66,14 +66,11 @@ export default function SignUpScreen() {
               {(input) => (
                 <Input
                   {...input}
-                  accessibilityLabel="Full name"
-                  autoCapitalize="words"
-                  autoComplete="name"
+                  type="name"
+                  maxLength={MAX_NAME_LENGTH}
                   onSubmitEditing={() => setFocus("email")}
-                  placeholder="Your full name"
                   returnKeyType="next"
                   submitBehavior="submit"
-                  textContentType="name"
                 />
               )}
             </FormField>

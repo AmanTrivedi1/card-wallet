@@ -26,7 +26,7 @@ description: Card Wallet rules for Supabase and PostgreSQL. Use when writing or 
 - Write ownership as `(select auth.uid()) = user_id`, with `with check` on inserts and updates.
 - Keep internal helpers in `split_private`, revoked from every client role.
 - Keep privileged credentials out of clients.
-- `public.check_request` runs before every API request and uses `PT401`, `PT418` and `PT451`. No other function may raise them. A table that belongs to a person references `auth.users` with `on delete cascade`, so `erase_person` empties it too.
+- `public.check_request` runs before every API request and uses `PT401`, `PT418` and `PT451`. No other function may raise them. A table that belongs to a person references `auth.users` with `on delete cascade`, so `erase_person` empties it too. A new copy of a person's name is added to `rename_person`.
 
 ### Functions that write shared data
 

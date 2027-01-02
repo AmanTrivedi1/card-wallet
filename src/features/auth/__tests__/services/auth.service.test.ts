@@ -6,6 +6,7 @@ import {
   signIn,
   signOut,
   signUp,
+  updateName,
 } from "@/features/auth/services/auth.service";
 
 jest.mock("@/lib/supabase", () => ({
@@ -17,6 +18,7 @@ jest.mock("@/lib/supabase", () => ({
       resetPasswordForEmail: jest.fn(),
       exchangeCodeForSession: jest.fn(),
       verifyOtp: jest.fn(),
+      updateUser: jest.fn(),
     },
   },
 }));
@@ -80,5 +82,17 @@ it("accepts both kinds of email link and refuses anything else", async () => {
   await expect(completeAuthLink("cardwallet://callback")).resolves.toEqual({
     ok: false,
     error: AUTH_ERROR_MESSAGES.invalidLink,
+  });
+});
+
+it("changes only the name, and says when it could not", async () => {
+  const update = jest.mocked(supabase.auth.updateUser);
+  update.mockResolvedValueOnce({ data: {}, error: null } as never);
+  await expect(updateName("Priya Verma")).resolves.toEqual({ ok: true, data: null });
+  expect(update).toHaveBeenCalledWith({ data: { full_name: "Priya Verma" } });
+  update.mockRejectedValueOnce(new Error("internal details"));
+  await expect(updateName("Priya Verma")).resolves.toEqual({
+    ok: false,
+    error: AUTH_FALLBACK_MESSAGES.updateName,
   });
 });

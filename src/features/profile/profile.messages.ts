@@ -1,6 +1,14 @@
 import { AUTO_LOCK_AFTER_MS } from "@/features/vault/vault.constants";
 
 export const PROFILE_MESSAGES = {
+  editName: "Change your name",
+  nameTitleStart: "your ",
+  nameTitleAccent: "name",
+  nameHint: "Friends in Split see this name.",
+  nameLabel: "Full name",
+  saveName: "Save",
+  cancel: "Cancel",
+  nameSaved: "Name changed",
   preferences: "Preferences",
   appearance: "Appearance",
   appearanceTabs: [

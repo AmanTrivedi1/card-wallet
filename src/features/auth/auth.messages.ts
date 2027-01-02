@@ -1,4 +1,4 @@
-import { MIN_PASSWORD_LENGTH } from "./auth.constants";
+import { MAX_NAME_LENGTH, MIN_PASSWORD_LENGTH } from "./auth.constants";
 
 export const VALIDATION_MESSAGES = {
   emailRequired: "Enter your email address.",
@@ -7,6 +7,7 @@ export const VALIDATION_MESSAGES = {
   passwordTooShort: `Use at least ${MIN_PASSWORD_LENGTH} characters.`,
   passwordMismatch: "The passwords don’t match.",
   fullNameRequired: "Enter your full name.",
+  fullNameTooLong: `Use at most ${MAX_NAME_LENGTH} characters.`,
 } as const;
 
 export const AUTH_ERROR_MESSAGES = {
@@ -27,6 +28,7 @@ export const AUTH_FALLBACK_MESSAGES = {
   signOut: "Couldn’t log you out. Try again.",
   passwordRecovery: "Couldn’t send the recovery email. Try again.",
   updatePassword: "Couldn’t update your password. Try again.",
+  updateName: "Couldn’t change your name. Try again.",
   authLink: AUTH_ERROR_MESSAGES.invalidLink,
 } as const;
 

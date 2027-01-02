@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { VALIDATION_MESSAGES } from "./auth.messages";
-import { MIN_PASSWORD_LENGTH } from "./auth.constants";
+import { MAX_NAME_LENGTH, MIN_PASSWORD_LENGTH } from "./auth.constants";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -17,15 +17,25 @@ const newPasswordField = z
   .min(1, VALIDATION_MESSAGES.passwordRequired)
   .min(MIN_PASSWORD_LENGTH, VALIDATION_MESSAGES.passwordTooShort);
 
+const fullNameField = z
+  .string()
+  .trim()
+  .min(1, VALIDATION_MESSAGES.fullNameRequired)
+  .max(MAX_NAME_LENGTH, VALIDATION_MESSAGES.fullNameTooLong);
+
 export const loginSchema = z.object({
   email: emailField,
   password: currentPasswordField,
 });
 
 export const signUpSchema = z.object({
-  fullName: z.string().trim().min(1, VALIDATION_MESSAGES.fullNameRequired),
+  fullName: fullNameField,
   email: emailField,
   password: newPasswordField,
+});
+
+export const nameSchema = z.object({
+  fullName: fullNameField,
 });
 
 export const forgotPasswordSchema = z.object({
@@ -44,5 +54,6 @@ export const resetPasswordSchema = z
 
 export type LoginFormValues = z.infer<typeof loginSchema>;
 export type SignUpFormValues = z.infer<typeof signUpSchema>;
+export type NameFormValues = z.infer<typeof nameSchema>;
 export type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;

@@ -7,7 +7,7 @@ import { useState, type ComponentProps } from "react";
 
 type TextInputProps = ComponentProps<typeof TextInput>;
 
-export type InputType = "text" | "email" | "password";
+type InputType = "text" | "name" | "email" | "password";
 
 export type InputProps = Omit<TextInputProps, "secureTextEntry"> & {
   type?: InputType;
@@ -15,6 +15,13 @@ export type InputProps = Omit<TextInputProps, "secureTextEntry"> & {
 
 const TYPE_DEFAULTS: Record<InputType, Partial<TextInputProps>> = {
   text: {},
+  name: {
+    accessibilityLabel: "Full name",
+    autoCapitalize: "words",
+    autoComplete: "name",
+    placeholder: "Your full name",
+    textContentType: "name",
+  },
   email: {
     accessibilityLabel: "Email",
     autoCapitalize: "none",

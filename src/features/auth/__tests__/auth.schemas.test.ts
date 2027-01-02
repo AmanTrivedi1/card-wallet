@@ -1,5 +1,10 @@
 import { VALIDATION_MESSAGES } from "@/features/auth/auth.messages";
-import { loginSchema, resetPasswordSchema, signUpSchema } from "@/features/auth/auth.schemas";
+import {
+  loginSchema,
+  nameSchema,
+  resetPasswordSchema,
+  signUpSchema,
+} from "@/features/auth/auth.schemas";
 
 /** The first error message for each field, like react-hook-form shows. */
 function fieldErrors(result: {
@@ -53,6 +58,17 @@ describe("signUpSchema", () => {
   it("requires a password of at least 8 characters", () => {
     const result = signUpSchema.safeParse({ ...validSignUp, password: "short" });
     expect(fieldErrors(result)).toEqual({ password: VALIDATION_MESSAGES.passwordTooShort });
+  });
+});
+
+it("trims a name, and refuses an empty or very long one", () => {
+  expect(nameSchema.parse({ fullName: "  Priya Verma " }).fullName).toBe("Priya Verma");
+  expect(nameSchema.safeParse({ fullName: "x".repeat(60) }).success).toBe(true);
+  expect(fieldErrors(nameSchema.safeParse({ fullName: "  " }))).toEqual({
+    fullName: VALIDATION_MESSAGES.fullNameRequired,
+  });
+  expect(fieldErrors(nameSchema.safeParse({ fullName: "x".repeat(61) }))).toEqual({
+    fullName: VALIDATION_MESSAGES.fullNameTooLong,
   });
 });
 

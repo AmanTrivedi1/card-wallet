@@ -1052,6 +1052,10 @@ Feature switches and an oldest allowed version were left out on purpose while th
 | reminder_days_before    | integer     | Default reminder offset for new cards (default 2) |
 | created_at / updated_at | timestamptz | Timestamps                                        |
 
+A name changes in one place: the app calls [`auth.updateUser`](https://supabase.com/docs/reference/javascript/auth-updateuser).
+The trigger `on_auth_user_renamed` then runs `rename_person`, which changes the profile and the copies Split keeps in
+`split_members`, `split_activity` and `split_comments`. Deleting a person uses the same function.
+
 ### `vaults` (one row per user)
 
 | Column                           | Type        | Purpose                                                    |

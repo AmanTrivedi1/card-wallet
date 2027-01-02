@@ -16,6 +16,7 @@ export function Screen({ children, contentClassName, onRefresh }: ScreenProps) {
       <ScrollView
         className="flex-1"
         refreshControl={refreshControl}
+        keyboardShouldPersistTaps="handled"
         contentContainerClassName={cn("grow px-screen pt-screen-top pb-space-lg", contentClassName)}
         showsVerticalScrollIndicator={false}
       >

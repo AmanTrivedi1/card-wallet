@@ -33,7 +33,6 @@ export type HistoryListProps<T extends HistoryItem> = {
   moreSkeleton?: ReactElement;
   savedId?: string;
   onRefresh?: () => Promise<unknown>;
-  /** A heading above the first item of each group. Without it, dated items are grouped by month. */
   groupOf?: (item: T) => string;
   renderItem: (item: T) => ReactElement;
 };

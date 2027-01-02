@@ -13,6 +13,7 @@ export type AuthContextValue = {
   signIn: (email: string, password: string) => Promise<AuthResult<AuthSessionData>>;
   signOut: () => Promise<AuthResult<null>>;
   sendPasswordRecovery: (email: string) => Promise<AuthResult<null>>;
+  updateName: (fullName: string) => Promise<AuthResult<null>>;
   updatePassword: (password: string) => Promise<AuthResult<null>>;
   completeAuthLink: (url: string) => Promise<AuthResult<null>>;
 };

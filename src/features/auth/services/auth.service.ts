@@ -80,6 +80,14 @@ export function sendPasswordRecovery(email: string): Promise<AuthResult<null>> {
   );
 }
 
+export function updateName(fullName: string): Promise<AuthResult<null>> {
+  return runAuthRequest(
+    () => supabase.auth.updateUser({ data: { full_name: fullName } }),
+    () => null,
+    AUTH_FALLBACK_MESSAGES.updateName,
+  );
+}
+
 export function updatePassword(password: string): Promise<AuthResult<null>> {
   return runAuthRequest(
     () => supabase.auth.updateUser({ password }),

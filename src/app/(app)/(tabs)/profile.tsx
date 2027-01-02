@@ -1,10 +1,11 @@
 import { router } from "expo-router";
 import { Text, View } from "react-native";
 import { Card } from "@/components/ui/card";
-import { LogOut } from "lucide-react-native";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Screen } from "@/components/ui/screen";
+import { LogOut, Pencil } from "lucide-react-native";
+import { IconButton } from "@/components/ui/icon-button";
 import { AccentText } from "@/components/ui/accent-text";
 import { FieldLabel } from "@/components/ui/field-label";
 import { openPrivacyPolicy } from "@/lib/privacy-policy";
@@ -13,6 +14,8 @@ import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { useIsAdmin } from "@/features/admin/hooks/use-admin";
 import { ADMIN_MESSAGES } from "@/features/admin/admin.messages";
 import { useProfile } from "@/features/profile/hooks/use-profile";
+import { useNameForm } from "@/features/profile/hooks/use-name-form";
+import { NameSheet } from "@/features/profile/components/name-sheet";
 import { PROFILE_MESSAGES } from "@/features/profile/profile.messages";
 import { useAppearance } from "@/features/profile/hooks/use-appearance";
 import { GMAIL_MESSAGES } from "@/features/statements/statements.messages";
@@ -44,6 +47,7 @@ export default function ProfileScreen() {
     updateLabel,
     copyUpdateId,
   } = useProfile();
+  const nameForm = useNameForm(fullName);
 
   return (
     <Screen contentClassName="pb-tab-bar">
@@ -59,7 +63,14 @@ export default function ProfileScreen() {
             {email}
           </Text>
         </View>
+        <IconButton
+          icon={Pencil}
+          label={PROFILE_MESSAGES.editName}
+          variant="square"
+          onPress={nameForm.open}
+        />
       </Card>
+      <NameSheet form={nameForm} />
       <UpdateBanner />
       <FieldLabel className="mt-space-2xl mb-space-sm" label={PROFILE_MESSAGES.preferences} />
       <Card variant="flush">

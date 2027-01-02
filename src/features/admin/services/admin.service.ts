@@ -24,7 +24,7 @@ export type PersonAction = "blocked" | "unblocked" | "logged_out" | "deleted";
 
 export type ActionResult = { ok: true } | { ok: false; error: Rejection };
 
-export type SendResult = { ok: true; reached: number } | { ok: false; error: Rejection };
+type SendResult = { ok: true; reached: number } | { ok: false; error: Rejection };
 
 export async function fetchIsAdmin(signal: AbortSignal): Promise<boolean> {
   const { data, error } = await supabase.rpc("is_admin").abortSignal(signal);
