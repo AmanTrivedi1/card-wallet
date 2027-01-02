@@ -38,6 +38,7 @@ description: Card Wallet security and privacy rules. Use when touching card data
 - Log only safe stages and error categories.
 - Show safe messages. Never show raw backend errors.
 - Minimize collection and retention. Bank lookup sends only the first 6–8 digits.
+- When the app saves, reads or sends something new, update `website/privacy.html` in the same change. It is public, and Google requires it to be true.
 
 ### Input, files and links
 
