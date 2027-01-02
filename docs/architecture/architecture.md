@@ -949,10 +949,6 @@ Version 1.1.0 holds the native parts of features whose screens follow over the a
 - `expo-video` for the launch video.
 - `expo-sharing` puts Card Wallet in Android's share list for one picture or text. See
   [Sharing into the app](#sharing-into-the-app).
-- `modules/bank-sms` reads received messages whose sender is a name, such as `VM-HDFCBK`.
-  It never returns messages from phone numbers. `plugins/with-bank-sms.js` asks for the SMS
-  permission in the `development` build only, because Google may block installing an APK from
-  outside the Play Store that can read SMS.
 
 Version 1.2.0 adds the native parts of [new statements from Gmail](../features/analytics-plan.md#phase-9--new-statements-from-gmail):
 

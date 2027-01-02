@@ -43,7 +43,6 @@
         }
       ],
       "./plugins/with-preview-apk",
-      "./plugins/with-bank-sms",
       "@react-native-community/datetimepicker",
       [
         "expo-sharing",
