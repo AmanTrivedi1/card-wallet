@@ -14,6 +14,7 @@ import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { useIsAdmin } from "@/features/admin/hooks/use-admin";
 import { ADMIN_MESSAGES } from "@/features/admin/admin.messages";
 import { useProfile } from "@/features/profile/hooks/use-profile";
+import { EdgeLight } from "@/features/admin/components/edge-light";
 import { useNameForm } from "@/features/profile/hooks/use-name-form";
 import { NameSheet } from "@/features/profile/components/name-sheet";
 import { PROFILE_MESSAGES } from "@/features/profile/profile.messages";
@@ -110,13 +111,15 @@ export default function ProfileScreen() {
       {isAdmin ? (
         <>
           <FieldLabel className="mt-space-2xl mb-space-sm" label={ADMIN_MESSAGES.section} />
-          <Card variant="flush">
-            <SettingsRow
-              label={ADMIN_MESSAGES.row}
-              description={ADMIN_MESSAGES.rowHint}
-              onPress={() => router.navigate("/admin/home")}
-            />
-          </Card>
+          <EdgeLight>
+            <Card variant="flush">
+              <SettingsRow
+                label={ADMIN_MESSAGES.row}
+                description={ADMIN_MESSAGES.rowHint}
+                onPress={() => router.navigate("/admin/home")}
+              />
+            </Card>
+          </EdgeLight>
         </>
       ) : null}
 

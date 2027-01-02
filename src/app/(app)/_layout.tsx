@@ -3,6 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { useAccessRefusal } from "@/lib/connection";
 import { useVault } from "@/features/vault/hooks/use-vault";
 import { StatusScreen } from "@/components/ui/status-screen";
+import { useIsAdmin } from "@/features/admin/hooks/use-admin";
 import { useGmailCheck } from "@/features/statements/hooks/use-gmail";
 import { useAppUpdate } from "@/features/releases/hooks/use-app-update";
 import { useSplitRealtime } from "@/features/split/shared/use-split-realtime";
@@ -31,6 +32,7 @@ export default function AppLayout() {
   useOpenSharedReceipt();
   useOpenSharedStatement();
   useGmailCheck();
+  useIsAdmin();
 
   if (refusal) {
     return (

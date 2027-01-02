@@ -12,3 +12,4 @@ export const TOAST_DELAY_MS = 400;
 export const TOAST_SLIDE_MS = 250;
 export const TOAST_TIMEOUT_MS = 3000;
 export const TOAST_ACTION_TIMEOUT_MS = 10_000;
+export const EDGE_LIGHT_MS = 8000;
