@@ -24,7 +24,7 @@ export default function AdminPersonScreen() {
       />
     );
   return (
-    <Screen contentClassName="gap-space-md">
+    <Screen contentClassName="gap-space-md" onRefresh={refetch}>
       {person ? (
         <ScreenHeader back="/admin/people" {...splitTitle(person.name)} />
       ) : (

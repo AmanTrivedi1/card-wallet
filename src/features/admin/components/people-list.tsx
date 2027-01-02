@@ -22,7 +22,7 @@ export function PeopleList() {
   const [text, setText] = useState("");
   const [filter, setFilter] = useState<PeopleFilter>("all");
   const [isFiltering, setIsFiltering] = useState(false);
-  const { data: summary } = useAdminSummary();
+  const { data: summary, refetch: refetchSummary } = useAdminSummary();
   const query = usePeople(useDebouncedValue(text.trim(), TYPING_DELAY_MS) ?? "", filter);
   const isFiltered = filter !== "all";
 
@@ -58,6 +58,7 @@ export function PeopleList() {
           />
         }
         query={query}
+        onRefresh={() => Promise.all([query.refetch(), refetchSummary()])}
         items={query.data?.pages.flat() ?? []}
         empty={
           <EmptyState

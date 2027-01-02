@@ -5,8 +5,8 @@ import { isOutdated, retryPage } from "@/lib/query-client";
 import { formatMonth, startsMonth } from "./expense-month";
 import { useEffect, useRef, type ReactElement } from "react";
 import { SHARED_MESSAGES as messages } from "./shared.messages";
+import { usePullToRefresh } from "@/components/ui/use-pull-to-refresh";
 
-// Keep only rows near the screen mounted, so a long history scrolls smoothly.
 const WINDOW_SIZE = 5;
 
 type HistoryItem = { id: string; occurred_on?: string };
@@ -32,6 +32,7 @@ export type HistoryListProps<T extends HistoryItem> = {
   moreLabel?: string;
   moreSkeleton?: ReactElement;
   savedId?: string;
+  onRefresh?: () => Promise<unknown>;
   renderItem: (item: T) => ReactElement;
 };
 
@@ -45,9 +46,11 @@ export function HistoryList<T extends HistoryItem>({
   moreLabel = messages.earlier,
   moreSkeleton,
   savedId,
+  onRefresh,
   renderItem,
 }: HistoryListProps<T>) {
   const list = useRef<FlatList<T>>(null);
+  const refreshControl = usePullToRefresh(onRefresh);
   const isLoading = isOutdated(query);
   const isRefreshError = items.length > 0 && !query.isFetchNextPageError;
   useEffect(() => {
@@ -56,6 +59,7 @@ export function HistoryList<T extends HistoryItem>({
   return (
     <FlatList
       ref={list}
+      refreshControl={refreshControl}
       data={isLoading ? [] : items}
       windowSize={WINDOW_SIZE}
       ListHeaderComponent={header}

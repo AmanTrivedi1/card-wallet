@@ -17,7 +17,7 @@ export default function AdminScreen() {
   const { colors } = useTheme();
   const query = useAdminSummary();
   return (
-    <Screen contentClassName="gap-space-md">
+    <Screen contentClassName="gap-space-md" onRefresh={query.refetch}>
       <ScreenHeader back="/profile" title={messages.homeStart} accent={messages.homeAccent} />
       {query.isLoadingError || query.isRefetchError ? (
         <RetryNotice

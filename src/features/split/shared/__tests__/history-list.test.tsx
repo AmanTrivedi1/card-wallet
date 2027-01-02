@@ -2,6 +2,7 @@ import { HistoryList, type HistoryListProps } from "@/features/split/shared/hist
 
 const mockScroll = jest.fn();
 jest.mock("lucide-react-native", () => ({}));
+jest.mock("@/components/ui/use-pull-to-refresh", () => ({ usePullToRefresh: () => undefined }));
 // Run the list as a plain function, without mounting a native screen.
 jest.mock("react", () => ({
   ...jest.requireActual("react"),
